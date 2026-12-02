@@ -4,17 +4,17 @@
   "block": "Hematology",
   "week": 1,
   "intro": "Your expedition begins at the coastal clinic. Two patients need help understanding why their urine has darkened.",
-  "transition": "The nurse closes the first chart. A second patient has arrived with recurrent dark urine and abnormal kidney function. Is the same mechanism responsible?",
+  "transition": "Nurse Hina closes the first chart. A second patient has arrived with recurrent dark urine and abnormal kidney function. Is the same mechanism responsible?",
   "transitionScene": {
     "art": "coastal-road",
     "location": "Coastal clinic grounds",
-    "speaker": "Trail nurse",
+    "speaker": "Nurse Hina",
     "portrait": "nurse"
   },
   "debriefScene": {
     "art": "examination-room",
     "location": "Coastal clinic · Debrief",
-    "speaker": "Trail attending",
+    "speaker": "Dr. Horio",
     "portrait": "attending"
   },
   "debrief": {
@@ -26,12 +26,12 @@
   "encounters": [
     {
       "id": "week-01-patient-a",
-      "title": "The Returning Traveler",
+      "title": "The Traveler",
       "vignette": "A 22-year-old medical student presents with chills and dark urine.",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
-        "speaker": "Patient",
+        "speaker": "George Stavos",
         "portrait": "patient-01"
       },
       "sourceRefs": [],
@@ -43,9 +43,9 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Patient",
+              "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I started feeling unwell while working overseas.",
+              "text": "I started feeling really bad this morning.",
               "choices": [
                 {
                   "id": "ask-history-1",
@@ -57,7 +57,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Where were you traveling?",
+                  "label": "Any recent medication changes?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -77,7 +77,7 @@
               "id": "history-1",
               "speaker": "Patient",
               "portrait": "patient-01",
-              "text": "I started feeling unwell four days after I began taking antimalarial prophylaxis.",
+              "text": "They started late yesterday, just a bad stomache ache and I noticed my urine was dark this morning.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -90,7 +90,7 @@
               "id": "history-2",
               "speaker": "Patient",
               "portrait": "patient-01",
-              "text": "I went to the Philippines to work in a rural clinic.",
+              "text": "I'm spending my Summer in Micronesia so I just started malaria prophylaxis 3 days ago.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -103,7 +103,7 @@
               "id": "history-3",
               "speaker": "Patient",
               "portrait": "patient-01",
-              "text": "I was taking medicine to prevent malaria.",
+              "text": "I think it was primaquine, the bottle is at home.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -118,17 +118,17 @@
           {
             "id": "history-1",
             "title": "When did symptoms start?",
-            "text": "Four days after starting antimalarial prophylaxis."
+            "text": "They started late yesterday, just a bad stomache ache and I noticed my urine was dark this morning."
           },
           {
             "id": "history-2",
-            "title": "Where were you traveling?",
-            "text": "I went to the Philippines to work in a rural clinic."
+            "title": "Any recent medication changes?",
+            "text": "I'm spending my Summer in Micronesia so I just started malaria prophylaxis 3 days ago."
           },
           {
             "id": "history-3",
             "title": "Which medication did you take?",
-            "text": "Antimalarial prophylaxis; the exact drug is not specified in the case."
+            "text": "I think it was primaquine, the bottle is at home."
           },
           {
             "id": "exam",
@@ -149,7 +149,7 @@
           {
             "id": "record-history-2",
             "category": "social",
-            "label": "Where were you traveling?",
+            "label": "Any recent medication changes?",
             "findingIds": [
               "history-2"
             ],
@@ -164,43 +164,201 @@
             ],
             "dialogueOnly": true
           },
-          {
-            "id": "record-exam",
-            "category": "exam",
-            "label": "Review examination record",
-            "findingIds": [
-              "exam"
-            ]
+          
+        {
+          "id": "record-exam",
+          "category": "exam",
+          "label": "Perform focused physical examination",
+          "findingIds": [
+            "exam"
+          ]
+        },
+        {
+          "id": "review-labs",
+          "category": "labs",
+          "label": "Review CBC with differential",
+          "testIds": [
+            "hgb",
+            "mcv"
+          ]
+        },
+        {
+          "id": "review-lft",
+          "category": "labs",
+          "label": "Review liver function tests",
+          "testIds": [
+            "total-bilirubin",
+            "direct-bilirubin",
+            "indirect-bilirubin"
+          ]
+        },
+        {
+          "id": "review-ua",
+          "category": "labs",
+          "label": "Review urinalysis",
+          "testIds": [
+            "ua-ph",
+            "ua-blood",
+            "ua-protein",
+            "ua-glucose",
+            "ua-ketones",
+            "ua-bilirubin",
+            "ua-urobilinogen",
+            "ua-nitrite",
+            "ua-leukocyte-esterase"
+          ]
+        },
+        {
+          "id": "review-smear",
+          "category": "imaging",
+          "label": "Examine peripheral blood smear",
+          "specimenIds": [
+            "smear"
+          ]
+        }
+      ],
+      "tests": [
+        {
+          "id": "hgb",
+          "label": "Hemoglobin",
+          "value": 7.1,
+          "unit": "g/dL",
+          "reference": {
+            "label": "13.5–17.5"
           },
-          {
-            "id": "review-labs",
-            "category": "labs",
-            "label": "Review available laboratory results",
-            "testIds": [
-              "hgb"
-            ]
+          "flag": "low"
+        },
+        {
+          "id": "mcv",
+          "label": "Mean corpuscular volume",
+          "value": 82,
+          "unit": "fL",
+          "reference": {
+            "label": "80–100"
           },
-          {
-            "id": "review-smear",
-            "category": "imaging",
-            "label": "Examine peripheral blood smear",
-            "specimenIds": [
-              "smear"
-            ]
-          }
-        ],
-        "tests": [
-          {
-            "id": "hgb",
-            "label": "Hemoglobin",
-            "value": 7,
-            "unit": "g/dL",
-            "reference": {
-              "label": "Illustrative adult male: 13.5–17.5"
-            },
-            "flag": "low"
-          }
-        ],
+          "flag": "normal"
+        },
+        {
+          "id": "total-bilirubin",
+          "label": "Total bilirubin",
+          "value": 7.2,
+          "unit": "mg/dL",
+          "reference": {
+            "label": "0.1–1.3"
+          },
+          "flag": "high"
+        },
+        {
+          "id": "direct-bilirubin",
+          "label": "Direct bilirubin",
+          "value": 0.3,
+          "unit": "mg/dL",
+          "reference": {
+            "label": "0.0–0.3"
+          },
+          "flag": "normal"
+        },
+        {
+          "id": "indirect-bilirubin",
+          "label": "Indirect bilirubin",
+          "value": 6.9,
+          "unit": "mg/dL",
+          "reference": {
+            "label": "0.2–1.0"
+          },
+          "flag": "high"
+        },
+        {
+          "id": "ua-ph",
+          "label": "Urine pH",
+          "value": 5.5,
+          "unit": null,
+          "reference": {
+            "label": "4.5–8.0"
+          },
+          "flag": "normal"
+        },
+        {
+          "id": "ua-blood",
+          "label": "Blood (heme)",
+          "value": "3+ (large)",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "high"
+        },
+        {
+          "id": "ua-protein",
+          "label": "Protein",
+          "value": "1+ (30 mg/dL)",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "high"
+        },
+        {
+          "id": "ua-glucose",
+          "label": "Glucose",
+          "value": "Negative",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "normal"
+        },
+        {
+          "id": "ua-ketones",
+          "label": "Ketones",
+          "value": "Negative",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "normal"
+        },
+        {
+          "id": "ua-bilirubin",
+          "label": "Urine bilirubin",
+          "value": "Negative",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "normal"
+        },
+        {
+          "id": "ua-urobilinogen",
+          "label": "Urobilinogen",
+          "value": 4.0,
+          "unit": "mg/dL",
+          "reference": {
+            "label": "0.2–1.0"
+          },
+          "flag": "high"
+        },
+        {
+          "id": "ua-nitrite",
+          "label": "Nitrite",
+          "value": "Negative",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "normal"
+        },
+        {
+          "id": "ua-leukocyte-esterase",
+          "label": "Leukocyte esterase",
+          "value": "Negative",
+          "unit": null,
+          "reference": {
+            "label": "Negative"
+          },
+          "flag": "normal"
+        }
+      ],
         "specimens": [
           {
             "id": "smear",
@@ -210,7 +368,7 @@
             "width": 321,
             "height": 232,
             "alt": "Peripheral blood smear showing erythrocytes of varying shapes and staining intensity.",
-            "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 1. Reproduced with permission."
+            "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 1."
           }
         ],
         "diagnosis": {
@@ -303,34 +461,28 @@
             "options": [
               {
                 "id": "heinz",
-                "label": "Hemoglobin precipitates",
+                "label": "Hemoglobin precipitates into Heinz bodies",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
                 "id": "nadph",
-                "label": "Reduced NADPH generation",
+                "label": "Reduced NADPH generation and impaired glutathione regeneration",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
                 "id": "bite",
-                "label": "Splenic removal of precipitates",
+                "label": "Splenic removal of precipitates, damaging RBCs",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
                 "id": "enzyme",
-                "label": "Reduced G6PD activity",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
-              },
-              {
-                "id": "gsh",
-                "label": "Impaired glutathione regeneration",
+                "label": "X-linked recessive inheritance of deffective G6PD",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               }
             ],
             "correct": [
               "enzyme",
               "nadph",
-              "gsh",
               "heinz",
               "bite"
             ],
@@ -360,8 +512,8 @@
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
-                "id": "moth",
-                "label": "Naphthalene mothballs",
+                "id": "sulfa",
+                "label": "Bactrim",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
@@ -373,7 +525,7 @@
             "correct": [
               "prima",
               "fava",
-              "moth"
+              "sulfa"
             ],
             "explanation": "Oxidant exposures can precipitate hemolysis in susceptible patients.",
             "xp": 50,
@@ -418,11 +570,14 @@
           "title": "G6PD deficiency",
           "overview": "X-linked erythrocyte enzyme deficiency causing susceptibility to oxidant-induced hemolysis.",
           "pathophysiology": "Reduced NADPH impairs regeneration of reduced glutathione; oxidized hemoglobin forms Heinz bodies, and splenic removal produces bite cells.",
-          "presentation": "Acute anemia, dark urine, possible jaundice after oxidant exposure.",
+          "presentation": "Acute anemia, dark urine, possible jaundice, elevated unconjugated bilirubin, and transient splenomegaly after oxidant exposure.",
           "labs": "Bite cells; Heinz bodies on supravital staining.",
           "criteria": "Quantitative G6PD activity testing; repeat after recovery if acute hemolysis yields a falsely normal result.",
           "treatment": "Avoid triggers; assess severity and provide supportive care.",
           "takeaways": "Mature erythrocytes depend on the pentose phosphate pathway for NADPH.",
+          "clinicalPearls": [
+            "On nursery rotations at Kapiolani, we will typically test newborn boys of Filipino mothers due to higher incidence in this population"
+          ],
           "specimenIds": [
             "smear"
           ],
@@ -454,11 +609,11 @@
               "id": "intake",
               "speaker": "Patient",
               "portrait": "patient-02",
-              "text": "I’ve noticed my urine turn tea-colored.",
+              "text": "I’ve noticed my urine turn tea-colored and I just feel so tired.",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "How often has this occurred?",
+                  "label": "Has this happened to you before?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -466,7 +621,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What preceded the latest episode?",
+                  "label": "Can you think of anything that triggered the episodes?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -478,7 +633,7 @@
               "id": "history-1",
               "speaker": "Patient",
               "portrait": "patient-02",
-              "text": "It’s happened numerous times, often in the morning.",
+              "text": "It happened last year too, but I didn't have insurance at the time so didn't get checked out.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -491,7 +646,7 @@
               "id": "history-2",
               "speaker": "Patient",
               "portrait": "patient-02",
-              "text": "I took an herbal remedy for joint pain.",
+              "text": "Last year everyone was sick with a cold, as I was just getting better my urine turned dark. I'm just getting over a cold now too.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -505,30 +660,31 @@
         "findings": [
           {
             "id": "history-1",
-            "title": "How often has this occurred?",
+            "title": "Has this happened to you before?",
             "text": "Numerous times, often in the morning."
           },
           {
             "id": "history-2",
-            "title": "What preceded the latest episode?",
-            "text": "I took an herbal remedy for joint pain."
+            "title": "Can you think of anything that triggered the episodes?",
+            "text": "Last year everyone was sick with a cold, as I was just getting better my urine turned dark. I'm just getting over a cold now too."
           },
           {
             "id": "urine",
             "title": "Review urine microscopy",
             "text": "No dysmorphic red cells or casts were reported. The slide does not specify the total RBC count."
           },
+
           {
             "id": "exam",
-            "title": "Review examination record",
-            "text": "No physical examination or vital signs were provided."
+            "title": "Physical examination",
+            "text": "General: Alert and oriented, fatigued appearing, in no acute distress.\nHEENT: Mild conjunctival pallor. No scleral icterus. Moist mucous membranes.\nNeck: Supple without cervical lymphadenopathy or jugular venous distension.\nCardiovascular: Regular rate and rhythm. No murmurs, rubs, or gallops.\nPulmonary: Mild bibasilar crackles with occasional nonproductive cough. No wheezing or increased work of breathing.\nAbdomen: Soft, nondistended, and nontender to palpation. No palpable hepatosplenomegaly.\nExtremities: Warm and well perfused. No peripheral edema or calf tenderness.\nSkin: Mild pallor without petechiae or ecchymoses.\nNeurological: Alert and oriented without focal neurological deficits."
           }
         ],
         "investigations": [
           {
             "id": "record-history-1",
             "category": "present",
-            "label": "How often has this occurred?",
+            "label": "Has this happened to you before?",
             "findingIds": [
               "history-1"
             ],
@@ -537,7 +693,7 @@
           {
             "id": "record-history-2",
             "category": "medication",
-            "label": "What preceded the latest episode?",
+            "label": "Can you think of anything that triggered the episodes?",
             "findingIds": [
               "history-2"
             ],
@@ -554,21 +710,72 @@
           {
             "id": "record-exam",
             "category": "exam",
-            "label": "Review examination record",
+            "label": "Perform focused physical examination",
             "findingIds": [
               "exam"
             ]
           },
+
+
           {
             "id": "review-labs",
             "category": "labs",
-            "label": "Review available laboratory results",
+            "label": "Review CBC with differential",
             "testIds": [
               "hgb",
+              "hct",
+              "mcv",
+              "wbc",
+              "anc",
+              "platelets",
+              "reticulocytes"
+            ]
+          },
+          {
+            "id": "review-renal",
+            "category": "labs",
+            "label": "Review renal function",
+            "testIds": [
               "bun",
-              "cr",
+              "cr"
+            ]
+          },
+          {
+            "id": "review-hemolysis",
+            "category": "labs",
+            "label": "Order hemolysis workup",
+            "testIds": [
               "ldh",
-              "ua"
+              "haptoglobin",
+              "total-bilirubin",
+              "direct-bilirubin",
+              "indirect-bilirubin",
+              "dat"
+            ]
+          },
+          {
+            "id": "review-ua",
+            "category": "labs",
+            "label": "Review urinalysis",
+            "testIds": [
+              "ua-ph",
+              "ua",
+              "ua-protein",
+              "ua-glucose",
+              "ua-ketones",
+              "ua-bilirubin",
+              "ua-urobilinogen",
+              "ua-nitrite",
+              "ua-leukocyte-esterase",
+              "ua-rbc"
+            ]
+          },
+          {
+            "id": "review-hemosiderin",
+            "category": "labs",
+            "label": "Order urine hemosiderin stain",
+            "testIds": [
+              "ua-hemosiderin"
             ]
           },
           {
@@ -587,9 +794,69 @@
             "value": 9,
             "unit": "g/dL",
             "reference": {
-              "label": "Illustrative adult female: 12–16"
+              "label": "12–16"
             },
             "flag": "low"
+          },
+          {
+            "id": "hct",
+            "label": "Hematocrit",
+            "value": 27,
+            "unit": "%",
+            "reference": {
+              "label": "36–46"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "mcv",
+            "label": "Mean corpuscular volume",
+            "value": 92,
+            "unit": "fL",
+            "reference": {
+              "label": "80–100"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "wbc",
+            "label": "White blood cell count",
+            "value": 3.4,
+            "unit": "×10³/µL",
+            "reference": {
+              "label": "4.0–11.0"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "anc",
+            "label": "Absolute neutrophil count",
+            "value": 1.8,
+            "unit": "×10³/µL",
+            "reference": {
+              "label": "1.5–8.0"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "platelets",
+            "label": "Platelet count",
+            "value": 108,
+            "unit": "×10³/µL",
+            "reference": {
+              "label": "150–450"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "reticulocytes",
+            "label": "Reticulocyte count",
+            "value": 5.8,
+            "unit": "%",
+            "reference": {
+              "label": "0.5–2.5"
+            },
+            "flag": "high"
           },
           {
             "id": "bun",
@@ -597,7 +864,7 @@
             "value": 51,
             "unit": "mg/dL",
             "reference": {
-              "label": "Illustrative: 7–20"
+              "label": "7–20"
             },
             "flag": "high"
           },
@@ -607,24 +874,174 @@
             "value": 4,
             "unit": "mg/dL",
             "reference": {
-              "label": "Illustrative: 0.6–1.2"
+              "label": "0.6–1.2"
             },
             "flag": "high"
           },
           {
             "id": "ldh",
-            "label": "LDH",
+            "label": "Lactate dehydrogenase",
             "value": 2400,
             "unit": "U/L",
             "reference": {
-              "label": "Illustrative: 120–250"
+              "label": "120–250"
             },
             "flag": "high"
+          },
+          {
+            "id": "haptoglobin",
+            "label": "Haptoglobin",
+            "value": "<10",
+            "unit": "mg/dL",
+            "reference": {
+              "label": "30–200"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "total-bilirubin",
+            "label": "Total bilirubin",
+            "value": 2.4,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.1–1.3"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "direct-bilirubin",
+            "label": "Direct bilirubin",
+            "value": 0.3,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.0–0.3"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "indirect-bilirubin",
+            "label": "Indirect bilirubin",
+            "value": 2.1,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.2–1.0"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "dat",
+            "label": "Direct antiglobulin test (DAT)",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-ph",
+            "label": "Urine pH",
+            "value": 6,
+            "unit": null,
+            "reference": {
+              "label": "4.5–8.0"
+            },
+            "flag": "normal"
           },
           {
             "id": "ua",
             "label": "Urine dipstick blood",
             "value": "4+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "ua-protein",
+            "label": "Urine protein",
+            "value": "1+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "ua-glucose",
+            "label": "Urine glucose",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-ketones",
+            "label": "Urine ketones",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-bilirubin",
+            "label": "Urine bilirubin",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-urobilinogen",
+            "label": "Urine urobilinogen",
+            "value": 2,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.2–1.0"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "ua-nitrite",
+            "label": "Urine nitrite",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-leukocyte-esterase",
+            "label": "Leukocyte esterase",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-rbc",
+            "label": "Urine red blood cells",
+            "value": "0–2",
+            "unit": "/HPF",
+            "reference": {
+              "label": "0–2"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-hemosiderin",
+            "label": "Urine hemosiderin (Prussian blue stain)",
+            "value": "Positive",
             "unit": null,
             "reference": {
               "label": "Negative"
@@ -734,12 +1151,12 @@
             "options": [
               {
                 "id": "lysis",
-                "label": "Complement-mediated hemolysis",
+                "label": "Complement-mediated binds to RBCs and hemolysis occurs",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
                 "id": "anchor",
-                "label": "Deficient GPI anchors",
+                "label": "GPI anchors are lost on RBCs",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               },
               {
@@ -749,7 +1166,7 @@
               },
               {
                 "id": "protect",
-                "label": "Loss of CD55/CD59 protection",
+                "label": "CD55/DAF and CD59/MIRL cannot bind to RBC surface and complement protection is lost",
                 "feedback": "Reconsider the mechanism and review the clinical findings."
               }
             ],
@@ -839,6 +1256,9 @@
           "criteria": "High-sensitivity flow cytometry for GPI-deficient blood cells.",
           "treatment": "Specialist-directed complement inhibition and supportive care; assess thrombosis and infection risks.",
           "takeaways": "Morning urine is not required for diagnosis; morphology alone is not diagnostic.",
+          "clinicalPearls": [
+            "Thrombosis is the leading cause of death for PNH. Consider pathologies like Budd-Chiari syndrome if a patient presents with abdominal pain."
+          ],
           "specimenIds": [
             "smear"
           ],
@@ -853,7 +1273,7 @@
   "introScene": {
     "art": "clinic-exterior",
     "location": "Coastal clinic",
-    "speaker": "Trail nurse",
+    "speaker": "Nurse Hina",
     "portrait": "nurse"
   }
 }

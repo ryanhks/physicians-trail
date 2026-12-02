@@ -362,7 +362,6 @@ img { display: block; }
 .answer-button { background: #f7e3ba; }
 .hint { margin-top: 0.45rem; color: #553e29; font-size: 0.88rem; }
 .hint summary { width: fit-content; cursor: pointer; font-weight: 700; }
-.hint p { margin: 0.3rem 0 0; }
 .feedback { margin-top: 0.65rem; padding: 0.62rem; border-left: 4px solid #93422f; background: #ffe8cc; }
 .feedback.is-correct { border-color: #4d7841; background: #e5edcd; }
 .feedback h3 { margin: 0; font: bold 1.12rem/1.25 var(--display); }

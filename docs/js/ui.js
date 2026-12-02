@@ -1,4 +1,4 @@
-import { artImage, artUrl } from "./art.js";
+import { artImage, artUrl, displaySpeaker, STAFF_NAMES } from "./art.js";
 
 export function element(tag, className = "", text = null) {
   const node = document.createElement(tag);
@@ -82,7 +82,7 @@ export function scene(presentation, dialogue, { animate = false, focusable = fal
   panel.style.setProperty("--dialogue-frame", "url(" + JSON.stringify(artUrl("dialogue-frame")) + ")");
   const portrait = artImage(presentation?.portrait, { className: "portrait" });
   const speech = element("div", "speech");
-  const speaker = presentation?.speaker ? element("p", "speaker", presentation.speaker) : null;
+  const speaker = presentation?.speaker ? element("p", "speaker", displaySpeaker(presentation.speaker)) : null;
   if (focusable) {
     speech.tabIndex = -1;
     speech.dataset.dialogueFocus = "true";
@@ -91,4 +91,10 @@ export function scene(presentation, dialogue, { animate = false, focusable = fal
   if (animate && dialogue.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) lineWithTypewriter(speech, dialogue);
   else speech.append(element("p", "dialogue-text", dialogue));
   return append(section, append(panel, portrait, speech));
+}
+
+export function mentorHint(text) {
+  return append(element("details", "hint"),
+    element("summary", "", "Hint"),
+    scene({ speaker: STAFF_NAMES.attending, portrait: "attending" }, text));
 }

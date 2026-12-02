@@ -5,8 +5,8 @@
   "week": 2,
   "intro": "The Rainline Pass clinic is hosting a training exercise. A volunteer has brought a trail lantern that keeps going dim.",
   "transition": "The training exercise continues.",
-  "transitionScene": { "art": "coastal-road", "location": "Rainline Pass", "portrait": "nurse", "speaker": "Trail nurse" },
-  "debriefScene": { "art": "examination-room", "location": "Rainline training room", "portrait": "scientist", "speaker": "Trail scientist" },
+  "transitionScene": { "art": "coastal-road", "location": "Rainline Pass", "portrait": "nurse", "speaker": "Nurse Hina" },
+  "debriefScene": { "art": "examination-room", "location": "Rainline training room", "portrait": "scientist", "speaker": "Laboratory Technician" },
   "debrief": {
     "summary": "You traced the lantern fault, reviewed the evidence, and filed your report. The training codex entry is now available from the navigation bar.",
     "sources": [],
@@ -18,7 +18,7 @@
       "id": "lantern-orientation",
       "title": "The lantern keeper’s check-in",
       "vignette": "Investigate a fictional lantern fault using the chart, test bench, and prop diagrams. All measurements and diagnosis choices describe equipment.",
-      "scene": { "art": "clinic-exterior", "location": "Rainline Pass · Training clinic", "portrait": "nurse", "speaker": "Trail nurse" },
+      "scene": { "art": "clinic-exterior", "location": "Rainline Pass · Training clinic", "portrait": "nurse", "speaker": "Nurse Hina" },
       "sourceRefs": [],
       "reviewStatus": "synthetic-demo-only",
       "clinical": {
@@ -28,13 +28,13 @@
           "nodes": [
             {
               "id": "welcome",
-              "speaker": "Trail nurse",
+              "speaker": "Nurse Hina",
               "portrait": "nurse",
               "text": "The lantern keeper is waiting by the porch. Ask what happened before taking the lantern to our training bench. You can open your chart any time.",
               "choices": [
                 { "id": "ask-volunteer", "label": "Ask the lantern keeper what happened", "to": "keeper" },
-                { "id": "ask-bench", "label": "Ask the scientist about the test bench", "to": "bench", "requires": ["choice:ask-volunteer"] },
-                { "id": "ask-report", "label": "Discuss the report with the nurse", "to": "report", "requires": ["pass:diagnose"] }
+                { "id": "ask-bench", "label": "Ask the Laboratory Technician about the test bench", "to": "bench", "requires": ["choice:ask-volunteer"] },
+                { "id": "ask-report", "label": "Discuss the report with Nurse Hina", "to": "report", "requires": ["pass:diagnose"] }
               ]
             },
             {
@@ -46,7 +46,7 @@
             },
             {
               "id": "bench",
-              "speaker": "Trail scientist",
+              "speaker": "Laboratory Technician",
               "portrait": "scientist",
               "art": "examination-room",
               "location": "Rainline training room",
@@ -55,7 +55,7 @@
             },
             {
               "id": "report",
-              "speaker": "Trail nurse",
+              "speaker": "Nurse Hina",
               "portrait": "nurse",
               "text": "Good. Now explain which observations go together and what check would verify the repair. Keep the evidence in your field notebook as you go.",
               "choices": []

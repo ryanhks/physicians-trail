@@ -1,7 +1,7 @@
 import { artImage } from "./art.js";
 import { notebookSections } from "./notebook.js";
 import { findingKey } from "./state.js";
-import { append, button, element, heading, scene } from "./ui.js";
+import { append, button, element, heading, mentorHint, scene } from "./ui.js";
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
 import { episodeReview } from "./clinical-review.js";
@@ -354,9 +354,7 @@ export class GameRenderer {
         options.append(append(element("li"), choice));
       });
       answer.append(options);
-      if (challenge.hint) answer.append(append(element("details", "hint"),
-        element("summary", "", "Hint"), element("p", "", challenge.hint),
-      ));
+      if (challenge.hint) answer.append(mentorHint(challenge.hint));
     }
     append(controls, explore, answer);
     return append(page, append(layout,

@@ -348,6 +348,11 @@ export function codexPanel(entries, close) {
     for (const [key, label] of Object.entries(CODEX_SECTIONS)) {
       append(details, element("h3", "", label), element("p", "", codex[key]));
     }
+    if (codex.clinicalPearls?.length) {
+      const pearls = element("ul");
+      for (const pearl of codex.clinicalPearls) pearls.append(element("li", "", pearl));
+      details.append(append(element("section", "codex-pearls"), element("h3", "", "Clinical Pearls"), pearls));
+    }
     for (const id of codex.specimenIds ?? []) {
       const specimen = config.specimens.find((item) => item.id === id);
       details.append(append(element("figure", "codex-specimen"), specimenImage(specimen),

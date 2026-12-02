@@ -245,6 +245,7 @@ export function validateClinical(config, path, assert) {
     text(config.codex.title, "codex.title");
     optionalText(config.codex.illustration, "codex.illustration");
     for (const section of Object.keys(CODEX_SECTIONS)) text(config.codex[section], "codex." + section);
+    if (config.codex.clinicalPearls !== undefined) strings(config.codex.clinicalPearls, "codex.clinicalPearls");
     references(config.codex.specimenIds, specimens, "codex.specimenIds");
     strings(config.codex.references, "codex.references", true);
   }

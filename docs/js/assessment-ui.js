@@ -1,6 +1,6 @@
 import { normalizeResponse, taskFeedback } from "./clinical-engine.js";
 import { CHALLENGE_TYPES } from "./clinical-schema.js";
-import { append, button, element } from "./ui.js";
+import { append, button, element, mentorHint } from "./ui.js";
 
 export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9 } = {}) {
   const review = progress.review[task.id];
@@ -105,7 +105,7 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   }
 
   append(area, controls, append(element("div", "assessment-actions"), commit));
-  if (task.hint) area.append(append(element("details", "hint"), element("summary", "", "Hint"), element("p", "", task.hint)));
+  if (task.hint) area.append(mentorHint(task.hint));
   update();
   return { node: area, choose };
 }

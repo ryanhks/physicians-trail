@@ -88,13 +88,13 @@
         "art": "coastal-road",
         "location": "Coastal road",
         "portrait": "nurse",
-        "speaker": "Trail nurse"
+        "speaker": "Nurse Hina"
       },
       "debriefScene": {
         "art": "examination-room",
         "location": "Trail clinic",
         "portrait": "pharmacist",
-        "speaker": "Trail pharmacist"
+        "speaker": "Pharmacist"
       },
       "debrief": {
         "summary": "The relay is back on the air and the courier is on the road. The route is open again. Good work out there.",
@@ -111,7 +111,7 @@
             "art": "clinic-exterior",
             "location": "Ridge relay · Clinic porch",
             "portrait": "attending",
-            "speaker": "Trail attending"
+            "speaker": "Dr. Horio"
           },
           "dialogue": "The relay went quiet just before dusk. There are three cards in the service bay. Check the station log and choose the one that will carry the valley signal.",
           "findings": [
@@ -192,7 +192,7 @@
             "art": "harbor",
             "location": "Rainline depot · Harbor",
             "portrait": "scientist",
-            "speaker": "Trail scientist"
+            "speaker": "Laboratory Technician"
           },
           "dialogue": "The courier is ready to leave the harbor. Three sealed cases are waiting on the cart. Check the dispatch note and find the case that meets every condition.",
           "findings": [

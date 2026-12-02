@@ -6,7 +6,7 @@ export const ART = {
   "coastal-road": { path: "assets/art/backgrounds/coastal-road.webp", width: 640, height: 360 },
   harbor: { path: "assets/art/backgrounds/harbor.webp", width: 640, height: 360 },
   "examination-room": { path: "assets/art/backgrounds/examination-room.webp", width: 640, height: 360 },
-  attending: { path: "assets/art/portraits/staff/attending.png", width: 128, height: 128 },
+  attending: { path: "assets/art/portraits/staff/dr-horio.png", width: 128, height: 128 },
   nurse: { path: "assets/art/portraits/staff/nurse.png", width: 128, height: 128 },
   scientist: { path: "assets/art/portraits/staff/scientist.png", width: 128, height: 128 },
   pharmacist: { path: "assets/art/portraits/staff/pharmacist.png", width: 128, height: 128 },
@@ -24,6 +24,24 @@ export const ART = {
   "map-marker-complete": { path: "assets/art/ui/map-marker-complete.png", width: 48, height: 48 },
   "map-marker-locked": { path: "assets/art/ui/map-marker-locked.png", width: 48, height: 48 },
 };
+
+export const STAFF_NAMES = Object.freeze({
+  attending: "Dr. Horio",
+  nurse: "Nurse Hina",
+  scientist: "Laboratory Technician",
+  pharmacist: "Pharmacist",
+});
+
+const legacyStaffIds = new Map([
+  ["trail attending", "attending"],
+  ["trail nurse", "nurse"],
+  ["trail scientist", "scientist"],
+  ["trail pharmacist", "pharmacist"],
+]);
+
+export function displaySpeaker(speaker) {
+  return STAFF_NAMES[legacyStaffIds.get(speaker?.toLowerCase())] ?? speaker;
+}
 
 export function artUrl(id) {
   if (!Object.hasOwn(ART, id)) return null;
