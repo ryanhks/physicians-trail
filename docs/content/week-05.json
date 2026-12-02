@@ -1,0 +1,1142 @@
+{
+  "id": "week-05",
+  "title": "What the Urine Leaves Behind",
+  "block": "REN 1",
+  "week": 5,
+  "intro": "An emergency referral arrives after the Honolulu Marathon. A second chart is waiting after an injury on horseback. The dipstick and the microscope will help separate their stories.",
+  "introScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Intake",
+    "art": "clinic-exterior"
+  },
+  "transition": "Nurse Hina sets aside the serial urine results and opens the trauma referral. This chart has both true urinary red cells and an image finding that may predate the accident.",
+  "transitionScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Between referrals",
+    "art": "coastal-road"
+  },
+  "debriefScene": {
+    "speaker": "Dr. Horio",
+    "portrait": "attending",
+    "location": "Coastal clinic · Debrief",
+    "art": "examination-room"
+  },
+  "debrief": {
+    "summary": "The runner has dipstick heme without intact red cells, followed by a creatinine rise and a tubular cast. The second case instead has numerous urinary red cells, a calculus, and fused renal anatomy. A urine color or dipstick result alone cannot localize either process.",
+    "sources": [
+      "MD3 REN 1 faculty teaching material · slides 1–4."
+    ],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-05-patient-a",
+      "title": "After the finish line",
+      "vignette": "A 35-year-old woman fainted on a shuttle after finishing the Honolulu Marathon in under five hours.",
+      "scene": {
+        "speaker": "Marathon runner",
+        "portrait": "week-05-patient-1",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 REN 1 faculty teaching material · slides 1–2."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Marathon runner",
+              "text": "I run up to ten kilometers regularly, but I’d never gone farther before this marathon. I fainted on the shuttle afterward.",
+              "portrait": "week-05-patient-1",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "What was your usual running distance?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What happened after the finish?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "Any earlier medical problems?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ],
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Marathon runner",
+              "portrait": "week-05-patient-1",
+              "text": "Ten kilometers at most. I had never run farther before the marathon.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Marathon runner",
+              "portrait": "week-05-patient-1",
+              "text": "I fainted on the shuttle back to the staging area and was taken to Queen’s.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Marathon runner",
+              "portrait": "week-05-patient-1",
+              "text": "I haven’t had any medical problems before this.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Exercise history",
+            "text": "Fit runner, regular runs up to 10K, first longer distance."
+          },
+          {
+            "id": "history-2",
+            "title": "Event timeline",
+            "text": "Finished under five hours, fainted afterward, and received IV normal saline in the ED."
+          },
+          {
+            "id": "history-3",
+            "title": "Past history",
+            "text": "No prior medical problems reported."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions at initial evaluation: temperature 37.2 °C, heart rate 108/min, respiratory rate 19/min, blood pressure 106/66 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "General and mucosa",
+            "text": "Dry oral mucosa after the race (fictional teaching addition)."
+          },
+          {
+            "id": "exam-2",
+            "title": "Renal course",
+            "text": "Urine output decreased the next morning despite adequate hydration, per the source. No measured volume was supplied."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "What was your usual running distance?",
+            "category": "social",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What happened after the finish?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "Any earlier medical problems?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1",
+              "exam-2"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Arrival chemistry",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2",
+              "panel-1-result-3"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Arrival urinalysis",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3",
+              "panel-2-result-4",
+              "panel-2-result-5"
+            ]
+          },
+          {
+            "id": "review-panel-3",
+            "label": "Review Next-morning renal and urine studies",
+            "category": "labs",
+            "testIds": [
+              "panel-3-result-1",
+              "panel-3-result-2",
+              "panel-3-result-3",
+              "panel-3-result-4"
+            ],
+            "requires": [
+              "investigation:review-panel-1"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "BUN",
+            "panel": "Arrival chemistry",
+            "value": 40,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "7–20 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Creatinine",
+            "panel": "Arrival chemistry",
+            "value": 0.9,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.6–1.2 (illustrative)"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "panel-1-result-3",
+            "label": "Glucose",
+            "panel": "Arrival chemistry",
+            "value": 95,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "70–99 (illustrative fasting)"
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Protein",
+            "panel": "Arrival urinalysis",
+            "value": "1+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Specific gravity",
+            "panel": "Arrival urinalysis",
+            "value": 1.05,
+            "unit": null,
+            "reference": {
+              "label": "1.005–1.030 (illustrative; verify reported value)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "Dipstick heme",
+            "panel": "Arrival urinalysis",
+            "value": "4+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-4",
+            "label": "Glucose",
+            "panel": "Arrival urinalysis",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-2-result-5",
+            "label": "Sediment red cells",
+            "panel": "Arrival urinalysis",
+            "value": "None seen",
+            "unit": null,
+            "reference": {
+              "label": "0–2 per high-power field (illustrative)"
+            }
+          },
+          {
+            "id": "panel-3-result-1",
+            "label": "BUN",
+            "panel": "Next-morning renal and urine studies",
+            "value": 40,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "7–20 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-3-result-2",
+            "label": "Creatinine",
+            "panel": "Next-morning renal and urine studies",
+            "value": 2.8,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.6–1.2 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-3-result-3",
+            "label": "Dipstick heme",
+            "panel": "Next-morning renal and urine studies",
+            "value": "1+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-3-result-4",
+            "label": "Sediment red cells",
+            "panel": "Next-morning renal and urine studies",
+            "value": "None seen",
+            "unit": null,
+            "reference": {
+              "label": "0–2 per high-power field (illustrative)"
+            }
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Arrival urine specimen",
+            "modality": "Gross photograph",
+            "assetPath": "assets/specimens/week-05-a-1.jpg",
+            "width": 184,
+            "height": 187,
+            "alt": "Brown urine in a clear specimen cup.",
+            "attribution": "MD3 REN 1 faculty teaching material · slide 1. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Next-morning sediment field",
+            "modality": "Urine microscopy",
+            "assetPath": "assets/specimens/week-05-a-2.jpg",
+            "width": 137,
+            "height": 133,
+            "alt": "A dense brown granular structure in an original urine microscopy field.",
+            "attribution": "MD3 REN 1 faculty teaching material · slide 1. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-2",
+              "label": "Exercise-associated hematuria alone",
+              "feedback": "Intact urinary red cells are absent in both samples."
+            },
+            {
+              "id": "option-3",
+              "label": "Transient hypovolemia alone",
+              "feedback": "Hypovolemia contributed, but the rising creatinine after hydration and cast suggest superimposed tubular injury."
+            },
+            {
+              "id": "option-4",
+              "label": "Primary glomerular bleeding",
+              "feedback": "The sediment lacks intact or dysmorphic red cells, and the cast appearance favors tubular injury."
+            },
+            {
+              "id": "option-1",
+              "label": "Exertional rhabdomyolysis with pigment-associated acute tubular injury"
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The deck identifies rhabdomyolysis followed by acute tubular necrosis. Dipstick heme without intact RBCs and the creatinine rise after exertion favor this synthesis.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "investigation:review-panel-3",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Which description best fits this sediment structure?",
+            "objectives": [
+              "Which description best fits this sediment structure?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A granular cast with tubular cell debris"
+              },
+              {
+                "id": "option-2",
+                "label": "A cluster of intact red cells"
+              },
+              {
+                "id": "option-3",
+                "label": "A needle-shaped crystal bundle"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source labels this a necrotic tubular epithelial cast, supporting tubular injury in the clinical context.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-2",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace one mechanism of pigment-related tubular injury.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-4",
+                "label": "Tubular injury and falling urine output follow"
+              },
+              {
+                "id": "step-1",
+                "label": "Prolonged exertion injures skeletal muscle"
+              },
+              {
+                "id": "step-2",
+                "label": "Myoglobin enters the bloodstream and filtrate"
+              },
+              {
+                "id": "step-3",
+                "label": "Pigment and proteins aggregate in tubules"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "The faculty answer includes obstruction, direct toxicity, and vasoconstriction as contributing mechanisms. The sequence illustrates one of them.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match the observation to the inference.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "4+ heme with no urinary RBCs"
+              },
+              {
+                "id": "clue-2",
+                "label": "Creatinine rises from 0.9 to 2.8"
+              },
+              {
+                "id": "clue-3",
+                "label": "Necrotic tubular epithelial cast"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Kidney function worsened over the interval"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Sediment supports tubular injury"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Pigment can explain the dipstick"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "A weaker dipstick signal the next day does not guarantee recovering filtration.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which source comparison is most important for recognizing acute kidney injury?",
+            "objectives": [
+              "Which source comparison is most important for recognizing acute kidney injury?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "BUN 40 initially and 40 the next morning alone"
+              },
+              {
+                "id": "option-3",
+                "label": "A lower heme grade as evidence the kidneys recovered"
+              },
+              {
+                "id": "option-1",
+                "label": "Creatinine 0.9 on arrival and 2.8 the next morning"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Serial creatinine and reduced urine output are more informative here than the stable BUN or weaker heme signal.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What should be monitored after the initial saline?",
+            "objectives": [
+              "What should be monitored after the initial saline?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Reassess volume status, urine output, renal function and electrolytes"
+              },
+              {
+                "id": "option-2",
+                "label": "Judge renal recovery from urine color alone"
+              },
+              {
+                "id": "option-3",
+                "label": "Assume dialysis is mandatory for any positive heme dipstick"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Hydration was provided in the source, but oliguria and the creatinine rise require reassessment and management of complications.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Exertional rhabdomyolysis with pigment-associated acute tubular injury",
+          "overview": "Exertional skeletal muscle breakdown can release pigment and cause acute tubular injury.",
+          "pathophysiology": "Filtered myoglobin can contribute to tubular toxicity, pigment casts, and vasoconstriction. Hypovolemia can increase risk.",
+          "presentation": "First long-distance race followed by syncope, dark urine, and later oliguria.",
+          "labs": "Dipstick positive for heme without urinary red cells. Creatinine rose from 0.9 to 2.8. A tubular epithelial cast is supplied.",
+          "criteria": "Interpret history, CK when available, renal trend, and urine sediment together. The original case has no CK measurement.",
+          "treatment": "Assess volume and provide appropriate fluids with serial renal and electrolyte monitoring. Manage complications and use renal replacement when clinically indicated.",
+          "takeaways": "Dipstick heme detects pigment even when there are no intact RBCs in sediment.",
+          "clinicalPearls": [
+            "The source uses acute tubular necrosis. Acute tubular injury describes the practical teaching distinction from pure hypoperfusion.",
+            "Hydration at presentation does not exclude evolving kidney injury."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 REN 1 faculty teaching material · slides 1–2."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    },
+    {
+      "id": "week-05-patient-b",
+      "title": "The fall from a horse",
+      "vignette": "A 25-year-old man with no significant medical history reports lower back pain and vague abdominal pain after a fall from his horse.",
+      "scene": {
+        "speaker": "Patient after a riding injury",
+        "portrait": "week-05-patient-2",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 REN 1 faculty teaching material · slides 3–4."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Patient after a riding injury",
+              "text": "I fell off my horse and have had lower back pain and a vague ache in my abdomen since then.",
+              "portrait": "week-05-patient-2",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "Where is the pain?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "Any significant medical history?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Patient after a riding injury",
+              "portrait": "week-05-patient-2",
+              "text": "My lower back hurts most, and I’ve had a vague ache in my abdomen.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Patient after a riding injury",
+              "portrait": "week-05-patient-2",
+              "text": "Nothing significant that I know of.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Pain pattern",
+            "text": "Lower back and vague abdominal pain after a fall from a horse."
+          },
+          {
+            "id": "history-2",
+            "title": "Past history",
+            "text": "No significant medical history reported."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions: temperature 36.8 °C, heart rate 82/min, respiratory rate 16/min, blood pressure 122/76 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Focused trauma examination",
+            "text": "The original examination is described as unrevealing. No individual maneuvers or negative signs were supplied."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "Where is the pain?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "Any significant medical history?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Urine microscopy",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Trauma workup record",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          },
+          {
+            "id": "review-teaching-images",
+            "label": "Review additional teaching images",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-3"
+            ],
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Sediment red cells",
+            "panel": "Urine microscopy",
+            "value": "Numerous",
+            "unit": null,
+            "reference": {
+              "label": "0–2 per high-power field (illustrative)"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Abdominal radiograph",
+            "panel": "Trauma workup record",
+            "value": "Supplied",
+            "unit": null,
+            "reference": {
+              "label": "Interpret the faculty image"
+            }
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Abdominal CT",
+            "panel": "Trauma workup record",
+            "value": "Supplied",
+            "unit": null,
+            "reference": {
+              "label": "Interpret the faculty image"
+            }
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "Serum creatinine",
+            "panel": "Trauma workup record",
+            "value": "Not reported in source",
+            "unit": null,
+            "reference": {
+              "label": "No baseline supplied"
+            }
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Abdominal radiograph",
+            "modality": "Radiography",
+            "assetPath": "assets/specimens/week-05-b-1.jpg",
+            "width": 164,
+            "height": 200,
+            "alt": "Original frontal abdominal scout image with spine and pelvis.",
+            "attribution": "MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Abdominal CT slice",
+            "modality": "CT",
+            "assetPath": "assets/specimens/week-05-b-2.jpg",
+            "width": 200,
+            "height": 200,
+            "alt": "Axial abdominal section through the kidneys and anterior to the spine.",
+            "attribution": "MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-3",
+            "title": "Anatomic teaching specimen",
+            "modality": "Gross anatomy",
+            "assetPath": "assets/specimens/week-05-b-3.jpg",
+            "width": 232,
+            "height": 201,
+            "alt": "Original gross specimen of joined renal tissue used on the answer slide.",
+            "attribution": "MD3 REN 1 faculty teaching material · slide 4. Adjacent slide credit: Vernadeth B. Alarcón, PhD. Reproduced with permission.",
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-3",
+              "label": "Isolated simple renal cyst",
+              "feedback": "The defining image observation is joined renal tissue, and the answer sheet labels a calculus."
+            },
+            {
+              "id": "option-4",
+              "label": "Glomerulonephritis as the primary image diagnosis",
+              "feedback": "The case describes a stone and congenital fusion. The urine sediment lacks a reported dysmorphic red cell or cast assessment."
+            },
+            {
+              "id": "option-1",
+              "label": "Kidney stone in a patient with a horseshoe kidney"
+            },
+            {
+              "id": "option-2",
+              "label": "Isolated exertional pigmenturia",
+              "feedback": "The sediment has numerous intact red cells and imaging shows structural findings."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The deck identifies a calculus and fused kidneys. The source does not establish that the stone caused the pain or bleeding.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Which anatomic feature is the strongest clue on this axial slice?",
+            "objectives": [
+              "Which anatomic feature is the strongest clue on this axial slice?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "The kidneys cannot be seen because both are absent"
+              },
+              {
+                "id": "option-3",
+                "label": "The abnormality is confined to the urinary bladder"
+              },
+              {
+                "id": "option-1",
+                "label": "Renal tissue appears joined anterior to the spine"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The answer identifies fused kidneys. Interpret the CT with the radiograph and the separately staged gross teaching specimen.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-2",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Order the developmental events emphasized by the deck.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-2",
+                "label": "The fused kidneys begin ascending"
+              },
+              {
+                "id": "step-3",
+                "label": "The isthmus limits ascent at the level of the inferior mesenteric artery"
+              },
+              {
+                "id": "step-1",
+                "label": "Developing renal poles fuse"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3"
+            ],
+            "explanation": "The classic teaching model is fusion before ascent and arrest below the inferior mesenteric artery. The variant can be incidental in adulthood.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match the clue to its role.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Numerous urinary red cells"
+              },
+              {
+                "id": "clue-2",
+                "label": "Tissue crossing the midline on CT"
+              },
+              {
+                "id": "clue-3",
+                "label": "History of blunt trauma"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Support for renal fusion"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Reason to evaluate injury independently"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Support for true hematuria"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "A structural variant, a calculus, and a traumatic presentation may coexist. Each clue answers a different question.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which sediment finding separates this case from the preceding one?",
+            "objectives": [
+              "Which sediment finding separates this case from the preceding one?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Granular cast with a negative blood dipstick"
+              },
+              {
+                "id": "option-1",
+                "label": "Numerous intact red cells"
+              },
+              {
+                "id": "option-2",
+                "label": "No red cells in the sediment"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The trauma case has actual red cells in sediment. The preceding case has dipstick heme without urinary red cells.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What is the appropriate management principle for this vignette?",
+            "objectives": [
+              "What is the appropriate management principle for this vignette?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "Separate fused kidneys simply because they are fused"
+              },
+              {
+                "id": "option-3",
+                "label": "Assume the stone rules out traumatic injury"
+              },
+              {
+                "id": "option-1",
+                "label": "Evaluate injury and stone risk while recognizing fusion itself may need no treatment"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The faculty source recommends no intervention in this case. That outcome does not replace assessment of trauma, obstruction, infection, or symptoms.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Kidney stone in a patient with a horseshoe kidney",
+          "overview": "Congenital renal fusion with a calculus identified during evaluation after a fall.",
+          "pathophysiology": "The kidney poles fuse during development. In the classic model, ascent is limited by the inferior mesenteric artery. Altered drainage can favor stones.",
+          "presentation": "The anatomy may be incidental. In this case, lower back and vague abdominal pain follow trauma.",
+          "labs": "Numerous red cells in urine. The deck identifies a stone and fused kidneys on radiograph and CT.",
+          "criteria": "Identify the fusion and calculus on imaging, then evaluate independently for injury and obstruction.",
+          "treatment": "The source recommends no procedure in this vignette. Treatment targets complications when present.",
+          "takeaways": "An incidental anatomic diagnosis does not prove the reason for hematuria after trauma.",
+          "clinicalPearls": [
+            "Gross anatomy is a teaching specimen rather than tissue from the person in this vignette.",
+            "Urine sediment helps distinguish intact red cells from heme pigment."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2",
+            "specimen-3"
+          ],
+          "references": [
+            "MD3 REN 1 faculty teaching material · slides 3–4."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    }
+  ]
+}

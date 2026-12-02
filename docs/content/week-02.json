@@ -1,0 +1,1088 @@
+{
+  "id": "week-02",
+  "title": "Beneath the Surface",
+  "block": "HEM 2",
+  "week": 2,
+  "intro": "Two charts arrive at the coastal clinic. One begins with a fall, the other with a month of breathlessness. Work through the evidence before either story hardens into a diagnosis.",
+  "introScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Intake",
+    "art": "clinic-exterior"
+  },
+  "transition": "Nurse Hina closes the child’s chart and brings the laboratory’s next referral. This time the blood and urine arrive together.",
+  "transitionScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Between referrals",
+    "art": "coastal-road"
+  },
+  "debriefScene": {
+    "speaker": "Dr. Horio",
+    "portrait": "attending",
+    "location": "Coastal clinic · Debrief",
+    "art": "examination-room"
+  },
+  "debrief": {
+    "summary": "The first case redirects attention from a fall and high calcium to lymphoblasts and evolving counts. The second pairs a myeloid smear with crystal-associated kidney injury before cytotoxic treatment. Both show how a marrow disorder can announce itself outside the marrow.",
+    "sources": [
+      "MD3 HEM 2 faculty teaching material · slides 1–4."
+    ],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-02-patient-a",
+      "title": "The boy who would not walk",
+      "vignette": "Alan Lau is a 4-year-old boy brought in for back pain and refusal to walk.",
+      "scene": {
+        "speaker": "Alan Lau’s caregiver",
+        "portrait": "week-02-patient-1",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 HEM 2 faculty teaching material · slides 1–2."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Alan Lau’s caregiver",
+              "text": "Alan hasn’t wanted to walk. At first we thought it was from slipping on the step.",
+              "portrait": "week-02-patient-1",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "When did he slip?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What limits him now?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Alan Lau’s caregiver",
+              "portrait": "week-02-patient-1",
+              "text": "About a week ago, on a step. The back and buttock pain came afterward.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Alan Lau’s caregiver",
+              "portrait": "week-02-patient-1",
+              "text": "He has back and bottom pain, and he doesn’t want to walk.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Timeline",
+            "text": "Slipped on a step one week before assessment, followed by back and buttock pain."
+          },
+          {
+            "id": "history-2",
+            "title": "Mobility",
+            "text": "Back and buttock pain with refusal to walk."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Temperature documented as normal. Teaching additions: heart rate 104/min, respiratory rate 22/min, blood pressure 102/64 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "General and musculoskeletal",
+            "text": "Refuses to walk during assessment. Source spine radiograph is reviewed under Lab and imaging reports."
+          },
+          {
+            "id": "exam-2",
+            "title": "Abdomen",
+            "text": "No hepatosplenomegaly on source examination."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "When did he slip?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What limits him now?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1",
+              "exam-2"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Initial CBC",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2",
+              "panel-1-result-3",
+              "panel-1-result-4"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Calcium and endocrine studies",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2"
+            ]
+          },
+          {
+            "id": "review-panel-3",
+            "label": "Review Repeat CBC and radiology report",
+            "category": "labs",
+            "testIds": [
+              "panel-3-result-1",
+              "panel-3-result-2",
+              "panel-3-result-3"
+            ],
+            "requires": [
+              "investigation:review-panel-1"
+            ]
+          },
+          {
+            "id": "review-panel-4",
+            "label": "Review Marrow report",
+            "category": "labs",
+            "testIds": [
+              "panel-4-result-1",
+              "panel-4-result-2"
+            ],
+            "requires": [
+              "investigation:review-panel-3"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Hemoglobin",
+            "panel": "Initial CBC",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "WBC count",
+            "panel": "Initial CBC",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-1-result-3",
+            "label": "WBC differential",
+            "panel": "Initial CBC",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-1-result-4",
+            "label": "Platelets",
+            "panel": "Initial CBC",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Calcium",
+            "panel": "Calcium and endocrine studies",
+            "value": 15.5,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "8.8–10.8 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Parathyroid hormone",
+            "panel": "Calcium and endocrine studies",
+            "value": "Low",
+            "unit": null,
+            "reference": {
+              "label": "Interpret with concurrent calcium"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "panel-3-result-1",
+            "label": "Hemoglobin",
+            "panel": "Repeat CBC and radiology report",
+            "value": "Declined on repeat CBC",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-3-result-2",
+            "label": "WBC count",
+            "panel": "Repeat CBC and radiology report",
+            "value": "Declined on repeat CBC",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-3-result-3",
+            "label": "Spine radiograph",
+            "panel": "Repeat CBC and radiology report",
+            "value": "Diffuse osteopenia",
+            "unit": null,
+            "reference": {
+              "label": "No diffuse osteopenia"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-4-result-1",
+            "label": "Cellularity",
+            "panel": "Marrow report",
+            "value": "Increased",
+            "unit": null,
+            "reference": {
+              "label": "Age-dependent cellularity"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-4-result-2",
+            "label": "Cell population",
+            "panel": "Marrow report",
+            "value": "Increased immature lymphoid cells",
+            "unit": null,
+            "reference": {
+              "label": "No expanded immature lymphoid population"
+            },
+            "flag": "abnormal"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Peripheral blood field",
+            "modality": "Peripheral blood smear",
+            "assetPath": "assets/specimens/week-02-a-1.jpg",
+            "width": 227,
+            "height": 140,
+            "alt": "A blood field with pale red cells and two large purple nucleated cells.",
+            "attribution": "MD3 HEM 2 faculty teaching material · slide 1. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Bone marrow section",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-02-a-2.jpg",
+            "width": 212,
+            "height": 173,
+            "alt": "Low-power section of densely cellular tissue next to a pale bony edge.",
+            "attribution": "MD3 HEM 2 faculty teaching material · slide 2. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-3",
+              "label": "Isolated traumatic injury",
+              "feedback": "A fall can explain pain temporally, but does not explain the evolving CBC or lymphoblast expansion."
+            },
+            {
+              "id": "option-4",
+              "label": "Thiazide-associated hypercalcemia",
+              "feedback": "The source does not document thiazide exposure, and that explanation would not account for the marrow."
+            },
+            {
+              "id": "option-1",
+              "label": "Acute lymphoblastic leukemia"
+            },
+            {
+              "id": "option-2",
+              "label": "Primary hyperparathyroidism",
+              "feedback": "A low PTH alongside marked hypercalcemia argues against a PTH-driven process."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The source identifies ALL after an initially normal CBC, falling counts, and a marrow expanded by lymphoblasts.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "investigation:review-panel-3",
+            "investigation:review-panel-4",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Which description best fits the conspicuous nucleated cells?",
+            "objectives": [
+              "Which description best fits the conspicuous nucleated cells?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Immature lymphoid-appearing cells"
+              },
+              {
+                "id": "option-2",
+                "label": "Clusters of platelets"
+              },
+              {
+                "id": "option-3",
+                "label": "Fragmented red cells"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The large nucleated cells are the source’s lymphoblasts. The marrow report adds support.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace the marrow process to the evolving CBC.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-2",
+                "label": "Disruption of normal marrow hematopoiesis"
+              },
+              {
+                "id": "step-3",
+                "label": "Falling circulating counts"
+              },
+              {
+                "id": "step-1",
+                "label": "Expansion of immature lymphoid cells"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3"
+            ],
+            "explanation": "Marrow expansion can precede obvious peripheral count changes. A normal first CBC does not make the subsequent trend irrelevant.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match each finding to the question it answers.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Low PTH"
+              },
+              {
+                "id": "clue-2",
+                "label": "Declining hemoglobin and WBC"
+              },
+              {
+                "id": "clue-3",
+                "label": "Expanded lymphoblast population"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Are the counts changing over time?"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Which cell lineage is implicated?"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Is calcium elevation PTH-driven?"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "The endocrine test, time trend, and marrow study answer different questions.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which lab pairing redirects the calcium differential?",
+            "objectives": [
+              "Which lab pairing redirects the calcium differential?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "High calcium with a normal first platelet count"
+              },
+              {
+                "id": "option-3",
+                "label": "Declining WBC with normal temperature"
+              },
+              {
+                "id": "option-1",
+                "label": "High calcium with low PTH"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "PTH should be suppressed in PTH-independent hypercalcemia. The marrow information is needed to identify the cause.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What care principle best fits the new evidence?",
+            "objectives": [
+              "What care principle best fits the new evidence?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Escalate the marked calcium abnormality and arrange pediatric hematology assessment"
+              },
+              {
+                "id": "option-2",
+                "label": "Reassure based on the first CBC"
+              },
+              {
+                "id": "option-3",
+                "label": "Treat the episode solely as a soft-tissue injury"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Marked hypercalcemia and an abnormal marrow require prompt evaluation. The slide provides no chemotherapy protocol.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Acute lymphoblastic leukemia",
+          "overview": "A malignancy of immature lymphoid cells, illustrated here by a child evaluated for pain and hypercalcemia.",
+          "pathophysiology": "Clonal lymphoblast expansion replaces or suppresses normal marrow production. The case’s hypercalcemia is PTH independent, with no further mechanism specified.",
+          "presentation": "Back and buttock pain and refusal to walk followed a fall. The child was afebrile without hepatosplenomegaly.",
+          "labs": "Calcium 15.5, low PTH, a decline in hemoglobin and WBC after an initially normal CBC, and marrow with lymphoblast expansion.",
+          "criteria": "Marrow examination and lineage confirmation establish the diagnosis. No immunophenotype is supplied in the deck.",
+          "treatment": "Prompt pediatric hematology assessment and treatment of important metabolic complications. Regimens are beyond this case.",
+          "takeaways": "Do not let a normal first CBC override an evolving trend or abnormal marrow.",
+          "clinicalPearls": [
+            "Bone pain may be a presenting clue even when the initial CBC does not point to leukemia.",
+            "Low PTH narrows a hypercalcemia differential without determining its cause."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 HEM 2 faculty teaching material · slides 1–2."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    },
+    {
+      "id": "week-02-patient-b",
+      "title": "Breathless at the harbor",
+      "vignette": "Amy Maeda, a 53-year-old woman, has had fatigue and shortness of breath for one month.",
+      "scene": {
+        "speaker": "Amy Maeda",
+        "portrait": "week-02-patient-2",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 HEM 2 faculty teaching material · slides 3–4."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Amy Maeda",
+              "text": "I’ve been tired and short of breath for about a month. It hasn’t let up.",
+              "portrait": "week-02-patient-2",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "How long has this been going on?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "Had cancer treatment started before these samples?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-pharmacist",
+                  "label": "Discuss the medication timeline with the Pharmacist",
+                  "to": "pharmacist",
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Amy Maeda",
+              "portrait": "week-02-patient-2",
+              "text": "About a month. I’ve felt tired and short of breath through that time.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Amy Maeda",
+              "portrait": "week-02-patient-2",
+              "text": "The clinical team tells me these samples were from before treatment.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "pharmacist",
+              "speaker": "Pharmacist",
+              "portrait": "pharmacist",
+              "text": "First check whether the samples were collected before any disease-directed therapy. That distinction changes which explanations fit.",
+              "choices": [
+                {
+                  "id": "return-pharmacist",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Symptom course",
+            "text": "Fatigue and dyspnea for one month."
+          },
+          {
+            "id": "history-2",
+            "title": "Timing of kidney injury",
+            "text": "The deck classifies the lysis as spontaneous, before chemotherapy."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions: temperature 36.8 °C, heart rate 103/min, respiratory rate 22/min, blood pressure 114/70 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "General",
+            "text": "Conjunctival pallor (fictional teaching addition consistent with the documented anemia)."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "How long has this been going on?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "Had cancer treatment started before these samples?",
+            "category": "medication",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review CBC",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Renal chemistry",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Hemoglobin",
+            "panel": "CBC",
+            "value": 7,
+            "unit": "g/dL",
+            "reference": {
+              "label": "12–16 (illustrative adult female)"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "BUN",
+            "panel": "Renal chemistry",
+            "value": 30,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "7–20 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Creatinine",
+            "panel": "Renal chemistry",
+            "value": 3,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.6–1.2 (illustrative)"
+            },
+            "flag": "high"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Peripheral blood field",
+            "modality": "Peripheral blood smear",
+            "assetPath": "assets/specimens/week-02-b-1.jpg",
+            "width": 188,
+            "height": 170,
+            "alt": "A large purple nucleated cell among red blood cells.",
+            "attribution": "MD3 HEM 2 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Urine sediment field",
+            "modality": "Urine microscopy",
+            "assetPath": "assets/specimens/week-02-b-2.jpg",
+            "width": 640,
+            "height": 489,
+            "alt": "Multiple angular dark structures with varying shapes.",
+            "attribution": "MD3 HEM 2 faculty teaching material · slide 3. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-4",
+              "label": "Chemotherapy-induced tumor lysis syndrome",
+              "feedback": "The source describes tumor lysis before cytotoxic treatment."
+            },
+            {
+              "id": "option-1",
+              "label": "Acute myeloid leukemia with spontaneous tumor lysis syndrome"
+            },
+            {
+              "id": "option-2",
+              "label": "Acute lymphoblastic leukemia with dehydration",
+              "feedback": "Auer rod morphology supports myeloid lineage. Dehydration alone does not explain the crystal finding or blast."
+            },
+            {
+              "id": "option-3",
+              "label": "Iron-deficiency anemia with prerenal azotemia",
+              "feedback": "Anemia may contribute to dyspnea but does not explain a blast with an Auer rod."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The deck identifies AML and attributes the renal injury before chemotherapy to spontaneous tumor lysis with urinary uric acid crystals.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Which inclusion in the highlighted cell supports the lineage favored by the deck?",
+            "objectives": [
+              "Which inclusion in the highlighted cell supports the lineage favored by the deck?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "A malarial ring within a red cell"
+              },
+              {
+                "id": "option-3",
+                "label": "Central pallor in an erythrocyte"
+              },
+              {
+                "id": "option-1",
+                "label": "A needle-like Auer rod"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The answer slide labels an Auer rod in the blast. Interpret the original low-resolution image alongside the marked teaching identification.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace how spontaneous lysis can injure the kidney.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-2",
+                "label": "Release and metabolism of cellular purines"
+              },
+              {
+                "id": "step-3",
+                "label": "Uric acid precipitation in renal tubules"
+              },
+              {
+                "id": "step-4",
+                "label": "Impaired renal function"
+              },
+              {
+                "id": "step-1",
+                "label": "Breakdown of malignant cells"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "The deck links tumor breakdown to uric acid crystal-associated kidney injury. Other electrolyte effects may occur, but they were not measured in this vignette.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match the specimen or result to its role.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Auer rod"
+              },
+              {
+                "id": "clue-2",
+                "label": "Crystals on urine sediment"
+              },
+              {
+                "id": "clue-3",
+                "label": "Creatinine 3"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Support for crystal-associated injury"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Reduced kidney function"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Myeloid differentiation"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "A lineage clue does not identify the renal mechanism on its own. Combine blood morphology, urine results, and the timeline.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which pattern warrants attention to kidney function as well as anemia?",
+            "objectives": [
+              "Which pattern warrants attention to kidney function as well as anemia?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Only an isolated abnormal blood smear"
+              },
+              {
+                "id": "option-1",
+                "label": "Hemoglobin 7 with BUN 30 and creatinine 3"
+              },
+              {
+                "id": "option-2",
+                "label": "Hemoglobin 7 with no renal results available"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The low hemoglobin and abnormal renal results are separate findings. They support a two-part explanation.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What is the best general management priority?",
+            "objectives": [
+              "What is the best general management priority?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "Wait for cytotoxic therapy before evaluating the kidneys"
+              },
+              {
+                "id": "option-3",
+                "label": "Treat the low hemoglobin as the entire diagnosis"
+              },
+              {
+                "id": "option-1",
+                "label": "Escalate for urgent hematology and renal assessment with electrolyte monitoring"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Tumor lysis can occur before therapy. Its metabolic complications and kidney injury need prompt assessment.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Acute myeloid leukemia with spontaneous tumor lysis syndrome",
+          "overview": "A myeloid blast malignancy presenting with anemia and spontaneous tumor lysis in the faculty case.",
+          "pathophysiology": "Tumor-cell breakdown releases purines. Uric acid can precipitate and contribute to acute kidney injury.",
+          "presentation": "One month of fatigue and dyspnea. Kidney impairment was present before disease-directed treatment.",
+          "labs": "Hemoglobin 7, BUN 30, creatinine 3, smear with an Auer rod, and urine crystals identified by the source as uric acid.",
+          "criteria": "Use morphology and formal lineage testing for AML. Assess the renal injury and lysis chemistry together. The deck omits the full lysis panel.",
+          "treatment": "Coordinate urgent hematology and renal management and identify complications. Prevention and urate-directed interventions depend on risk and clinical context.",
+          "takeaways": "An Auer rod supports myeloid lineage. Timing differentiates spontaneous lysis from treatment-associated lysis.",
+          "clinicalPearls": [
+            "Unexpected kidney dysfunction may be part of the initial presentation of a hematologic malignancy.",
+            "Do not assign a formal tumor lysis classification from chemistry values the case never supplied."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 HEM 2 faculty teaching material · slides 3–4."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    }
+  ]
+}

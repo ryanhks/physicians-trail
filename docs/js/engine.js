@@ -8,6 +8,7 @@ import { validateClinical } from "./clinical-schema.js";
 import {
   applyClinicalAction, createClinicalProgress, encounterKey, restoreClinicalProgress,
 } from "./clinical-engine.js";
+import { CHAPTER_IDS } from "./chapter-release.js";
 
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition"]);
 
@@ -195,9 +196,10 @@ function optionIsCorrect(challenge, optionId) {
 }
 
 export class GameEngine {
-  constructor(bundle, persistedState = null) {
+  constructor(bundle, persistedState = null, chapterRelease = null) {
     this.bundle = validateContentBundle(bundle);
     this.episodes = new Map(bundle.episodes.map((episode) => [episode.id, episode]));
+    this.chapterRelease = { ...chapterRelease };
     this.listeners = new Set();
     this.state = hydrateState(persistedState);
     this.restoreClinicalSaves();
@@ -220,7 +222,8 @@ export class GameEngine {
 
   reconcile() {
     const episode = this.episodes.get(this.state.currentEpisodeId);
-    if (!episode) {
+    if (!episode || !this.canOpenEpisode(episode.id)) {
+      if (episode) this.parkCurrentEpisode();
       if (ACTIVE_SCREENS.has(this.state.screen) || this.state.screen === "end") {
         this.state.screen = "campaign";
       }
@@ -272,10 +275,18 @@ export class GameEngine {
   }
 
   canResumeEpisode(episodeId) {
-    return Boolean(episodeId && this.episodes.has(episodeId) && (
+    return Boolean(this.canOpenEpisode(episodeId) && (
       (this.state.currentEpisodeId === episodeId && ACTIVE_SCREENS.has(this.state.screen)) ||
       ACTIVE_SCREENS.has(this.state.parkedEpisodes?.[episodeId]?.screen)
     ));
+  }
+
+  canOpenEpisode(id) {
+    const episode = this.episodes.get(id);
+    if (!episode) return false;
+    if (CHAPTER_IDS.includes(id) && this.chapterRelease[id] !== true) return false;
+    return episode.releaseStatus === "synthetic-demo" ||
+      this.bundle.campaign.some((slot) => slot.episodeId === id && slot.status === "available");
   }
 
   parkCurrentEpisode() {
@@ -287,6 +298,7 @@ export class GameEngine {
   }
 
   startEpisode(episode) {
+    if (!this.canOpenEpisode(episode.id)) return false;
     if (this.state.currentEpisodeId === episode.id && ACTIVE_SCREENS.has(this.state.screen)) return false;
     this.parkCurrentEpisode();
     const snapshot = this.state.parkedEpisodes?.[episode.id];
@@ -339,9 +351,7 @@ export class GameEngine {
 
       case "START_EPISODE": {
         const episode = this.episodes.get(action.episodeId);
-        if (episode && this.bundle.campaign.some((slot) => slot.episodeId === episode.id && slot.status === "available")) {
-          changed = this.startEpisode(episode);
-        }
+        if (episode) changed = this.startEpisode(episode);
         break;
       }
 

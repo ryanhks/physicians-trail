@@ -1,0 +1,1127 @@
+{
+  "id": "week-06",
+  "title": "Two Paths to the Kidney",
+  "block": "REN 2",
+  "week": 6,
+  "intro": "The coastal clinic is reviewing two kidney referrals. One includes abrupt lung symptoms. The other brings an abnormal protein tracing and several months of weight loss.",
+  "introScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Intake",
+    "art": "clinic-exterior"
+  },
+  "transition": "The first lung and kidney fields are filed together. The Laboratory Technician pulls up a new biopsy and a tracing for the second review.",
+  "transitionScene": {
+    "speaker": "Laboratory Technician",
+    "portrait": "scientist",
+    "location": "Coastal clinic · Between referrals",
+    "art": "coastal-road"
+  },
+  "debriefScene": {
+    "speaker": "Dr. Horio",
+    "portrait": "attending",
+    "location": "Coastal clinic · Debrief",
+    "art": "examination-room"
+  },
+  "debrief": {
+    "summary": "The first case links pulmonary disease and active glomerular sediment to inflammatory small-vessel injury. The second links a monoclonal protein to glomerular deposits. The patterns can both impair filtration, but the initiating mechanisms and confirmatory studies differ.",
+    "sources": [
+      "MD3 REN 2 faculty teaching material · slides 1–4."
+    ],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-06-patient-a",
+      "title": "When lungs and urine change together",
+      "vignette": "Hans Schumann, a 40-year-old welder recently arrived from rural Illinois, develops acute fever, dyspnea, hemoptysis, and hematuria.",
+      "scene": {
+        "speaker": "Hans Schumann",
+        "portrait": "week-06-patient-1",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 REN 2 faculty teaching material · slides 1–2."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Hans Schumann",
+              "text": "I’ve just come from rural Illinois. The fever, trouble breathing, blood with coughing, and blood in my urine started suddenly.",
+              "portrait": "week-06-patient-1",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "How did the symptoms begin?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What do you do and where did you live?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Hans Schumann",
+              "portrait": "week-06-patient-1",
+              "text": "They came on suddenly. I had a fever, shortness of breath, blood when I coughed, and blood in my urine.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Hans Schumann",
+              "portrait": "week-06-patient-1",
+              "text": "I’m a welder and recently came from rural Illinois.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Symptom onset",
+            "text": "Acute fever, dyspnea, hemoptysis, and hematuria."
+          },
+          {
+            "id": "history-2",
+            "title": "Occupational and residence history",
+            "text": "Welder, recently arrived from rural Illinois. Specific occupational exposure was not documented."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Blood pressure 130/95 mm Hg in the source. Teaching additions: temperature 38.1 °C, heart rate 108/min, respiratory rate 25/min."
+          },
+          {
+            "id": "exam-1",
+            "title": "Chest",
+            "text": "Crackles are documented in the source. The distribution is not reported."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "How did the symptoms begin?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What do you do and where did you live?",
+            "category": "social",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Renal chemistry",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Urinalysis and sediment",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3",
+              "panel-2-result-4",
+              "panel-2-result-5",
+              "panel-2-result-6"
+            ]
+          },
+          {
+            "id": "review-panel-3",
+            "label": "Review Serology",
+            "category": "labs",
+            "testIds": [
+              "panel-3-result-1",
+              "panel-3-result-2",
+              "panel-3-result-3"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "BUN",
+            "panel": "Renal chemistry",
+            "value": 40,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "7–20 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Creatinine",
+            "panel": "Renal chemistry",
+            "value": 2.5,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.7–1.3 (illustrative adult male)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Dipstick heme",
+            "panel": "Urinalysis and sediment",
+            "value": "3+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Protein",
+            "panel": "Urinalysis and sediment",
+            "value": "1+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "Leukocyte esterase",
+            "panel": "Urinalysis and sediment",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-2-result-4",
+            "label": "Nitrite",
+            "panel": "Urinalysis and sediment",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-2-result-5",
+            "label": "Urinary red cells",
+            "panel": "Urinalysis and sediment",
+            "value": "Many dysmorphic red cells",
+            "unit": null,
+            "reference": {
+              "label": "No dysmorphic red cells expected"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-6",
+            "label": "Casts",
+            "panel": "Urinalysis and sediment",
+            "value": "Red cell casts",
+            "unit": null,
+            "reference": {
+              "label": "Absent"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-3-result-1",
+            "label": "Anti-GBM",
+            "panel": "Serology",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-3-result-2",
+            "label": "Complement",
+            "panel": "Serology",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-3-result-3",
+            "label": "c-ANCA as reported",
+            "panel": "Serology",
+            "value": "Positive",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Lung tissue field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-06-a-1.jpg",
+            "width": 300,
+            "height": 225,
+            "alt": "Original stained lung biopsy field with a conspicuous inflammatory region.",
+            "attribution": "MD3 REN 2 faculty teaching material · slide 1. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Kidney tissue field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-06-a-2.jpg",
+            "width": 160,
+            "height": 105,
+            "alt": "Original small stained image showing a glomerular profile.",
+            "attribution": "MD3 REN 2 faculty teaching material · slide 2. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-3",
+              "label": "Immune-complex lupus nephritis",
+              "feedback": "Normal complement and no supporting lupus data make that a weaker unifying explanation here."
+            },
+            {
+              "id": "option-4",
+              "label": "Isolated lower urinary tract bleeding",
+              "feedback": "Dysmorphic red cells, red cell casts, and kidney impairment support a glomerular source."
+            },
+            {
+              "id": "option-1",
+              "label": "Granulomatosis with polyangiitis with crescentic glomerulonephritis"
+            },
+            {
+              "id": "option-2",
+              "label": "Anti-GBM disease",
+              "feedback": "Pulmonary-renal findings raise it, but the source anti-GBM is negative and the granuloma and c-ANCA support the teaching diagnosis."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The deck combines pulmonary granuloma, positive c-ANCA, and active glomerular urine sediment with a crescentic renal biopsy.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "investigation:review-panel-3",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "What inflammatory pattern does the teaching caption identify in the lung biopsy?",
+            "objectives": [
+              "What inflammatory pattern does the teaching caption identify in the lung biopsy?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "A tubular epithelial cast"
+              },
+              {
+                "id": "option-3",
+                "label": "An amyloid nodule demonstrated by Congo red"
+              },
+              {
+                "id": "option-1",
+                "label": "A granuloma"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source labels a granuloma in the lung and a crescent in the separately supplied kidney field.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace the proposed renal injury.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-2",
+                "label": "Blood and inflammatory material cross the injured barrier"
+              },
+              {
+                "id": "step-3",
+                "label": "Crescents form in Bowman’s space"
+              },
+              {
+                "id": "step-4",
+                "label": "Filtration falls and urine sediment becomes active"
+              },
+              {
+                "id": "step-1",
+                "label": "Inflammation injures glomerular capillaries"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "Crescents are a response to severe glomerular injury. The source’s biopsy and lung finding help identify the underlying disease.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match a clinical finding with its role.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Red cell casts"
+              },
+              {
+                "id": "clue-2",
+                "label": "Lung granuloma"
+              },
+              {
+                "id": "clue-3",
+                "label": "Positive c-ANCA"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Supports a granulomatous process"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Supports the vasculitis hypothesis in this context"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Localize bleeding to the nephron and suggest a glomerular source"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "Pulmonary findings and urine sediment help localize disease. Serology supports interpretation without substituting for pathology.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which source result most directly supports glomerular bleeding?",
+            "objectives": [
+              "Which source result most directly supports glomerular bleeding?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "A normal complement panel alone"
+              },
+              {
+                "id": "option-1",
+                "label": "Dysmorphic erythrocytes and red cell casts"
+              },
+              {
+                "id": "option-2",
+                "label": "Positive heme on dipstick alone"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Red cell morphology and casts offer localization that a dipstick alone cannot provide.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What should this pulmonary-renal presentation prompt?",
+            "objectives": [
+              "What should this pulmonary-renal presentation prompt?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "Wait for routine outpatient monitoring of urine color"
+              },
+              {
+                "id": "option-3",
+                "label": "Assume any positive c-ANCA automatically requires plasma exchange"
+              },
+              {
+                "id": "option-1",
+                "label": "Urgent specialist evaluation for organ-threatening vasculitis"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source discusses intensive immunosuppression and plasma exchange. The latter depends on clinical context and current guidance.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Granulomatosis with polyangiitis with crescentic glomerulonephritis",
+          "overview": "An ANCA-associated vasculitis presenting here with granulomatous pulmonary disease and crescentic glomerulonephritis.",
+          "pathophysiology": "Small-vessel inflammation injures capillaries. Severe glomerular capillary injury can produce crescents and rapidly reduce filtration.",
+          "presentation": "Acute hemoptysis, dyspnea, fever, hematuria, and crackles in a 40-year-old man.",
+          "labs": "Creatinine 2.5, dysmorphic red cells, red cell casts, c-ANCA positive, anti-GBM negative, and normal complement.",
+          "criteria": "Integrate urine sediment, ANCA results, and tissue findings. The deck lacks specific antigen testing and immunofluorescence details.",
+          "treatment": "Prompt specialist-directed disease control for organ-threatening disease. The original slides mention steroids, cyclophosphamide, and plasma exchange. Confirm current indications before applying them.",
+          "takeaways": "An active sediment can localize the kidney component of pulmonary-renal disease.",
+          "clinicalPearls": [
+            "Crescents indicate severe glomerular injury and have multiple causes.",
+            "A c-ANCA pattern and antigen-specific assay are different pieces of information."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 REN 2 faculty teaching material · slides 1–2."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    },
+    {
+      "id": "week-06-patient-b",
+      "title": "An unexpected protein trace",
+      "vignette": "Ben Jones, a 55-year-old man with type 2 diabetes for ten years, presents after several months of unintended weight loss.",
+      "scene": {
+        "speaker": "Ben Jones",
+        "portrait": "week-06-patient-2",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 REN 2 faculty teaching material · slides 3–4."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Ben Jones",
+              "text": "I’ve had diabetes for ten years. Over the last few months I’ve lost weight without trying, and I noticed frothy urine.",
+              "portrait": "week-06-patient-2",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "How long have you had diabetes?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What else has changed?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "What tests were performed?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ],
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Ben Jones",
+              "portrait": "week-06-patient-2",
+              "text": "Ten years. I was diagnosed with type 2 diabetes.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Ben Jones",
+              "portrait": "week-06-patient-2",
+              "text": "I’ve been losing weight for several months without trying. My urine has looked frothy.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Ben Jones",
+              "portrait": "week-06-patient-2",
+              "text": "They checked my blood and urine and did a kidney biopsy.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Chronic history",
+            "text": "Ten years of type 2 diabetes."
+          },
+          {
+            "id": "history-2",
+            "title": "Recent symptoms",
+            "text": "Unintended weight loss for several months in editable text. Frothy urine appears in the raster text."
+          },
+          {
+            "id": "history-3",
+            "title": "Test chronology",
+            "text": "Creatinine 4 and proteinuria prompted biopsy and other studies."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions: temperature 36.7 °C, heart rate 86/min, respiratory rate 16/min, blood pressure 146/86 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Peripheral examination",
+            "text": "Mild symmetric ankle edema (fictional teaching addition)."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "How long have you had diabetes?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What else has changed?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "What tests were performed?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Kidney chemistry and urine",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2",
+              "panel-1-result-3"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Parallel source records",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2",
+              "specimen-3"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Creatinine",
+            "panel": "Kidney chemistry and urine",
+            "value": 4,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.7–1.3 (illustrative adult male)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Urine protein, editable slide text",
+            "panel": "Kidney chemistry and urine",
+            "value": "4+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-1-result-3",
+            "label": "Urine glucose",
+            "panel": "Kidney chemistry and urine",
+            "value": "Absent",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Urine protein, image-based slide text",
+            "panel": "Parallel source records",
+            "value": "2+",
+            "unit": null,
+            "reference": {
+              "label": "Conflicts with the 4+ text; no separate specimen stated"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Urine immunofixation",
+            "panel": "Parallel source records",
+            "value": "Kappa light chains reported in the answer image text",
+            "unit": null,
+            "reference": {
+              "label": "No monoclonal light chains expected"
+            },
+            "flag": "abnormal"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Renal tissue field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-06-b-1.jpg",
+            "width": 445,
+            "height": 390,
+            "alt": "Stained field showing a glomerulus with prominent nodular material.",
+            "attribution": "MD3 REN 2 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Serum electrophoresis tracing",
+            "modality": "Diagnostic trace",
+            "assetPath": "assets/specimens/week-06-b-2.jpg",
+            "width": 318,
+            "height": 158,
+            "alt": "Original trace with a narrow tall peak on the right side.",
+            "attribution": "MD3 REN 2 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-3",
+            "title": "Polarized renal tissue field",
+            "modality": "Polarized microscopy",
+            "assetPath": "assets/specimens/week-06-b-3.jpg",
+            "width": 225,
+            "height": 273,
+            "alt": "Original stained teaching field under polarization with a bright focus highlighted by the source arrow.",
+            "attribution": "MD3 REN 2 faculty teaching material · slide 4. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-4",
+              "label": "Postinfectious glomerulonephritis",
+              "feedback": "The key source clues are a monoclonal protein and amyloid-type deposits rather than a preceding infection."
+            },
+            {
+              "id": "option-1",
+              "label": "Multiple myeloma with renal AL amyloidosis"
+            },
+            {
+              "id": "option-2",
+              "label": "Diabetic nephropathy alone",
+              "feedback": "Diabetes can cause nodules and proteinuria, but does not explain the monoclonal findings or amyloid staining."
+            },
+            {
+              "id": "option-3",
+              "label": "Isolated myeloma cast nephropathy",
+              "feedback": "Myeloma can cause tubular injury, but the supplied teaching tissue and staining support glomerular amyloid deposition."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The answer slide combines monoclonal light-chain evidence, an M spike, and Congo red-positive renal deposits with birefringence.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "What feature argues for a monoclonal protein rather than a broad polyclonal rise?",
+            "objectives": [
+              "What feature argues for a monoclonal protein rather than a broad polyclonal rise?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "An isolated change in the albumin peak without a spike"
+              },
+              {
+                "id": "option-1",
+                "label": "A narrow spike in the gamma region"
+              },
+              {
+                "id": "option-2",
+                "label": "A wide flat baseline across the entire trace"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source identifies an M spike. A narrow peak suggests a monoclonal protein, whose type and significance require further testing.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-2",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace the process from plasma cells to kidney injury.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-3",
+                "label": "Amyloid deposits in the glomerulus"
+              },
+              {
+                "id": "step-4",
+                "label": "Glomerular barrier function deteriorates"
+              },
+              {
+                "id": "step-1",
+                "label": "Clonal plasma cells produce light chains"
+              },
+              {
+                "id": "step-2",
+                "label": "Light chains misfold and aggregate as amyloid"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "The source attributes the deposit to immunoglobulin light chains. Amyloid typing is important because morphology alone does not specify the precursor.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match each bedside or laboratory clue to its role.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Narrow M spike"
+              },
+              {
+                "id": "clue-2",
+                "label": "Birefringent Congo red-positive deposit"
+              },
+              {
+                "id": "clue-3",
+                "label": "Kappa light chains in urine"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Supports amyloid"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Supports a light-chain source"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Suggests a monoclonal protein"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "These findings answer different questions: whether a clone is suggested, whether tissue contains amyloid, and what protein may drive it.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "How should the two reported urine protein grades be handled?",
+            "objectives": [
+              "How should the two reported urine protein grades be handled?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Record the discrepancy and clarify the source rather than treating it as a clinical trend"
+              },
+              {
+                "id": "option-2",
+                "label": "Average the grades and report 3+"
+              },
+              {
+                "id": "option-3",
+                "label": "Assume two different days and calculate improvement"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Editable slide text says 4+ and a rasterized copy says 2+. The source does not document two timed samples.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What is the source-supported general approach?",
+            "objectives": [
+              "What is the source-supported general approach?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Use dialysis alone to eliminate the plasma cell clone"
+              },
+              {
+                "id": "option-1",
+                "label": "Coordinate hematology assessment of the clone and nephrology support"
+              },
+              {
+                "id": "option-2",
+                "label": "Attribute all kidney disease to diabetes and stop evaluation"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source calls for addressing multiple myeloma and providing renal support as needed. Staging and contemporary treatment choices require review.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Multiple myeloma with renal AL amyloidosis",
+          "overview": "The source identifies renal AL amyloidosis in the setting of multiple myeloma.",
+          "pathophysiology": "Monoclonal light chains can form extracellular amyloid fibrils. Glomerular deposition can cause proteinuria and reduced filtration.",
+          "presentation": "Unintended weight loss, frothy urine in one source layer, and chronic diabetes as a potential competing explanation.",
+          "labs": "Creatinine 4, conflicting dipstick protein grades, a monoclonal spike, and urinary kappa light chains in the answer text.",
+          "criteria": "Confirm tissue amyloid and type, characterize the monoclonal gammopathy, and establish myeloma criteria independently. The slides omit full staging.",
+          "treatment": "Treat the underlying clone with specialists and support kidney function. The faculty answer mentions dialysis when required.",
+          "takeaways": "Diabetic nodules can visually resemble other deposits. Combine the tracing, tissue staining, and monoclonal studies.",
+          "clinicalPearls": [
+            "A urine dipstick primarily reflects albumin and does not characterize light chains.",
+            "A narrow electrophoresis spike prompts typing; it does not by itself establish multiple myeloma."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2",
+            "specimen-3"
+          ],
+          "references": [
+            "MD3 REN 2 faculty teaching material · slides 3–4."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    }
+  ]
+}

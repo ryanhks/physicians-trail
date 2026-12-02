@@ -2,7 +2,13 @@
   "schemaVersion": 1,
   "episodeFiles": [
     "clinical-demo.json",
-    "week-01.json"
+    "week-01.json",
+    "week-02.json",
+    "week-03.json",
+    "week-04.json",
+    "week-05.json",
+    "week-06.json",
+    "week-07.json"
   ],
   "campaign": [
     {
@@ -17,9 +23,9 @@
     },
     {
       "slot": 2,
-      "title": "Rainline Pass",
+      "title": "Beneath the Surface",
       "status": "available",
-      "episodeId": "chartroom-orientation",
+      "episodeId": "week-02",
       "position": {
         "x": 16.5,
         "y": 31
@@ -27,9 +33,9 @@
     },
     {
       "slot": 3,
-      "title": "Signal on the Ridge",
+      "title": "Signs in the Smear",
       "status": "available",
-      "episodeId": "signal-on-the-ridge",
+      "episodeId": "week-03",
       "position": {
         "x": 26.4,
         "y": 56
@@ -37,9 +43,9 @@
     },
     {
       "slot": 4,
-      "title": "Lantern Crossing",
-      "status": "coming-soon",
-      "episodeId": null,
+      "title": "The Missing Signal",
+      "status": "available",
+      "episodeId": "week-04",
       "position": {
         "x": 58.3,
         "y": 57.8
@@ -47,9 +53,9 @@
     },
     {
       "slot": 5,
-      "title": "Long Switchback",
-      "status": "coming-soon",
-      "episodeId": null,
+      "title": "What the Urine Leaves Behind",
+      "status": "available",
+      "episodeId": "week-05",
       "position": {
         "x": 82.2,
         "y": 47
@@ -57,9 +63,9 @@
     },
     {
       "slot": 6,
-      "title": "Hidden Tributary",
-      "status": "coming-soon",
-      "episodeId": null,
+      "title": "Two Paths to the Kidney",
+      "status": "available",
+      "episodeId": "week-06",
       "position": {
         "x": 42.2,
         "y": 87.8
@@ -67,9 +73,9 @@
     },
     {
       "slot": 7,
-      "title": "Return Current",
-      "status": "coming-soon",
-      "episodeId": null,
+      "title": "After the Flood",
+      "status": "available",
+      "episodeId": "week-07",
       "position": {
         "x": 76.7,
         "y": 73.5

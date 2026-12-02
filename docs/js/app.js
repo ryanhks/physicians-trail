@@ -2,6 +2,7 @@ import { GameEngine } from "./engine.js";
 import { GameRenderer } from "./renderer.js";
 import { createStorage } from "./storage.js";
 import { loadGameContent } from "./content.js";
+import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
 
 const root = document.querySelector("#game");
 
@@ -40,7 +41,7 @@ function noticeFor(action, state, engine) {
 }
 
 async function start() {
-  const bundle = await loadGameContent(async (file) => {
+  const content = loadGameContent(async (file) => {
     const response = await fetch(new URL("../content/" + file, import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Couldn’t open " + file + " (" + response.status + ").");
     try {
@@ -49,9 +50,12 @@ async function start() {
       throw new Error("Invalid JSON in " + file + ".");
     }
   });
+  const [bundle, chapterRelease] = await Promise.all([
+    content, loadChapterRelease(new URL("../chapter-release.json", import.meta.url)),
+  ]);
   const storage = createStorage();
   const loaded = storage.load();
-  const engine = new GameEngine(bundle, loaded.value);
+  const engine = new GameEngine(bundle, loaded.value, chapterRelease);
   let renderer;
 
   const handleAction = (action) => {
@@ -67,6 +71,7 @@ async function start() {
   };
 
   renderer = new GameRenderer(root, handleAction, bundle);
+  if (!chapterRelease) renderer.chapterReleaseWarning = "Chapter releases could not be loaded. Reload to try again.";
   if (!loaded.ok) renderer.setStorageWarning(loaded.error);
 
   engine.subscribe((state, action) => {
@@ -79,6 +84,19 @@ async function start() {
 
   renderer.setNotice(loaded.value ? "Saved local progress restored." : "The Physician’s Trail is ready.");
   renderer.render(engine.state, engine);
+  const currentUrl = new URL(window.location.href);
+  const chapter = requestedChapter(currentUrl);
+  if (chapter) {
+    currentUrl.searchParams.delete("chapter");
+    window.history.replaceState(window.history.state, "", currentUrl);
+    if (engine.canOpenEpisode(chapter)) {
+      if (engine.state.currentEpisodeId !== chapter || engine.state.screen !== "end") {
+        engine.dispatch({ type: "START_EPISODE", episodeId: chapter });
+      }
+    } else {
+      engine.dispatch({ type: "OPEN_CAMPAIGN" });
+    }
+  }
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
@@ -107,7 +125,7 @@ async function start() {
 }
 
 start().catch((error) => {
-  const fallbackBundle = { campaign: [] };
+  const fallbackBundle = { campaign: [], episodes: [] };
   const renderer = new GameRenderer(root, () => {}, fallbackBundle);
   renderer.renderFatal(error);
 });

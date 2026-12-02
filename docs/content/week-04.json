@@ -1,0 +1,977 @@
+{
+  "id": "week-04",
+  "title": "The Missing Signal",
+  "block": "HEM 4",
+  "week": 4,
+  "intro": "Two referrals prompt questions about host defenses. Nurse Hina sets out the chart and the laboratory leaves the original figures for review.",
+  "introScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Intake",
+    "art": "clinic-exterior"
+  },
+  "transition": "The electrophoresis report goes back into the first chart. The second referral arrives with kidney findings and two tissue fields.",
+  "transitionScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Between referrals",
+    "art": "coastal-road"
+  },
+  "debriefScene": {
+    "speaker": "Dr. Horio",
+    "portrait": "attending",
+    "location": "Coastal clinic · Debrief",
+    "art": "examination-room"
+  },
+  "debrief": {
+    "summary": "The first case uses an absent gamma fraction and recurrent respiratory infection to point to deficient antibody production. The second uses tissue patterns to distinguish HIV-associated kidney disease from a concurrent opportunistic infection.",
+    "sources": [
+      "MD3 HEM 4 faculty teaching material · slides 1–4."
+    ],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-04-patient-a",
+      "title": "A returning pneumonia",
+      "vignette": "Ogden Carr, an 8-year-old boy, has Haemophilus influenzae pneumonia and a history of recurrent bacterial pneumonias.",
+      "scene": {
+        "speaker": "Ogden Carr’s caregiver",
+        "portrait": "week-04-patient-1",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 HEM 4 faculty teaching material · slides 1–2."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Ogden Carr’s caregiver",
+              "text": "He’s had pneumonia before. This time we were told it was Haemophilus, even though he had been vaccinated for it.",
+              "portrait": "week-04-patient-1",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "Has he had infections like this before?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What do you know about his vaccinations?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Ogden Carr’s caregiver",
+              "portrait": "week-04-patient-1",
+              "text": "Yes, he’s had bacterial pneumonia before.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Ogden Carr’s caregiver",
+              "portrait": "week-04-patient-1",
+              "text": "He was vaccinated against Haemophilus influenzae, but still had this pneumonia.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Infection pattern",
+            "text": "Previous episodes of bacterial pneumonia."
+          },
+          {
+            "id": "history-2",
+            "title": "Vaccine history",
+            "text": "Source reports vaccination for H. influenzae. Dose timing and organism serotype are not stated."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions: temperature 38.2 °C, heart rate 112/min, respiratory rate 25/min, blood pressure 102/64 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Chest",
+            "text": "Focal crackles on inspiration (fictional teaching addition, site unspecified)."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "Has he had infections like this before?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What do you know about his vaccinations?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review CBC and differential",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Renal screening",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3"
+            ]
+          },
+          {
+            "id": "review-panel-3",
+            "label": "Review Serum protein electrophoresis",
+            "category": "labs",
+            "testIds": [
+              "panel-3-result-1"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "WBC count",
+            "panel": "CBC and differential",
+            "value": 20,
+            "unit": "×10³/µL",
+            "reference": {
+              "label": "4.5–13.5 (illustrative pediatric)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Differential",
+            "panel": "CBC and differential",
+            "value": "Left shift",
+            "unit": null,
+            "reference": {
+              "label": "No left shift"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "BUN",
+            "panel": "Renal screening",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Creatinine",
+            "panel": "Renal screening",
+            "value": "Normal",
+            "unit": null,
+            "reference": {
+              "label": "Within the source laboratory’s interval"
+            }
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "Urine protein",
+            "panel": "Renal screening",
+            "value": "No proteinuria",
+            "unit": null,
+            "reference": {
+              "label": "Absent"
+            }
+          },
+          {
+            "id": "panel-3-result-1",
+            "label": "Gamma globulin fraction",
+            "panel": "Serum protein electrophoresis",
+            "value": 0,
+            "unit": null,
+            "reference": {
+              "label": "Gamma fraction ordinarily present"
+            },
+            "flag": "low"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Serum electrophoresis tracing",
+            "modality": "Diagnostic trace",
+            "assetPath": "assets/specimens/week-04-a-1.png",
+            "width": 1448,
+            "height": 504,
+            "alt": "Original trace with a tall albumin peak and a flattened gamma region.",
+            "attribution": "MD3 HEM 4 faculty teaching material · slide 1. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "X-linked agammaglobulinemia"
+            },
+            {
+              "id": "option-2",
+              "label": "Isolated selective IgA deficiency",
+              "feedback": "Selective deficiency does not usually eliminate the entire gamma fraction."
+            },
+            {
+              "id": "option-3",
+              "label": "Nephrotic syndrome with antibody loss",
+              "feedback": "The source urinalysis does not show proteinuria to support a nephrotic loss mechanism."
+            },
+            {
+              "id": "option-4",
+              "label": "Isolated complement-mediated susceptibility",
+              "feedback": "Complement defects do not explain the absent gamma fraction by themselves."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The source labels Bruton agammaglobulinemia. Recurrent bacterial pneumonia in a boy and a profoundly low gamma fraction favor a B-cell maturation disorder.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "investigation:review-panel-3",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Which portion of the tracing is strikingly reduced?",
+            "objectives": [
+              "Which portion of the tracing is strikingly reduced?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Beta region"
+              },
+              {
+                "id": "option-1",
+                "label": "Gamma region"
+              },
+              {
+                "id": "option-2",
+                "label": "Albumin peak"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "A flattened gamma region supports markedly reduced circulating immunoglobulins. The answer slide reports a gamma fraction of zero.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace the source’s BTK mechanism.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-3",
+                "label": "Markedly reduced antibody production"
+              },
+              {
+                "id": "step-4",
+                "label": "Recurrent bacterial infection"
+              },
+              {
+                "id": "step-1",
+                "label": "Loss of functional BTK signaling"
+              },
+              {
+                "id": "step-2",
+                "label": "Impaired B-cell maturation"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "The source links Bruton tyrosine kinase dysfunction to failed B-cell development and ineffective humoral protection.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match findings to their interpretation.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Gamma fraction of zero"
+              },
+              {
+                "id": "clue-2",
+                "label": "Normal renal indices with absent proteinuria"
+              },
+              {
+                "id": "clue-3",
+                "label": "Recurrent bacterial pneumonia"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "No support for nephrotic loss in this case"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Pattern compatible with impaired humoral defense"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Marked hypogammaglobulinemia"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "A low gamma fraction identifies an antibody problem. History and renal screening help distinguish production from loss.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "What test pair would characterize the suspected defect?",
+            "objectives": [
+              "What test pair would characterize the suspected defect?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Quantitative immunoglobulins and circulating B-cell enumeration"
+              },
+              {
+                "id": "option-2",
+                "label": "Serum creatinine and blood glucose only"
+              },
+              {
+                "id": "option-3",
+                "label": "Coagulation time and D-dimer only"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Immunoglobulin levels and B-cell numbers test a specific hypothesis from the tracing. Their values are not supplied in the original vignette.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "Which long-term principle comes from the deck?",
+            "objectives": [
+              "Which long-term principle comes from the deck?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Avoid treating bacterial pneumonia because it is recurrent"
+              },
+              {
+                "id": "option-1",
+                "label": "Specialist-directed immunoglobulin replacement and infection prevention"
+              },
+              {
+                "id": "option-2",
+                "label": "Repeat vaccination alone to replace missing immunoglobulins"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source names intravenous immunoglobulin replacement. Specific routes, schedules, and vaccine plans require specialist guidance.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "X-linked agammaglobulinemia",
+          "overview": "An inherited humoral immunodeficiency from impaired B-cell maturation.",
+          "pathophysiology": "BTK deficiency blocks B-cell maturation, leaving few circulating mature B cells and low immunoglobulin levels.",
+          "presentation": "Recurrent bacterial pneumonia in a boy despite documented vaccination. The vignette does not establish vaccine response or serotype.",
+          "labs": "WBC 20K with a left shift. Gamma fraction zero with normal BUN, creatinine, and no proteinuria.",
+          "criteria": "Evaluate quantitative immunoglobulins, circulating B cells, and confirm the molecular diagnosis as appropriate.",
+          "treatment": "The faculty source teaches immunoglobulin replacement. Treat documented infections and plan prevention with immunology.",
+          "takeaways": "Absent gamma globulin and recurrent bacterial infection point to sustained impaired antibody production.",
+          "clinicalPearls": [
+            "A vaccination history alone does not measure the response to that vaccine.",
+            "Trace abnormalities should be interpreted alongside actual immunoglobulin levels and clinical history."
+          ],
+          "specimenIds": [
+            "specimen-1"
+          ],
+          "references": [
+            "MD3 HEM 4 faculty teaching material · slides 1–2."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    },
+    {
+      "id": "week-04-patient-b",
+      "title": "Two fields from a biopsy review",
+      "vignette": "Peter Schiff, a 24-year-old man, is referred after abnormal kidney tests and a biopsy.",
+      "scene": {
+        "speaker": "Peter Schiff",
+        "portrait": "week-04-patient-2",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 HEM 4 faculty teaching material · slides 3–4."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Peter Schiff",
+              "text": "The team told me my kidney tests were abnormal. A biopsy was done to find out what’s going on.",
+              "portrait": "week-04-patient-2",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "What did the clinic tell you about the urine?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What was done after the blood and urine tests?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Peter Schiff",
+              "portrait": "week-04-patient-2",
+              "text": "They measured the protein in my urine over a day. I wasn’t given a diagnosis at that point.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Peter Schiff",
+              "portrait": "week-04-patient-2",
+              "text": "They took a kidney biopsy.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Kidney referral",
+            "text": "The source 24-hour urine protein is 2.5 g. No presenting symptoms are supplied."
+          },
+          {
+            "id": "history-2",
+            "title": "Procedure history",
+            "text": "Kidney biopsy performed. Source also supplies an infection-associated teaching field."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions: temperature 37.1 °C, heart rate 88/min, respiratory rate 17/min, blood pressure 138/88 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Peripheral examination",
+            "text": "Trace ankle edema (fictional teaching addition). No other bedside findings were supplied."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "What did the clinic tell you about the urine?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What was done after the blood and urine tests?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Kidney chemistry",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Urinary protein and infection records",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Creatinine as printed in the source",
+            "panel": "Kidney chemistry",
+            "value": 5.4,
+            "unit": "g/dL",
+            "reference": {
+              "label": "Source unit needs verification. Do not compare with routine intervals."
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Urine protein",
+            "panel": "Urinary protein and infection records",
+            "value": 2.5,
+            "unit": "g/24 h",
+            "reference": {
+              "label": "<0.15 (illustrative adult)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "HIV testing",
+            "panel": "Urinary protein and infection records",
+            "value": "Positive in the answer slide",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Renal tissue field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-04-b-1.png",
+            "width": 256,
+            "height": 211,
+            "alt": "Glomerular field with a capillary tuft and surrounding tissue. Original scale bar retained.",
+            "attribution": "MD3 HEM 4 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Additional tissue field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-04-b-2.jpg",
+            "width": 604,
+            "height": 544,
+            "alt": "Stained field with round structures. The original includes an arrow.",
+            "attribution": "MD3 HEM 4 faculty teaching material · slide 3. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-2",
+              "label": "Diabetic nephropathy without infection",
+              "feedback": "No diabetes history is supplied, and this does not account for the fungal structures or specific biopsy findings."
+            },
+            {
+              "id": "option-3",
+              "label": "Minimal change disease alone",
+              "feedback": "This does not explain the glomerular and tubulointerstitial changes described in the source."
+            },
+            {
+              "id": "option-4",
+              "label": "Cryptococcal infection as the sole explanation",
+              "feedback": "The fungal finding is important, but the glomerular lesion also merits a separate interpretation in this HIV-positive patient."
+            },
+            {
+              "id": "option-1",
+              "label": "HIV-associated nephropathy with cryptococcal infection"
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The source identifies a characteristic renal lesion in an HIV-positive patient together with cryptococcal organisms in a teaching field.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "What should the round thick-walled structures prompt the learner to evaluate?",
+            "objectives": [
+              "What should the round thick-walled structures prompt the learner to evaluate?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A fungal process"
+              },
+              {
+                "id": "option-2",
+                "label": "An isolated vacuolated podocyte"
+              },
+              {
+                "id": "option-3",
+                "label": "An erythrocyte cast"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source identifies PAS-positive fungal walls and notes that mucicarmine can demonstrate a capsule, supporting cryptococcal infection.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-2",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace a plausible pathway from the kidney lesion to the urine result.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-3",
+                "label": "Increased passage of protein into urine"
+              },
+              {
+                "id": "step-1",
+                "label": "HIV-associated podocyte injury"
+              },
+              {
+                "id": "step-2",
+                "label": "Disrupted glomerular filtration barrier"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3"
+            ],
+            "explanation": "The source links the focal glomerular lesion and podocyte changes to HIV-associated nephropathy. Proteinuria reflects barrier injury.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match each observation with the relevant process.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Podocyte hyperplasia and focal segmental change"
+              },
+              {
+                "id": "clue-2",
+                "label": "Tubular microcysts and interstitial lymphoid infiltrates"
+              },
+              {
+                "id": "clue-3",
+                "label": "Thick fungal walls and a capsule highlighted by mucicarmine"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Tubulointerstitial injury"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Support for cryptococcal infection"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Glomerular injury"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "The renal and fungal fields contribute distinct evidence and should be interpreted with the source’s HIV result.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which result can be interpreted quantitatively without correcting a source error?",
+            "objectives": [
+              "Which result can be interpreted quantitatively without correcting a source error?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "Creatinine 5.4 g/dL compared with the usual mg/dL interval"
+              },
+              {
+                "id": "option-3",
+                "label": "A CD4 count inferred from the pathology"
+              },
+              {
+                "id": "option-1",
+                "label": "Urine protein 2.5 g over 24 hours"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The timed protein result is interpretable. The printed creatinine unit must be verified, and a CD4 count is not given.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What is the appropriate general next step?",
+            "objectives": [
+              "What is the appropriate general next step?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Coordinate renal and infectious disease care, including assessment of fungal disease and ART timing"
+              },
+              {
+                "id": "option-2",
+                "label": "Proceed directly to transplantation based on the biopsy alone"
+              },
+              {
+                "id": "option-3",
+                "label": "Use the urine protein alone to select antifungal therapy"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source links HIV treatment and transplant consideration after infection control. Timing and choices require clinical assessment and current guidance.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "HIV-associated nephropathy with cryptococcal infection",
+          "overview": "The faculty case combines HIV-associated renal disease and cryptococcal infection.",
+          "pathophysiology": "Podocyte injury contributes to a focal segmental lesion and protein leak. Tubular microcysts and interstitial changes are part of the biopsy pattern. Encapsulated yeast represents a separate infection.",
+          "presentation": "A 24-year-old man with kidney dysfunction and proteinuria. Clinical manifestations of cryptococcosis are not characterized in the slides.",
+          "labs": "Urine protein 2.5 g/24 h, HIV positivity, glomerular and tubulointerstitial changes, and PAS-positive thick-walled structures.",
+          "criteria": "Integrate HIV status with the renal histology. Confirm fungal identification and extent using appropriate testing. The tissue site of the second field is uncertain.",
+          "treatment": "Coordinate HIV, renal, and infection care. ART timing depends on the infectious syndrome. The deck’s transplantation note requires case-specific review.",
+          "takeaways": "A biopsy can provide evidence of more than one process. Verify source units before interpreting unexpected values.",
+          "clinicalPearls": [
+            "The serum creatinine is preserved as printed because the unit appears inconsistent.",
+            "Mucicarmine staining of the capsule is a morphology clue, not disease staging."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 HEM 4 faculty teaching material · slides 3–4."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    }
+  ]
+}

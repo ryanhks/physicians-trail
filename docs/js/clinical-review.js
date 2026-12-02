@@ -27,9 +27,13 @@ export function episodeReview(episode, engine, returnToMap, openCodex) {
       element("h2", "panel-title", diagnosis.label),
       element("p", "chart-count", score.xp + " / " + cap + " XP · " + score.firstCorrect + " of " + score.attempted + " correct on first attempt"),
     );
-    for (const [type, title] of [["sequence", "Mechanism"], ["image", "Smear teaching point"]]) {
+    for (const [type, title] of [["sequence", "Mechanism"], ["image", "Specimen teaching point"]]) {
       const task = config.challenges.find((challenge) => challenge.type === type);
-      if (task) append(card, element("h3", "", title), element("p", "", task.explanation));
+      if (task) {
+        const specimen = config.specimens.find(({ id }) => id === task.specimenId);
+        const label = /smear/i.test(specimen?.title ?? "") ? "Smear teaching point" : title;
+        append(card, element("h3", "", label), element("p", "", task.explanation));
+      }
     }
     comparison.append(card);
   }

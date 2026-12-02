@@ -1,0 +1,1194 @@
+{
+  "id": "week-03",
+  "title": "Signs in the Smear",
+  "block": "HEM 3",
+  "week": 3,
+  "intro": "The clinic is receiving two urgent referrals. Begin with the story and the smear, then ask what mechanism best accounts for the changes.",
+  "introScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Intake",
+    "art": "clinic-exterior"
+  },
+  "transition": "As the first chart closes, the Laboratory Technician carries in another smear. The new referral includes a travel history and a recent medication.",
+  "transitionScene": {
+    "speaker": "Laboratory Technician",
+    "portrait": "scientist",
+    "location": "Coastal clinic · Between referrals",
+    "art": "coastal-road"
+  },
+  "debriefScene": {
+    "speaker": "Dr. Horio",
+    "portrait": "attending",
+    "location": "Coastal clinic · Debrief",
+    "art": "examination-room"
+  },
+  "debrief": {
+    "summary": "Fragmentation with profound thrombocytopenia and abnormal coagulation in the first case points toward sepsis-associated consumption. In the second, an intraerythrocytic parasite and dark urine support infection-associated hemolysis. Similar anemia clues can require different timelines, tests, and responses.",
+    "sources": [
+      "MD3 HEM 3 faculty teaching material · slides 1–4."
+    ],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-03-patient-a",
+      "title": "A cough followed by bruising",
+      "vignette": "Alan Spelan, a 45-year-old man, is brought in with fever, dyspnea, bruising, and increasing confusion.",
+      "scene": {
+        "speaker": "Alan Spelan’s accompanying historian",
+        "portrait": "week-03-patient-1",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 HEM 3 faculty teaching material · slides 1–2."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Alan Spelan’s accompanying historian",
+              "text": "The cough started a week ago. In the last four days he’s been getting worse, and now he’s confused.",
+              "portrait": "week-03-patient-1",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "What changed over the last four days?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "Has he ever had major surgery?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Alan Spelan’s accompanying historian",
+              "portrait": "week-03-patient-1",
+              "text": "His breathing got worse. He had a fever, was tired, bruised easily, had diarrhea, and became harder to talk to.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Alan Spelan’s accompanying historian",
+              "portrait": "week-03-patient-1",
+              "text": "His spleen was removed years ago after it ruptured in an injury.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Illness timeline",
+            "text": "Cough for one week. Four days of dyspnea, fever, fatigue, bruising, diarrhea, and increasing confusion."
+          },
+          {
+            "id": "history-2",
+            "title": "Surgical history",
+            "text": "Remote splenectomy for traumatic rupture, from the answer slide."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Fever reported in source. Teaching additions: temperature 38.7 °C, heart rate 118/min, respiratory rate 27/min, blood pressure 101/62 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "General and mental status",
+            "text": "Increasing confusion, as reported in the source."
+          },
+          {
+            "id": "exam-2",
+            "title": "Skin",
+            "text": "Bruising documented in the source. Distribution is unspecified."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "What changed over the last four days?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "Has he ever had major surgery?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1",
+              "exam-2"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review CBC and hemolysis",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2",
+              "panel-1-result-3",
+              "panel-1-result-4",
+              "panel-1-result-5",
+              "panel-1-result-6"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Renal and coagulation studies",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3",
+              "panel-2-result-4",
+              "panel-2-result-5"
+            ]
+          },
+          {
+            "id": "review-panel-3",
+            "label": "Review Microbiology and later reports",
+            "category": "labs",
+            "testIds": [
+              "panel-3-result-1",
+              "panel-3-result-2",
+              "panel-3-result-3",
+              "panel-3-result-4"
+            ],
+            "requires": [
+              "investigation:review-panel-1"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1",
+              "specimen-2"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Hemoglobin",
+            "panel": "CBC and hemolysis",
+            "value": 8.7,
+            "unit": "g/dL",
+            "reference": {
+              "label": "13–17 (illustrative adult male)"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Hematocrit",
+            "panel": "CBC and hemolysis",
+            "value": 25.8,
+            "unit": "%",
+            "reference": {
+              "label": "40–52 (illustrative adult male)"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "panel-1-result-3",
+            "label": "Platelets",
+            "panel": "CBC and hemolysis",
+            "value": 10,
+            "unit": "×10³/µL",
+            "reference": {
+              "label": "150–450 (illustrative)"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "panel-1-result-4",
+            "label": "Haptoglobin",
+            "panel": "CBC and hemolysis",
+            "value": "<6",
+            "unit": null,
+            "reference": {
+              "label": "Unit and interval not supplied"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "panel-1-result-5",
+            "label": "Direct antiglobulin test",
+            "panel": "CBC and hemolysis",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-1-result-6",
+            "label": "LDH",
+            "panel": "CBC and hemolysis",
+            "value": 858,
+            "unit": null,
+            "reference": {
+              "label": "Interval and units not supplied"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "BUN",
+            "panel": "Renal and coagulation studies",
+            "value": 24,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "7–20 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Creatinine",
+            "panel": "Renal and coagulation studies",
+            "value": 1.4,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.7–1.3 (illustrative)"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "PT",
+            "panel": "Renal and coagulation studies",
+            "value": "Elevated",
+            "unit": null,
+            "reference": {
+              "label": "Within assay interval"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-4",
+            "label": "PTT",
+            "panel": "Renal and coagulation studies",
+            "value": "Elevated",
+            "unit": null,
+            "reference": {
+              "label": "Within assay interval"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-5",
+            "label": "D-dimer",
+            "panel": "Renal and coagulation studies",
+            "value": "Positive",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-3-result-1",
+            "label": "Blood culture",
+            "panel": "Microbiology and later reports",
+            "value": "Streptococcus pneumoniae",
+            "unit": null,
+            "reference": {
+              "label": "No growth"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-3-result-2",
+            "label": "Shiga toxin",
+            "panel": "Microbiology and later reports",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-3-result-3",
+            "label": "CT report",
+            "panel": "Microbiology and later reports",
+            "value": "Spleen absent",
+            "unit": null,
+            "reference": {
+              "label": "Interpret using surgical history"
+            }
+          },
+          {
+            "id": "panel-3-result-4",
+            "label": "ADAMTS13 activity (later)",
+            "panel": "Microbiology and later reports",
+            "value": ">40%",
+            "unit": null,
+            "reference": {
+              "label": "Severe deficiency not demonstrated in this record"
+            }
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Peripheral blood field A",
+            "modality": "Peripheral blood smear",
+            "assetPath": "assets/specimens/week-03-a-1.jpg",
+            "width": 520,
+            "height": 347,
+            "alt": "Red cell field with several irregular red cell fragments.",
+            "attribution": "MD3 HEM 3 faculty teaching material · slide 1. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Peripheral blood field B",
+            "modality": "Peripheral blood smear",
+            "assetPath": "assets/specimens/week-03-a-2.jpg",
+            "width": 838,
+            "height": 607,
+            "alt": "Red cells with small dark round inclusions within some cells.",
+            "attribution": "MD3 HEM 3 faculty teaching material · slide 1. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-4",
+              "label": "Warm autoimmune hemolytic anemia",
+              "feedback": "The negative DAT and schistocytes with severe thrombocytopenia do not support this as the unifying explanation."
+            },
+            {
+              "id": "option-1",
+              "label": "Sepsis-associated disseminated intravascular coagulation"
+            },
+            {
+              "id": "option-2",
+              "label": "Immune thrombotic thrombocytopenic purpura",
+              "feedback": "Thrombocytopenia and schistocytes raise TTP initially. The later ADAMTS13 result and abnormal coagulation studies favor another cause in this case."
+            },
+            {
+              "id": "option-3",
+              "label": "Shiga toxin-associated HUS",
+              "feedback": "Diarrhea is a clue, but the toxin test is negative and the positive culture and coagulation profile support the source diagnosis."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The deck attributes DIC to pneumococcal sepsis after remote splenectomy. Coagulation abnormalities, thrombocytopenia, and fragmentation support this synthesis.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "investigation:review-panel-3",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Which morphology in this field supports mechanical fragmentation?",
+            "objectives": [
+              "Which morphology in this field supports mechanical fragmentation?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "Rouleaux"
+              },
+              {
+                "id": "option-3",
+                "label": "Intraerythrocytic rings"
+              },
+              {
+                "id": "option-1",
+                "label": "Schistocytes"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Irregular red cell fragments are schistocytes. They support a fragmentation process but cannot identify its cause by themselves.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace a pathway from infection to the blood findings.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-2",
+                "label": "Systemic coagulation activation"
+              },
+              {
+                "id": "step-3",
+                "label": "Platelet and coagulation factor consumption"
+              },
+              {
+                "id": "step-4",
+                "label": "Thrombocytopenia and red cell fragmentation"
+              },
+              {
+                "id": "step-1",
+                "label": "Pneumococcal sepsis"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "Systemic coagulation activation with consumption explains the prolonged clotting tests and fragmentation in this case.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match evidence to the interpretation it supports.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Howell–Jolly bodies"
+              },
+              {
+                "id": "clue-2",
+                "label": "Schistocytes"
+              },
+              {
+                "id": "clue-3",
+                "label": "Prolonged PT and PTT with positive D-dimer"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Red cell fragmentation"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Coagulation activation and consumption"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Reduced splenic filtration"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "The two smear fields illustrate distinct findings. Splenic history explains the inclusions, while coagulation testing sets the fragments in context.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "Which results most strongly support consumption in this case?",
+            "objectives": [
+              "Which results most strongly support consumption in this case?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "BUN 24 and creatinine 1.4 alone"
+              },
+              {
+                "id": "option-1",
+                "label": "Prolonged PT and PTT with positive D-dimer and low platelets"
+              },
+              {
+                "id": "option-2",
+                "label": "A negative DAT in isolation"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The combined coagulation abnormalities and thrombocytopenia support consumption when interpreted with the infection and smear.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What is the source-supported immediate care principle?",
+            "objectives": [
+              "What is the source-supported immediate care principle?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "Defer treatment until ADAMTS13 returns"
+              },
+              {
+                "id": "option-3",
+                "label": "Treat the bruising without addressing infection"
+              },
+              {
+                "id": "option-1",
+                "label": "Treat sepsis urgently and provide supportive care while evaluating causes of fragmentation"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The deck reports antibiotics and supportive care. It notes that the patient died before ADAMTS13 returned.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Sepsis-associated disseminated intravascular coagulation",
+          "overview": "An acquired systemic coagulation disorder that can accompany severe infection.",
+          "pathophysiology": "Coagulation activation consumes platelets and factors, promotes fibrin formation and breakdown, and can fragment red cells.",
+          "presentation": "Rapid progression from cough to fever, dyspnea, bruising, fatigue, diarrhea, and confusion. Remote splenectomy adds context to pneumococcal infection.",
+          "labs": "Platelets 10K, schistocytes, low haptoglobin, negative DAT, high PT/PTT, positive D-dimer, and pneumococcal blood culture.",
+          "criteria": "Interpret serial coagulation and blood counts with the clinical trigger. The source distinguishes DIC from TTP and HUS using the later tests.",
+          "treatment": "Treat the trigger urgently and provide supportive care. Parallel evaluation for competing emergencies remains important.",
+          "takeaways": "Schistocytes point to a mechanism rather than a single diagnosis.",
+          "clinicalPearls": [
+            "Howell–Jolly bodies suggest reduced splenic filtration in the context of the documented splenectomy.",
+            "A result returned after the event can inform retrospective reasoning but cannot have guided earlier care."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 HEM 3 faculty teaching material · slides 1–2."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    },
+    {
+      "id": "week-03-patient-b",
+      "title": "The returning clinic volunteer",
+      "vignette": "Grover Washington, a 24-year-old medical student, returns from summer clinical work in the Philippines with fever and dark urine.",
+      "scene": {
+        "speaker": "Grover Washington",
+        "portrait": "week-03-patient-2",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 HEM 3 faculty teaching material · slides 3–4."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Grover Washington",
+              "text": "I was working in a rural clinic in the Philippines. The chills came back, and then I noticed my urine was dark.",
+              "portrait": "week-03-patient-2",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "Where did you spend the summer?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What did you take for the first illness?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "What changed a week later?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ],
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-pharmacist",
+                  "label": "Discuss the medication timeline with the Pharmacist",
+                  "to": "pharmacist",
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Grover Washington",
+              "portrait": "week-03-patient-2",
+              "text": "At a rural clinic in the Philippines.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Grover Washington",
+              "portrait": "week-03-patient-2",
+              "text": "I was given cefotetan when I first had cough, chills, and fever.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Grover Washington",
+              "portrait": "week-03-patient-2",
+              "text": "I had more chills and fever, then dark urine and abdominal pain.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "pharmacist",
+              "speaker": "Pharmacist",
+              "portrait": "pharmacist",
+              "text": "Record when the antibiotic was given and when the symptoms returned. The timing is evidence, but it cannot identify the cause on its own.",
+              "choices": [
+                {
+                  "id": "return-pharmacist",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Travel and work",
+            "text": "Summer clinical work in a rural Philippine clinic."
+          },
+          {
+            "id": "history-2",
+            "title": "Medication exposure",
+            "text": "Cefotetan given for cough, chills, and fever."
+          },
+          {
+            "id": "history-3",
+            "title": "Second symptom cluster",
+            "text": "One week after cefotetan, recurrent chills and fever with dark urine and abdominal pain."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Fever reported in source. Teaching additions: temperature 38.5 °C, heart rate 108/min, respiratory rate 21/min, blood pressure 112/68 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Abdomen",
+            "text": "Mild diffuse tenderness without guarding (fictional teaching addition)."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "Where did you spend the summer?",
+            "category": "social",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What did you take for the first illness?",
+            "category": "medication",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "What changed a week later?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Available hematology records",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Urine and hemolysis records",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Peripheral blood specimen",
+            "panel": "Available hematology records",
+            "value": "Thin smear supplied",
+            "unit": null,
+            "reference": {
+              "label": "Interpret the supplied field"
+            }
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Parasitemia",
+            "panel": "Available hematology records",
+            "value": "Not quantified in source",
+            "unit": null,
+            "reference": {
+              "label": "Obtain quantification for clinical assessment"
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Urine color",
+            "panel": "Urine and hemolysis records",
+            "value": "Dark by patient report",
+            "unit": null,
+            "reference": {
+              "label": "Laboratory urinalysis not supplied"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Direct antiglobulin test",
+            "panel": "Urine and hemolysis records",
+            "value": "Not reported in source",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "Hemoglobin fractionation",
+            "panel": "Urine and hemolysis records",
+            "value": "Not reported in source",
+            "unit": null,
+            "reference": {
+              "label": "Interpret with red cell phenotype"
+            }
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Peripheral blood field",
+            "modality": "Peripheral blood smear",
+            "assetPath": "assets/specimens/week-03-b-1.jpg",
+            "width": 964,
+            "height": 582,
+            "alt": "Red cells with two pre-existing markers indicating different structures in the original field.",
+            "attribution": "MD3 HEM 3 faculty teaching material · slide 4. Reproduced with permission.",
+            "hotspots": [
+              {
+                "id": "option-1",
+                "x": 0.336,
+                "y": 0.664,
+                "label": "Site 1"
+              },
+              {
+                "id": "option-2",
+                "x": 0.307,
+                "y": 0.498,
+                "label": "Site 2"
+              },
+              {
+                "id": "option-3",
+                "x": 0.462,
+                "y": 0.541,
+                "label": "Site 3"
+              }
+            ]
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Falciparum malaria with sickle cell trait"
+            },
+            {
+              "id": "option-2",
+              "label": "Cefotetan-associated immune hemolysis alone",
+              "feedback": "The drug timing merits investigation, but that explanation alone does not account for the intact intraerythrocytic parasite in the source."
+            },
+            {
+              "id": "option-3",
+              "label": "Sickle cell trait without infection",
+              "feedback": "The marked ring plus febrile travel history supports infection in addition to the source’s reported trait."
+            },
+            {
+              "id": "option-4",
+              "label": "Glomerular hematuria from IgA nephropathy",
+              "feedback": "Dark urine can be glomerular, but this source ties the presentation to hemolysis and parasite morphology. Urine sediment is not supplied."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The deck identifies a P. falciparum ring and a sickled cell, and calls the dark urine malaria-associated hemoglobinuria.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Select the field location corresponding to the intraerythrocytic ring rather than to the crescent-shaped red cell.",
+            "objectives": [
+              "Select the field location corresponding to the intraerythrocytic ring rather than to the crescent-shaped red cell."
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Site 3"
+              },
+              {
+                "id": "option-1",
+                "label": "Site 1"
+              },
+              {
+                "id": "option-2",
+                "label": "Site 2"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source’s arrow points to the intraerythrocytic ring to the lower right of its arrowhead. The arrowhead marks the sickled cell.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the original arrow with the separate arrowhead. Select the target within a red cell.",
+            "interaction": "hotspot"
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Follow the source explanation for the urine color.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-2",
+                "label": "Red cell destruction releases hemoglobin"
+              },
+              {
+                "id": "step-3",
+                "label": "Free hemoglobin reaches the urine"
+              },
+              {
+                "id": "step-1",
+                "label": "Parasite infects red cells"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3"
+            ],
+            "explanation": "The deck describes hemoglobinuria from parasite-associated hemolysis, historically termed blackwater fever in this teaching case.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match the feature to the inference.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Ring form in a red cell"
+              },
+              {
+                "id": "clue-2",
+                "label": "Crescent-shaped red cell"
+              },
+              {
+                "id": "clue-3",
+                "label": "Cefotetan in the history"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Sickling morphology"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Alternative hemolysis trigger to evaluate"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Intraerythrocytic parasite"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "The image shows two distinct structures. The medication history remains relevant without replacing what the smear shows.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "What additional test would help guide care?",
+            "objectives": [
+              "What additional test would help guide care?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Quantify parasitemia and confirm the species"
+              },
+              {
+                "id": "option-2",
+                "label": "Use the urine color to assign a parasite burden"
+              },
+              {
+                "id": "option-3",
+                "label": "Use a normal-looking red cell elsewhere to exclude malaria"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The deck supplies neither parasitemia nor independent species confirmation. Quantification and species identification guide severity assessment and treatment.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What is the safest general care principle?",
+            "objectives": [
+              "What is the safest general care principle?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Wait for dark urine to resolve before evaluating the fever"
+              },
+              {
+                "id": "option-1",
+                "label": "Arrange urgent malaria assessment and severity-guided treatment"
+              },
+              {
+                "id": "option-2",
+                "label": "Rely on sickle cell trait as proof of protection"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "Sickle cell trait is incompletely protective. Prompt evaluation and therapy are required for suspected falciparum malaria.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Falciparum malaria with sickle cell trait",
+          "overview": "The deck diagnoses falciparum malaria in a patient with sickle cell trait and attributes dark urine to hemoglobinuria.",
+          "pathophysiology": "Infection of red cells and subsequent hemolysis release hemoglobin. Trait offers incomplete protection against severe malaria and does not exclude infection.",
+          "presentation": "Fever, chills, abdominal pain, and dark urine after travel and a prior course of cefotetan.",
+          "labs": "Smear shows a ring form and a sickled red cell. No numeric urinalysis, hemolysis panel, or parasitemia is given.",
+          "criteria": "Confirm malaria promptly with appropriate testing, including microscopy for parasitemia. The trait is a source diagnosis without supporting fractionation results in the deck.",
+          "treatment": "Severity-guided urgent treatment and assessment for complications. The slides ask about treatment but provide no regimen.",
+          "takeaways": "An intraerythrocytic ring and a crescent-shaped erythrocyte support two distinct findings.",
+          "clinicalPearls": [
+            "Sickle cell trait does not rule out malaria.",
+            "Dark urine can represent released hemoglobin even when an intact urinary red cell count is unavailable."
+          ],
+          "specimenIds": [
+            "specimen-1"
+          ],
+          "references": [
+            "MD3 HEM 3 faculty teaching material · slides 3–4."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    }
+  ]
+}

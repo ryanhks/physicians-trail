@@ -14,7 +14,12 @@ export class GameRenderer {
     this.root = root;
     this.onAction = onAction;
     this.campaign = [...bundle.campaign].sort((a, b) => a.slot - b.slot);
-    this.clinicalEpisodeIds = new Set((bundle.episodes ?? []).filter((episode) => episode.releaseStatus === "faculty-approved").map(({ id }) => id));
+    this.clinicalEpisodeIds = new Set(bundle.episodes
+      .filter((episode) => episode.encounters.every((encounter) => encounter.clinical?.mode === "clinical"))
+      .map(({ id }) => id));
+    this.hasTrainingWaypoints = this.campaign.some(({ episodeId }) => episodeId && !this.clinicalEpisodeIds.has(episodeId));
+    this.trainingDemos = bundle.episodes.filter((episode) => episode.releaseStatus === "synthetic-demo" &&
+      !this.campaign.some((slot) => slot.episodeId === episode.id));
     this.detour = null;
     this.selectedWaypoint = null;
     this.notice = "";
@@ -51,7 +56,7 @@ export class GameRenderer {
   }
 
   get canResume() {
-    return ACTIVE_SCREENS.has(this.state.screen);
+    return ACTIVE_SCREENS.has(this.state.screen) && this.engine.canResumeEpisode(this.state.currentEpisodeId);
   }
 
   findControl(key, scope = this.frame) {
@@ -131,18 +136,22 @@ export class GameRenderer {
   }
 
   visit(slot) {
-    if (slot.status === "available") {
-      if (this.canResume && this.state.currentEpisodeId === slot.episodeId) {
-        this.show(this.state.screen);
-      } else {
-        this.onAction({ type: "START_EPISODE", episodeId: slot.episodeId });
-      }
+    if (this.engine.canOpenEpisode(slot.episodeId)) {
+      this.openEpisode(slot.episodeId);
       return;
     }
 
     this.selectedWaypoint = slot.slot;
     this.setNotice(slot.title + " is coming soon.");
     this.render(this.state, this.engine, { type: "SELECT_WAYPOINT" });
+  }
+
+  openEpisode(id) {
+    if (this.canResume && this.state.currentEpisodeId === id) {
+      this.show(this.state.screen);
+    } else {
+      this.onAction({ type: "START_EPISODE", episodeId: id });
+    }
   }
 
   renderNavigation() {
@@ -172,6 +181,7 @@ export class GameRenderer {
     main.id = "game-main";
     main.tabIndex = -1;
     if (this.storageWarning) main.append(element("p", "storage-warning", this.storageWarning));
+    if (this.chapterReleaseWarning) main.append(element("p", "storage-warning", this.chapterReleaseWarning));
 
     switch (this.screen) {
       case "intro":
@@ -198,7 +208,9 @@ export class GameRenderer {
     append(plaque,
       heading("A Hawaiʻi field adventure", "The Physician’s Trail",
         this.clinicalEpisodeIds.size ? "Follow the island trail to the coastal clinic." : "Follow the island trail, gather clues, and solve two field puzzles."),
-      element("p", "demo-label", this.clinicalEpisodeIds.size ? "Clinical episodes and training demos" : "Synthetic demo · Nonclinical"),
+      element("p", "demo-label", this.clinicalEpisodeIds.size
+        ? (this.hasTrainingWaypoints ? "Clinical episodes and training demos" : "Clinical campaign")
+        : "Synthetic demo · Nonclinical"),
     );
     const controls = element("div", "title-controls");
     if (this.canResume) {
@@ -230,7 +242,7 @@ export class GameRenderer {
     const list = element("ol", "waypoint-list");
 
     for (const slot of this.campaign) {
-      const available = slot.status === "available";
+      const available = this.engine.canOpenEpisode(slot.episodeId);
       const complete = available && this.state.completedEpisodes.includes(slot.episodeId);
       const resume = this.engine.canResumeEpisode(slot.episodeId);
       const clinical = this.clinicalEpisodeIds.has(slot.episodeId);
@@ -268,6 +280,16 @@ export class GameRenderer {
     append(waypoints, title, list, element("p", "map-note",
       selection ? selection.title + " will open in a future episode." : "A fictional island trail in Hawaiʻi.",
     ));
+    if (this.trainingDemos.length) {
+      const demos = element("ul", "choice-list");
+      for (const demo of this.trainingDemos) {
+        const status = this.engine.canResumeEpisode(demo.id) ? "Resume " : "Play ";
+        demos.append(append(element("li"), button(status + demo.title, () => this.openEpisode(demo.id), {
+          className: "choice-button", focusKey: "demo-" + demo.id,
+        })));
+      }
+      waypoints.append(append(element("details", "hint"), element("summary", "", "Training demos"), demos));
+    }
     return append(page, append(layout, board, waypoints));
   }
 

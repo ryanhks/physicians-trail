@@ -1,0 +1,1162 @@
+{
+  "id": "week-07",
+  "title": "After the Flood",
+  "block": "REN 3",
+  "week": 7,
+  "intro": "A flooded laboratory and a routine transplant follow-up bring two patients to the clinic. Follow the exposures and urine findings to decide which process each chart describes.",
+  "introScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Intake",
+    "art": "clinic-exterior"
+  },
+  "transition": "Nurse Hina closes the chart from the flood cleanup and opens a quieter follow-up referral. This patient feels well, but microscopy prompted imaging.",
+  "transitionScene": {
+    "speaker": "Nurse Hina",
+    "portrait": "nurse",
+    "location": "Coastal clinic · Between referrals",
+    "art": "coastal-road"
+  },
+  "debriefScene": {
+    "speaker": "Dr. Horio",
+    "portrait": "attending",
+    "location": "Coastal clinic · Debrief",
+    "art": "examination-room"
+  },
+  "debrief": {
+    "summary": "The first case links an environmental exposure to a febrile multisystem illness, acute renal dysfunction, and interstitial inflammation. The second begins with asymptomatic microscopic hematuria and requires structural assessment of a transplanted kidney. Exposures and sediment help decide which evidence to pursue.",
+    "sources": [
+      "MD3 REN 3 faculty teaching material · slides 1–4."
+    ],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-07-patient-a",
+      "title": "The flooded laboratory",
+      "vignette": "Dr. Jim Beam, a 55-year-old man, has acute headache, fever, photophobia, myalgias, dark urine, and possible diarrhea.",
+      "scene": {
+        "speaker": "Dr. Jim Beam",
+        "portrait": "week-07-patient-1",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 REN 3 faculty teaching material · slides 1–2."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Dr. Jim Beam",
+              "text": "I’ve got a bad headache, fever, muscle aches, and light hurts my eyes. Now my urine is dark.",
+              "portrait": "week-07-patient-1",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "What happened the week before?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What were you eating during cleanup?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "What symptoms came together?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ],
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Dr. Jim Beam",
+              "portrait": "week-07-patient-1",
+              "text": "I spent several days cleaning my flooded lab in the Biomedical Building.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Dr. Jim Beam",
+              "portrait": "week-07-patient-1",
+              "text": "Mostly hamburgers from the nearby McDonald’s.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Dr. Jim Beam",
+              "portrait": "week-07-patient-1",
+              "text": "Headache, fever, light sensitivity, muscle aches and dark urine. I might have had diarrhea, too.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Water exposure",
+            "text": "Prolonged flood cleanup in the Biomedical Building laboratory about one week before symptoms."
+          },
+          {
+            "id": "history-2",
+            "title": "Food history",
+            "text": "Frequent hamburger meals during flood cleanup, as reported in the source."
+          },
+          {
+            "id": "history-3",
+            "title": "Symptom cluster",
+            "text": "Acute headache, fever, photophobia, myalgias, possible diarrhea, and dark urine."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Fever reported in source. Teaching additions: temperature 38.6 °C, heart rate 106/min, respiratory rate 20/min, blood pressure 111/69 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Eyes and skin",
+            "text": "Mild scleral icterus and jaundice, documented in source."
+          },
+          {
+            "id": "exam-2",
+            "title": "Abdomen",
+            "text": "Hepatosplenomegaly documented in source."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "What happened the week before?",
+            "category": "social",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "What were you eating during cleanup?",
+            "category": "social",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "What symptoms came together?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1",
+              "exam-2"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Renal chemistry",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Urinalysis and sediment",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2",
+              "panel-2-result-3",
+              "panel-2-result-4",
+              "panel-2-result-5",
+              "panel-2-result-6"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1"
+            ]
+          },
+          {
+            "id": "review-teaching-images",
+            "label": "Review additional teaching images",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-2"
+            ],
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "BUN",
+            "panel": "Renal chemistry",
+            "value": "Markedly elevated",
+            "unit": null,
+            "reference": {
+              "label": "Exact value not supplied"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Creatinine",
+            "panel": "Renal chemistry",
+            "value": "Markedly elevated",
+            "unit": null,
+            "reference": {
+              "label": "Exact value not supplied"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Dipstick heme",
+            "panel": "Urinalysis and sediment",
+            "value": "1+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "Protein",
+            "panel": "Urinalysis and sediment",
+            "value": "1+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-3",
+            "label": "Leukocyte esterase",
+            "panel": "Urinalysis and sediment",
+            "value": "Positive",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-4",
+            "label": "Nitrite",
+            "panel": "Urinalysis and sediment",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            }
+          },
+          {
+            "id": "panel-2-result-5",
+            "label": "Sediment white cells",
+            "panel": "Urinalysis and sediment",
+            "value": "Many",
+            "unit": null,
+            "reference": {
+              "label": "Few by routine reference"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-2-result-6",
+            "label": "White cell casts",
+            "panel": "Urinalysis and sediment",
+            "value": "Present",
+            "unit": null,
+            "reference": {
+              "label": "Absent"
+            },
+            "flag": "abnormal"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Renal tissue teaching field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-07-a-1.jpg",
+            "width": 560,
+            "height": 360,
+            "alt": "Original answer-slide stained kidney field with inflammation between tubular profiles.",
+            "attribution": "MD3 REN 3 faculty teaching material · slide 2. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Special-stain teaching field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-07-a-2.jpg",
+            "width": 560,
+            "height": 360,
+            "alt": "Original answer-slide field with dark slender structures in stained tissue.",
+            "attribution": "MD3 REN 3 faculty teaching material · slide 2. Reproduced with permission.",
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-4",
+              "label": "Primary IgA nephropathy",
+              "feedback": "The strongest source findings include systemic febrile illness, a flood exposure and white cell casts rather than predominantly glomerular bleeding."
+            },
+            {
+              "id": "option-1",
+              "label": "Leptospirosis with acute kidney injury"
+            },
+            {
+              "id": "option-2",
+              "label": "Uncomplicated lower urinary tract infection",
+              "feedback": "This does not explain the flood exposure, jaundice, muscle aches, and acute renal dysfunction."
+            },
+            {
+              "id": "option-3",
+              "label": "Shiga toxin-associated HUS",
+              "feedback": "Hamburger exposure is worth asking about, but diarrhea is uncertain and no microangiopathy or thrombocytopenia is demonstrated."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The source connects floodwater exposure with a febrile illness, jaundice, and renal injury and gives leptospirosis as the diagnosis.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "Where is the inflammatory process most conspicuous in this reference field?",
+            "objectives": [
+              "Where is the inflammatory process most conspicuous in this reference field?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Only in the renal pelvis lumen"
+              },
+              {
+                "id": "option-1",
+                "label": "Between renal tubules"
+              },
+              {
+                "id": "option-2",
+                "label": "Only inside a single glomerular capillary loop"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The answer slide labels interstitial nephritis. The image is a teaching reference, while the patient’s sediment contained white cells and white cell casts.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Trace the faculty case from exposure to urine sediment.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-3",
+                "label": "Renal tubulointerstitial inflammation"
+              },
+              {
+                "id": "step-4",
+                "label": "Urinary white cells and white cell casts"
+              },
+              {
+                "id": "step-1",
+                "label": "Contact with potentially contaminated floodwater"
+              },
+              {
+                "id": "step-2",
+                "label": "Systemic infection"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "The deck emphasizes contaminated water exposure. Interstitial inflammation helps account for the active white-cell sediment and kidney dysfunction.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match a finding with the evidence it supplies.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Flood cleanup"
+              },
+              {
+                "id": "clue-2",
+                "label": "White cell casts"
+              },
+              {
+                "id": "clue-3",
+                "label": "Jaundice with kidney dysfunction"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Inflammation within the nephron"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Multisystem involvement"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Environmental infection risk"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "The findings build a syndrome, while confirmatory testing establishes the infection.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "How should the deck’s fourfold antibody rise be interpreted?",
+            "objectives": [
+              "How should the deck’s fourfold antibody rise be interpreted?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "A possible confirmatory pattern in paired samples, not a measured result in this vignette"
+              },
+              {
+                "id": "option-2",
+                "label": "Already documented as a fourfold rise for this patient"
+              },
+              {
+                "id": "option-3",
+                "label": "Proof that a negative urine nitrite excludes infection"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The answer gives a general confirmation criterion. The case does not include serial titers or PCR results.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "Which general treatment principle fits the source?",
+            "objectives": [
+              "Which general treatment principle fits the source?"
+            ],
+            "options": [
+              {
+                "id": "option-3",
+                "label": "Treat only the urinary findings while ignoring systemic illness"
+              },
+              {
+                "id": "option-1",
+                "label": "Assess severity promptly, start indicated antibiotics and manage renal complications"
+              },
+              {
+                "id": "option-2",
+                "label": "Wait for convalescent serology before considering care"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The deck names doxycycline or IV penicillin according to severity. The regimen and timing should follow clinical evaluation and current guidance.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Leptospirosis with acute kidney injury",
+          "overview": "A zoonotic infection associated with contaminated water exposure. Severe disease can affect the kidneys and liver.",
+          "pathophysiology": "The source connects infection to interstitial nephritis, sometimes with later immune-complex injury. Tubulointerstitial inflammation can contribute to acute kidney injury.",
+          "presentation": "Fever, headache, myalgias, photophobia, dark urine, mild scleral icterus, jaundice, and hepatosplenomegaly after flood cleanup.",
+          "labs": "Markedly elevated BUN and creatinine, white cells and white cell casts, 1+ heme and protein, positive leukocyte esterase, and negative nitrite.",
+          "criteria": "Use exposure history and compatible illness with timing-appropriate laboratory confirmation. The source describes a fourfold rise in paired antibody titers.",
+          "treatment": "Prompt severity-based antibiotic treatment and supportive care. The source mentions doxycycline or IV penicillin without supplying a regimen.",
+          "takeaways": "Water exposure and multisystem findings unify the case better than the urine dipstick alone.",
+          "clinicalPearls": [
+            "A negative nitrite cannot exclude systemic infection or tubulointerstitial inflammation.",
+            "Confirmatory tests named in the source are distinct from tests actually reported for the patient."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 REN 3 faculty teaching material · slides 1–2."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    },
+    {
+      "id": "week-07-patient-b",
+      "title": "A quiet transplant follow-up",
+      "vignette": "Fred Marcus, a 65-year-old man with a stable kidney transplant 15 years after transplantation for IgA nephropathy, has asymptomatic microscopic hematuria.",
+      "scene": {
+        "speaker": "Fred Marcus",
+        "portrait": "week-07-patient-2",
+        "location": "Coastal clinic · Examination room",
+        "art": "examination-room"
+      },
+      "sourceRefs": [
+        "MD3 REN 3 faculty teaching material · slides 3–4."
+      ],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Fred Marcus",
+              "text": "I feel fine. At a routine visit they told me there was blood under the microscope, and they ordered an MRI of my transplant.",
+              "portrait": "week-07-patient-2",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "Why did you receive the transplant?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "Any other significant illnesses?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "What urinary symptoms have you noticed?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ],
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-pharmacist",
+                  "label": "Discuss the medication timeline with the Pharmacist",
+                  "to": "pharmacist",
+                  "requires": [
+                    "choice:ask-history-1"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Fred Marcus",
+              "portrait": "week-07-patient-2",
+              "text": "It was for IgA nephropathy, fifteen years ago. The transplanted kidney has been stable.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Fred Marcus",
+              "portrait": "week-07-patient-2",
+              "text": "I’ve had several skin squamous cell cancers removed.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Fred Marcus",
+              "portrait": "week-07-patient-2",
+              "text": "None. They found this on a routine urine check.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "pharmacist",
+              "speaker": "Pharmacist",
+              "portrait": "pharmacist",
+              "text": "The deck does not list an immunosuppressive regimen. Leave that history unresolved and work from the chart in front of you.",
+              "choices": [
+                {
+                  "id": "return-pharmacist",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "Renal history",
+            "text": "Kidney transplant 15 years earlier for IgA nephropathy. Stable function reported without a baseline value."
+          },
+          {
+            "id": "history-2",
+            "title": "Cancer history",
+            "text": "Several excisions of cutaneous squamous cell carcinoma."
+          },
+          {
+            "id": "history-3",
+            "title": "Mode of detection",
+            "text": "Asymptomatic microscopic hematuria on routine urinalysis."
+          },
+          {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Teaching additions: temperature 36.8 °C, heart rate 76/min, respiratory rate 15/min, blood pressure 130/78 mm Hg."
+          },
+          {
+            "id": "exam-1",
+            "title": "Graft-area examination",
+            "text": "No tenderness over the graft (fictional teaching addition; not a diagnostic discriminator)."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "label": "Why did you receive the transplant?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-1"
+            ]
+          },
+          {
+            "id": "record-history-2",
+            "label": "Any other significant illnesses?",
+            "category": "past",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "What urinary symptoms have you noticed?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "review-vitals",
+            "label": "Review Nurse Hina’s vital signs",
+            "category": "exam",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
+            "id": "review-exam",
+            "label": "Review the focused examination",
+            "category": "exam",
+            "findingIds": [
+              "exam-1"
+            ]
+          },
+          {
+            "id": "review-panel-1",
+            "label": "Review Urinalysis and sediment",
+            "category": "labs",
+            "testIds": [
+              "panel-1-result-1",
+              "panel-1-result-2",
+              "panel-1-result-3"
+            ]
+          },
+          {
+            "id": "review-panel-2",
+            "label": "Review Transplant follow-up record",
+            "category": "labs",
+            "testIds": [
+              "panel-2-result-1",
+              "panel-2-result-2"
+            ]
+          },
+          {
+            "id": "review-specimens",
+            "label": "Request original images from the Laboratory Technician",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-1"
+            ]
+          },
+          {
+            "id": "review-teaching-images",
+            "label": "Review additional teaching images",
+            "category": "imaging",
+            "specimenIds": [
+              "specimen-2"
+            ],
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "panel-1-result-1",
+            "label": "Hematuria",
+            "panel": "Urinalysis and sediment",
+            "value": "Microscopic",
+            "unit": null,
+            "reference": {
+              "label": "Absent"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "panel-1-result-2",
+            "label": "Dysmorphic red cells",
+            "panel": "Urinalysis and sediment",
+            "value": "Absent",
+            "unit": null,
+            "reference": {
+              "label": "Absent"
+            }
+          },
+          {
+            "id": "panel-1-result-3",
+            "label": "Red cell casts",
+            "panel": "Urinalysis and sediment",
+            "value": "Absent",
+            "unit": null,
+            "reference": {
+              "label": "Absent"
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Graft function",
+            "panel": "Transplant follow-up record",
+            "value": "Described as stable",
+            "unit": null,
+            "reference": {
+              "label": "Serial values not supplied"
+            }
+          },
+          {
+            "id": "panel-2-result-2",
+            "label": "MRI",
+            "panel": "Transplant follow-up record",
+            "value": "Faculty image supplied",
+            "unit": null,
+            "reference": {
+              "label": "Interpret original imaging and correlate clinically"
+            }
+          }
+        ],
+        "specimens": [
+          {
+            "id": "specimen-1",
+            "title": "Transplant-region MRI",
+            "modality": "MRI",
+            "assetPath": "assets/specimens/week-07-b-1.jpg",
+            "width": 308,
+            "height": 242,
+            "alt": "Original coronal MR image of the abdomen and pelvis. Small edge overlays are part of the source image.",
+            "attribution": "MD3 REN 3 faculty teaching material · slide 3. Reproduced with permission."
+          },
+          {
+            "id": "specimen-2",
+            "title": "Tissue teaching field",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-07-b-2.jpg",
+            "width": 260,
+            "height": 194,
+            "alt": "Original stained tissue field from the answer slide. Slide text does not specify stain, subtype, or stage.",
+            "attribution": "MD3 REN 3 faculty teaching material · slide 4. Reproduced with permission.",
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Commit to a diagnosis",
+          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "objectives": [
+            "Which diagnosis best integrates the evidence in this chart?"
+          ],
+          "options": [
+            {
+              "id": "option-1",
+              "label": "Renal cell carcinoma in the transplanted kidney"
+            },
+            {
+              "id": "option-2",
+              "label": "Recurrent IgA nephropathy as the entire explanation",
+              "feedback": "Recurrence is possible, but the supplied MRI and answer support a structural graft finding; no dysmorphic red cells or red cell casts are reported."
+            },
+            {
+              "id": "option-3",
+              "label": "Acute graft rejection",
+              "feedback": "The source describes previously stable function and identifies a focal tumor. No biopsy evidence of rejection is supplied."
+            },
+            {
+              "id": "option-4",
+              "label": "Isolated urinary tract infection",
+              "feedback": "The patient is asymptomatic and no culture or infectious syndrome is supplied. The structural finding needs assessment."
+            }
+          ],
+          "correct": "option-1",
+          "explanation": "The faculty answer identifies a graft RCC. Microscopic hematuria without a glomerular sediment prompted structural imaging.",
+          "xp": 100,
+          "requires": [
+            "investigation:record-history-1",
+            "investigation:review-vitals",
+            "investigation:review-exam",
+            "investigation:review-panel-1",
+            "investigation:review-panel-2",
+            "pass:interpret-specimen"
+          ],
+          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+        },
+        "challenges": [
+          {
+            "id": "interpret-specimen",
+            "type": "image",
+            "title": "Interpret the original field",
+            "prompt": "What is the important structural next step when reviewing this image?",
+            "objectives": [
+              "What is the important structural next step when reviewing this image?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Assess the imaged graft for a focal lesion and correlate with the source interpretation"
+              },
+              {
+                "id": "option-2",
+                "label": "Use this single image to assign a histologic subtype"
+              },
+              {
+                "id": "option-3",
+                "label": "Treat the image as evidence of glomerular casts"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The deck identifies a lesion in the transplanted kidney. A single teaching image cannot establish subtype, stage, or management eligibility.",
+            "xp": 50,
+            "requires": [
+              "investigation:review-specimens"
+            ],
+            "specimenId": "specimen-1",
+            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Trace the mechanism",
+            "prompt": "Order the reasoning steps used by the case.",
+            "objectives": [
+              "Place the causal steps in order."
+            ],
+            "options": [
+              {
+                "id": "step-4",
+                "label": "A lesion is characterized with specialist review"
+              },
+              {
+                "id": "step-1",
+                "label": "Routine urine microscopy detects intact red cells"
+              },
+              {
+                "id": "step-2",
+                "label": "Sediment lacks reported dysmorphism and red cell casts"
+              },
+              {
+                "id": "step-3",
+                "label": "Structural assessment of the transplant is pursued"
+              }
+            ],
+            "correct": [
+              "step-1",
+              "step-2",
+              "step-3",
+              "step-4"
+            ],
+            "explanation": "Sediment helps prioritize the workup. Absence of casts or dysmorphism does not exclude every glomerular disease.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+          },
+          {
+            "id": "connect-evidence",
+            "type": "matching",
+            "title": "Connect findings to meaning",
+            "prompt": "Match each detail to its role.",
+            "objectives": [
+              "Distinguish what each piece of evidence can tell you."
+            ],
+            "items": [
+              {
+                "id": "clue-1",
+                "label": "Remote transplant for IgA nephropathy"
+              },
+              {
+                "id": "clue-2",
+                "label": "Prior cutaneous squamous cell cancers"
+              },
+              {
+                "id": "clue-3",
+                "label": "Focal lesion on graft imaging"
+              }
+            ],
+            "options": [
+              {
+                "id": "meaning-2",
+                "label": "Context for evaluating malignancy risk"
+              },
+              {
+                "id": "meaning-3",
+                "label": "Reason to pursue tumor characterization"
+              },
+              {
+                "id": "meaning-1",
+                "label": "Reason recurrence enters the differential"
+              }
+            ],
+            "correct": {
+              "clue-1": "meaning-1",
+              "clue-2": "meaning-2",
+              "clue-3": "meaning-3"
+            },
+            "explanation": "Prior history frames the differential while image location and subsequent characterization guide diagnosis.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+          },
+          {
+            "id": "interpret-results",
+            "type": "laboratory",
+            "title": "Interpret the laboratory pattern",
+            "prompt": "What do the urine findings support?",
+            "objectives": [
+              "What do the urine findings support?"
+            ],
+            "options": [
+              {
+                "id": "option-2",
+                "label": "A confirmed relapse of IgA nephropathy"
+              },
+              {
+                "id": "option-3",
+                "label": "A conclusion that microscopic blood is harmless without symptoms"
+              },
+              {
+                "id": "option-1",
+                "label": "Microscopic hematuria without a clearly glomerular sediment pattern"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "No dysmorphic red cells or red cell casts are reported. That supports looking for a structural source while keeping other possibilities open.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+          },
+          {
+            "id": "care-principle",
+            "type": "management",
+            "title": "Choose the next care principle",
+            "prompt": "What principle is emphasized in the faculty answer?",
+            "objectives": [
+              "What principle is emphasized in the faculty answer?"
+            ],
+            "options": [
+              {
+                "id": "option-1",
+                "label": "Assess whether tumor control can be achieved while preserving the functioning graft"
+              },
+              {
+                "id": "option-2",
+                "label": "Automatically remove any functioning graft with microscopic hematuria"
+              },
+              {
+                "id": "option-3",
+                "label": "Ignore an imaging lesion if creatinine is stable"
+              }
+            ],
+            "correct": "option-1",
+            "explanation": "The source describes partial nephrectomy. Tumor features, graft function, and transplant-team review determine whether graft-sparing options are appropriate.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ],
+            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+          }
+        ],
+        "codex": {
+          "title": "Renal cell carcinoma in the transplanted kidney",
+          "overview": "A renal malignancy arising in the transplanted kidney, identified in the source after asymptomatic microscopic hematuria.",
+          "pathophysiology": "The answer links chronic immunosuppression to increased malignancy risk. It discusses reduced symptoms in a denervated graft as a possible contributor.",
+          "presentation": "Asymptomatic microscopic hematuria fifteen years after transplantation for IgA nephropathy. Several prior cutaneous squamous cell cancers were removed.",
+          "labs": "The original sediment has no dysmorphic red cells or red cell casts. The answer localizes the lesion to the graft.",
+          "criteria": "Characterize the lesion with imaging and specialist assessment. The supplied case does not specify tumor stage, size, or subtype.",
+          "treatment": "The source proposes graft-sparing partial nephrectomy. Treatment and changes to immunosuppression require individualized transplant and oncology decisions.",
+          "takeaways": "A stable graft and absent symptoms do not rule out a structural cause of hematuria.",
+          "clinicalPearls": [
+            "The prior indication for transplantation does not establish the cause of new hematuria.",
+            "Preserving the graft is a treatment consideration, not a guaranteed outcome."
+          ],
+          "specimenIds": [
+            "specimen-1",
+            "specimen-2"
+          ],
+          "references": [
+            "MD3 REN 3 faculty teaching material · slides 3–4."
+          ]
+        },
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+      }
+    }
+  ]
+}
