@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "campaign": [
+    { "slot": 1, "title": "Signal on the Ridge", "status": "available", "episodeId": "signal-on-the-ridge" },
+    { "slot": 2, "title": "Rainline Pass", "status": "coming-soon", "episodeId": null },
+    { "slot": 3, "title": "Valley Relay", "status": "coming-soon", "episodeId": null },
+    { "slot": 4, "title": "Lantern Crossing", "status": "coming-soon", "episodeId": null },
+    { "slot": 5, "title": "Long Switchback", "status": "coming-soon", "episodeId": null },
+    { "slot": 6, "title": "Hidden Tributary", "status": "coming-soon", "episodeId": null },
+    { "slot": 7, "title": "Return Current", "status": "coming-soon", "episodeId": null }
+  ],
+  "episodes": [
+    {
+      "id": "signal-on-the-ridge",
+      "title": "Signal on the Ridge",
+      "block": "Synthetic systems demo",
+      "week": 1,
+      "intro": "A fictional expedition team reaches a silent trail relay before dusk. Restore its routing signal using only the clues in the station log.",
+      "transition": "The ridge relay wakes with a low amber pulse. Far below, a second station answers from the rainline depot.",
+      "debrief": {
+        "summary": "The synthetic relay route is restored. The engine has demonstrated optional findings, a persistent notebook, retryable answers, transitions, and completion state.",
+        "sources": [],
+        "reviewDate": null
+      },
+      "releaseStatus": "synthetic-demo",
+      "encounters": [
+        {
+          "id": "ridge-relay",
+          "title": "The silent relay",
+          "vignette": "The service bay contains three color-coded relay cards. The controls are fictional and exist only to test the game engine.",
+          "findings": [
+            {
+              "id": "maintenance-tag",
+              "title": "Maintenance tag",
+              "text": "A handwritten tag reads: ‘At dusk, route the valley signal through the star-marked card.’"
+            },
+            {
+              "id": "mode-lamp",
+              "title": "Mode lamp",
+              "text": "The amber DUSK lamp is illuminated on the fictional control panel."
+            },
+            {
+              "id": "card-marks",
+              "title": "Relay card marks",
+              "text": "The amber card bears a star; the slate card a wave; the green card a triangle."
+            }
+          ],
+          "actions": [
+            { "id": "read-tag", "label": "Read the maintenance tag", "findingId": "maintenance-tag" },
+            { "id": "check-mode", "label": "Check the active mode lamp", "findingId": "mode-lamp" },
+            { "id": "inspect-cards", "label": "Inspect the relay card markings", "findingId": "card-marks" }
+          ],
+          "specimens": [],
+          "challenges": [
+            {
+              "id": "choose-relay",
+              "type": "choice",
+              "prompt": "Which fictional relay card matches the station log for the current mode?",
+              "options": [
+                { "id": "amber-star", "label": "Amber card with the star mark" },
+                { "id": "slate-wave", "label": "Slate card with the wave mark" },
+                { "id": "green-triangle", "label": "Green card with the triangle mark" }
+              ],
+              "correct": "amber-star",
+              "feedback": {
+                "correct": "The log, mode lamp, and card marking agree. The valley signal is routed through the amber star card.",
+                "incorrect": "That card does not match all three observations. Review the notebook and try again."
+              },
+              "hint": "Match the time mode in the tag to the illuminated lamp, then identify the named mark.",
+              "points": 0
+            }
+          ],
+          "codexEntry": null,
+          "sourceRefs": [],
+          "reviewStatus": "synthetic-demo-only"
+        },
+        {
+          "id": "rainline-depot",
+          "title": "The rainline dispatch",
+          "vignette": "A courier cart waits beside three sealed cases. Choose the case whose invented dispatch marks satisfy the depot note.",
+          "findings": [
+            {
+              "id": "dispatch-note",
+              "title": "Dispatch note",
+              "text": "The note requests a green seal, a sleeved route map, and a lantern packed on the upper rack."
+            },
+            {
+              "id": "case-alpha",
+              "title": "Case A",
+              "text": "Green seal; route map in a waterproof sleeve; lantern on the upper rack."
+            },
+            {
+              "id": "case-bravo",
+              "title": "Cases B and C",
+              "text": "Case B has a green seal but an unsleeved map. Case C has a slate seal and the lantern on the lower rack."
+            }
+          ],
+          "actions": [
+            { "id": "read-dispatch", "label": "Read the depot dispatch note", "findingId": "dispatch-note" },
+            { "id": "inspect-alpha", "label": "Inspect Case A", "findingId": "case-alpha" },
+            { "id": "inspect-others", "label": "Inspect Cases B and C", "findingId": "case-bravo" }
+          ],
+          "specimens": [],
+          "challenges": [
+            {
+              "id": "choose-case",
+              "type": "choice",
+              "prompt": "Which case meets every fictional dispatch condition?",
+              "options": [
+                { "id": "case-a", "label": "Case A" },
+                { "id": "case-b", "label": "Case B" },
+                { "id": "case-c", "label": "Case C" }
+              ],
+              "correct": "case-a",
+              "feedback": {
+                "correct": "Case A matches the seal, map sleeve, and rack position. The dispatch is ready.",
+                "incorrect": "That case misses at least one condition in the dispatch note. Check the logged observations and retry."
+              },
+              "hint": "The correct case must meet all three conditions, not only the seal color.",
+              "points": 0
+            }
+          ],
+          "codexEntry": null,
+          "sourceRefs": [],
+          "reviewStatus": "synthetic-demo-only"
+        }
+      ]
+    }
+  ]
+}

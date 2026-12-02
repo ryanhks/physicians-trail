@@ -1,0 +1,342 @@
+import {
+  attemptKey,
+  createInitialState,
+  findingKey,
+  hydrateState,
+} from "./state.js";
+
+export class ValidationError extends Error {
+  constructor(message) {
+    super(message);
+    this.name = "ValidationError";
+  }
+}
+
+function assert(condition, path, message) {
+  if (!condition) throw new ValidationError(`${path}: ${message}`);
+}
+
+function isObject(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
+function isText(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function validId(value) {
+  return typeof value === "string" && /^[a-z0-9][a-z0-9-]*$/.test(value);
+}
+
+function uniqueIds(items, path) {
+  const seen = new Set();
+  for (const item of items) {
+    assert(validId(item.id), `${path}.id`, "must use lowercase letters, numbers, and hyphens");
+    assert(!seen.has(item.id), `${path}.${item.id}`, "duplicate id");
+    seen.add(item.id);
+  }
+  return seen;
+}
+
+function validateFinding(finding, path) {
+  assert(isObject(finding), path, "must be an object");
+  assert(validId(finding.id), `${path}.id`, "is invalid");
+  assert(isText(finding.title), `${path}.title`, "is required");
+  assert(isText(finding.text), `${path}.text`, "is required");
+}
+
+function validateAction(action, path, findingIds) {
+  assert(isObject(action), path, "must be an object");
+  assert(validId(action.id), `${path}.id`, "is invalid");
+  assert(isText(action.label), `${path}.label`, "is required");
+  assert(findingIds.has(action.findingId), `${path}.findingId`, "must reference a finding");
+}
+
+function validateSpecimen(specimen, path) {
+  assert(isObject(specimen), path, "must be an object");
+  assert(validId(specimen.id), `${path}.id`, "is invalid");
+  assert(
+    specimen.assetPath === null || isText(specimen.assetPath),
+    `${path}.assetPath`,
+    "must be a public path or null",
+  );
+  assert(isText(specimen.modality), `${path}.modality`, "is required");
+  assert(isText(specimen.alt), `${path}.alt`, "is required and must remain answer-neutral");
+  assert(isText(specimen.revealStage), `${path}.revealStage`, "is required");
+  assert(Array.isArray(specimen.annotations), `${path}.annotations`, "must be an array");
+}
+
+function validateChallenge(challenge, path) {
+  assert(isObject(challenge), path, "must be an object");
+  assert(validId(challenge.id), `${path}.id`, "is invalid");
+  assert(["choice", "sequence", "morphology"].includes(challenge.type), `${path}.type`, "is unsupported");
+  assert(isText(challenge.prompt), `${path}.prompt`, "is required");
+  assert(Array.isArray(challenge.options) && challenge.options.length >= 2, `${path}.options`, "needs at least two options");
+
+  const optionIds = uniqueIds(challenge.options, `${path}.options`);
+  for (const [index, option] of challenge.options.entries()) {
+    assert(isText(option.label), `${path}.options[${index}].label`, "is required");
+  }
+
+  if (challenge.type === "sequence") {
+    assert(Array.isArray(challenge.correct), `${path}.correct`, "must be an ordered array");
+    assert(challenge.correct.length === optionIds.size, `${path}.correct`, "must include each option once");
+    assert(
+      challenge.correct.every((id) => optionIds.has(id)) && new Set(challenge.correct).size === optionIds.size,
+      `${path}.correct`,
+      "contains an invalid or duplicate option",
+    );
+  } else {
+    assert(optionIds.has(challenge.correct), `${path}.correct`, "must reference an option");
+  }
+
+  assert(isObject(challenge.feedback), `${path}.feedback`, "is required");
+  assert(isText(challenge.feedback.correct), `${path}.feedback.correct`, "is required");
+  assert(isText(challenge.feedback.incorrect), `${path}.feedback.incorrect`, "is required");
+  assert(challenge.hint === null || isText(challenge.hint), `${path}.hint`, "must be text or null");
+  assert(Number.isFinite(challenge.points) && challenge.points >= 0, `${path}.points`, "must be non-negative");
+}
+
+export function validateEncounter(encounter, path = "encounter") {
+  assert(isObject(encounter), path, "must be an object");
+  assert(validId(encounter.id), `${path}.id`, "is invalid");
+  assert(isText(encounter.title), `${path}.title`, "is required");
+  assert(isText(encounter.vignette), `${path}.vignette`, "is required");
+  assert(Array.isArray(encounter.findings), `${path}.findings`, "must be an array");
+  assert(Array.isArray(encounter.actions), `${path}.actions`, "must be an array");
+  assert(Array.isArray(encounter.specimens), `${path}.specimens`, "must be an array");
+  assert(Array.isArray(encounter.challenges) && encounter.challenges.length > 0, `${path}.challenges`, "needs a challenge");
+  assert(encounter.codexEntry === null || isObject(encounter.codexEntry), `${path}.codexEntry`, "must be an object or null");
+  assert(Array.isArray(encounter.sourceRefs), `${path}.sourceRefs`, "must be an array");
+  assert(isText(encounter.reviewStatus), `${path}.reviewStatus`, "is required");
+
+  encounter.findings.forEach((item, index) => validateFinding(item, `${path}.findings[${index}]`));
+  const findingIds = uniqueIds(encounter.findings, `${path}.findings`);
+  encounter.actions.forEach((item, index) => validateAction(item, `${path}.actions[${index}]`, findingIds));
+  uniqueIds(encounter.actions, `${path}.actions`);
+  encounter.specimens.forEach((item, index) => validateSpecimen(item, `${path}.specimens[${index}]`));
+  uniqueIds(encounter.specimens, `${path}.specimens`);
+  encounter.challenges.forEach((item, index) => validateChallenge(item, `${path}.challenges[${index}]`));
+  uniqueIds(encounter.challenges, `${path}.challenges`);
+  return encounter;
+}
+
+export function validateEpisode(episode, path = "episode") {
+  assert(isObject(episode), path, "must be an object");
+  assert(validId(episode.id), `${path}.id`, "is invalid");
+  assert(isText(episode.title), `${path}.title`, "is required");
+  assert(isText(episode.block), `${path}.block`, "is required");
+  assert(Number.isInteger(episode.week) && episode.week > 0, `${path}.week`, "must be a positive integer");
+  assert(isText(episode.intro), `${path}.intro`, "is required");
+  assert(isText(episode.transition), `${path}.transition`, "is required");
+  assert(isObject(episode.debrief), `${path}.debrief`, "must be an object");
+  assert(isText(episode.debrief.summary), `${path}.debrief.summary`, "is required");
+  assert(Array.isArray(episode.debrief.sources), `${path}.debrief.sources`, "must be an array");
+  assert(episode.debrief.reviewDate === null || isText(episode.debrief.reviewDate), `${path}.debrief.reviewDate`, "must be text or null");
+  assert(isText(episode.releaseStatus), `${path}.releaseStatus`, "is required");
+  assert(Array.isArray(episode.encounters) && episode.encounters.length > 0, `${path}.encounters`, "needs at least one encounter");
+  episode.encounters.forEach((item, index) => validateEncounter(item, `${path}.encounters[${index}]`));
+  uniqueIds(episode.encounters, `${path}.encounters`);
+  return episode;
+}
+
+export function validateContentBundle(bundle) {
+  assert(isObject(bundle), "content", "must be an object");
+  assert(bundle.schemaVersion === 1, "content.schemaVersion", "is unsupported");
+  assert(Array.isArray(bundle.episodes), "content.episodes", "must be an array");
+  assert(Array.isArray(bundle.campaign) && bundle.campaign.length === 7, "content.campaign", "must contain seven slots");
+
+  bundle.episodes.forEach((episode, index) => validateEpisode(episode, `content.episodes[${index}]`));
+  const episodeIds = uniqueIds(bundle.episodes, "content.episodes");
+  const slots = new Set();
+  for (const [index, slot] of bundle.campaign.entries()) {
+    const path = `content.campaign[${index}]`;
+    assert(isObject(slot), path, "must be an object");
+    assert(Number.isInteger(slot.slot) && slot.slot >= 1 && slot.slot <= 7, `${path}.slot`, "must be 1–7");
+    assert(!slots.has(slot.slot), `${path}.slot`, "is duplicated");
+    slots.add(slot.slot);
+    assert(isText(slot.title), `${path}.title`, "is required");
+    assert(["available", "coming-soon"].includes(slot.status), `${path}.status`, "is unsupported");
+    if (slot.status === "available") {
+      assert(episodeIds.has(slot.episodeId), `${path}.episodeId`, "must reference an episode");
+    } else {
+      assert(slot.episodeId === null, `${path}.episodeId`, "must be null until release");
+    }
+  }
+  return bundle;
+}
+
+function optionIsCorrect(challenge, optionId) {
+  return challenge.type !== "sequence" && challenge.correct === optionId;
+}
+
+export class GameEngine {
+  constructor(bundle, persistedState = null) {
+    this.bundle = validateContentBundle(bundle);
+    this.episodes = new Map(bundle.episodes.map((episode) => [episode.id, episode]));
+    this.listeners = new Set();
+    this.state = hydrateState(persistedState);
+    this.reconcile();
+  }
+
+  reconcile() {
+    const episode = this.episodes.get(this.state.currentEpisodeId);
+    if (!episode) {
+      if (["encounter", "feedback", "transition", "end"].includes(this.state.screen)) {
+        this.state.screen = "campaign";
+      }
+      this.state.currentEpisodeId = null;
+      this.state.encounterIndex = 0;
+      this.state.feedback = null;
+      return;
+    }
+
+    if (this.state.encounterIndex >= episode.encounters.length) {
+      this.state.encounterIndex = episode.encounters.length - 1;
+    }
+  }
+
+  subscribe(listener) {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  notify(event) {
+    for (const listener of this.listeners) listener(this.state, event);
+  }
+
+  currentEpisode() {
+    return this.episodes.get(this.state.currentEpisodeId) ?? null;
+  }
+
+  currentEncounter() {
+    return this.currentEpisode()?.encounters[this.state.encounterIndex] ?? null;
+  }
+
+  dispatch(action) {
+    let changed = false;
+
+    switch (action.type) {
+      case "OPEN_CAMPAIGN":
+        this.state.screen = "campaign";
+        this.state.feedback = null;
+        changed = true;
+        break;
+
+      case "START_EPISODE": {
+        const episode = this.episodes.get(action.episodeId);
+        if (!episode) break;
+        this.state.currentEpisodeId = episode.id;
+        if (this.state.completedEpisodes.includes(episode.id)) {
+          this.state.encounterIndex = 0;
+        }
+        this.state.screen = "encounter";
+        this.state.feedback = null;
+        changed = true;
+        break;
+      }
+
+      case "REVEAL_FINDING": {
+        if (this.state.screen !== "encounter") break;
+        const episode = this.currentEpisode();
+        const encounter = this.currentEncounter();
+        const selectedAction = encounter?.actions.find((item) => item.id === action.actionId);
+        const finding = encounter?.findings.find((item) => item.id === selectedAction?.findingId);
+        if (!episode || !encounter || !finding) break;
+
+        const key = findingKey(encounter.id, finding.id);
+        if (this.state.revealedFindings[key]) break;
+        this.state.revealedFindings[key] = true;
+        this.state.notebook.push({
+          id: `${episode.id}:${key}`,
+          episodeId: episode.id,
+          encounterId: encounter.id,
+          heading: finding.title,
+          text: finding.text,
+        });
+        changed = true;
+        break;
+      }
+
+      case "SUBMIT_ANSWER": {
+        if (this.state.screen !== "encounter") break;
+        const encounter = this.currentEncounter();
+        const challenge = encounter?.challenges.find((item) => item.id === action.challengeId);
+        const option = challenge?.options.find((item) => item.id === action.optionId);
+        if (!encounter || !challenge || !option || challenge.type === "sequence") break;
+        const key = attemptKey(encounter.id, challenge.id);
+        const attempts = Number(this.state.attempts[key] ?? 0) + 1;
+        const correct = optionIsCorrect(challenge, option.id);
+        this.state.attempts[key] = attempts;
+        this.state.feedback = {
+          challengeId: challenge.id,
+          optionId: option.id,
+          correct,
+          message: correct ? challenge.feedback.correct : challenge.feedback.incorrect,
+          attempts,
+        };
+        this.state.screen = "feedback";
+        changed = true;
+        break;
+      }
+
+      case "RETRY":
+        if (this.state.screen === "feedback" && this.state.feedback?.correct === false) {
+          this.state.screen = "encounter";
+          this.state.feedback = null;
+          changed = true;
+        }
+        break;
+
+      case "CONTINUE": {
+        if (this.state.screen !== "feedback" || this.state.feedback?.correct !== true) break;
+        const episode = this.currentEpisode();
+        const encounter = this.currentEncounter();
+        if (!episode || !encounter) break;
+        if (!this.state.completedEncounters.includes(encounter.id)) {
+          this.state.completedEncounters.push(encounter.id);
+        }
+
+        if (this.state.encounterIndex < episode.encounters.length - 1) {
+          this.state.encounterIndex += 1;
+          this.state.screen = "transition";
+        } else {
+          if (!this.state.completedEpisodes.includes(episode.id)) {
+            this.state.completedEpisodes.push(episode.id);
+          }
+          this.state.screen = "end";
+        }
+        this.state.feedback = null;
+        changed = true;
+        break;
+      }
+
+      case "CONTINUE_TRANSITION":
+        if (this.state.screen === "transition") {
+          this.state.screen = "encounter";
+          changed = true;
+        }
+        break;
+
+      case "SET_TEXT_SCALE": {
+        const scale = Number(action.scale);
+        if ([0.9, 1, 1.1, 1.2].includes(scale)) {
+          this.state.settings.textScale = scale;
+          changed = true;
+        }
+        break;
+      }
+
+      case "RESET":
+        this.state = createInitialState();
+        changed = true;
+        break;
+
+      default:
+        break;
+    }
+
+    if (changed) this.notify(action);
+    return changed;
+  }
+}
