@@ -1,81 +1,27 @@
-import { artImage, artUrl } from "./art.js";
+import { artImage } from "./art.js";
 import { notebookSections } from "./notebook.js";
 import { findingKey } from "./state.js";
+import { append, button, element, heading, scene } from "./ui.js";
+import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
+import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
+import { episodeReview } from "./clinical-review.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
-const ACTIVE_SCREENS = new Set(["encounter", "feedback", "transition"]);
-
-function element(tag, className = "", text = null) {
-  const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== null) node.textContent = text;
-  return node;
-}
-
-function append(parent, ...children) {
-  parent.append(...children.filter(Boolean));
-  return parent;
-}
-
-function button(label, activate, {
-  className = "game-button", icon, shortcut, primary = false, disabled = false, focusKey,
-} = {}) {
-  const control = element("button", className);
-  control.type = "button";
-  control.disabled = disabled;
-  if (focusKey) control.dataset.focusKey = focusKey;
-  if (primary) control.dataset.primary = "true";
-  const key = Number.isInteger(shortcut) ? element("kbd", "keycap", String(shortcut)) : null;
-  if (key) key.setAttribute("aria-hidden", "true");
-  if (key && !disabled) {
-    control.dataset.shortcut = String(shortcut);
-    control.setAttribute("aria-keyshortcuts", String(shortcut));
-  }
-  append(control, artImage(icon, { className: "ui-icon", eager: true }), key, element("span", "button-label", label));
-  control.addEventListener("click", activate);
-  return control;
-}
-
-function heading(kicker, title, subtitle) {
-  const header = element("header", "page-heading");
-  const name = element("h1", "page-title", title);
-  name.tabIndex = -1;
-  name.dataset.screenHeading = "true";
-  return append(header, element("p", "eyebrow", kicker), name, subtitle && element("p", "page-subtitle", subtitle));
-}
-
-function scene(presentation, dialogue) {
-  const section = element("div", "scene");
-  if (presentation?.art) {
-    const frame = element("figure", "scene-frame");
-    append(frame,
-      artImage(presentation.art, { className: "scene-art" }),
-      element("figcaption", "location-label", presentation.location),
-    );
-    section.append(frame);
-  }
-
-  const panel = element("div", "dialogue-panel");
-  panel.style.setProperty("--dialogue-frame", "url(" + JSON.stringify(artUrl("dialogue-frame")) + ")");
-  const portrait = artImage(presentation?.portrait, { className: "portrait" });
-  const speech = element("div", "speech");
-  append(speech,
-    presentation?.speaker && element("p", "speaker", presentation.speaker),
-    element("p", "dialogue-text", dialogue),
-  );
-  return append(section, append(panel, portrait, speech));
-}
+const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition"]);
 
 export class GameRenderer {
   constructor(root, onAction, bundle) {
     this.root = root;
     this.onAction = onAction;
     this.campaign = [...bundle.campaign].sort((a, b) => a.slot - b.slot);
+    this.clinicalEpisodeIds = new Set((bundle.episodes ?? []).filter((episode) => episode.releaseStatus === "faculty-approved").map(({ id }) => id));
     this.detour = null;
     this.selectedWaypoint = null;
     this.notice = "";
     this.storageWarning = null;
     this.frame = null;
+    this.spoken = new Set();
+    this.chartSections = new Map();
 
     this.live = element("p", "sr-only");
     this.live.setAttribute("role", "status");
@@ -126,6 +72,8 @@ export class GameRenderer {
       this.selectedWaypoint = null;
       this.dialogKind = null;
       this.dialog.close();
+      this.spoken.clear();
+      this.chartSections.clear();
     }
 
     document.documentElement.style.fontSize = (state.settings.textScale * 100) + "%";
@@ -144,6 +92,15 @@ export class GameRenderer {
       target?.focus({ preventScroll: true });
     } else if (action.type === "SUBMIT_ANSWER") {
       frame.querySelector("[data-feedback-heading]")?.focus();
+    } else if (action.type === "CLINICAL" && action.kind === "submit") {
+      frame.querySelector("[data-clinical-feedback]")?.focus();
+    } else if (action.type === "CLINICAL" && action.kind.startsWith("dialogue-")) {
+      frame.querySelector("[data-dialogue-focus]")?.focus({ preventScroll: true });
+    } else if (action.type === "CLINICAL" && action.kind === "investigate") {
+      const result = [...frame.querySelectorAll("[data-investigation-result]")].find((node) => node.dataset.investigationResult === action.id);
+      (result ?? frame.querySelector("[data-clinical-panel-heading]"))?.focus({ preventScroll: true });
+    } else if (action.type === "CLINICAL" && action.kind === "open-specimen") {
+      frame.querySelector("[data-clinical-panel-heading]")?.focus();
     } else if (action.type === "REVEAL_FINDING") {
       const choices = [...frame.querySelectorAll("button[data-shortcut]:not(:disabled)")];
       const logged = frame.querySelector("[data-focus-key='finding-" + action.actionId + "']");
@@ -202,7 +159,7 @@ export class GameRenderer {
     const map = button("Island map", () => this.openMap(), { className: "nav-button", icon: "map", focusKey: "nav-map" });
     if (this.screen === "campaign") map.setAttribute("aria-current", "page");
     append(nav, map);
-    for (const [name, label] of [["notebook", "Notebook"], ["settings", "Settings"]]) {
+    for (const [name, label] of [["notebook", "Notebook"], ["codex", "Codex"], ["settings", "Settings"]]) {
       const control = button(label, () => this.openDialog(name), { className: "nav-button", icon: name, focusKey: "nav-" + name });
       control.setAttribute("aria-haspopup", "dialog");
       nav.append(control);
@@ -217,6 +174,8 @@ export class GameRenderer {
     if (this.storageWarning) main.append(element("p", "storage-warning", this.storageWarning));
 
     switch (this.screen) {
+      case "intro":
+        return append(main, this.renderIntro());
       case "campaign":
         return append(main, this.renderCampaign());
       case "encounter":
@@ -238,12 +197,12 @@ export class GameRenderer {
     const plaque = element("div", "title-plaque");
     append(plaque,
       heading("A Hawaiʻi field adventure", "The Physician’s Trail",
-        "Follow the island trail, gather clues, and solve two field puzzles."),
-      element("p", "demo-label", "Synthetic demo · Nonclinical"),
+        this.clinicalEpisodeIds.size ? "Follow the island trail to the coastal clinic." : "Follow the island trail, gather clues, and solve two field puzzles."),
+      element("p", "demo-label", this.clinicalEpisodeIds.size ? "Clinical episodes and training demos" : "Synthetic demo · Nonclinical"),
     );
     const controls = element("div", "title-controls");
     if (this.canResume) {
-      controls.append(button("Resume demo", () => this.show(this.state.screen), {
+      controls.append(button(this.clinicalEpisodeIds.has(this.state.currentEpisodeId) ? "Resume episode" : "Resume demo", () => this.show(this.state.screen), {
         className: "game-button amber-button", shortcut: 1, primary: true,
       }));
     }
@@ -256,9 +215,9 @@ export class GameRenderer {
 
   renderCampaign() {
     const page = element("section", "map-screen");
-    append(page, heading("Campaign", "Island map", this.canResume
-      ? "Visit the ridge relay to resume your demo."
-      : "Visit the ridge relay to play the two-encounter demo."));
+    const description = this.clinicalEpisodeIds.size ? "Choose an available waypoint to start or resume an episode."
+      : this.canResume ? "Return to an active waypoint to resume your demo." : "Choose an available waypoint to begin a fictional demo.";
+    append(page, heading("Campaign", "Island map", description));
     const layout = element("div", "map-layout");
     const board = element("div", "map-board");
     append(board, artImage("island-map", {
@@ -273,8 +232,10 @@ export class GameRenderer {
     for (const slot of this.campaign) {
       const available = slot.status === "available";
       const complete = available && this.state.completedEpisodes.includes(slot.episodeId);
-      const resume = this.canResume && this.state.currentEpisodeId === slot.episodeId;
-      const status = resume ? "Resume demo" : complete ? "Completed · Replay" : available ? "Play demo" : "Coming soon";
+      const resume = this.engine.canResumeEpisode(slot.episodeId);
+      const clinical = this.clinicalEpisodeIds.has(slot.episodeId);
+      const status = resume ? (clinical ? "Resume episode" : "Resume demo")
+        : complete ? "Completed · Replay" : available ? (clinical ? "Start episode" : "Play demo") : "Coming soon";
       const selected = this.selectedWaypoint === slot.slot;
       const activate = () => this.visit(slot);
 
@@ -311,6 +272,8 @@ export class GameRenderer {
   }
 
   renderNotebook(titleTag = "h2") {
+    const ctx = this.clinicalContext();
+    if (ctx) return clinicalChart(ctx, { full: titleTag !== "h2", titleTag, editable: this.state.screen === "encounter" });
     const notebook = element("section", titleTag === "h2" ? "paper notebook" : "notebook-dialog-body");
     const title = element(titleTag, "panel-title", "Field notebook");
     title.id = titleTag === "h2" ? "notebook-heading" : "dialog-title";
@@ -354,6 +317,7 @@ export class GameRenderer {
     const state = this.state;
     const episode = this.engine.currentEpisode();
     const encounter = this.engine.currentEncounter();
+    if (encounter?.clinical) return clinicalEncounter(this.clinicalContext());
     const page = element("section", "encounter-screen");
     if (!episode || !encounter) return page;
     append(page, heading(
@@ -415,34 +379,64 @@ export class GameRenderer {
     );
   }
 
+  renderIntro() {
+    const episode = this.engine.currentEpisode();
+    const page = element("section", "interlude");
+    const controls = append(element("div", "paper interlude-controls"),
+      element("h2", "panel-title", "Clinical intake"),
+      element("p", "", episode.encounters.length + " encounters"),
+      button("Meet the first patient", () => this.onAction({ type: "CONTINUE_INTRO" }), {
+        className: "game-button amber-button", shortcut: 1, primary: true,
+      }));
+    return append(page, heading("Week " + episode.week + " · " + episode.block, episode.title),
+      append(element("div", "interlude-layout"), scene(episode.introScene, episode.intro), controls));
+  }
+
   renderTransition() {
     const episode = this.engine.currentEpisode();
     const next = this.engine.currentEncounter();
     const page = element("section", "interlude");
     const controls = element("div", "paper interlude-controls");
+    const clinical = this.clinicalEpisodeIds.has(episode.id);
     append(controls, element("h2", "panel-title", "Next stop"), element("p", "", next?.scene?.location ?? next?.title),
-      button("Approach the depot", () => this.onAction({ type: "CONTINUE_TRANSITION" }), {
+      button(clinical ? "Meet the next patient" : "Approach the depot", () => this.onAction({ type: "CONTINUE_TRANSITION" }), {
         className: "game-button amber-button", shortcut: 1, primary: true,
       }));
-    return append(page, heading("Synthetic demo · On the trail", "The signal carries onward"),
+    return append(page, heading(clinical ? "Week " + episode.week + " · Between encounters" : "Synthetic demo · On the trail",
+      clinical ? "A second patient arrives" : "The signal carries onward"),
       append(element("div", "interlude-layout"), scene(episode.transitionScene, episode.transition), controls));
   }
 
   renderEnd() {
     const episode = this.engine.currentEpisode();
+    if (this.clinicalEpisodeIds.has(episode.id) && episode.encounters.length === 2) {
+      return episodeReview(episode, this.engine, () => this.openMap(), () => this.openDialog("codex"));
+    }
+    const encounter = this.engine.currentEncounter();
+    const config = encounter?.clinical;
+    const progress = this.engine.clinicalProgress();
     const page = element("section", "interlude");
     const controls = element("div", "paper interlude-controls");
     const stats = element("dl", "trail-stats");
-    const attempts = Object.values(this.state.attempts).reduce((sum, count) => sum + (Number(count) || 0), 0);
-    const notes = this.state.notebook.filter((entry) => entry.episodeId === episode.id).length;
-    for (const [name, value] of [["Encounters cleared", episode.encounters.length], ["Answer attempts", attempts], ["Observations logged", notes]]) {
+    const summary = progress ? scoreSummary(progress) : null;
+    const report = summary ? [
+      ["XP credited", summary.xp], ["First-attempt accuracy", summary.firstCorrect + " / " + summary.attempted],
+      ["Assessments mastered", summary.mastered], ["Observations logged", [...chartFindings(config, progress).values()].flat().length],
+      ["Lab results", labResults(config, progress).length], ["Specimens released", availableSpecimens(config, progress).length],
+    ] : [
+      ["Encounters cleared", episode.encounters.length],
+      ["Answer attempts", Object.values(this.state.attempts).reduce((sum, count) => sum + (Number(count) || 0), 0)],
+      ["Observations logged", this.state.notebook.filter((entry) => entry.episodeId === episode.id).length],
+    ];
+    for (const [name, value] of report) {
       stats.append(append(element("div"), element("dt", "", name), element("dd", "", String(value))));
     }
     append(controls, element("h2", "panel-title", "Trail report"), stats,
       button("Return to island map", () => this.openMap(), {
         className: "game-button amber-button", shortcut: 1, primary: true,
       }));
-    return append(page, heading("Synthetic demo · Complete", "The relay route is restored"),
+    const title = config ? episode.title + " · Report filed" : "The relay route is restored";
+    return append(page, heading("Synthetic demo · Complete", title),
       append(element("div", "interlude-layout"), scene(episode.debriefScene, episode.debrief.summary), controls));
   }
 
@@ -456,8 +450,28 @@ export class GameRenderer {
 
   openDialog(kind) {
     this.dialogKind = kind;
+    this.dialog.classList.toggle("wide-dialog", kind === "codex" || (kind === "notebook" && Boolean(this.clinicalContext())));
     this.renderDialog();
     this.dialog.showModal();
+  }
+
+  clinicalContext() {
+    const episode = this.engine.currentEpisode();
+    const encounter = this.engine.currentEncounter();
+    if (!encounter?.clinical) return null;
+    return {
+      episode, encounter, encounterIndex: this.state.encounterIndex,
+      config: encounter.clinical, progress: this.engine.clinicalProgress(),
+      settings: this.state.settings, spoken: this.spoken, chartSections: this.chartSections,
+      action: (kind, options = {}) => this.onAction({ type: "CLINICAL", kind, ...options }),
+      openChart: () => this.openDialog("notebook"),
+      openSpecimen: this.state.screen === "encounter" ? (id) => {
+        this.detour = null;
+        this.dialogKind = null;
+        this.dialog.close();
+        this.onAction({ type: "CLINICAL", kind: "open-specimen", id });
+      } : null,
+    };
   }
 
   renderDialog() {
@@ -468,6 +482,17 @@ export class GameRenderer {
 
     if (this.dialogKind === "notebook") {
       this.dialog.replaceChildren(this.renderNotebook("h1"), close);
+      return;
+    }
+    if (this.dialogKind === "codex") {
+      this.dialog.replaceChildren(codexPanel(this.engine.unlockedCodex(), close));
+      if (this.clinicalEpisodeIds.size) {
+        close.autofocus = false;
+        const title = this.dialog.querySelector("#dialog-title");
+        title.tabIndex = -1;
+        title.autofocus = true;
+        for (const item of this.dialog.querySelectorAll(".codex-entry")) item.open = false;
+      }
       return;
     }
 
@@ -485,7 +510,12 @@ export class GameRenderer {
     );
     scales.firstElementChild.setAttribute("aria-label", "Decrease text size");
     scales.lastElementChild.setAttribute("aria-label", "Increase text size");
-    this.dialog.replaceChildren(title, textSize, scales, append(element("div", "dialog-actions"),
+    const animated = this.state.settings.typewriter === true;
+    const animation = button("Animate dialogue text", () => this.onAction({ type: "SET_TYPEWRITER", enabled: !animated }), {
+      className: "game-button", focusKey: "typewriter",
+    });
+    animation.setAttribute("aria-pressed", String(animated));
+    this.dialog.replaceChildren(title, textSize, scales, append(element("div", "animation-setting"), animation), append(element("div", "dialog-actions"),
       button("Reset progress", () => this.onAction({ type: "REQUEST_RESET" }), { className: "game-button reset-button" }),
       close,
     ));

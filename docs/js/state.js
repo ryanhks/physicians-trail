@@ -3,6 +3,7 @@ export const STATE_VERSION = 1;
 const VALID_SCREENS = new Set([
   "title",
   "campaign",
+  "intro",
   "encounter",
   "feedback",
   "transition",
@@ -30,6 +31,16 @@ export function createInitialState() {
 function stringArray(value) {
   if (!Array.isArray(value)) return [];
   return [...new Set(value.filter((item) => typeof item === "string"))];
+}
+
+function sessionSnapshots(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return {};
+  return Object.fromEntries(Object.entries(value).filter(([id, item]) =>
+    /^[a-z0-9][a-z0-9-]*$/.test(id) && item && ["intro", "encounter", "feedback", "transition"].includes(item.screen) &&
+    Number.isInteger(item.encounterIndex) && item.encounterIndex >= 0
+  ).map(([id, item]) => [id, {
+    screen: item.screen, encounterIndex: item.encounterIndex, feedback: item.feedback ?? null,
+  }]));
 }
 
 export function hydrateState(candidate) {
@@ -67,12 +78,16 @@ export function hydrateState(candidate) {
         : {},
     completedEncounters: stringArray(candidate.completedEncounters),
     completedEpisodes: stringArray(candidate.completedEpisodes),
+    ...(candidate.clinical && typeof candidate.clinical === "object" && !Array.isArray(candidate.clinical)
+      ? { clinical: { ...candidate.clinical } } : {}),
+    ...(candidate.parkedEpisodes ? { parkedEpisodes: sessionSnapshots(candidate.parkedEpisodes) } : {}),
     feedback:
       candidate.feedback && typeof candidate.feedback === "object"
         ? { ...candidate.feedback }
         : null,
     settings: {
       textScale: [0.9, 1, 1.1, 1.2].includes(textScale) ? textScale : 1,
+      ...(typeof candidate.settings?.typewriter === "boolean" ? { typewriter: candidate.settings.typewriter } : {}),
     },
   };
 }

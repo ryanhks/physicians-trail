@@ -1,15 +1,18 @@
 import { GameEngine } from "./engine.js";
 import { GameRenderer } from "./renderer.js";
 import { createStorage } from "./storage.js";
+import { loadGameContent } from "./content.js";
 
 const root = document.querySelector("#game");
 
-function noticeFor(action, state) {
+function noticeFor(action, state, engine) {
   switch (action.type) {
     case "OPEN_CAMPAIGN":
       return "Campaign map opened.";
     case "START_EPISODE":
-      return "Synthetic demo started.";
+      return "Episode opened.";
+    case "CONTINUE_INTRO":
+      return "The first patient is ready.";
     case "REVEAL_FINDING":
       return "Logged in the field notebook: " + state.notebook.at(-1).heading + ".";
     case "SUBMIT_ANSWER":
@@ -22,15 +25,30 @@ function noticeFor(action, state) {
       return "Saved progress cleared.";
     case "SET_TEXT_SCALE":
       return "Text size " + Math.round(state.settings.textScale * 100) + " percent.";
+    case "SET_TYPEWRITER":
+      return "Dialogue animation " + (state.settings.typewriter ? "enabled." : "disabled.");
+    case "CLINICAL":
+      if (action.kind === "submit") {
+        return engine.clinicalProgress()?.review[action.id]?.correct ? "Correct. Explanation available." : "Review the feedback and try again.";
+      }
+      if (action.kind === "investigate") return "Investigation recorded in the field notebook.";
+      if (action.kind === "complete") return "Encounter complete.";
+      return "";
     default:
       return "Game updated.";
   }
 }
 
 async function start() {
-  const response = await fetch("./content/demo.json", { cache: "no-store" });
-  if (!response.ok) throw new Error(`Demo content request failed with status ${response.status}.`);
-  const bundle = await response.json();
+  const bundle = await loadGameContent(async (file) => {
+    const response = await fetch(new URL("../content/" + file, import.meta.url), { cache: "no-store" });
+    if (!response.ok) throw new Error("Couldn’t open " + file + " (" + response.status + ").");
+    try {
+      return await response.json();
+    } catch {
+      throw new Error("Invalid JSON in " + file + ".");
+    }
+  });
   const storage = createStorage();
   const loaded = storage.load();
   const engine = new GameEngine(bundle, loaded.value);
@@ -54,7 +72,8 @@ async function start() {
   engine.subscribe((state, action) => {
     const saved = action.type === "RESET" ? storage.clear() : storage.save(state);
     renderer.setStorageWarning(saved.ok ? null : saved.error);
-    renderer.setNotice(action.type === "RESET" && !saved.ok ? saved.error : noticeFor(action, state));
+    if (action.type === "CLINICAL" && action.kind === "edit-chart") return;
+    renderer.setNotice(action.type === "RESET" && !saved.ok ? saved.error : noticeFor(action, state, engine));
     renderer.render(state, engine, action);
   });
 
@@ -63,12 +82,12 @@ async function start() {
 
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
-    if (root.querySelector("dialog[open]")) return;
     const target = event.target;
     if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
+    const shortcuts = root.querySelector("dialog[open]") ?? root;
 
     if (/^[1-9]$/.test(event.key)) {
-      const button = root.querySelector(`button[data-shortcut="${event.key}"]:not(:disabled)`);
+      const button = shortcuts.querySelector(`button[data-shortcut="${event.key}"]:not(:disabled)`);
       if (button) {
         event.preventDefault();
         button.click();
@@ -77,7 +96,8 @@ async function start() {
     }
 
     if (event.key === "Enter" && !(target instanceof Element && target.closest("button, summary, a"))) {
-      const primary = root.querySelector("button[data-primary]:not(:disabled)");
+      const primary = shortcuts.querySelector("[data-reveal-dialogue]:not([hidden])") ??
+        shortcuts.querySelector("button[data-primary]:not(:disabled)");
       if (primary) {
         event.preventDefault();
         primary.click();

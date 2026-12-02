@@ -4,6 +4,12 @@ import {
   findingKey,
   hydrateState,
 } from "./state.js";
+import { validateClinical } from "./clinical-schema.js";
+import {
+  applyClinicalAction, createClinicalProgress, encounterKey, restoreClinicalProgress,
+} from "./clinical-engine.js";
+
+const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition"]);
 
 export class ValidationError extends Error {
   constructor(message) {
@@ -102,13 +108,18 @@ export function validateEncounter(encounter, path = "encounter") {
   assert(validId(encounter.id), `${path}.id`, "is invalid");
   assert(isText(encounter.title), `${path}.title`, "is required");
   assert(isText(encounter.vignette), `${path}.vignette`, "is required");
+  assert(Array.isArray(encounter.sourceRefs), path + ".sourceRefs", "must be an array");
+  assert(isText(encounter.reviewStatus), path + ".reviewStatus", "is required");
+  if (encounter.clinical !== undefined) {
+    validateClinical(encounter.clinical, path + ".clinical", assert);
+    return encounter;
+  }
+
   assert(Array.isArray(encounter.findings), `${path}.findings`, "must be an array");
   assert(Array.isArray(encounter.actions), `${path}.actions`, "must be an array");
   assert(Array.isArray(encounter.specimens), `${path}.specimens`, "must be an array");
   assert(Array.isArray(encounter.challenges) && encounter.challenges.length > 0, `${path}.challenges`, "needs a challenge");
   assert(encounter.codexEntry === null || isObject(encounter.codexEntry), `${path}.codexEntry`, "must be an object or null");
-  assert(Array.isArray(encounter.sourceRefs), `${path}.sourceRefs`, "must be an array");
-  assert(isText(encounter.reviewStatus), `${path}.reviewStatus`, "is required");
 
   encounter.findings.forEach((item, index) => validateFinding(item, `${path}.findings[${index}]`));
   const findingIds = uniqueIds(encounter.findings, `${path}.findings`);
@@ -128,6 +139,12 @@ export function validateEpisode(episode, path = "episode") {
   assert(isText(episode.block), `${path}.block`, "is required");
   assert(Number.isInteger(episode.week) && episode.week > 0, `${path}.week`, "must be a positive integer");
   assert(isText(episode.intro), `${path}.intro`, "is required");
+  if (episode.introScene !== undefined) {
+    assert(isObject(episode.introScene), path + ".introScene", "must be a scene object");
+    for (const field of ["art", "location", "speaker", "portrait"]) {
+      assert(isText(episode.introScene[field]), path + ".introScene." + field, "is required");
+    }
+  }
   assert(isText(episode.transition), `${path}.transition`, "is required");
   assert(isObject(episode.debrief), `${path}.debrief`, "must be an object");
   assert(isText(episode.debrief.summary), `${path}.debrief.summary`, "is required");
@@ -183,13 +200,28 @@ export class GameEngine {
     this.episodes = new Map(bundle.episodes.map((episode) => [episode.id, episode]));
     this.listeners = new Set();
     this.state = hydrateState(persistedState);
+    this.restoreClinicalSaves();
     this.reconcile();
+  }
+
+  restoreClinicalSaves() {
+    if (!this.state.clinical) return;
+    const saved = this.state.clinical;
+    this.state.clinical = {};
+    for (const episode of this.episodes.values()) {
+      for (const encounter of episode.encounters) {
+        const key = encounterKey(episode.id, encounter.id);
+        if (encounter.clinical && Object.hasOwn(saved, key)) {
+          this.state.clinical[key] = restoreClinicalProgress(encounter.clinical, saved[key]);
+        }
+      }
+    }
   }
 
   reconcile() {
     const episode = this.episodes.get(this.state.currentEpisodeId);
     if (!episode) {
-      if (["encounter", "feedback", "transition", "end"].includes(this.state.screen)) {
+      if (ACTIVE_SCREENS.has(this.state.screen) || this.state.screen === "end") {
         this.state.screen = "campaign";
       }
       this.state.currentEpisodeId = null;
@@ -201,6 +233,7 @@ export class GameEngine {
     if (this.state.encounterIndex >= episode.encounters.length) {
       this.state.encounterIndex = episode.encounters.length - 1;
     }
+    if (this.state.screen === "intro" && !episode.introScene) this.state.screen = "encounter";
   }
 
   subscribe(listener) {
@@ -220,11 +253,85 @@ export class GameEngine {
     return this.currentEpisode()?.encounters[this.state.encounterIndex] ?? null;
   }
 
+  clinicalProgress(episode = this.currentEpisode(), encounter = this.currentEncounter()) {
+    if (!episode || !encounter?.clinical) return null;
+    return this.state.clinical?.[encounterKey(episode.id, encounter.id)] ?? createClinicalProgress(encounter.clinical);
+  }
+
+  unlockedCodex() {
+    const entries = [];
+    for (const episode of this.episodes.values()) {
+      for (const encounter of episode.encounters) {
+        const progress = this.state.clinical?.[encounterKey(episode.id, encounter.id)];
+        if (encounter.clinical?.codex && progress?.completedEver) {
+          entries.push({ episode, encounter, config: encounter.clinical });
+        }
+      }
+    }
+    return entries;
+  }
+
+  canResumeEpisode(episodeId) {
+    return Boolean(episodeId && this.episodes.has(episodeId) && (
+      (this.state.currentEpisodeId === episodeId && ACTIVE_SCREENS.has(this.state.screen)) ||
+      ACTIVE_SCREENS.has(this.state.parkedEpisodes?.[episodeId]?.screen)
+    ));
+  }
+
+  parkCurrentEpisode() {
+    if (!this.state.currentEpisodeId || !ACTIVE_SCREENS.has(this.state.screen)) return;
+    this.state.parkedEpisodes ??= {};
+    this.state.parkedEpisodes[this.state.currentEpisodeId] = {
+      screen: this.state.screen, encounterIndex: this.state.encounterIndex, feedback: this.state.feedback,
+    };
+  }
+
+  startEpisode(episode) {
+    if (this.state.currentEpisodeId === episode.id && ACTIVE_SCREENS.has(this.state.screen)) return false;
+    this.parkCurrentEpisode();
+    const snapshot = this.state.parkedEpisodes?.[episode.id];
+    if (snapshot) delete this.state.parkedEpisodes[episode.id];
+    this.state.currentEpisodeId = episode.id;
+    this.state.encounterIndex = snapshot?.encounterIndex ?? 0;
+    this.state.screen = snapshot?.screen ?? (episode.introScene ? "intro" : "encounter");
+    this.state.feedback = snapshot?.feedback ?? null;
+    if (!snapshot) {
+      for (const encounter of episode.encounters) {
+        const key = encounterKey(episode.id, encounter.id);
+        const prior = this.state.clinical?.[key];
+        if (!prior || !encounter.clinical) continue;
+        this.state.clinical[key] = {
+          ...createClinicalProgress(encounter.clinical),
+          scores: prior.scores, completedEver: prior.completedEver, differential: prior.differential, notes: prior.notes,
+        };
+      }
+    }
+    this.reconcile();
+    return true;
+  }
+
+  advanceEncounter() {
+    const episode = this.currentEpisode();
+    const encounter = this.currentEncounter();
+    if (!episode || !encounter) return false;
+    if (!this.state.completedEncounters.includes(encounter.id)) this.state.completedEncounters.push(encounter.id);
+    if (this.state.encounterIndex < episode.encounters.length - 1) {
+      this.state.encounterIndex += 1;
+      this.state.screen = "transition";
+    } else {
+      if (!this.state.completedEpisodes.includes(episode.id)) this.state.completedEpisodes.push(episode.id);
+      this.state.screen = "end";
+    }
+    this.state.feedback = null;
+    return true;
+  }
+
   dispatch(action) {
     let changed = false;
 
     switch (action.type) {
       case "OPEN_CAMPAIGN":
+        this.parkCurrentEpisode();
         this.state.screen = "campaign";
         this.state.feedback = null;
         changed = true;
@@ -232,14 +339,21 @@ export class GameEngine {
 
       case "START_EPISODE": {
         const episode = this.episodes.get(action.episodeId);
-        if (!episode) break;
-        this.state.currentEpisodeId = episode.id;
-        if (this.state.completedEpisodes.includes(episode.id)) {
-          this.state.encounterIndex = 0;
+        if (episode && this.bundle.campaign.some((slot) => slot.episodeId === episode.id && slot.status === "available")) {
+          changed = this.startEpisode(episode);
         }
-        this.state.screen = "encounter";
-        this.state.feedback = null;
-        changed = true;
+        break;
+      }
+
+      case "CLINICAL": {
+        const episode = this.currentEpisode();
+        const encounter = this.currentEncounter();
+        if (this.state.screen !== "encounter" || !encounter?.clinical) break;
+        const progress = this.clinicalProgress(episode, encounter);
+        if (!applyClinicalAction(encounter.clinical, progress, action)) break;
+        this.state.clinical ??= {};
+        this.state.clinical[encounterKey(episode.id, encounter.id)] = progress;
+        changed = action.kind !== "complete" || this.advanceEncounter();
         break;
       }
 
@@ -297,29 +411,19 @@ export class GameEngine {
 
       case "CONTINUE": {
         if (this.state.screen !== "feedback" || this.state.feedback?.correct !== true) break;
-        const episode = this.currentEpisode();
-        const encounter = this.currentEncounter();
-        if (!episode || !encounter) break;
-        if (!this.state.completedEncounters.includes(encounter.id)) {
-          this.state.completedEncounters.push(encounter.id);
-        }
-
-        if (this.state.encounterIndex < episode.encounters.length - 1) {
-          this.state.encounterIndex += 1;
-          this.state.screen = "transition";
-        } else {
-          if (!this.state.completedEpisodes.includes(episode.id)) {
-            this.state.completedEpisodes.push(episode.id);
-          }
-          this.state.screen = "end";
-        }
-        this.state.feedback = null;
-        changed = true;
+        changed = this.advanceEncounter();
         break;
       }
 
       case "CONTINUE_TRANSITION":
         if (this.state.screen === "transition") {
+          this.state.screen = "encounter";
+          changed = true;
+        }
+        break;
+
+      case "CONTINUE_INTRO":
+        if (this.state.screen === "intro") {
           this.state.screen = "encounter";
           changed = true;
         }
@@ -333,6 +437,13 @@ export class GameEngine {
         }
         break;
       }
+
+      case "SET_TYPEWRITER":
+        if (typeof action.enabled === "boolean") {
+          this.state.settings.typewriter = action.enabled;
+          changed = true;
+        }
+        break;
 
       case "RESET":
         this.state = createInitialState();

@@ -1,0 +1,859 @@
+{
+  "id": "week-01",
+  "title": "The Darkened Waters",
+  "block": "Hematology",
+  "week": 1,
+  "intro": "Your expedition begins at the coastal clinic. Two patients need help understanding why their urine has darkened.",
+  "transition": "The nurse closes the first chart. A second patient has arrived with recurrent dark urine and abnormal kidney function. Is the same mechanism responsible?",
+  "transitionScene": {
+    "art": "coastal-road",
+    "location": "Coastal clinic grounds",
+    "speaker": "Trail nurse",
+    "portrait": "nurse"
+  },
+  "debriefScene": {
+    "art": "examination-room",
+    "location": "Coastal clinic · Debrief",
+    "speaker": "Trail attending",
+    "portrait": "attending"
+  },
+  "debrief": {
+    "summary": "Both cases involve hemolysis. G6PD deficiency impairs antioxidant defenses; PNH removes complement protection through acquired loss of GPI-anchored proteins. Dark urine can reflect free hemoglobin rather than intact erythrocytes. PNH can cause pigment-associated kidney injury.",
+    "sources": [],
+    "reviewDate": null
+  },
+  "releaseStatus": "faculty-approved",
+  "encounters": [
+    {
+      "id": "week-01-patient-a",
+      "title": "The Returning Traveler",
+      "vignette": "A 22-year-old medical student presents with chills and dark urine.",
+      "scene": {
+        "art": "examination-room",
+        "location": "Coastal clinic",
+        "speaker": "Patient",
+        "portrait": "patient-01"
+      },
+      "sourceRefs": [],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Patient",
+              "portrait": "patient-01",
+              "text": "I started feeling unwell while working overseas.",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "When did symptoms start?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "Where were you traveling?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "Which medication did you take?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Patient",
+              "portrait": "patient-01",
+              "text": "I started feeling unwell four days after I began taking antimalarial prophylaxis.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Patient",
+              "portrait": "patient-01",
+              "text": "I went to the Philippines to work in a rural clinic.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Patient",
+              "portrait": "patient-01",
+              "text": "I was taking medicine to prevent malaria.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "When did symptoms start?",
+            "text": "Four days after starting antimalarial prophylaxis."
+          },
+          {
+            "id": "history-2",
+            "title": "Where were you traveling?",
+            "text": "I went to the Philippines to work in a rural clinic."
+          },
+          {
+            "id": "history-3",
+            "title": "Which medication did you take?",
+            "text": "Antimalarial prophylaxis; the exact drug is not specified in the case."
+          },
+          {
+            "id": "exam",
+            "title": "Review examination record",
+            "text": "No physical examination or vital signs were provided in the original teaching case."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "category": "present",
+            "label": "When did symptoms start?",
+            "findingIds": [
+              "history-1"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-history-2",
+            "category": "social",
+            "label": "Where were you traveling?",
+            "findingIds": [
+              "history-2"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-history-3",
+            "category": "medication",
+            "label": "Which medication did you take?",
+            "findingIds": [
+              "history-3"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-exam",
+            "category": "exam",
+            "label": "Review examination record",
+            "findingIds": [
+              "exam"
+            ]
+          },
+          {
+            "id": "review-labs",
+            "category": "labs",
+            "label": "Review available laboratory results",
+            "testIds": [
+              "hgb"
+            ]
+          },
+          {
+            "id": "review-smear",
+            "category": "imaging",
+            "label": "Examine peripheral blood smear",
+            "specimenIds": [
+              "smear"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "hgb",
+            "label": "Hemoglobin",
+            "value": 7,
+            "unit": "g/dL",
+            "reference": {
+              "label": "Illustrative adult male: 13.5–17.5"
+            },
+            "flag": "low"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "smear",
+            "title": "Peripheral blood smear",
+            "modality": "Light microscopy",
+            "assetPath": "assets/specimens/week-01-specimen-1.jpg",
+            "width": 321,
+            "height": 232,
+            "alt": "Peripheral blood smear showing erythrocytes of varying shapes and staining intensity.",
+            "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 1. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Diagnostic commitment",
+          "prompt": "Which diagnosis best explains this presentation?",
+          "objectives": [
+            "Diagnostic commitment"
+          ],
+          "options": [
+            {
+              "id": "aiha",
+              "label": "Autoimmune hemolytic anemia",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            },
+            {
+              "id": "g6pd",
+              "label": "G6PD deficiency",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            },
+            {
+              "id": "hs",
+              "label": "Hereditary spherocytosis",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            },
+            {
+              "id": "pnh",
+              "label": "Paroxysmal nocturnal hemoglobinuria",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            }
+          ],
+          "correct": "g6pd",
+          "explanation": "Acute hemolysis after an oxidant medication exposure and bite-cell morphology favor G6PD deficiency.",
+          "xp": 100,
+          "requires": [
+            "investigation:review-labs",
+            "investigation:review-smear",
+            "investigation:record-history-1",
+            "investigation:record-history-2"
+          ]
+        },
+        "challenges": [
+          {
+            "id": "morphology",
+            "type": "image",
+            "title": "Morphology",
+            "prompt": "Which erythrocyte abnormality is most characteristic here?",
+            "objectives": [
+              "Morphology"
+            ],
+            "options": [
+              {
+                "id": "target",
+                "label": "Target cells",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "bite",
+                "label": "Bite cells",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "sickle",
+                "label": "Sickle cells",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "rouleaux",
+                "label": "Rouleaux",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": "bite",
+            "explanation": "Splenic macrophages remove precipitated oxidized hemoglobin, producing bite cells.",
+            "xp": 50,
+            "specimenId": "smear",
+            "requires": [
+              "investigation:review-smear"
+            ]
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Reconstruct oxidative injury",
+            "prompt": "Arrange events from enzyme defect to erythrocyte injury.",
+            "objectives": [
+              "Reconstruct oxidative injury"
+            ],
+            "options": [
+              {
+                "id": "heinz",
+                "label": "Hemoglobin precipitates",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "nadph",
+                "label": "Reduced NADPH generation",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "bite",
+                "label": "Splenic removal of precipitates",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "enzyme",
+                "label": "Reduced G6PD activity",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "gsh",
+                "label": "Impaired glutathione regeneration",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": [
+              "enzyme",
+              "nadph",
+              "gsh",
+              "heinz",
+              "bite"
+            ],
+            "explanation": "G6PD supplies NADPH through the pentose phosphate pathway, supporting reduced glutathione and protection from oxidants.",
+            "xp": 75,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          },
+          {
+            "id": "triggers",
+            "type": "multi",
+            "title": "Oxidant exposures",
+            "prompt": "Select all exposures listed in the teaching case as potential triggers.",
+            "objectives": [
+              "Oxidant exposures"
+            ],
+            "options": [
+              {
+                "id": "prima",
+                "label": "Primaquine",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "fava",
+                "label": "Fava beans",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "moth",
+                "label": "Naphthalene mothballs",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "water",
+                "label": "Plain drinking water",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": [
+              "prima",
+              "fava",
+              "moth"
+            ],
+            "explanation": "Oxidant exposures can precipitate hemolysis in susceptible patients.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          },
+          {
+            "id": "management",
+            "type": "management",
+            "title": "Treatment principle",
+            "prompt": "What is the appropriate immediate principle?",
+            "objectives": [
+              "Treatment principle"
+            ],
+            "options": [
+              {
+                "id": "continue",
+                "label": "Continue suspected oxidant regardless of symptoms",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "stop",
+                "label": "Stop suspected trigger and urgently assess severity",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "ignore",
+                "label": "Ignore dark urine",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": "stop",
+            "explanation": "Remove the suspected trigger and assess severity, including need for supportive care and transfusion.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "codex": {
+          "title": "G6PD deficiency",
+          "overview": "X-linked erythrocyte enzyme deficiency causing susceptibility to oxidant-induced hemolysis.",
+          "pathophysiology": "Reduced NADPH impairs regeneration of reduced glutathione; oxidized hemoglobin forms Heinz bodies, and splenic removal produces bite cells.",
+          "presentation": "Acute anemia, dark urine, possible jaundice after oxidant exposure.",
+          "labs": "Bite cells; Heinz bodies on supravital staining.",
+          "criteria": "Quantitative G6PD activity testing; repeat after recovery if acute hemolysis yields a falsely normal result.",
+          "treatment": "Avoid triggers; assess severity and provide supportive care.",
+          "takeaways": "Mature erythrocytes depend on the pentose phosphate pathway for NADPH.",
+          "specimenIds": [
+            "smear"
+          ],
+          "references": [
+            "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
+          ]
+        },
+        "labNote": "Units and reference intervals are illustrative."
+      }
+    },
+    {
+      "id": "week-01-patient-b",
+      "title": "The Morning Mystery",
+      "vignette": "A 30-year-old woman reports recurrent tea-colored urine.",
+      "scene": {
+        "art": "examination-room",
+        "location": "Coastal clinic",
+        "speaker": "Patient",
+        "portrait": "patient-02"
+      },
+      "sourceRefs": [],
+      "reviewStatus": "faculty-approved",
+      "clinical": {
+        "mode": "clinical",
+        "dialogue": {
+          "start": "intake",
+          "nodes": [
+            {
+              "id": "intake",
+              "speaker": "Patient",
+              "portrait": "patient-02",
+              "text": "I’ve noticed my urine turn tea-colored.",
+              "choices": [
+                {
+                  "id": "ask-history-1",
+                  "label": "How often has this occurred?",
+                  "to": "history-1",
+                  "recordInvestigationIds": [
+                    "record-history-1"
+                  ]
+                },
+                {
+                  "id": "ask-history-2",
+                  "label": "What preceded the latest episode?",
+                  "to": "history-2",
+                  "recordInvestigationIds": [
+                    "record-history-2"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "history-1",
+              "speaker": "Patient",
+              "portrait": "patient-02",
+              "text": "It’s happened numerous times, often in the morning.",
+              "choices": [
+                {
+                  "id": "return-history-1",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-2",
+              "speaker": "Patient",
+              "portrait": "patient-02",
+              "text": "I took an herbal remedy for joint pain.",
+              "choices": [
+                {
+                  "id": "return-history-2",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            }
+          ]
+        },
+        "findings": [
+          {
+            "id": "history-1",
+            "title": "How often has this occurred?",
+            "text": "Numerous times, often in the morning."
+          },
+          {
+            "id": "history-2",
+            "title": "What preceded the latest episode?",
+            "text": "I took an herbal remedy for joint pain."
+          },
+          {
+            "id": "urine",
+            "title": "Review urine microscopy",
+            "text": "No dysmorphic red cells or casts were reported. The slide does not specify the total RBC count."
+          },
+          {
+            "id": "exam",
+            "title": "Review examination record",
+            "text": "No physical examination or vital signs were provided."
+          }
+        ],
+        "investigations": [
+          {
+            "id": "record-history-1",
+            "category": "present",
+            "label": "How often has this occurred?",
+            "findingIds": [
+              "history-1"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-history-2",
+            "category": "medication",
+            "label": "What preceded the latest episode?",
+            "findingIds": [
+              "history-2"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-urine",
+            "category": "labs",
+            "label": "Review urine microscopy",
+            "findingIds": [
+              "urine"
+            ]
+          },
+          {
+            "id": "record-exam",
+            "category": "exam",
+            "label": "Review examination record",
+            "findingIds": [
+              "exam"
+            ]
+          },
+          {
+            "id": "review-labs",
+            "category": "labs",
+            "label": "Review available laboratory results",
+            "testIds": [
+              "hgb",
+              "bun",
+              "cr",
+              "ldh",
+              "ua"
+            ]
+          },
+          {
+            "id": "review-smear",
+            "category": "imaging",
+            "label": "Examine peripheral blood smear",
+            "specimenIds": [
+              "smear"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "hgb",
+            "label": "Hemoglobin",
+            "value": 9,
+            "unit": "g/dL",
+            "reference": {
+              "label": "Illustrative adult female: 12–16"
+            },
+            "flag": "low"
+          },
+          {
+            "id": "bun",
+            "label": "BUN",
+            "value": 51,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "Illustrative: 7–20"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "cr",
+            "label": "Creatinine",
+            "value": 4,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "Illustrative: 0.6–1.2"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "ldh",
+            "label": "LDH",
+            "value": 2400,
+            "unit": "U/L",
+            "reference": {
+              "label": "Illustrative: 120–250"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "ua",
+            "label": "Urine dipstick blood",
+            "value": "4+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          }
+        ],
+        "specimens": [
+          {
+            "id": "smear",
+            "title": "Peripheral blood smear",
+            "modality": "Light microscopy",
+            "assetPath": "assets/specimens/week-01-specimen-2.png",
+            "width": 410,
+            "height": 262,
+            "alt": "Peripheral blood smear showing erythrocytes of varying shapes and staining intensity.",
+            "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 3. Reproduced with permission."
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnosis",
+          "type": "single",
+          "title": "Diagnostic commitment",
+          "prompt": "Which disorder best explains recurrent hemoglobinuria, anemia and kidney injury?",
+          "objectives": [
+            "Diagnostic commitment"
+          ],
+          "options": [
+            {
+              "id": "g6pd",
+              "label": "G6PD deficiency",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            },
+            {
+              "id": "pnh",
+              "label": "Paroxysmal nocturnal hemoglobinuria",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            },
+            {
+              "id": "iga",
+              "label": "IgA nephropathy",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            },
+            {
+              "id": "hs",
+              "label": "Hereditary spherocytosis",
+              "feedback": "Reconsider the mechanism and review the clinical findings."
+            }
+          ],
+          "correct": "pnh",
+          "explanation": "Recurrent dark urine, markedly elevated LDH and anemia suggest intravascular hemolysis; PNH is the intended diagnosis and requires flow cytometric confirmation.",
+          "xp": 100,
+          "requires": [
+            "investigation:review-labs",
+            "investigation:review-smear",
+            "investigation:record-history-1",
+            "investigation:record-history-2"
+          ]
+        },
+        "challenges": [
+          {
+            "id": "morphology",
+            "type": "image",
+            "title": "Morphology",
+            "prompt": "Which finding is emphasized in the teaching smear?",
+            "objectives": [
+              "Morphology"
+            ],
+            "options": [
+              {
+                "id": "poly",
+                "label": "Polychromasia",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "bite",
+                "label": "Bite cells",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "sickle",
+                "label": "Sickle cells",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "blast",
+                "label": "Blasts",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": "poly",
+            "explanation": "Polychromasia suggests increased young erythrocytes and can accompany hemolysis; it is not specific for PNH.",
+            "xp": 50,
+            "specimenId": "smear",
+            "requires": [
+              "investigation:review-smear"
+            ]
+          },
+          {
+            "id": "mechanism",
+            "type": "sequence",
+            "title": "Complement protection",
+            "prompt": "Order the mechanism of PNH.",
+            "objectives": [
+              "Complement protection"
+            ],
+            "options": [
+              {
+                "id": "lysis",
+                "label": "Complement-mediated hemolysis",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "anchor",
+                "label": "Deficient GPI anchors",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "piga",
+                "label": "Acquired PIGA mutation",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "protect",
+                "label": "Loss of CD55/CD59 protection",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": [
+              "piga",
+              "anchor",
+              "protect",
+              "lysis"
+            ],
+            "explanation": "An acquired stem-cell clone loses GPI-anchored complement regulators, predisposing erythrocytes to intravascular hemolysis.",
+            "xp": 75,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          },
+          {
+            "id": "confirm",
+            "type": "laboratory",
+            "title": "Confirmatory testing",
+            "prompt": "Which test best confirms PNH?",
+            "objectives": [
+              "Confirmatory testing"
+            ],
+            "options": [
+              {
+                "id": "flow",
+                "label": "High-sensitivity flow cytometry for GPI-deficient blood cells",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "coombs",
+                "label": "Direct antiglobulin test alone",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "iron",
+                "label": "Serum ferritin alone",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": "flow",
+            "explanation": "Flow cytometry assesses GPI-linked markers, including FLAER on appropriate leukocytes and CD59 on erythrocytes.",
+            "xp": 50,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          },
+          {
+            "id": "management",
+            "type": "management",
+            "title": "Treatment mechanism",
+            "prompt": "Which complement component is inhibited by eculizumab?",
+            "objectives": [
+              "Treatment mechanism"
+            ],
+            "options": [
+              {
+                "id": "c3",
+                "label": "C3",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "c5",
+                "label": "C5",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              },
+              {
+                "id": "c1",
+                "label": "C1",
+                "feedback": "Reconsider the mechanism and review the clinical findings."
+              }
+            ],
+            "correct": "c5",
+            "explanation": "Eculizumab blocks C5 cleavage and terminal complement activation. Specialist-directed therapy requires infection risk mitigation.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          }
+        ],
+        "codex": {
+          "title": "Paroxysmal nocturnal hemoglobinuria",
+          "overview": "Acquired clonal hematopoietic stem-cell disorder with complement-mediated hemolysis.",
+          "pathophysiology": "Somatic PIGA mutation impairs GPI anchor synthesis, reducing CD55 and CD59 protection.",
+          "presentation": "Hemoglobinuria, anemia, thrombosis risk and possible marrow failure or kidney injury.",
+          "labs": "Elevated LDH, anemia, possible polychromasia; pigment-associated kidney injury.",
+          "criteria": "High-sensitivity flow cytometry for GPI-deficient blood cells.",
+          "treatment": "Specialist-directed complement inhibition and supportive care; assess thrombosis and infection risks.",
+          "takeaways": "Morning urine is not required for diagnosis; morphology alone is not diagnostic.",
+          "specimenIds": [
+            "smear"
+          ],
+          "references": [
+            "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
+          ]
+        },
+        "labNote": "Units and reference intervals are illustrative."
+      }
+    }
+  ],
+  "introScene": {
+    "art": "clinic-exterior",
+    "location": "Coastal clinic",
+    "speaker": "Trail nurse",
+    "portrait": "nurse"
+  }
+}

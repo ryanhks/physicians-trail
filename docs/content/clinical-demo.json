@@ -1,0 +1,217 @@
+{
+  "id": "chartroom-orientation",
+  "title": "Rainline Pass",
+  "block": "Fictional training lab",
+  "week": 2,
+  "intro": "The Rainline Pass clinic is hosting a training exercise. A volunteer has brought a trail lantern that keeps going dim.",
+  "transition": "The training exercise continues.",
+  "transitionScene": { "art": "coastal-road", "location": "Rainline Pass", "portrait": "nurse", "speaker": "Trail nurse" },
+  "debriefScene": { "art": "examination-room", "location": "Rainline training room", "portrait": "scientist", "speaker": "Trail scientist" },
+  "debrief": {
+    "summary": "You traced the lantern fault, reviewed the evidence, and filed your report. The training codex entry is now available from the navigation bar.",
+    "sources": [],
+    "reviewDate": null
+  },
+  "releaseStatus": "synthetic-demo",
+  "encounters": [
+    {
+      "id": "lantern-orientation",
+      "title": "The lantern keeper’s check-in",
+      "vignette": "Investigate a fictional lantern fault using the chart, test bench, and prop diagrams. All measurements and diagnosis choices describe equipment.",
+      "scene": { "art": "clinic-exterior", "location": "Rainline Pass · Training clinic", "portrait": "nurse", "speaker": "Trail nurse" },
+      "sourceRefs": [],
+      "reviewStatus": "synthetic-demo-only",
+      "clinical": {
+        "mode": "training",
+        "dialogue": {
+          "start": "welcome",
+          "nodes": [
+            {
+              "id": "welcome",
+              "speaker": "Trail nurse",
+              "portrait": "nurse",
+              "text": "The lantern keeper is waiting by the porch. Ask what happened before taking the lantern to our training bench. You can open your chart any time.",
+              "choices": [
+                { "id": "ask-volunteer", "label": "Ask the lantern keeper what happened", "to": "keeper" },
+                { "id": "ask-bench", "label": "Ask the scientist about the test bench", "to": "bench", "requires": ["choice:ask-volunteer"] },
+                { "id": "ask-report", "label": "Discuss the report with the nurse", "to": "report", "requires": ["pass:diagnose"] }
+              ]
+            },
+            {
+              "id": "keeper",
+              "speaker": "Lantern keeper · Training volunteer",
+              "portrait": "patient-01",
+              "text": "It lit fine indoors. After I carried it past the windy overlook, the light pulsed and then went dim. The housing looked clean, but I heard a little rattle.",
+              "choices": []
+            },
+            {
+              "id": "bench",
+              "speaker": "Trail scientist",
+              "portrait": "scientist",
+              "art": "examination-room",
+              "location": "Rainline training room",
+              "text": "I can run the indicator panel and show you two diagram views. The optical result stays pending until you inspect the lens. Compare the readings against the printed training ranges.",
+              "choices": []
+            },
+            {
+              "id": "report",
+              "speaker": "Trail nurse",
+              "portrait": "nurse",
+              "text": "Good. Now explain which observations go together and what check would verify the repair. Keep the evidence in your field notebook as you go.",
+              "choices": []
+            }
+          ]
+        },
+        "findings": [
+          { "id": "intake-record", "title": "Training intake", "text": "A dim lantern is the reason for the visit. The status lamp on the training bench is steady." },
+          { "id": "onset", "title": "Onset of flickering", "text": "The light pulsed after the lantern was carried, then stayed dim." },
+          { "id": "prior-repair", "title": "Earlier service", "text": "The housing was cleaned at the last service. The center fitting has never been changed." },
+          { "id": "supplies", "title": "Supplies used", "text": "A fresh training cell and a dry cleaning cloth were used before departure." },
+          { "id": "batch", "title": "Related equipment", "text": "Two other lanterns from the same batch are working normally." },
+          { "id": "trail-exposure", "title": "Trail conditions", "text": "The lantern was carried over a windy and uneven trail." },
+          { "id": "clean-lens", "title": "Housing and lens", "text": "The lens is clean with no visible cracks. A faint rattle comes from the center fitting." }
+        ],
+        "investigations": [
+          { "id": "intake", "category": "intake", "label": "Read the training intake", "findingIds": ["intake-record"] },
+          { "id": "timeline", "category": "present", "label": "Record the symptom timeline", "findingIds": ["onset"], "requires": ["choice:ask-volunteer"] },
+          { "id": "service", "category": "past", "label": "Check the service log", "findingIds": ["prior-repair"] },
+          { "id": "supplied", "category": "medication", "label": "Review the supplies used", "findingIds": ["supplies"] },
+          { "id": "related", "category": "family", "label": "Compare related lanterns", "findingIds": ["batch"] },
+          { "id": "exposure", "category": "social", "label": "Record the trail conditions", "findingIds": ["trail-exposure"], "requires": ["choice:ask-volunteer"] },
+          { "id": "lens-check", "category": "exam", "label": "Inspect the housing and lens", "findingIds": ["clean-lens"] },
+          { "id": "indicator-panel", "category": "labs", "label": "Run the indicator panel", "testIds": ["charge", "return", "optics"], "requires": ["choice:ask-bench"] },
+          { "id": "harness-check", "category": "labs", "label": "Run the continuity check", "testIds": ["harness"], "requires": ["choice:ask-bench"] },
+          { "id": "open-diagrams", "category": "imaging", "label": "Request the equipment diagrams", "specimenIds": ["front-view", "side-view"], "requires": ["choice:ask-bench"] }
+        ],
+        "tests": [
+          { "id": "charge", "label": "Charge reading", "panel": "Indicator panel", "value": 8, "unit": "bench ticks", "reference": { "low": 7, "high": 9 } },
+          { "id": "return", "label": "Return signal", "panel": "Indicator panel", "value": 2, "unit": "bench ticks", "reference": { "low": 4, "high": 6 } },
+          { "id": "optics", "label": "Optical sweep", "panel": "Indicator panel", "value": "Clear", "unit": null, "reference": { "label": "Clear" }, "requires": ["investigation:lens-check"] },
+          { "id": "harness", "label": "Harness continuity", "value": "Continuous", "unit": null, "reference": { "label": "Continuous" } }
+        ],
+        "specimens": [
+          {
+            "id": "front-view",
+            "title": "Lantern front view",
+            "modality": "Fictional equipment diagram",
+            "assetPath": "assets/specimens/lantern-front.svg",
+            "width": 720,
+            "height": 420,
+            "alt": "Color diagram showing three round fittings on a horizontal lantern assembly.",
+            "attribution": "Original training illustration for The Physician’s Trail.",
+            "hotspots": [
+              { "id": "left", "label": "Left fitting", "x": 0.222, "y": 0.505 },
+              { "id": "center", "label": "Center fitting", "x": 0.5, "y": 0.505 },
+              { "id": "right", "label": "Right fitting", "x": 0.778, "y": 0.505 }
+            ],
+            "annotations": [
+              { "id": "gap", "label": "The center ring has an offset gap.", "x": 0.5, "y": 0.698, "requires": ["pass:locate-ring"] }
+            ]
+          },
+          {
+            "id": "side-view",
+            "title": "Lantern side view",
+            "modality": "Fictional equipment diagram",
+            "assetPath": "assets/specimens/lantern-side.svg",
+            "width": 720,
+            "height": 420,
+            "alt": "Color diagram of the lantern housing in profile, with a base, central bracket, and upper lens.",
+            "attribution": "Original training illustration for The Physician’s Trail.",
+            "annotations": []
+          }
+        ],
+        "diagnosis": {
+          "id": "diagnose",
+          "type": "single",
+          "title": "Commit to an equipment diagnosis",
+          "prompt": "Which fault best accounts for the lantern’s behavior?",
+          "objectives": ["Choose one explanation that accounts for the history and the observed equipment findings."],
+          "requires": ["choice:ask-volunteer"],
+          "options": [
+            { "id": "clouded-lens", "label": "Clouded lens", "feedback": "Clouding could reduce light output but would not explain the rattle or the low return signal. Check the housing and optical sweep." },
+            { "id": "weak-cell", "label": "Weak training cell", "feedback": "A weak cell could make the lantern dim. The charge on the indicator panel is in range." },
+            { "id": "offset-ring", "label": "Misaligned seal ring" }
+          ],
+          "correct": "offset-ring",
+          "hint": "Compare the sound from the center fitting with the charge reading and front view.",
+          "explanation": "A shifted center ring explains the rattle and the unstable return signal despite a clear lens and normal charge.",
+          "xp": 100
+        },
+        "challenges": [
+          {
+            "id": "locate-ring", "type": "image", "interaction": "hotspot", "specimenId": "front-view",
+            "title": "Locate the shifted fitting", "prompt": "Which region shows an offset ring?",
+            "objectives": ["Use the visual difference between the three fittings to localize the fault."],
+            "options": [{ "id": "left", "label": "Left fitting" }, { "id": "center", "label": "Center fitting" }, { "id": "right", "label": "Right fitting" }],
+            "correct": "center", "hint": "Zoom in and compare the ring edges.",
+            "explanation": "The center ring has an offset gap. The two outer rings have continuous edges.", "xp": 50
+          },
+          {
+            "id": "interpret-panel", "type": "laboratory",
+            "title": "Read the indicator panel", "prompt": "Which released reading is below its training reference range?",
+            "objectives": ["Read the result, unit, reference interval, and flag together."],
+            "requires": ["investigation:indicator-panel"],
+            "options": [{ "id": "charge", "label": "Charge reading" }, { "id": "return", "label": "Return signal" }, { "id": "neither", "label": "Neither reading" }],
+            "correct": "return", "explanation": "The return signal is 2 bench ticks, below its training interval of 4–6. Charge is within its interval.", "xp": 25
+          },
+          {
+            "id": "trace-chain", "type": "sequence", "title": "Trace the fault sequence",
+            "prompt": "Put the events in order, from the mechanical shift to the observed symptom.",
+            "objectives": ["Build a causal chain from a structural change to the observable effect."],
+            "requires": ["pass:diagnose"],
+            "options": [{ "id": "dim", "label": "The lantern goes dim" }, { "id": "shift", "label": "The ring shifts in its fitting" }, { "id": "signal", "label": "The return signal fluctuates" }],
+            "correct": ["shift", "signal", "dim"],
+            "explanation": "The mechanical shift comes first, followed by the unstable signal and then the visible change in light.", "xp": 50
+          },
+          {
+            "id": "match-evidence", "type": "matching", "title": "Match the evidence",
+            "prompt": "Match each evidence source with the finding it provides.",
+            "objectives": ["Distinguish observations from test results and visual evidence."],
+            "requires": ["pass:diagnose"],
+            "items": [{ "id": "interview", "label": "Keeper interview" }, { "id": "panel", "label": "Indicator panel" }, { "id": "diagram", "label": "Front diagram" }],
+            "options": [{ "id": "flicker", "label": "Flickering after transport" }, { "id": "low", "label": "Low return signal" }, { "id": "gap", "label": "Offset ring gap" }],
+            "correct": { "interview": "flicker", "panel": "low", "diagram": "gap" },
+            "explanation": "The interview supplies the timeline, the panel measures the signal, and the diagram localizes the visible fault.", "xp": 15
+          },
+          {
+            "id": "choose-next", "type": "management", "title": "Choose the next step",
+            "prompt": "What next step would best verify that the training fault has been addressed?",
+            "objectives": ["Choose a follow-up check that tests the explanation directly."],
+            "requires": ["pass:diagnose"],
+            "options": [{ "id": "recheck", "label": "Reseat the ring and repeat the indicator panel" }, { "id": "clean", "label": "Clean the already-clear lens" }, { "id": "leave", "label": "File the report without a repeat check" }],
+            "correct": "recheck", "explanation": "Repeating the same panel after reseating the prop ring checks whether the return signal recovers.", "xp": 20
+          },
+          {
+            "id": "choose-clues", "type": "multi", "title": "Identify supporting clues",
+            "prompt": "Select every finding that directly supports an intermittent fitting fault.",
+            "objectives": ["Separate findings that support the explanation from reassuring but nonspecific findings."],
+            "requires": ["pass:diagnose"],
+            "options": [{ "id": "rattle", "label": "Rattle from the center fitting" }, { "id": "return", "label": "Low return signal" }, { "id": "clear", "label": "Clear lens" }],
+            "correct": ["rattle", "return"], "explanation": "The rattle and low return signal support a fitting fault. A clear lens helps rule out an alternative.", "xp": 20
+          },
+          {
+            "id": "weigh-clue", "type": "single", "title": "Weigh the alternatives", "optional": true,
+            "prompt": "Which finding argues most directly against a weak training cell?",
+            "objectives": ["Identify evidence that discriminates between two explanations."],
+            "requires": ["investigation:indicator-panel"],
+            "options": [{ "id": "charge", "label": "Normal charge reading" }, { "id": "lens", "label": "Clean lens" }, { "id": "trail", "label": "Uneven trail" }],
+            "correct": "charge", "explanation": "Normal charge directly tests the weak-cell explanation. The other observations describe the setting or a different component.", "xp": 20
+          }
+        ],
+        "codex": {
+          "title": "Training reference · Misaligned seal ring",
+          "illustration": "examination-room",
+          "overview": "A fictional lantern fault used to practice collecting and interpreting evidence.",
+          "pathophysiology": "In this prop model, shifting the center ring interrupts the return signal and causes the light to flutter.",
+          "presentation": "The lantern works at first, then flickers after being carried. A faint rattle can be heard at the center.",
+          "labs": "The simulated return signal is low while the charge reading and optical sweep are in range.",
+          "criteria": "A low return signal alongside a visible center-ring gap and a matching history supports the equipment diagnosis.",
+          "treatment": "Reseat the prop ring and repeat the training checks to verify the signal recovers.",
+          "takeaways": "Use the timeline, readings, and image together. Each source answers a different part of the question.",
+          "specimenIds": ["front-view"],
+          "references": ["The Physician’s Trail synthetic orientation materials, version 1."]
+        }
+      }
+    }
+  ]
+}
