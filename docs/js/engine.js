@@ -157,6 +157,13 @@ export function validateContentBundle(bundle) {
     slots.add(slot.slot);
     assert(isText(slot.title), `${path}.title`, "is required");
     assert(["available", "coming-soon"].includes(slot.status), `${path}.status`, "is unsupported");
+    if (slot.position !== undefined) {
+      assert(isObject(slot.position), `${path}.position`, "must be an object");
+      for (const axis of ["x", "y"]) {
+        const value = slot.position[axis];
+        assert(Number.isFinite(value) && value >= 0 && value <= 100, `${path}.position.${axis}`, "must be a percentage from 0 to 100");
+      }
+    }
     if (slot.status === "available") {
       assert(episodeIds.has(slot.episodeId), `${path}.episodeId`, "must reference an episode");
     } else {

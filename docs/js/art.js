@@ -1,0 +1,44 @@
+// Only the decorative assets used by this milestone are part of the public build.
+export const ART = {
+  "title-screen": { path: "assets/art/backgrounds/title-screen.webp", width: 1280, height: 720 },
+  "island-map": { path: "assets/art/maps/island-map.webp", width: 1280, height: 720 },
+  "clinic-exterior": { path: "assets/art/backgrounds/clinic-exterior.webp", width: 640, height: 360 },
+  "coastal-road": { path: "assets/art/backgrounds/coastal-road.webp", width: 640, height: 360 },
+  harbor: { path: "assets/art/backgrounds/harbor.webp", width: 640, height: 360 },
+  "examination-room": { path: "assets/art/backgrounds/examination-room.webp", width: 640, height: 360 },
+  attending: { path: "assets/art/portraits/staff/attending.png", width: 128, height: 128 },
+  nurse: { path: "assets/art/portraits/staff/nurse.png", width: 128, height: 128 },
+  scientist: { path: "assets/art/portraits/staff/scientist.png", width: 128, height: 128 },
+  pharmacist: { path: "assets/art/portraits/staff/pharmacist.png", width: 128, height: 128 },
+  home: { path: "assets/art/icons/navigation/home.png", width: 32, height: 32 },
+  map: { path: "assets/art/icons/navigation/map.png", width: 32, height: 32 },
+  notebook: { path: "assets/art/icons/navigation/notebook.png", width: 32, height: 32 },
+  settings: { path: "assets/art/icons/navigation/settings.png", width: 32, height: 32 },
+  save: { path: "assets/art/icons/navigation/save.png", width: 32, height: 32 },
+  "dialogue-frame": { path: "assets/art/ui/dialogue-frame.png", width: 320, height: 72 },
+  "notebook-panel": { path: "assets/art/ui/notebook-panel.png", width: 144, height: 88 },
+  "map-marker": { path: "assets/art/ui/map-marker.png", width: 48, height: 48 },
+  "map-marker-complete": { path: "assets/art/ui/map-marker-complete.png", width: 48, height: 48 },
+  "map-marker-locked": { path: "assets/art/ui/map-marker-locked.png", width: 48, height: 48 },
+};
+
+export function artUrl(id) {
+  if (!Object.hasOwn(ART, id)) return null;
+  // Resolve from the module so project sites work under any repository path.
+  return new URL(`../${ART[id].path}`, import.meta.url).href;
+}
+
+export function artImage(id, { className = "", alt = "", eager = false } = {}) {
+  const src = artUrl(id);
+  if (!src) return null;
+  const image = document.createElement("img");
+  image.className = className;
+  image.alt = alt;
+  image.width = ART[id].width;
+  image.height = ART[id].height;
+  image.loading = eager ? "eager" : "lazy";
+  image.decoding = "async";
+  image.src = src;
+  image.addEventListener("error", () => { image.hidden = true; }, { once: true });
+  return image;
+}

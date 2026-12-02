@@ -11,7 +11,7 @@ function noticeFor(action, state) {
     case "START_EPISODE":
       return "Synthetic demo started.";
     case "REVEAL_FINDING":
-      return "Observation added to the field notebook.";
+      return "Logged in the field notebook: " + state.notebook.at(-1).heading + ".";
     case "SUBMIT_ANSWER":
       return state.feedback?.correct ? "Correct answer." : "Incorrect answer. Retry is available.";
     case "RETRY":
@@ -20,6 +20,8 @@ function noticeFor(action, state) {
       return state.screen === "end" ? "Demo complete." : "Encounter complete.";
     case "RESET":
       return "Saved progress cleared.";
+    case "SET_TEXT_SCALE":
+      return "Text size " + Math.round(state.settings.textScale * 100) + " percent.";
     default:
       return "Game updated.";
   }
@@ -40,8 +42,6 @@ async function start() {
         "Clear all locally saved trail progress and return to the title screen?",
       );
       if (!confirmed) return;
-      const cleared = storage.clear();
-      if (!cleared.ok) renderer.setStorageWarning(cleared.error);
       engine.dispatch({ type: "RESET" });
       return;
     }
@@ -52,19 +52,20 @@ async function start() {
   if (!loaded.ok) renderer.setStorageWarning(loaded.error);
 
   engine.subscribe((state, action) => {
-    const saved = storage.save(state);
+    const saved = action.type === "RESET" ? storage.clear() : storage.save(state);
     renderer.setStorageWarning(saved.ok ? null : saved.error);
-    renderer.setNotice(noticeFor(action, state));
-    renderer.render(state, engine);
+    renderer.setNotice(action.type === "RESET" && !saved.ok ? saved.error : noticeFor(action, state));
+    renderer.render(state, engine, action);
   });
 
-  renderer.setNotice(loaded.value ? "Saved local progress restored." : "Trail terminal ready.");
+  renderer.setNotice(loaded.value ? "Saved local progress restored." : "The Physician’s Trail is ready.");
   renderer.render(engine.state, engine);
 
   document.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (root.querySelector("dialog[open]")) return;
     const target = event.target;
-    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
+    if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
 
     if (/^[1-9]$/.test(event.key)) {
       const button = root.querySelector(`button[data-shortcut="${event.key}"]:not(:disabled)`);
@@ -75,7 +76,7 @@ async function start() {
       return;
     }
 
-    if (event.key === "Enter" && !(target instanceof HTMLButtonElement) && !(target instanceof HTMLSummaryElement)) {
+    if (event.key === "Enter" && !(target instanceof Element && target.closest("button, summary, a"))) {
       const primary = root.querySelector("button[data-primary]:not(:disabled)");
       if (primary) {
         event.preventDefault();

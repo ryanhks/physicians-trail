@@ -1,4 +1,9 @@
+import { artImage, artUrl } from "./art.js";
+import { notebookSections } from "./notebook.js";
 import { findingKey } from "./state.js";
+
+const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
+const ACTIVE_SCREENS = new Set(["encounter", "feedback", "transition"]);
 
 function element(tag, className = "", text = null) {
   const node = document.createElement(tag);
@@ -12,61 +17,79 @@ function append(parent, ...children) {
   return parent;
 }
 
-function makeButton(label, onClick, options = {}) {
-  const button = element("button", options.className ?? "terminal-button");
-  button.type = "button";
-  button.textContent = options.shortcut ? `${options.shortcut}. ${label}` : label;
-  button.addEventListener("click", onClick);
-  button.disabled = Boolean(options.disabled);
-  if (options.shortcut) {
-    button.dataset.shortcut = String(options.shortcut);
-    button.setAttribute("aria-keyshortcuts", String(options.shortcut));
+function button(label, activate, {
+  className = "game-button", icon, shortcut, primary = false, disabled = false, focusKey,
+} = {}) {
+  const control = element("button", className);
+  control.type = "button";
+  control.disabled = disabled;
+  if (focusKey) control.dataset.focusKey = focusKey;
+  if (primary) control.dataset.primary = "true";
+  const key = Number.isInteger(shortcut) ? element("kbd", "keycap", String(shortcut)) : null;
+  if (key) key.setAttribute("aria-hidden", "true");
+  if (key && !disabled) {
+    control.dataset.shortcut = String(shortcut);
+    control.setAttribute("aria-keyshortcuts", String(shortcut));
   }
-  if (options.primary) button.dataset.primary = "true";
-  return button;
+  append(control, artImage(icon, { className: "ui-icon", eager: true }), key, element("span", "button-label", label));
+  control.addEventListener("click", activate);
+  return control;
 }
 
-function pixelScene() {
-  const scene = element("div", "pixel-scene");
-  scene.setAttribute("aria-hidden", "true");
-  append(
-    scene,
-    element("span", "pixel-moon"),
-    element("span", "pixel-cloud cloud-one"),
-    element("span", "pixel-cloud cloud-two"),
-    element("span", "pixel-ridge ridge-back"),
-    element("span", "pixel-ridge ridge-front"),
-    element("span", "pixel-clinic"),
-    element("span", "pixel-window"),
-    element("span", "pixel-path"),
-    element("span", "pixel-palm palm-one"),
-    element("span", "pixel-palm palm-two"),
+function heading(kicker, title, subtitle) {
+  const header = element("header", "page-heading");
+  const name = element("h1", "page-title", title);
+  name.tabIndex = -1;
+  name.dataset.screenHeading = "true";
+  return append(header, element("p", "eyebrow", kicker), name, subtitle && element("p", "page-subtitle", subtitle));
+}
+
+function scene(presentation, dialogue) {
+  const section = element("div", "scene");
+  if (presentation?.art) {
+    const frame = element("figure", "scene-frame");
+    append(frame,
+      artImage(presentation.art, { className: "scene-art" }),
+      element("figcaption", "location-label", presentation.location),
+    );
+    section.append(frame);
+  }
+
+  const panel = element("div", "dialogue-panel");
+  panel.style.setProperty("--dialogue-frame", "url(" + JSON.stringify(artUrl("dialogue-frame")) + ")");
+  const portrait = artImage(presentation?.portrait, { className: "portrait" });
+  const speech = element("div", "speech");
+  append(speech,
+    presentation?.speaker && element("p", "speaker", presentation.speaker),
+    element("p", "dialogue-text", dialogue),
   );
-  return scene;
-}
-
-function screenHeading(kicker, title, description = null) {
-  const header = element("header", "screen-heading");
-  const label = element("p", "eyebrow", kicker);
-  const heading = element("h1", "screen-title", title);
-  heading.tabIndex = -1;
-  heading.dataset.screenHeading = "true";
-  append(header, label, heading);
-  if (description) append(header, element("p", "screen-description", description));
-  return header;
-}
-
-function episodeNotebook(state, episode) {
-  return state.notebook.filter((entry) => entry.episodeId === episode?.id);
+  return append(section, append(panel, portrait, speech));
 }
 
 export class GameRenderer {
   constructor(root, onAction, bundle) {
     this.root = root;
     this.onAction = onAction;
-    this.bundle = bundle;
+    this.campaign = [...bundle.campaign].sort((a, b) => a.slot - b.slot);
+    this.detour = null;
+    this.selectedWaypoint = null;
     this.notice = "";
     this.storageWarning = null;
+    this.frame = null;
+
+    this.live = element("p", "sr-only");
+    this.live.setAttribute("role", "status");
+    this.live.setAttribute("aria-live", "polite");
+    this.live.setAttribute("aria-atomic", "true");
+
+    this.dialog = element("dialog", "paper game-dialog");
+    this.dialog.setAttribute("aria-labelledby", "dialog-title");
+    this.dialog.addEventListener("close", () => {
+      if (!this.dialog.open && this.dialogKind) {
+        this.findControl("nav-" + this.dialogKind)?.focus({ preventScroll: true });
+        this.dialogKind = null;
+      }
+    });
   }
 
   setNotice(message) {
@@ -77,398 +100,407 @@ export class GameRenderer {
     this.storageWarning = message;
   }
 
-  render(state, engine) {
-    document.documentElement.style.fontSize = `${state.settings.textScale * 100}%`;
-    const frame = element("div", "game-frame");
-    const live = element("p", "sr-only");
-    live.setAttribute("role", "status");
-    live.setAttribute("aria-live", "polite");
-    live.textContent = this.notice;
+  get screen() {
+    return this.detour ?? this.state.screen;
+  }
 
-    append(frame, this.renderTopbar(state), this.renderShell(state, engine), this.renderFooter(), live);
-    this.root.replaceChildren(frame);
+  get canResume() {
+    return ACTIVE_SCREENS.has(this.state.screen);
+  }
+
+  findControl(key, scope = this.frame) {
+    if (!key) return null;
+    return Array.from(scope?.querySelectorAll("[data-focus-key]") ?? []).find(
+      (control) => control.dataset.focusKey === key && !control.disabled,
+    );
+  }
+
+  render(state, engine, action = { type: "INITIAL" }) {
+    const focusKey = document.activeElement?.dataset.focusKey;
+    const priorScreen = this.root.dataset.screen;
+    this.state = state;
+    this.engine = engine;
+
+    if (["RESET", "OPEN_CAMPAIGN", "START_EPISODE"].includes(action.type)) this.detour = null;
+    if (action.type === "RESET") {
+      this.selectedWaypoint = null;
+      this.dialogKind = null;
+      this.dialog.close();
+    }
+
+    document.documentElement.style.fontSize = (state.settings.textScale * 100) + "%";
+    const frame = append(element("div", "game-frame"), this.renderNavigation(), this.renderMain(), this.renderFooter());
+    if (this.frame) this.frame.replaceWith(frame);
+    else this.root.replaceChildren(frame, this.live, this.dialog);
+    this.frame = frame;
+    this.root.dataset.screen = this.screen;
     this.root.setAttribute("aria-busy", "false");
-    this.root.dataset.screen = state.screen;
+    if (this.live.textContent !== this.notice) this.live.textContent = this.notice;
 
-    queueMicrotask(() => {
-      if (document.activeElement === document.body) {
-        this.root.querySelector("[data-screen-heading]")?.focus({ preventScroll: true });
+    if (this.dialog.open) {
+      this.renderDialog();
+      const target = this.findControl(focusKey, this.dialog) ??
+        this.dialog.querySelector(".scale-control:not(:disabled), [data-focus-key='dialog-close']");
+      target?.focus({ preventScroll: true });
+    } else if (action.type === "SUBMIT_ANSWER") {
+      frame.querySelector("[data-feedback-heading]")?.focus();
+    } else if (action.type === "REVEAL_FINDING") {
+      const choices = [...frame.querySelectorAll("button[data-shortcut]:not(:disabled)")];
+      const logged = frame.querySelector("[data-focus-key='finding-" + action.actionId + "']");
+      const following = choices.find((choice) => logged?.compareDocumentPosition(choice) & Node.DOCUMENT_POSITION_FOLLOWING);
+      (following ?? choices[0])?.focus({ preventScroll: true });
+    } else if (action.type === "RETRY") {
+      frame.querySelector("button[data-shortcut]:not(:disabled)")?.focus();
+    } else if ((priorScreen && priorScreen !== this.screen) || action.type === "NAVIGATE") {
+      frame.querySelector("[data-screen-heading]")?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } else {
+      (this.findControl(focusKey) ?? (action.type === "SELECT_WAYPOINT" ? this.findControl("stop-" + this.selectedWaypoint) : null))
+        ?.focus({ preventScroll: true });
+    }
+  }
+
+  show(view) {
+    this.detour = view === this.state.screen ? null : view;
+    this.render(this.state, this.engine, { type: "NAVIGATE" });
+  }
+
+  openMap() {
+    if (this.state.screen === "title" || this.state.screen === "end") {
+      this.onAction({ type: "OPEN_CAMPAIGN" });
+    } else {
+      this.show("campaign");
+    }
+  }
+
+  visit(slot) {
+    if (slot.status === "available") {
+      if (this.canResume && this.state.currentEpisodeId === slot.episodeId) {
+        this.show(this.state.screen);
+      } else {
+        this.onAction({ type: "START_EPISODE", episodeId: slot.episodeId });
       }
+      return;
+    }
+
+    this.selectedWaypoint = slot.slot;
+    this.setNotice(slot.title + " is coming soon.");
+    this.render(this.state, this.engine, { type: "SELECT_WAYPOINT" });
+  }
+
+  renderNavigation() {
+    const bar = element("header", "masthead");
+    const header = element("div", "masthead-inner");
+    const home = button("The Physician’s Trail", () => this.show("title"), {
+      className: "brand-button", icon: "home", focusKey: "nav-home",
     });
+    home.setAttribute("aria-label", "The Physician’s Trail, main menu");
+    if (this.screen === "title") home.setAttribute("aria-current", "page");
+
+    const nav = element("nav", "nav-buttons");
+    nav.setAttribute("aria-label", "Game navigation");
+    const map = button("Island map", () => this.openMap(), { className: "nav-button", icon: "map", focusKey: "nav-map" });
+    if (this.screen === "campaign") map.setAttribute("aria-current", "page");
+    append(nav, map);
+    for (const [name, label] of [["notebook", "Notebook"], ["settings", "Settings"]]) {
+      const control = button(label, () => this.openDialog(name), { className: "nav-button", icon: name, focusKey: "nav-" + name });
+      control.setAttribute("aria-haspopup", "dialog");
+      nav.append(control);
+    }
+    return append(bar, append(header, home, nav));
   }
 
-  renderTopbar(state) {
-    const header = element("header", "topbar");
-    const brand = element("div", "brand-lockup");
-    append(
-      brand,
-      element("span", "brand-mark", "PT"),
-      append(
-        element("span", "brand-copy"),
-        element("strong", "brand-name", "THE PHYSICIAN'S TRAIL"),
-        element("span", "brand-subtitle", "FIELD TERMINAL // MILESTONE 01"),
-      ),
-    );
+  renderMain() {
+    const main = element("main", "game-main");
+    main.id = "game-main";
+    main.tabIndex = -1;
+    if (this.storageWarning) main.append(element("p", "storage-warning", this.storageWarning));
 
-    const controls = element("div", "topbar-controls");
-    const scales = [0.9, 1, 1.1, 1.2];
-    const currentIndex = scales.indexOf(state.settings.textScale);
-    append(
-      controls,
-      makeButton(
-        "A−",
-        () => this.onAction({ type: "SET_TEXT_SCALE", scale: scales[Math.max(0, currentIndex - 1)] }),
-        {
-          className: "icon-button",
-          disabled: currentIndex <= 0,
-        },
-      ),
-      element("span", "scale-readout", `${Math.round(state.settings.textScale * 100)}%`),
-      makeButton(
-        "A+",
-        () => this.onAction({ type: "SET_TEXT_SCALE", scale: scales[Math.min(scales.length - 1, currentIndex + 1)] }),
-        {
-          className: "icon-button",
-          disabled: currentIndex === scales.length - 1,
-        },
-      ),
-      makeButton("Reset", () => this.onAction({ type: "REQUEST_RESET" }), {
-        className: "topbar-button",
-      }),
-    );
-    return append(header, brand, controls);
-  }
-
-  renderShell(state, engine) {
-    const shell = element("div", "shell-grid");
-    const episode = engine.currentEpisode();
-    append(shell, this.renderTrailRail(state, episode));
-
-    const viewport = element("main", "terminal-viewport");
-    viewport.id = "game-main";
-    viewport.tabIndex = -1;
-    switch (state.screen) {
+    switch (this.screen) {
       case "campaign":
-        append(viewport, this.renderCampaign(state, engine));
-        break;
+        return append(main, this.renderCampaign());
       case "encounter":
       case "feedback":
-        append(viewport, this.renderEncounter(state, engine));
-        break;
+        return append(main, this.renderEncounter());
       case "transition":
-        append(viewport, this.renderTransition(state, engine));
-        break;
+        return append(main, this.renderTransition());
       case "end":
-        append(viewport, this.renderEnd(state, engine));
-        break;
-      case "title":
+        return append(main, this.renderEnd());
       default:
-        append(viewport, this.renderTitle(state));
-        break;
+        return append(main, this.renderTitle());
     }
-    append(shell, viewport, this.renderNotebook(state, episode));
-    return shell;
   }
 
-  renderTrailRail(state, episode) {
-    const rail = element("aside", "trail-rail panel");
-    rail.setAttribute("aria-label", "Trail status");
-    append(rail, element("p", "panel-label", "TRAIL SIGNAL"));
-    const beacon = element("div", "beacon-display");
-    append(beacon, element("span", "beacon-core"), element("span", "beacon-ring"));
-    append(rail, beacon);
-
-    const route = element("ol", "route-list");
-    for (let slot = 1; slot <= 7; slot += 1) {
-      const item = element("li", "route-node");
-      const config = this.bundle.campaign.find((entry) => entry.slot === slot);
-      if (config?.episodeId === state.currentEpisodeId) item.classList.add("is-current");
-      if (config?.episodeId && state.completedEpisodes.includes(config.episodeId)) {
-        item.classList.add("is-complete");
-      }
-      append(item, element("span", "route-dot"), element("span", "route-copy", `W${slot}`));
-      route.append(item);
+  renderTitle() {
+    const stage = element("section", "title-stage");
+    const image = artImage("title-screen", { className: "title-art", eager: true });
+    image.fetchPriority = "high";
+    const plaque = element("div", "title-plaque");
+    append(plaque,
+      heading("A Hawaiʻi field adventure", "The Physician’s Trail",
+        "Follow the island trail, gather clues, and solve two field puzzles."),
+      element("p", "demo-label", "Synthetic demo · Nonclinical"),
+    );
+    const controls = element("div", "title-controls");
+    if (this.canResume) {
+      controls.append(button("Resume demo", () => this.show(this.state.screen), {
+        className: "game-button amber-button", shortcut: 1, primary: true,
+      }));
     }
-    append(rail, route);
-
-    const status = element("dl", "status-list");
-    append(
-      status,
-      append(element("div", "status-row"), element("dt", "", "MODE"), element("dd", "", "LOCAL")),
-      append(element("div", "status-row"), element("dt", "", "CONTENT"), element("dd", "", "SYNTHETIC")),
-      append(
-        element("div", "status-row"),
-        element("dt", "", "EPISODE"),
-        element("dd", "", episode ? `0${episode.week}` : "--"),
-      ),
-    );
-    return rail;
+    controls.append(button("Open island map", () => this.openMap(), {
+      className: this.canResume ? "game-button quiet-button" : "game-button amber-button",
+      shortcut: this.canResume ? 2 : 1, primary: !this.canResume,
+    }));
+    return append(stage, image, append(plaque, controls));
   }
 
-  renderNotebook(state, episode) {
-    const notebook = element("aside", "notebook panel");
-    notebook.setAttribute("aria-label", "Field notebook");
-    const header = element("div", "notebook-header");
-    append(header, element("p", "panel-label", "FIELD NOTEBOOK"), element("span", "notebook-count", String(episodeNotebook(state, episode).length).padStart(2, "0")));
-    notebook.append(header);
+  renderCampaign() {
+    const page = element("section", "map-screen");
+    append(page, heading("Campaign", "Island map", this.canResume
+      ? "Visit the ridge relay to resume your demo."
+      : "Visit the ridge relay to play the two-encounter demo."));
+    const layout = element("div", "map-layout");
+    const board = element("div", "map-board");
+    append(board, artImage("island-map", {
+      className: "map-art", alt: "Illustrated map of a fictional tropical island with a clinic, a waterfall, and a harbor.", eager: true,
+    }));
+    const waypoints = element("aside", "paper waypoints");
+    const title = element("h2", "panel-title", "Waypoints");
+    title.id = "waypoint-heading";
+    waypoints.setAttribute("aria-labelledby", title.id);
+    const list = element("ol", "waypoint-list");
 
-    const entries = episodeNotebook(state, episode);
-    if (entries.length === 0) {
-      append(
-        notebook,
-        element("p", "notebook-empty", "Optional observations will be logged here and retained on this device."),
-      );
-    } else {
-      const list = element("ol", "notebook-list");
-      for (const entry of entries) {
-        const item = element("li", "notebook-entry");
-        append(item, element("h2", "notebook-title", entry.heading), element("p", "notebook-text", entry.text));
-        list.append(item);
+    for (const slot of this.campaign) {
+      const available = slot.status === "available";
+      const complete = available && this.state.completedEpisodes.includes(slot.episodeId);
+      const resume = this.canResume && this.state.currentEpisodeId === slot.episodeId;
+      const status = resume ? "Resume demo" : complete ? "Completed · Replay" : available ? "Play demo" : "Coming soon";
+      const selected = this.selectedWaypoint === slot.slot;
+      const activate = () => this.visit(slot);
+
+      if (slot.position) {
+        const marker = button(String(slot.slot), activate, {
+          className: "map-marker" + (selected ? " is-selected" : ""),
+          icon: complete ? "map-marker-complete" : available ? "map-marker" : "map-marker-locked",
+          focusKey: "marker-" + slot.slot,
+        });
+        marker.style.left = slot.position.x + "%";
+        marker.style.top = slot.position.y + "%";
+        marker.dataset.markerState = complete ? "complete" : available ? "available" : "locked";
+        marker.tabIndex = -1; // The equivalent list below is the keyboard route.
+        marker.setAttribute("aria-label", "Waypoint " + slot.slot + ", " + slot.title + ", " + status);
+        marker.title = slot.title + " · " + status;
+        if (selected) marker.setAttribute("aria-current", "location");
+        board.append(marker);
       }
-      notebook.append(list);
+
+      const stop = button(slot.title, activate, {
+        className: "waypoint-button" + (available ? " is-available" : "") + (selected ? " is-selected" : ""),
+        shortcut: slot.slot, primary: available, focusKey: "stop-" + slot.slot,
+      });
+      stop.append(element("span", "waypoint-status", status));
+      if (selected) stop.setAttribute("aria-current", "location");
+      list.append(append(element("li"), stop));
     }
-    return notebook;
+
+    const selection = this.campaign.find((slot) => slot.slot === this.selectedWaypoint);
+    append(waypoints, title, list, element("p", "map-note",
+      selection ? selection.title + " will open in a future episode." : "A fictional island trail in Hawaiʻi.",
+    ));
+    return append(page, append(layout, board, waypoints));
   }
 
-  renderTitle(state) {
-    const screen = element("section", "screen title-screen");
-    append(screen, pixelScene());
-    const content = element("div", "title-copy");
-    append(
-      content,
-      element("p", "eyebrow", "A FICTIONAL RURAL HAWAIʻI EXPEDITION"),
-      (() => {
-        const title = element("h1", "hero-title", "THE PHYSICIAN'S TRAIL");
-        title.tabIndex = -1;
-        title.dataset.screenHeading = "true";
-        return title;
-      })(),
-      element("p", "hero-deck", "A desktop-first learning adventure inspired by DOS-era field terminals. This milestone contains only a clearly labeled, nonclinical systems demo."),
-      element("p", "demo-stamp", "SYNTHETIC DEMO // NO CLINICAL CONTENT"),
-    );
-    const actions = element("div", "title-actions");
-    append(
-      actions,
-      makeButton("Enter trail terminal", () => this.onAction({ type: "OPEN_CAMPAIGN" }), {
-        className: "terminal-button primary-button",
-        shortcut: 1,
-        primary: true,
-      }),
-      element("p", "key-hint", "Use number keys, Tab, and Enter — or click any control."),
-    );
-    append(content, actions);
-    append(screen, content);
-    return screen;
-  }
+  renderNotebook(titleTag = "h2") {
+    const notebook = element("section", titleTag === "h2" ? "paper notebook" : "notebook-dialog-body");
+    const title = element(titleTag, "panel-title", "Field notebook");
+    title.id = titleTag === "h2" ? "notebook-heading" : "dialog-title";
+    notebook.setAttribute("aria-labelledby", title.id);
+    const episode = this.engine.currentEpisode();
+    const sections = notebookSections(episode, this.state.notebook);
+    const count = sections.reduce((sum, group) => sum + group.entries.length, 0);
+    append(notebook, append(element("div", "notebook-heading"), title, element("span", "note-count", String(count))));
 
-  renderCampaign(state, engine) {
-    const screen = element("section", "screen campaign-screen");
-    append(
-      screen,
-      screenHeading(
-        "CAMPAIGN MAP // 7 INDEPENDENT SLOTS",
-        "Choose a trail episode",
-        "Only the synthetic engine demo is available in Milestone 1. Clinical episodes remain locked pending later development and faculty review.",
-      ),
-    );
+    if (!count) {
+      return append(notebook, append(element("div", "notebook-empty"),
+        artImage("notebook-panel", { className: "notebook-art" }),
+        element("p", "", "Explore a scene to add observations here."),
+      ));
+    }
 
-    const grid = element("div", "campaign-grid");
-    let shortcut = 1;
-    for (const slot of [...this.bundle.campaign].sort((a, b) => a.slot - b.slot)) {
-      const card = element("article", "episode-card");
-      const top = element("div", "episode-card-top");
-      append(top, element("span", "episode-week", `WEEK ${String(slot.slot).padStart(2, "0")}`));
-      if (slot.status === "available") {
-        append(top, element("span", "availability available", "DEMO READY"));
-      } else {
-        append(top, element("span", "availability", "COMING SOON"));
-      }
-      append(card, top, element("h2", "episode-title", slot.title));
-
-      if (slot.status === "available") {
-        const completed = state.completedEpisodes.includes(slot.episodeId);
-        append(
-          card,
-          element("p", "episode-summary", "Two short, nonclinical logic encounters that exercise the trail engine."),
-          makeButton(completed ? "Replay demo" : "Launch demo", () => this.onAction({ type: "START_EPISODE", episodeId: slot.episodeId }), {
-            className: "terminal-button episode-button",
-            shortcut,
-            primary: true,
-          }),
+    const body = element("div", "notebook-body");
+    if (titleTag === "h2") {
+      body.tabIndex = 0;
+      body.setAttribute("role", "region");
+      body.setAttribute("aria-label", "Categorized observations");
+    }
+    for (const group of sections) {
+      const category = element("section", "note-group");
+      append(category, element(titleTag === "h2" ? "h3" : "h2", "note-category", group.category));
+      const list = element("ul", "note-list");
+      for (const entry of group.entries) {
+        const note = append(element("li", "note"),
+          element("p", "note-title", entry.heading),
+          element("p", "note-text", entry.text),
         );
-        shortcut += 1;
-      } else {
-        append(card, element("p", "episode-summary muted", "Content not included in this milestone."));
+        if (entry.encounter) note.append(element("p", "note-source", entry.encounter));
+        list.append(note);
       }
-      grid.append(card);
+      body.append(append(category, list));
     }
-    append(screen, grid);
-    return screen;
+    return append(notebook, body);
   }
 
-  renderEncounter(state, engine) {
-    const episode = engine.currentEpisode();
-    const encounter = engine.currentEncounter();
-    const screen = element("section", "screen encounter-screen");
-    if (!episode || !encounter) return screen;
-
-    append(
-      screen,
-      screenHeading(
-        `SYNTHETIC DEMO // ENCOUNTER ${state.encounterIndex + 1} OF ${episode.encounters.length}`,
-        encounter.title,
-        encounter.vignette,
-      ),
-    );
-
-    const actionPanel = element("section", "encounter-block");
-    append(
-      actionPanel,
-      element("h2", "block-title", "Optional field actions"),
-      element("p", "block-help", "Inspect in any order. Each observation is logged once."),
-    );
-    const actions = element("div", "action-stack");
-    let shortcut = 1;
-    for (const action of encounter.actions) {
-      const finding = encounter.findings.find((item) => item.id === action.findingId);
-      const revealed = state.revealedFindings[findingKey(encounter.id, action.findingId)];
-      const row = element("div", "action-row");
-      append(
-        row,
-        makeButton(revealed ? `${action.label} [LOGGED]` : action.label, () => this.onAction({ type: "REVEAL_FINDING", actionId: action.id }), {
-          className: revealed ? "terminal-button action-button is-complete" : "terminal-button action-button",
-          shortcut: revealed || state.screen === "feedback" ? null : shortcut,
-          disabled: revealed || state.screen === "feedback",
-        }),
-      );
-      if (!revealed && state.screen !== "feedback") shortcut += 1;
-      if (revealed && finding) append(row, element("p", "inline-finding", finding.text));
-      actions.append(row);
-    }
-    append(actionPanel, actions);
-    screen.append(actionPanel);
+  renderEncounter() {
+    const state = this.state;
+    const episode = this.engine.currentEpisode();
+    const encounter = this.engine.currentEncounter();
+    const page = element("section", "encounter-screen");
+    if (!episode || !encounter) return page;
+    append(page, heading(
+      "Synthetic demo · Encounter " + (state.encounterIndex + 1) + " of " + episode.encounters.length,
+      encounter.title,
+    ));
+    const layout = element("div", "encounter-layout");
+    const controls = element("div", "paper encounter-controls");
+    const explore = element("section", "explore");
+    const actions = element("ul", "choice-list");
+    encounter.actions.forEach((action, index) => {
+      const revealed = Boolean(state.revealedFindings[findingKey(encounter.id, action.findingId)]);
+      const choice = button(action.label, () => this.onAction({ type: "REVEAL_FINDING", actionId: action.id }), {
+        className: "choice-button" + (revealed ? " is-logged" : ""),
+        shortcut: index + 1, disabled: revealed || state.screen === "feedback",
+        focusKey: "finding-" + action.id,
+      });
+      if (revealed) choice.append(element("span", "choice-state", "Logged"));
+      actions.append(append(element("li"), choice));
+    });
+    append(explore, element("h2", "panel-title", "Explore"), actions);
 
     const challenge = encounter.challenges[0];
-    const challengePanel = element("section", "encounter-block challenge-block");
-    append(challengePanel, element("p", "challenge-label", "COMMIT YOUR ANSWER"), element("h2", "challenge-prompt", challenge.prompt));
-
+    const answer = element("section", "answer");
+    append(answer, element("h2", "panel-title", "Make your choice"), element("p", "question", challenge.prompt));
     if (state.screen === "feedback") {
-      const feedback = element("div", state.feedback?.correct ? "feedback-panel correct" : "feedback-panel incorrect");
-      append(
-        feedback,
-        element("p", "feedback-status", state.feedback?.correct ? "SIGNAL CONFIRMED" : "SIGNAL MISMATCH"),
-        element("p", "feedback-message", state.feedback?.message ?? "No feedback available."),
-      );
-      if (state.feedback?.correct) {
-        append(
-          feedback,
-          makeButton("Continue", () => this.onAction({ type: "CONTINUE" }), {
-            className: "terminal-button primary-button",
-            shortcut: 1,
-            primary: true,
-          }),
-        );
-      } else {
-        append(
-          feedback,
-          makeButton("Review findings and retry", () => this.onAction({ type: "RETRY" }), {
-            className: "terminal-button primary-button",
-            shortcut: 1,
-            primary: true,
-          }),
-        );
-      }
-      challengePanel.append(feedback);
+      answer.append(this.renderFeedback());
     } else {
-      const options = element("div", "option-grid");
-      for (const option of challenge.options) {
-        append(
-          options,
-          makeButton(option.label, () => this.onAction({ type: "SUBMIT_ANSWER", challengeId: challenge.id, optionId: option.id }), {
-            className: "terminal-button option-button",
-            shortcut,
-          }),
-        );
-        shortcut += 1;
-      }
-      challengePanel.append(options);
-      if (challenge.hint) {
-        const hint = element("details", "hint-box");
-        append(hint, element("summary", "", "Need a nudge?"), element("p", "", challenge.hint));
-        challengePanel.append(hint);
-      }
+      const options = element("ul", "choice-list");
+      challenge.options.forEach((option, index) => {
+        const choice = button(option.label, () => this.onAction({
+          type: "SUBMIT_ANSWER", challengeId: challenge.id, optionId: option.id,
+        }), { className: "choice-button answer-button", shortcut: encounter.actions.length + index + 1 });
+        options.append(append(element("li"), choice));
+      });
+      answer.append(options);
+      if (challenge.hint) answer.append(append(element("details", "hint"),
+        element("summary", "", "Hint"), element("p", "", challenge.hint),
+      ));
     }
-    screen.append(challengePanel);
-    return screen;
+    append(controls, explore, answer);
+    return append(page, append(layout,
+      scene(encounter.scene, encounter.dialogue ?? encounter.vignette), controls, this.renderNotebook(),
+    ));
   }
 
-  renderTransition(state, engine) {
-    const episode = engine.currentEpisode();
-    const screen = element("section", "screen interstitial-screen");
-    append(
-      screen,
-      pixelScene(),
-      screenHeading("TRAIL LOG // WAYPOINT CLEARED", "The signal carries onward", episode?.transition ?? "The expedition continues."),
-      makeButton("Approach the next station", () => this.onAction({ type: "CONTINUE_TRANSITION" }), {
-        className: "terminal-button primary-button",
-        shortcut: 1,
-        primary: true,
+  renderFeedback() {
+    const correct = this.state.feedback?.correct === true;
+    const panel = element("div", "feedback " + (correct ? "is-correct" : "is-incorrect"));
+    const result = element("h3", "", correct ? "Signal confirmed" : "Try again");
+    result.tabIndex = -1;
+    result.dataset.feedbackHeading = "true";
+    return append(panel,
+      result,
+      element("p", "", this.state.feedback?.message ?? "Review your observations and try again."),
+      button(correct ? "Continue" : "Review and retry", () => this.onAction({ type: correct ? "CONTINUE" : "RETRY" }), {
+        className: "game-button amber-button", shortcut: 1, primary: true,
       }),
     );
-    return screen;
   }
 
-  renderEnd(state, engine) {
-    const episode = engine.currentEpisode();
-    const screen = element("section", "screen end-screen");
-    const attempts = Object.values(state.attempts).reduce((total, count) => total + Number(count || 0), 0);
-    append(
-      screen,
-      screenHeading("DEMO COMPLETE // PROGRESS SAVED LOCALLY", "Trail terminal verified", episode?.debrief.summary ?? "The demo is complete."),
-    );
-    const summary = element("dl", "debrief-stats");
-    append(
-      summary,
-      append(element("div", "debrief-stat"), element("dt", "", "Encounters cleared"), element("dd", "", String(episode?.encounters.length ?? 0))),
-      append(element("div", "debrief-stat"), element("dt", "", "Answer attempts"), element("dd", "", String(attempts))),
-      append(element("div", "debrief-stat"), element("dt", "", "Notebook entries"), element("dd", "", String(episodeNotebook(state, episode).length))),
-    );
-    append(
-      screen,
-      summary,
-      element("p", "end-note", "Milestone 1 ends here. No clinical content, scoring, codex, or diagnostic images are included."),
-      makeButton("Return to campaign", () => this.onAction({ type: "OPEN_CAMPAIGN" }), {
-        className: "terminal-button primary-button",
-        shortcut: 1,
-        primary: true,
-      }),
-    );
-    return screen;
+  renderTransition() {
+    const episode = this.engine.currentEpisode();
+    const next = this.engine.currentEncounter();
+    const page = element("section", "interlude");
+    const controls = element("div", "paper interlude-controls");
+    append(controls, element("h2", "panel-title", "Next stop"), element("p", "", next?.scene?.location ?? next?.title),
+      button("Approach the depot", () => this.onAction({ type: "CONTINUE_TRANSITION" }), {
+        className: "game-button amber-button", shortcut: 1, primary: true,
+      }));
+    return append(page, heading("Synthetic demo · On the trail", "The signal carries onward"),
+      append(element("div", "interlude-layout"), scene(episode.transitionScene, episode.transition), controls));
+  }
+
+  renderEnd() {
+    const episode = this.engine.currentEpisode();
+    const page = element("section", "interlude");
+    const controls = element("div", "paper interlude-controls");
+    const stats = element("dl", "trail-stats");
+    const attempts = Object.values(this.state.attempts).reduce((sum, count) => sum + (Number(count) || 0), 0);
+    const notes = this.state.notebook.filter((entry) => entry.episodeId === episode.id).length;
+    for (const [name, value] of [["Encounters cleared", episode.encounters.length], ["Answer attempts", attempts], ["Observations logged", notes]]) {
+      stats.append(append(element("div"), element("dt", "", name), element("dd", "", String(value))));
+    }
+    append(controls, element("h2", "panel-title", "Trail report"), stats,
+      button("Return to island map", () => this.openMap(), {
+        className: "game-button amber-button", shortcut: 1, primary: true,
+      }));
+    return append(page, heading("Synthetic demo · Complete", "The relay route is restored"),
+      append(element("div", "interlude-layout"), scene(episode.debriefScene, episode.debrief.summary), controls));
   }
 
   renderFooter() {
-    const footer = element("footer", "footer-bar");
-    append(
-      footer,
-      element("span", "", "LOCAL SESSION"),
-      element("span", "", this.storageWarning ?? "PROGRESS: DEVICE STORAGE"),
-      element("span", "", "NO IDENTIFYING DATA COLLECTED"),
+    return append(element("footer", "game-footer"),
+      element("span", "", "Number keys to choose · Enter to continue"),
+      append(element("span", "save-status"), artImage("save", { className: "ui-icon", eager: true }),
+        element("span", "", this.storageWarning ? "Local save unavailable" : "Progress stays on this device")),
     );
-    if (this.storageWarning) footer.classList.add("has-warning");
-    return footer;
+  }
+
+  openDialog(kind) {
+    this.dialogKind = kind;
+    this.renderDialog();
+    this.dialog.showModal();
+  }
+
+  renderDialog() {
+    const close = button("Close", () => this.dialog.close(), {
+      className: "game-button close-button", focusKey: "dialog-close",
+    });
+    close.autofocus = true;
+
+    if (this.dialogKind === "notebook") {
+      this.dialog.replaceChildren(this.renderNotebook("h1"), close);
+      return;
+    }
+
+    const title = element("h2", "panel-title", "Settings");
+    title.id = "dialog-title";
+    const current = TEXT_SCALES.indexOf(this.state.settings.textScale);
+    const scale = (step, label, key) => button(label, () => this.onAction({
+      type: "SET_TEXT_SCALE", scale: TEXT_SCALES[current + step],
+    }), {
+      className: "game-button scale-control", disabled: !TEXT_SCALES[current + step], focusKey: key,
+    });
+    const textSize = element("p", "text-size", "Text size · " + Math.round(this.state.settings.textScale * 100) + "%");
+    const scales = append(element("div", "scale-buttons"),
+      scale(-1, "A−", "scale-down"), scale(1, "A+", "scale-up"),
+    );
+    scales.firstElementChild.setAttribute("aria-label", "Decrease text size");
+    scales.lastElementChild.setAttribute("aria-label", "Increase text size");
+    this.dialog.replaceChildren(title, textSize, scales, append(element("div", "dialog-actions"),
+      button("Reset progress", () => this.onAction({ type: "REQUEST_RESET" }), { className: "game-button reset-button" }),
+      close,
+    ));
   }
 
   renderFatal(error) {
-    const panel = element("main", "fatal-screen");
+    const panel = element("main", "paper fatal-screen");
     panel.id = "game-main";
-    append(
-      panel,
-      element("p", "eyebrow", "CONTENT VALIDATION FAILED"),
-      element("h1", "screen-title", "The trail terminal could not start"),
+    panel.tabIndex = -1;
+    append(panel,
+      heading("Game unavailable", "The trail couldn’t open", "Check the local server or reload the game to try again."),
       element("p", "fatal-message", error instanceof Error ? error.message : "Unknown content error."),
-      element("p", "", "Check the local server and demo content, then reload. No progress was changed."),
     );
     this.root.replaceChildren(panel);
     this.root.setAttribute("aria-busy", "false");
+    panel.focus();
   }
 }
