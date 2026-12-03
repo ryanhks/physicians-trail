@@ -5,6 +5,7 @@ import {
   CHART_LIMIT, CLINICAL_TABS, eligible, labResults, scoreSummary, unlockedTopic,
 } from "./clinical-engine.js";
 import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./clinical-schema.js";
+import { labTables } from "./lab-results.js";
 import { append, button, element, heading, scene } from "./ui.js";
 import { imageWorkstation, specimenImage } from "./workstation.js";
 
@@ -47,43 +48,6 @@ function investigations(ctx, filter) {
   return group;
 }
 
-function labTables(rows) {
-  const groups = new Map();
-  for (const row of rows) {
-    if (!groups.has(row.panel)) groups.set(row.panel, []);
-    groups.get(row.panel).push(row);
-  }
-  const section = element("div", "lab-tables");
-  if (!rows.length) return append(section, element("p", "muted-copy", "Test readings will appear here as they become available."));
-  for (const [panel, results] of groups) {
-    const table = element("table", "lab-table");
-    const header = append(element("tr"), ...["Test", "Result", "Unit", "Reference", "Flag"].map((name) => {
-      const cell = element("th", "", name);
-      cell.scope = "col";
-      return cell;
-    }));
-    const body = element("tbody");
-    for (const row of results) {
-      const label = element("th", "", row.label);
-      label.scope = "row";
-      const flag = element("span", "lab-flag", row.flag);
-      flag.dataset.resultFlag = row.flag.toLowerCase();
-      body.append(append(element("tr"), label,
-        element("td", "", row.result === null ? "—" : String(row.result)),
-        element("td", "", row.unit ?? "—"), element("td", "", row.reference),
-        append(element("td"), flag),
-      ));
-    }
-    append(table, element("caption", "", panel), append(element("thead"), header), body);
-    const scroller = append(element("div", "lab-scroll"), table);
-    scroller.tabIndex = 0;
-    scroller.setAttribute("role", "region");
-    scroller.setAttribute("aria-label", panel + " results");
-    section.append(scroller);
-  }
-  return section;
-}
-
 function collapsible(title, body, key, chartSections, defaultOpen = true) {
   const detail = append(element("details", "chart-section"), element("summary", "", title), body);
   detail.open = chartSections.get(key) ?? defaultOpen;
@@ -111,7 +75,8 @@ export function clinicalChart(ctx, { full = false, titleTag = "h2", editable = t
     }
     body.append(collapsible(INVESTIGATION_CATEGORIES[category], entries, key + category, ctx.chartSections));
   }
-  if (tests.length && full) body.append(collapsible("Laboratory results", labTables(tests), key + "lab-results", ctx.chartSections, true));
+  if (tests.length && full) body.append(collapsible("Laboratory results",
+    labTables(tests, ctx.config.investigations), key + "lab-results", ctx.chartSections, true));
   if (tests.length && !full) body.append(element("p", "chart-count", tests.length + " recorded lab tests"));
   if (specimens.length) {
     const links = element("ul", "note-list");
@@ -213,9 +178,6 @@ function specimenWorkspace(ctx) {
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, ctx.progress) && imageTask.options.some(({ id }) => id === marker.id))
     : [];
   append(panel, picker, imageWorkstation(specimen, ctx.progress, hotspots, assessment?.choose));
-  if (ctx.config.mode === "clinical" && ctx.episode.introScene) {
-    panel.append(element("p", "specimen-credit", "Original image: " + specimen.width + " × " + specimen.height + " pixels. Zoom enlarges the original view."));
-  }
   if (imageTasks.length > 1) {
     const questions = element("div", "specimen-picker");
     for (const task of imageTasks) {
@@ -271,7 +233,7 @@ function workspace(ctx) {
       return append(panel, panelHeading("Laboratory"),
         investigations(ctx, (item) => item.category === "labs"),
         ctx.config.labNote && element("p", "muted-copy", ctx.config.labNote),
-        labTables(labResults(ctx.config, ctx.progress)));
+        labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations));
     case "specimens":
       return specimenWorkspace(ctx);
     case "diagnosis": {
@@ -353,14 +315,19 @@ export function codexPanel(entries, close) {
       for (const pearl of codex.clinicalPearls) pearls.append(element("li", "", pearl));
       details.append(append(element("section", "codex-pearls"), element("h3", "", "Clinical Pearls"), pearls));
     }
-    for (const id of codex.specimenIds ?? []) {
-      const specimen = config.specimens.find((item) => item.id === id);
+    const specimens = (codex.specimenIds ?? []).map((id) => config.specimens.find((item) => item.id === id));
+    for (const specimen of specimens) {
       details.append(append(element("figure", "codex-specimen"), specimenImage(specimen),
-        element("figcaption", "", specimen.title + " · " + specimen.attribution)));
+        element("figcaption", "", specimen.title)));
     }
     const refs = element("ul", "codex-references");
     for (const reference of codex.references) refs.append(element("li", "", reference));
     append(details, element("h3", "", "References"), refs);
+    if (specimens.length) {
+      const credits = append(element("ul", "codex-references"), ...specimens.map((specimen) =>
+        element("li", "", specimen.title + " — " + specimen.attribution)));
+      details.append(append(element("details", "hint"), element("summary", "", "Specimen credits"), credits));
+    }
     body.append(details);
   });
   return append(element("div", "codex-panel"), title, body, close);

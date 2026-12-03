@@ -17,9 +17,6 @@ export class GameRenderer {
     this.clinicalEpisodeIds = new Set(bundle.episodes
       .filter((episode) => episode.encounters.every((encounter) => encounter.clinical?.mode === "clinical"))
       .map(({ id }) => id));
-    this.hasTrainingWaypoints = this.campaign.some(({ episodeId }) => episodeId && !this.clinicalEpisodeIds.has(episodeId));
-    this.trainingDemos = bundle.episodes.filter((episode) => episode.releaseStatus === "synthetic-demo" &&
-      !this.campaign.some((slot) => slot.episodeId === episode.id));
     this.detour = null;
     this.selectedWaypoint = null;
     this.notice = "";
@@ -208,9 +205,7 @@ export class GameRenderer {
     append(plaque,
       heading("A Hawaiʻi field adventure", "The Physician’s Trail",
         this.clinicalEpisodeIds.size ? "Follow the island trail to the coastal clinic." : "Follow the island trail, gather clues, and solve two field puzzles."),
-      element("p", "demo-label", this.clinicalEpisodeIds.size
-        ? (this.hasTrainingWaypoints ? "Clinical episodes and training demos" : "Clinical campaign")
-        : "Synthetic demo · Nonclinical"),
+      element("p", "demo-label", this.clinicalEpisodeIds.size ? "Clinical campaign" : "Synthetic demo · Nonclinical"),
     );
     const controls = element("div", "title-controls");
     if (this.canResume) {
@@ -277,19 +272,7 @@ export class GameRenderer {
     }
 
     const selection = this.campaign.find((slot) => slot.slot === this.selectedWaypoint);
-    append(waypoints, title, list, element("p", "map-note",
-      selection ? selection.title + " will open in a future episode." : "A fictional island trail in Hawaiʻi.",
-    ));
-    if (this.trainingDemos.length) {
-      const demos = element("ul", "choice-list");
-      for (const demo of this.trainingDemos) {
-        const status = this.engine.canResumeEpisode(demo.id) ? "Resume " : "Play ";
-        demos.append(append(element("li"), button(status + demo.title, () => this.openEpisode(demo.id), {
-          className: "choice-button", focusKey: "demo-" + demo.id,
-        })));
-      }
-      waypoints.append(append(element("details", "hint"), element("summary", "", "Training demos"), demos));
-    }
+    append(waypoints, title, list, selection && element("p", "map-note", selection.title + " will open in a future episode."));
     return append(page, append(layout, board, waypoints));
   }
 

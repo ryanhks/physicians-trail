@@ -80,13 +80,20 @@
   font: 1rem/1.48 var(--body);
 }
 .chart-field textarea { resize: vertical; }
-.lab-tables { display: grid; gap: 0.5rem; }
-.lab-scroll { max-width: 100%; overflow-x: auto; }
+.lab-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #c5a26e; border-radius: 0.34rem; }
 .lab-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
-.lab-table caption { padding: 0.3rem 0; text-align: left; font: bold 1.05rem/1.2 var(--display); }
-.lab-table :is(th, td) { padding: 0.42rem 0.46rem; border-bottom: 1px solid #c5a26e; }
-.lab-table thead { background: #e9cda0; }
-.lab-table tbody tr:nth-child(odd) { background: #fff6de; }
+.lab-table :is(th, td) { padding: 0.42rem 0.55rem; border-bottom: 1px solid #c5a26e; vertical-align: top; }
+.lab-table thead { background: #fff3d8; }
+.lab-table .lab-panel-title {
+  padding: 0.55rem 0.65rem;
+  border-top: 2px solid #af804c;
+  background: #ebc995;
+  color: #4a2f20;
+  font: bold 1.1rem/1.25 var(--display);
+}
+.lab-table .lab-result:nth-child(even) { background: #fff6de; }
+.lab-result td:nth-child(2) { font-variant-numeric: tabular-nums; }
+.lab-result td:nth-child(3) { white-space: nowrap; }
 .lab-flag { color: #36553c; font-size: 0.86rem; font-weight: 800; }
 .lab-flag[data-result-flag="pending"] { color: var(--soft-ink); }
 .lab-flag:is([data-result-flag="high"], [data-result-flag="low"], [data-result-flag="abnormal"]) {
@@ -177,7 +184,7 @@
 .image-control { min-height: 2.35rem; font-size: 0.9rem; }
 .image-zoom { min-width: 3rem; margin: 0; font-weight: 750; text-align: center; }
 .image-error { position: absolute; padding: 1rem; background: #162620; }
-.specimen-credit { margin: 0.35rem 0; color: var(--soft-ink); font-size: 0.86rem; }
+.workstation-instructions { margin: 0.35rem 0; color: var(--soft-ink); font-size: 0.86rem; }
 .workstation-fullscreen[open] {
   display: flex;
   flex-direction: column;
@@ -193,7 +200,7 @@
   color: var(--cream);
 }
 .workstation-fullscreen .workstation-viewport { --workstation-height: max(12rem, calc(100dvh - 10rem)); }
-.workstation-fullscreen .specimen-credit { color: var(--muted); }
+.workstation-fullscreen .workstation-instructions { color: var(--muted); }
 .fullscreen-heading { display: flex; gap: 0.75rem; align-items: center; justify-content: space-between; }
 .animation-setting { margin-top: 0.7rem; }
 .codex-body { margin-block: 0.65rem; }

@@ -209,7 +209,6 @@ export class GameEngine {
   restoreClinicalSaves() {
     if (!this.state.clinical) return;
     const saved = this.state.clinical;
-    this.state.clinical = {};
     for (const episode of this.episodes.values()) {
       for (const encounter of episode.encounters) {
         const key = encounterKey(episode.id, encounter.id);
@@ -223,7 +222,7 @@ export class GameEngine {
   reconcile() {
     const episode = this.episodes.get(this.state.currentEpisodeId);
     if (!episode || !this.canOpenEpisode(episode.id)) {
-      if (episode) this.parkCurrentEpisode();
+      this.parkCurrentEpisode();
       if (ACTIVE_SCREENS.has(this.state.screen) || this.state.screen === "end") {
         this.state.screen = "campaign";
       }

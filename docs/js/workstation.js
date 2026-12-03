@@ -1,6 +1,8 @@
 import { eligible } from "./clinical-engine.js";
 import { append, button, element } from "./ui.js";
 
+const panInstructions = "Zoom in, then drag or use the arrow keys to pan.";
+
 export function specimenImage(specimen) {
   const image = element("img", "diagnostic-image");
   image.src = new URL("../" + specimen.assetPath, import.meta.url).href;
@@ -118,7 +120,6 @@ export function imageWorkstation(specimen, progress, hotspots = [], choose = () 
   const root = element("section", "image-workstation");
   const heading = element("h3", "panel-title", specimen.title);
   const { viewport, controls } = createViewport(specimen, progress, hotspots, choose);
-  const attribution = element("p", "specimen-credit", specimen.modality + " · " + specimen.attribution);
   const full = button("Full screen", () => {
     const dialog = element("dialog", "workstation-fullscreen");
     dialog.setAttribute("aria-label", specimen.title + ", full screen specimen");
@@ -126,7 +127,7 @@ export function imageWorkstation(specimen, progress, hotspots = [], choose = () 
     const close = button("Close full screen", () => dialog.close(), { className: "game-button" });
     close.autofocus = true;
     append(dialog, append(element("header", "fullscreen-heading"), element("h2", "panel-title", specimen.title), close),
-      large.viewport, large.controls, element("p", "specimen-credit", specimen.attribution));
+      large.viewport, large.controls, element("p", "workstation-instructions", panInstructions));
     dialog.addEventListener("close", () => {
       if (document.fullscreenElement === dialog) void document.exitFullscreen().catch(() => {});
       dialog.remove();
@@ -138,5 +139,5 @@ export function imageWorkstation(specimen, progress, hotspots = [], choose = () 
   }, { className: "game-button image-control" });
   controls.append(full);
   return append(root, heading, viewport, controls,
-    element("p", "muted-copy", "Zoom in, then drag or use the arrow keys to pan."), attribution);
+    element("p", "workstation-instructions", panInstructions));
 }
