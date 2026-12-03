@@ -86,6 +86,14 @@ img { display: block; }
 .nav-button:hover, .nav-button[aria-current] { border-color: #687958; background: var(--fern); color: var(--cream); }
 .brand-button:hover { color: var(--glow); }
 .nav-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.audio-toggle[aria-pressed="true"].nav-button { color: var(--cream); }
+.audio-status {
+  padding-inline: 0.32rem;
+  border: 1px solid currentColor;
+  border-radius: 0.2rem;
+  font-size: 0.75em;
+}
+.audio-toggle[aria-pressed="true"] .audio-status { background: #f0d490; color: #392814; }
 .ui-icon { width: 1.55rem; height: 1.55rem; image-rendering: pixelated; object-fit: contain; flex: none; }
 .brand-button .ui-icon { width: 2rem; height: 2rem; }
 
@@ -414,6 +422,24 @@ img { display: block; }
 .dialog-actions { justify-content: space-between; margin-top: 1.2rem; }
 .text-size { margin: 0.8rem 0 0.5rem; }
 .scale-control { min-width: 3.2rem; }
+.audio-settings {
+  min-inline-size: 0;
+  margin: 0.9rem 0 0;
+  padding: 0.55rem 0.75rem 0.75rem;
+  border: 1px solid #b49b71;
+  border-radius: 0.38rem;
+}
+.audio-settings legend { padding-inline: 0.25rem; font-weight: 700; }
+.audio-volume {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem;
+  align-items: center;
+  gap: 0.2rem 0.55rem;
+  margin-top: 0.7rem;
+}
+.audio-volume > :first-child { grid-column: span 2; }
+.audio-volume input { width: 100%; min-height: 1.6rem; margin: 0; accent-color: #365740; }
+.audio-volume-value { text-align: end; font-variant-numeric: tabular-nums; }
 .reset-button { color: #803322; }
 .notebook-dialog-body + .close-button { margin-top: 0.8rem; }
 

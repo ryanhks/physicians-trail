@@ -3,6 +3,8 @@ import { GameRenderer } from "./renderer.js";
 import { createStorage } from "./storage.js";
 import { loadGameContent } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
+import { GameAudio, loadAudioManifest } from "./audio.js";
+import { dispatchWithAudio } from "./audio-cues.js";
 
 const root = document.querySelector("#game");
 
@@ -56,7 +58,30 @@ async function start() {
   const storage = createStorage();
   const loaded = storage.load();
   const engine = new GameEngine(bundle, loaded.value, chapterRelease);
+  const manifestUrl = new URL("../assets/audio/manifest.json", import.meta.url);
+  const audio = new GameAudio(manifestUrl);
+  audio.setHidden(document.hidden);
+  document.addEventListener("visibilitychange", () => audio.setHidden(document.hidden));
   let renderer;
+  let interaction;
+
+  function playCue(cue) {
+    if (interaction) interaction.hasCue = true;
+    audio.playEffect(cue);
+  }
+
+  root.addEventListener("click", (event) => {
+    const control = event.target.closest?.("button:not(:disabled), summary");
+    if (!control || control.hasAttribute("data-audio-toggle")) return;
+    if (event.isTrusted) audio.activate();
+    const click = interaction = { hasCue: false };
+    queueMicrotask(() => {
+      if (!click.hasCue && !event.defaultPrevented) {
+        audio.playEffect(control.hasAttribute("data-reveal-dialogue") ? "dialogue" : "ui-click");
+      }
+      if (interaction === click) interaction = null;
+    });
+  }, { capture: true });
 
   const handleAction = (action) => {
     if (action.type === "REQUEST_RESET") {
@@ -67,10 +92,12 @@ async function start() {
       engine.dispatch({ type: "RESET" });
       return;
     }
-    engine.dispatch(action);
+    dispatchWithAudio(engine, action, playCue);
   };
 
-  renderer = new GameRenderer(root, handleAction, bundle);
+  renderer = new GameRenderer(root, handleAction, bundle, audio);
+  audio.onPreferencesChanged = () => renderer.syncAudioControls();
+  void loadAudioManifest(manifestUrl).then((manifest) => audio.configure(manifest));
   if (!chapterRelease) renderer.chapterReleaseWarning = "Chapter releases could not be loaded. Reload to try again.";
   if (!loaded.ok) renderer.setStorageWarning(loaded.error);
 
@@ -108,6 +135,7 @@ async function start() {
       const button = shortcuts.querySelector(`button[data-shortcut="${event.key}"]:not(:disabled)`);
       if (button) {
         event.preventDefault();
+        if (event.isTrusted) audio.activate();
         button.click();
       }
       return;
@@ -118,6 +146,7 @@ async function start() {
         shortcuts.querySelector("button[data-primary]:not(:disabled)");
       if (primary) {
         event.preventDefault();
+        if (event.isTrusted) audio.activate();
         primary.click();
       }
     }

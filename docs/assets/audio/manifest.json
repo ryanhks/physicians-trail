@@ -1,0 +1,58 @@
+{
+  "defaults": {
+    "musicVolume": 0.4,
+    "effectsVolume": 0.65
+  },
+  "music": {
+    "main-menu": {
+      "enabled": true,
+      "file": "main-menu.mp3"
+    },
+    "island-map": {
+      "enabled": true,
+      "file": "island-map.mp3"
+    },
+    "clinical-encounter": {
+      "enabled": true,
+      "file": "clinical-encounter.mp3"
+    },
+    "chapter-complete": {
+      "enabled": true,
+      "file": "chapter-complete.mp3"
+    }
+  },
+  "effects": {
+    "ui-click": {
+      "enabled": false,
+      "file": "ui-click.mp3"
+    },
+    "dialogue": {
+      "enabled": false,
+      "file": "dialogue.mp3"
+    },
+    "lab-results": {
+      "enabled": true,
+      "file": "lab-results.ogg"
+    },
+    "correct-answer": {
+      "enabled": false,
+      "file": "correct-answer.mp3"
+    },
+    "incorrect-answer": {
+      "enabled": false,
+      "file": "incorrect-answer.mp3"
+    },
+    "xp-earned": {
+      "enabled": true,
+      "file": "xp-earned.mp3"
+    },
+    "codex-unlock": {
+      "enabled": false,
+      "file": "codex-unlock.mp3"
+    },
+    "chapter-complete": {
+      "enabled": false,
+      "file": "chapter-complete.mp3"
+    }
+  }
+}

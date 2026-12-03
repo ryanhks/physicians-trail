@@ -10,9 +10,10 @@ const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition"]);
 
 export class GameRenderer {
-  constructor(root, onAction, bundle) {
+  constructor(root, onAction, bundle, audio) {
     this.root = root;
     this.onAction = onAction;
+    this.audio = audio;
     this.campaign = [...bundle.campaign].sort((a, b) => a.slot - b.slot);
     this.clinicalEpisodeIds = new Set(bundle.episodes
       .filter((episode) => episode.encounters.every((encounter) => encounter.clinical?.mode === "clinical"))
@@ -84,6 +85,8 @@ export class GameRenderer {
     else this.root.replaceChildren(frame, this.live, this.dialog);
     this.frame = frame;
     this.root.dataset.screen = this.screen;
+    this.audio?.setScreen(this.screen);
+    this.syncAudioControls();
     this.root.setAttribute("aria-busy", "false");
     if (this.live.textContent !== this.notice) this.live.textContent = this.notice;
 
@@ -170,7 +173,49 @@ export class GameRenderer {
       control.setAttribute("aria-haspopup", "dialog");
       nav.append(control);
     }
+    if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio"));
     return append(bar, append(header, home, nav));
+  }
+
+  audioToggle(className, focusKey) {
+    const control = button("Audio", () => this.audio.toggleMute(), { className, focusKey });
+    control.dataset.audioToggle = "";
+    const status = element("span", "audio-status");
+    status.setAttribute("aria-hidden", "true");
+    return append(control, status);
+  }
+
+  syncAudioControls() {
+    if (!this.audio) return;
+    for (const toggle of this.root.querySelectorAll("[data-audio-toggle]")) {
+      toggle.setAttribute("aria-pressed", String(!this.audio.muted));
+      toggle.querySelector(".audio-status").textContent = this.audio.muted ? "Off" : "On";
+    }
+    for (const input of this.dialog.querySelectorAll("[data-audio-volume]")) {
+      const percent = Math.round(this.audio.volume(input.dataset.audioVolume) * 100);
+      input.value = percent;
+      input.setAttribute("aria-valuetext", percent + " percent");
+      input.nextElementSibling.textContent = percent + "%";
+    }
+  }
+
+  renderAudioSettings() {
+    if (!this.audio) return null;
+    const settings = append(element("fieldset", "audio-settings"), element("legend", "text-size", "Audio"),
+      this.audioToggle("game-button audio-toggle", "settings-audio"));
+    for (const [name, label] of [["musicVolume", "Music volume"], ["effectsVolume", "Sound effects volume"]]) {
+      const slider = element("input");
+      slider.type = "range";
+      slider.min = "0";
+      slider.max = "100";
+      slider.dataset.audioVolume = name;
+      slider.dataset.focusKey = name;
+      slider.addEventListener("input", () => this.audio.setVolume(name, Number(slider.value) / 100));
+      const value = element("span", "audio-volume-value");
+      value.setAttribute("aria-hidden", "true");
+      settings.append(append(element("label", "audio-volume"), element("span", "", label), slider, value));
+    }
+    return settings;
   }
 
   renderMain() {
@@ -518,10 +563,12 @@ export class GameRenderer {
       className: "game-button", focusKey: "typewriter",
     });
     animation.setAttribute("aria-pressed", String(animated));
-    this.dialog.replaceChildren(title, textSize, scales, append(element("div", "animation-setting"), animation), append(element("div", "dialog-actions"),
+    this.dialog.replaceChildren(title, textSize, scales, append(element("div", "animation-setting"), animation));
+    append(this.dialog, this.renderAudioSettings(), append(element("div", "dialog-actions"),
       button("Reset progress", () => this.onAction({ type: "REQUEST_RESET" }), { className: "game-button reset-button" }),
       close,
     ));
+    this.syncAudioControls();
   }
 
   renderFatal(error) {
