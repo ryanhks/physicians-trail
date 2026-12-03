@@ -6,7 +6,7 @@ import {
 } from "./clinical-engine.js";
 import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./clinical-schema.js";
 import { labTables } from "./lab-results.js";
-import { append, button, element, heading, scene } from "./ui.js";
+import { append, button, element, heading, multilineText, scene } from "./ui.js";
 import { imageWorkstation, specimenImage } from "./workstation.js";
 
 function panelHeading(title) {
@@ -14,6 +14,43 @@ function panelHeading(title) {
   name.tabIndex = -1;
   name.dataset.clinicalPanelHeading = "true";
   return name;
+}
+
+const examHeadings = new Set([
+  "general", "general appearance", "constitutional", "vital signs",
+  "heent", "head", "head and neck", "eye", "eyes", "ear", "ears", "nose", "throat", "neck",
+  "cardiovascular", "cardiac", "heart", "cv", "pulmonary", "respiratory", "lung", "lungs", "chest",
+  "abdomen", "abdominal", "gi", "genitourinary", "extremities", "musculoskeletal", "skin",
+  "neurologic", "neurological", "neuro", "mental status", "lymphatic", "lymph nodes",
+]);
+
+export function examinationSections(text) {
+  const sections = [];
+  for (const line of text.split("\n")) {
+    const colon = line.indexOf(":");
+    if (colon > 0 && examHeadings.has(line.slice(0, colon).trim().toLowerCase())) {
+      sections.push({ heading: line.slice(0, colon + 1), text: line.slice(colon + 1) });
+    } else if (sections.length) {
+      sections.at(-1).text += "\n" + line;
+    } else {
+      sections.push({ heading: "", text: line });
+    }
+  }
+  return sections;
+}
+
+function findingText(finding, category) {
+  const sections = category === "exam" ? examinationSections(finding.text) : [];
+  if (!sections.some(({ heading }) => heading)) return multilineText("p", "note-text", finding.text);
+  const block = element("div", "exam-findings");
+  for (const [index, { heading, text }] of sections.entries()) {
+    const system = multilineText("p", "exam-system");
+    if (heading) system.append(element("strong", "", heading));
+    system.append(document.createTextNode(text));
+    if (index > 0) block.append("\n");
+    block.append(system);
+  }
+  return block;
 }
 
 function investigationCard(ctx, item, index) {
@@ -33,7 +70,8 @@ function investigationCard(ctx, item, index) {
     result.dataset.investigationResult = item.id;
     for (const id of item.findingIds ?? []) {
       const finding = ctx.config.findings.find((entry) => entry.id === id);
-      result.append(element("p", "", finding.text));
+      if (item.category === "exam") result.append(element("p", "note-title", finding.title));
+      result.append(findingText(finding, item.category));
     }
     if (item.testIds?.length) result.append(element("p", "", "See the readings in the Lab and field notebook."));
     if (item.specimenIds?.length) result.append(element("p", "", "See the released images in Specimens and the field notebook."));
@@ -71,7 +109,7 @@ export function clinicalChart(ctx, { full = false, titleTag = "h2", editable = t
   for (const [category, list] of findings) {
     const entries = element("ul", "note-list");
     for (const finding of list) {
-      entries.append(append(element("li", "note"), element("p", "note-title", finding.title), element("p", "note-text", finding.text)));
+      entries.append(append(element("li", "note"), element("p", "note-title", finding.title), findingText(finding, category)));
     }
     body.append(collapsible(INVESTIGATION_CATEGORIES[category], entries, key + category, ctx.chartSections));
   }
@@ -232,7 +270,7 @@ function workspace(ctx) {
     case "laboratory":
       return append(panel, panelHeading("Laboratory"),
         investigations(ctx, (item) => item.category === "labs"),
-        ctx.config.labNote && element("p", "muted-copy", ctx.config.labNote),
+        ctx.config.labNote && multilineText("p", "muted-copy", ctx.config.labNote),
         labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations));
     case "specimens":
       return specimenWorkspace(ctx);
@@ -306,13 +344,13 @@ export function codexPanel(entries, close) {
     const { codex } = config;
     const details = element("details", "codex-entry");
     details.open = index === 0;
-    append(details, element("summary", "", codex.title), artImage(codex.illustration, { className: "codex-art" }));
+    append(details, multilineText("summary", "", codex.title), artImage(codex.illustration, { className: "codex-art" }));
     for (const [key, label] of Object.entries(CODEX_SECTIONS)) {
-      append(details, element("h3", "", label), element("p", "", codex[key]));
+      append(details, element("h3", "", label), multilineText("p", "", codex[key]));
     }
     if (codex.clinicalPearls?.length) {
       const pearls = element("ul");
-      for (const pearl of codex.clinicalPearls) pearls.append(element("li", "", pearl));
+      for (const pearl of codex.clinicalPearls) pearls.append(multilineText("li", "", pearl));
       details.append(append(element("section", "codex-pearls"), element("h3", "", "Clinical Pearls"), pearls));
     }
     const specimens = (codex.specimenIds ?? []).map((id) => config.specimens.find((item) => item.id === id));
@@ -321,7 +359,7 @@ export function codexPanel(entries, close) {
         element("figcaption", "", specimen.title)));
     }
     const refs = element("ul", "codex-references");
-    for (const reference of codex.references) refs.append(element("li", "", reference));
+    for (const reference of codex.references) refs.append(multilineText("li", "", reference));
     append(details, element("h3", "", "References"), refs);
     if (specimens.length) {
       const credits = append(element("ul", "codex-references"), ...specimens.map((specimen) =>

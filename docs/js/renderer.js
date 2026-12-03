@@ -1,7 +1,7 @@
 import { artImage } from "./art.js";
 import { notebookSections } from "./notebook.js";
 import { findingKey } from "./state.js";
-import { append, button, element, heading, mentorHint, scene } from "./ui.js";
+import { append, button, element, heading, mentorHint, multilineText, scene } from "./ui.js";
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
 import { episodeReview } from "./clinical-review.js";
@@ -308,7 +308,7 @@ export class GameRenderer {
       for (const entry of group.entries) {
         const note = append(element("li", "note"),
           element("p", "note-title", entry.heading),
-          element("p", "note-text", entry.text),
+          multilineText("p", "note-text", entry.text),
         );
         if (entry.encounter) note.append(element("p", "note-source", entry.encounter));
         list.append(note);

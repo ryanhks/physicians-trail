@@ -1,6 +1,6 @@
 import { normalizeResponse, taskFeedback } from "./clinical-engine.js";
 import { CHALLENGE_TYPES } from "./clinical-schema.js";
-import { append, button, element, mentorHint } from "./ui.js";
+import { append, button, element, mentorHint, multilineText } from "./ui.js";
 
 export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9 } = {}) {
   const review = progress.review[task.id];
@@ -8,11 +8,11 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   append(area,
     element("p", "assessment-type", diagnosis ? "Diagnostic commitment" : CHALLENGE_TYPES[task.type] + (task.optional ? " · Optional" : "")),
     element("h3", "panel-title", task.title),
-    element("p", "question", task.prompt),
+    multilineText("p", "question", task.prompt),
   );
 
   const objectives = element("ul", "objectives");
-  for (const objective of task.objectives) objectives.append(element("li", "", objective));
+  for (const objective of task.objectives) objectives.append(multilineText("li", "", objective));
   area.append(append(element("details", "hint objectives-panel"), element("summary", "", "Learning objectives"), objectives));
   if (review) {
     const outcome = element("div", "feedback assessment-feedback" + (review.correct ? " is-correct" : " is-incorrect"));
@@ -22,12 +22,12 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
     outcome.append(label);
     const feedback = taskFeedback(task, review);
     if (!review.correct) {
-      outcome.append(element("p", "", task.retryFeedback ?? "Review the evidence and submit another response."));
+      outcome.append(multilineText("p", "", task.retryFeedback ?? "Review the evidence and submit another response."));
       for (const option of feedback.options) {
-        outcome.append(append(element("p"), element("strong", "", option.label + ". "), document.createTextNode(option.feedback)));
+        outcome.append(append(multilineText("p"), element("strong", "", option.label + ". "), document.createTextNode(option.feedback)));
       }
     }
-    if (feedback.explanation) outcome.append(element("p", "", feedback.explanation));
+    if (feedback.explanation) outcome.append(multilineText("p", "", feedback.explanation));
     if (review.correct) outcome.append(element("small", "xp-earned", "+" + progress.scores[task.id].xp + " XP credited"));
     area.append(outcome);
   }

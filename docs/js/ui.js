@@ -7,6 +7,12 @@ export function element(tag, className = "", text = null) {
   return node;
 }
 
+export function multilineText(tag, className, text = null) {
+  const node = element(tag, className, text);
+  node.classList.add("multiline-text");
+  return node;
+}
+
 export function append(parent, ...children) {
   parent.append(...children.filter(Boolean));
   return parent;
@@ -26,7 +32,7 @@ export function button(label, activate, {
     control.dataset.shortcut = String(shortcut);
     control.setAttribute("aria-keyshortcuts", String(shortcut));
   }
-  append(control, artImage(icon, { className: "ui-icon", eager: true }), key, element("span", "button-label", label));
+  append(control, artImage(icon, { className: "ui-icon", eager: true }), key, multilineText("span", "button-label", label));
   control.addEventListener("click", activate);
   return control;
 }
@@ -36,11 +42,11 @@ export function heading(kicker, title, subtitle) {
   const name = element("h1", "page-title", title);
   name.tabIndex = -1;
   name.dataset.screenHeading = "true";
-  return append(header, element("p", "eyebrow", kicker), name, subtitle && element("p", "page-subtitle", subtitle));
+  return append(header, element("p", "eyebrow", kicker), name, subtitle && multilineText("p", "page-subtitle", subtitle));
 }
 
 function lineWithTypewriter(speech, text) {
-  const visible = element("p", "dialogue-text");
+  const visible = multilineText("p", "dialogue-text");
   visible.setAttribute("aria-hidden", "true");
   const characters = Array.from(text);
   const duration = Math.min(2600, characters.length * 15);
@@ -89,7 +95,7 @@ export function scene(presentation, dialogue, { animate = false, focusable = fal
   }
   append(speech, speaker);
   if (animate && dialogue.length && !matchMedia("(prefers-reduced-motion: reduce)").matches) lineWithTypewriter(speech, dialogue);
-  else speech.append(element("p", "dialogue-text", dialogue));
+  else speech.append(multilineText("p", "dialogue-text", dialogue));
   return append(section, append(panel, portrait, speech));
 }
 

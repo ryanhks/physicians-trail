@@ -50,6 +50,9 @@
 }
 .investigation-result { padding-inline: 0.15rem; }
 .investigation-result p { margin: 0.35rem 0 0; color: var(--soft-ink); }
+.exam-findings { display: grid; gap: 0.32rem; margin-top: 0.25rem; }
+.exam-findings .exam-system { margin: 0; line-height: 1.45; }
+.exam-system strong { color: var(--ink); }
 .clinical-chart-body { display: grid; gap: 0.45rem; margin: 0.5rem 0; }
 .clinical-sidebar .clinical-chart-body { max-height: min(48vh, 24rem); overflow-y: auto; }
 .chart-section { border-bottom: 1px dotted #b39563; padding: 0.32rem 0; }

@@ -1,4 +1,4 @@
-import { append, element } from "./ui.js";
+import { append, element, multilineText } from "./ui.js";
 
 const panelNames = {
   cbc: "Complete Blood Count (CBC)",
@@ -106,8 +106,8 @@ export function labTables(rows, investigations) {
       const flag = element("span", "lab-flag", row.flag);
       flag.dataset.resultFlag = row.flag.toLowerCase();
       body.append(append(element("tr", "lab-result"), label,
-        element("td", "", row.result === null ? "—" : String(row.result)),
-        element("td", "", row.unit ?? "—"), element("td", "", row.reference),
+        multilineText("td", "", row.result === null ? "—" : String(row.result)),
+        element("td", "", row.unit ?? "—"), multilineText("td", "", row.reference),
         append(element("td"), flag)));
     }
     table.append(body);

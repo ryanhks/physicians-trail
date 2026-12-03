@@ -33,6 +33,7 @@ button, summary { font: inherit; }
 button { color: inherit; cursor: pointer; }
 button:disabled { cursor: default; }
 img { display: block; }
+.multiline-text { white-space: pre-line; overflow-wrap: anywhere; }
 
 :focus-visible { outline: 3px solid var(--glow); outline-offset: 3px; }
 .paper :focus-visible { outline-color: #125849; }
@@ -335,6 +336,7 @@ img { display: block; }
   image-rendering: pixelated;
 }
 .speaker { margin: 0 0 0.2rem; color: var(--gold); font: bold 1.18rem/1.25 var(--display); }
+.speech { min-width: 0; }
 .dialogue-text { margin: 0; color: #fff0d7; }
 .encounter-controls, .notebook, .interlude-controls { padding: 0.86rem 0.9rem; }
 .choice-list { display: grid; gap: 0.33rem; margin-top: 0.55rem; }

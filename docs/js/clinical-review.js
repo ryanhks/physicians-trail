@@ -1,5 +1,5 @@
 import { assessments, scoreSummary } from "./clinical-engine.js";
-import { append, button, element, heading, scene } from "./ui.js";
+import { append, button, element, heading, multilineText, scene } from "./ui.js";
 
 export function episodeReview(episode, engine, returnToMap, openCodex) {
   const cases = episode.encounters.map((encounter) => ({
@@ -32,7 +32,7 @@ export function episodeReview(episode, engine, returnToMap, openCodex) {
       if (task) {
         const specimen = config.specimens.find(({ id }) => id === task.specimenId);
         const label = /smear/i.test(specimen?.title ?? "") ? "Smear teaching point" : title;
-        append(card, element("h3", "", label), element("p", "", task.explanation));
+        append(card, element("h3", "", label), multilineText("p", "", task.explanation));
       }
     }
     comparison.append(card);
