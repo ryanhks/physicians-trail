@@ -322,8 +322,11 @@ export function clinicalEncounter(ctx) {
     element("p", "xp-total", summary.xp + " XP"),
     element("p", "chart-count", cleared + " of " + required.length + " required assessments mastered"),
     element("p", "chart-count", "First attempts: " + summary.firstCorrect + " correct of " + summary.attempted),
-    button("Finish encounter", () => ctx.action("complete"), {
-      className: "game-button amber-button", disabled: !ready, focusKey: "finish-encounter",
+    ctx.openRanked && button("Open ranked assessment", ctx.openRanked, {
+      className: "game-button amber-button", disabled: !ready, focusKey: "ranked-assessment",
+    }),
+    button(ctx.openRanked ? "Finish in practice mode" : "Finish encounter", () => ctx.action("complete"), {
+      className: ctx.openRanked ? "game-button" : "game-button amber-button", disabled: !ready, focusKey: "finish-encounter",
     }),
   );
   const layout = append(element("div", "clinical-layout"), append(element("div", "clinical-primary"), nav, workspace(ctx)),

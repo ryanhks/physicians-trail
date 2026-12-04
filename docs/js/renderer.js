@@ -5,9 +5,10 @@ import { append, button, element, heading, mentorHint, multilineText, scene } fr
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
 import { episodeReview } from "./clinical-review.js";
+import { practiceChallenge, welcomeScreen } from "./milestone-ui.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
-const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition"]);
+const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
 
 export class GameRenderer {
   constructor(root, onAction, bundle, audio) {
@@ -35,8 +36,12 @@ export class GameRenderer {
     this.dialog.setAttribute("aria-labelledby", "dialog-title");
     this.dialog.addEventListener("close", () => {
       if (!this.dialog.open && this.dialogKind) {
-        this.findControl("nav-" + this.dialogKind)?.focus({ preventScroll: true });
+        const kind = this.dialogKind;
         this.dialogKind = null;
+        if (kind.startsWith("ranked")) this.refreshRankedView();
+        const key = kind === "ranked-case" ? "ranked-assessment"
+          : kind.startsWith("ranked") ? "nav-ranked-account" : "nav-" + kind;
+        (this.findControl(key) ?? this.findControl("nav-ranked-account"))?.focus({ preventScroll: true });
       }
     });
   }
@@ -95,6 +100,10 @@ export class GameRenderer {
       const target = this.findControl(focusKey, this.dialog) ??
         this.dialog.querySelector(".scale-control:not(:disabled), [data-focus-key='dialog-close']");
       target?.focus({ preventScroll: true });
+    } else if (this.screen === "welcome") {
+      (frame.querySelector("[data-welcome-nickname]") ?? frame.querySelector("[data-dialogue-focus]"))?.focus({ preventScroll: true });
+    } else if (action.type === "PRACTICE_CHALLENGE" && action.kind === "lock") {
+      frame.querySelector("[data-final-feedback]")?.focus();
     } else if (action.type === "SUBMIT_ANSWER") {
       frame.querySelector("[data-feedback-heading]")?.focus();
     } else if (action.type === "CLINICAL" && action.kind === "submit") {
@@ -128,6 +137,10 @@ export class GameRenderer {
   }
 
   openMap() {
+    if (this.profileEnabled && !this.state.nickname) {
+      this.showWelcome(this.state.screen === "title" ? null : () => this.openMap());
+      return;
+    }
     if (this.state.screen === "title" || this.state.screen === "end") {
       this.onAction({ type: "OPEN_CAMPAIGN" });
     } else {
@@ -147,6 +160,10 @@ export class GameRenderer {
   }
 
   openEpisode(id) {
+    if (this.profileEnabled && !this.state.nickname) {
+      this.showWelcome(() => this.openEpisode(id));
+      return;
+    }
     if (this.canResume && this.state.currentEpisodeId === id) {
       this.show(this.state.screen);
     } else {
@@ -173,6 +190,9 @@ export class GameRenderer {
       control.setAttribute("aria-haspopup", "dialog");
       nav.append(control);
     }
+    if (this.rank) nav.append(button("Player record", () => this.rank.open(), {
+      className: "nav-button", focusKey: "nav-ranked-account",
+    }));
     if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio"));
     return append(bar, append(header, home, nav));
   }
@@ -226,6 +246,14 @@ export class GameRenderer {
     if (this.chapterReleaseWarning) main.append(element("p", "storage-warning", this.chapterReleaseWarning));
 
     switch (this.screen) {
+      case "welcome":
+        return append(main, welcomeScreen(this.welcomeStep, this.state.nickname, () => this.advanceWelcome(), (value) => {
+          this.welcomeStep = 4;
+          this.onAction({ type: "SET_NICKNAME", value });
+        }, this.state.settings.typewriter === true));
+      case "final-challenge":
+        return append(main, practiceChallenge(this.engine.currentEncounter().clinical, this.engine.clinicalProgress(),
+          this.state.nickname, (kind, answer) => this.onAction({ type: "PRACTICE_CHALLENGE", kind, answer })));
       case "intro":
         return append(main, this.renderIntro());
       case "campaign":
@@ -253,6 +281,18 @@ export class GameRenderer {
       element("p", "demo-label", this.clinicalEpisodeIds.size ? "Clinical campaign" : "Synthetic demo · Nonclinical"),
     );
     const controls = element("div", "title-controls");
+    if (this.profileEnabled) {
+      const next = () => {
+        if (this.canResume || this.state.screen === "end") this.show(this.state.screen);
+        else this.openMap();
+      };
+      if (this.state.nickname) controls.append(element("p", "welcome-name", "Welcome back, " + this.state.nickname + "."));
+      controls.append(button(this.state.nickname ? "Continue" : "New Game", () => {
+        if (this.state.nickname) next();
+        else this.showWelcome(next);
+      }, { className: "game-button amber-button", shortcut: 1, primary: true, focusKey: "title-continue" }));
+      return append(stage, image, append(plaque, controls));
+    }
     if (this.canResume) {
       controls.append(button(this.clinicalEpisodeIds.has(this.state.currentEpisodeId) ? "Resume episode" : "Resume demo", () => this.show(this.state.screen), {
         className: "game-button amber-button", shortcut: 1, primary: true,
@@ -263,6 +303,22 @@ export class GameRenderer {
       shortcut: this.canResume ? 2 : 1, primary: !this.canResume,
     }));
     return append(stage, image, append(plaque, controls));
+  }
+
+  showWelcome(after) {
+    this.afterWelcome = after;
+    this.welcomeStep = 0;
+    this.show("welcome");
+  }
+
+  advanceWelcome() {
+    if (this.welcomeStep >= 4) {
+      if (this.afterWelcome) this.afterWelcome();
+      else this.openMap();
+    } else {
+      this.welcomeStep++;
+      this.show("welcome");
+    }
   }
 
   renderCampaign() {
@@ -458,7 +514,7 @@ export class GameRenderer {
   renderEnd() {
     const episode = this.engine.currentEpisode();
     if (this.clinicalEpisodeIds.has(episode.id) && episode.encounters.length === 2) {
-      return episodeReview(episode, this.engine, () => this.openMap(), () => this.openDialog("codex"));
+      return episodeReview(episode, this.engine, () => this.openMap(), () => this.openDialog("codex"), this.rank?.account);
     }
     const encounter = this.engine.currentEncounter();
     const config = encounter?.clinical;
@@ -498,19 +554,32 @@ export class GameRenderer {
 
   openDialog(kind) {
     this.dialogKind = kind;
-    this.dialog.classList.toggle("wide-dialog", kind === "codex" || (kind === "notebook" && Boolean(this.clinicalContext())));
+    this.dialog.classList.toggle("wide-dialog", kind === "codex" || kind.startsWith("ranked") || (kind === "notebook" && Boolean(this.clinicalContext())));
     this.renderDialog();
-    this.dialog.showModal();
+    if (!this.dialog.open) this.dialog.showModal();
+  }
+
+  refreshRankedView() {
+    if (!this.dialog.open && this.state) this.render(this.state, this.engine);
+  }
+
+  finishRankedCase() {
+    this.dialog.close();
+    this.detour = null;
+    this.onAction({ type: "CLINICAL", kind: "complete", rankedFinished: true });
   }
 
   clinicalContext() {
     const episode = this.engine.currentEpisode();
     const encounter = this.engine.currentEncounter();
     if (!encounter?.clinical) return null;
+    const ranked = this.rank?.caseStatus(episode.id, encounter.id);
     return {
       episode, encounter, encounterIndex: this.state.encounterIndex,
       config: encounter.clinical, progress: this.engine.clinicalProgress(),
       settings: this.state.settings, spoken: this.spoken, chartSections: this.chartSections,
+      openRanked: ranked && (ranked.stage !== "complete" || !this.engine.clinicalProgress().completedEver)
+        ? () => this.rank.targetCase(episode.id, encounter.id) : null,
       action: (kind, options = {}) => this.onAction({ type: "CLINICAL", kind, ...options }),
       openChart: () => this.openDialog("notebook"),
       openSpecimen: this.state.screen === "encounter" ? (id) => {
@@ -527,6 +596,11 @@ export class GameRenderer {
       className: "game-button close-button", focusKey: "dialog-close",
     });
     close.autofocus = true;
+
+    if (this.dialogKind?.startsWith("ranked")) {
+      this.dialog.replaceChildren(this.rank.render(this.dialogKind), close);
+      return;
+    }
 
     if (this.dialogKind === "notebook") {
       this.dialog.replaceChildren(this.renderNotebook("h1"), close);

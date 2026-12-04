@@ -440,6 +440,40 @@ img { display: block; }
 .audio-volume > :first-child { grid-column: span 2; }
 .audio-volume input { width: 100%; min-height: 1.6rem; margin: 0; accent-color: #365740; }
 .audio-volume-value { text-align: end; font-variant-numeric: tabular-nums; }
+
+.milestone-screen { max-width: 52rem; }
+.welcome-name { width: 100%; margin: 0; color: var(--cream); }
+.trail-record, .trail-form { display: grid; gap: 0.75rem; justify-items: start; }
+.trail-record > *, .trail-form > * { max-width: 100%; }
+.trail-record h3, .trail-record h4, .trail-record p { margin-block: 0; }
+.trail-form { width: 100%; }
+.trail-field { display: grid; gap: 0.3rem; width: min(100%, 26rem); }
+.trail-input {
+  width: 100%;
+  min-height: 2.7rem;
+  padding: 0.4rem 0.6rem;
+  font: inherit;
+  color: #342512;
+  background: #fff4d9;
+  border: 1px solid #9a794e;
+  border-radius: 0.3rem;
+}
+.trail-fieldset {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0.6rem 0.8rem 0.8rem;
+  border: 1px solid #b49b71;
+  border-radius: 0.38rem;
+}
+.trail-fieldset legend { padding-inline: 0.35rem; max-width: 100%; }
+.trail-option { display: flex; gap: 0.6rem; align-items: baseline; padding-block: 0.3rem; cursor: pointer; }
+.trail-option input { accent-color: #365740; }
+.trail-achievements { display: grid; gap: 0.4rem; margin: 0.6rem 0; padding: 0; list-style: none; }
+.trail-achievements li { display: flex; gap: 0.5rem; align-items: center; }
+.trail-achievements img { image-rendering: pixelated; }
 .reset-button { color: #803322; }
 .notebook-dialog-body + .close-button { margin-top: 0.8rem; }
 

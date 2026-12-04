@@ -1,3 +1,5 @@
+import { nickname } from "./profile.js";
+
 export const STATE_VERSION = 1;
 
 const VALID_SCREENS = new Set([
@@ -6,6 +8,7 @@ const VALID_SCREENS = new Set([
   "intro",
   "encounter",
   "feedback",
+  "final-challenge",
   "transition",
   "end",
 ]);
@@ -36,7 +39,7 @@ function stringArray(value) {
 function sessionSnapshots(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) return {};
   return Object.fromEntries(Object.entries(value).filter(([id, item]) =>
-    /^[a-z0-9][a-z0-9-]*$/.test(id) && item && ["intro", "encounter", "feedback", "transition"].includes(item.screen) &&
+    /^[a-z0-9][a-z0-9-]*$/.test(id) && item && ["intro", "encounter", "feedback", "transition", "final-challenge"].includes(item.screen) &&
     Number.isInteger(item.encounterIndex) && item.encounterIndex >= 0
   ).map(([id, item]) => [id, {
     screen: item.screen, encounterIndex: item.encounterIndex, feedback: item.feedback ?? null,
@@ -52,6 +55,7 @@ export function hydrateState(candidate) {
   const textScale = Number(candidate.settings?.textScale);
   return {
     ...initial,
+    ...(nickname(candidate.nickname) ? { nickname: nickname(candidate.nickname) } : {}),
     screen: VALID_SCREENS.has(candidate.screen) ? candidate.screen : initial.screen,
     currentEpisodeId:
       typeof candidate.currentEpisodeId === "string" ? candidate.currentEpisodeId : null,

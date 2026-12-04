@@ -1,4 +1,5 @@
 import { isRecord } from "./clinical-schema.js";
+import { lockPracticeChallenge } from "./profile.js";
 
 export const CLINICAL_TABS = Object.freeze({
   dialogue: "Dialogue",
@@ -30,6 +31,7 @@ export function createClinicalProgress(config) {
     specimenId: null,
     challengeId: null,
     review: {},
+    firstResponses: {},
     scores: {},
     differential: "",
     notes: "",
@@ -80,9 +82,15 @@ export function restoreClinicalProgress(config, saved) {
     if (typeof saved[field] === "string") progress[field] = saved[field].slice(0, CHART_LIMIT);
   }
   progress.completedEver = saved.completedEver === true;
+  if (config.finalChallenge?.id === saved.finalChallenge?.id && saved.finalChallenge) {
+    const result = lockPracticeChallenge(config, saved.finalChallenge.answer);
+    if (result) progress.finalChallenge = result;
+  }
   for (const task of assessments(config)) {
     const response = normalizeResponse(task, saved.review?.[task.id]?.response);
     if (response !== null) progress.review[task.id] = { response, correct: gradeAssessment(task, response) };
+    const first = normalizeResponse(task, saved.firstResponses?.[task.id]);
+    if (first !== null) progress.firstResponses[task.id] = first;
     const score = saved.scores?.[task.id];
     const savedAttempts = Number.isSafeInteger(score?.attempts) && score.attempts >= 1 ? score.attempts : 0;
     if (savedAttempts || response !== null) {
@@ -247,6 +255,7 @@ export function applyClinicalAction(config, progress, action) {
       const correct = gradeAssessment(task, response);
       const prior = progress.scores[task.id];
       const mastered = correct || prior?.mastered === true;
+      if (!Object.hasOwn(progress.review, task.id)) progress.firstResponses[task.id] = response;
       progress.review[task.id] = { correct, response };
       progress.scores[task.id] = {
         attempts: (prior?.attempts ?? 0) + 1,

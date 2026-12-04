@@ -8,7 +8,8 @@ function availableResults(config, progress) {
 
 export function dispatchWithAudio(engine, action, play) {
   const clinical = action.type === "CLINICAL";
-  const config = clinical ? engine.currentEncounter()?.clinical : null;
+  const final = action.type === "PRACTICE_CHALLENGE";
+  const config = clinical || final ? engine.currentEncounter()?.clinical : null;
   const progress = config ? engine.clinicalProgress() : null;
   const readLabs = progress && canRevealResults.has(action.kind);
   const resultsBefore = readLabs ? availableResults(config, progress) : 0;
@@ -24,11 +25,17 @@ export function dispatchWithAudio(engine, action, play) {
       if (updated.scores[action.id].xp > xpBefore) play("xp-earned");
     }
     if (updated && availableResults(config, updated) > resultsBefore) play("lab-results");
-    if (action.kind === "complete" && config.codex && !codexEarnedBefore) play("codex-unlock");
+    if (action.kind === "complete" && config.codex && !codexEarnedBefore && engine.state.screen !== "final-challenge") play("codex-unlock");
   }
+  if (final && action.kind === "lock") {
+    const result = engine.clinicalProgress().finalChallenge;
+    play(result.correct ? "correct-answer" : "incorrect-answer");
+    if (result.xp > 0) play("xp-earned");
+  }
+  if (final && action.kind === "continue" && config.codex && !codexEarnedBefore) play("codex-unlock");
   if (action.type === "CONTINUE_INTRO" || action.type === "CONTINUE_TRANSITION") play("dialogue");
   if (action.type === "SUBMIT_ANSWER") play(engine.state.feedback.correct ? "correct-answer" : "incorrect-answer");
-  if ((action.type === "CONTINUE" || (clinical && action.kind === "complete")) && engine.state.screen === "end") {
+  if ((action.type === "CONTINUE" || ((clinical || final) && ["complete", "continue"].includes(action.kind))) && engine.state.screen === "end") {
     play("chapter-complete");
   }
 }

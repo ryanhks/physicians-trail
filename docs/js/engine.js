@@ -6,11 +6,12 @@ import {
 } from "./state.js";
 import { validateClinical } from "./clinical-schema.js";
 import {
-  applyClinicalAction, createClinicalProgress, encounterKey, restoreClinicalProgress,
+  applyClinicalAction, canCompleteClinical, createClinicalProgress, encounterKey, restoreClinicalProgress,
 } from "./clinical-engine.js";
 import { CHAPTER_IDS } from "./chapter-release.js";
+import { lockPracticeChallenge, nickname } from "./profile.js";
 
-const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition"]);
+const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
 
 export class ValidationError extends Error {
   constructor(message) {
@@ -236,6 +237,9 @@ export class GameEngine {
       this.state.encounterIndex = episode.encounters.length - 1;
     }
     if (this.state.screen === "intro" && !episode.introScene) this.state.screen = "encounter";
+    if (this.state.screen === "final-challenge" && !this.currentEncounter()?.clinical?.finalChallenge) {
+      this.state.screen = "encounter";
+    }
   }
 
   subscribe(listener) {
@@ -359,10 +363,40 @@ export class GameEngine {
         const encounter = this.currentEncounter();
         if (this.state.screen !== "encounter" || !encounter?.clinical) break;
         const progress = this.clinicalProgress(episode, encounter);
-        if (!applyClinicalAction(encounter.clinical, progress, action)) break;
+        const config = encounter.clinical;
+        const hasFinal = action.kind === "complete" && config.finalChallenge && !action.rankedFinished;
+        if (hasFinal ? !canCompleteClinical(config, progress) : !applyClinicalAction(config, progress, action)) break;
         this.state.clinical ??= {};
         this.state.clinical[encounterKey(episode.id, encounter.id)] = progress;
-        changed = action.kind !== "complete" || this.advanceEncounter();
+        if (hasFinal) {
+          this.state.screen = "final-challenge";
+          changed = true;
+        } else changed = action.kind !== "complete" || this.advanceEncounter();
+        break;
+      }
+
+      case "PRACTICE_CHALLENGE": {
+        if (this.state.screen !== "final-challenge") break;
+        const config = this.currentEncounter()?.clinical;
+        const progress = this.clinicalProgress();
+        if (!config?.finalChallenge || !progress || !canCompleteClinical(config, progress)) break;
+        if (action.kind === "lock" && !progress.finalChallenge) {
+          const result = lockPracticeChallenge(config, action.answer);
+          if (!result) break;
+          progress.finalChallenge = result;
+          changed = true;
+        } else if (action.kind === "continue" && progress.finalChallenge) {
+          progress.completedEver = true;
+          changed = this.advanceEncounter();
+        }
+        break;
+      }
+
+      case "SET_NICKNAME": {
+        const name = nickname(action.value);
+        if (!name) break;
+        this.state.nickname = name;
+        changed = true;
         break;
       }
 

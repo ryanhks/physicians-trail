@@ -1,10 +1,12 @@
 import { GameEngine } from "./engine.js";
 import { GameRenderer } from "./renderer.js";
 import { createStorage } from "./storage.js";
-import { loadGameContent } from "./content.js";
+import { attachFieldChallenges, loadGameContent } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
 import { GameAudio, loadAudioManifest } from "./audio.js";
 import { dispatchWithAudio } from "./audio-cues.js";
+import { loadRankedConfig, RankedClient } from "./ranked-client.js";
+import { RankedDesk } from "./ranked-ui.js";
 
 const root = document.querySelector("#game");
 
@@ -30,6 +32,8 @@ function noticeFor(action, state, engine) {
       return "Text size " + Math.round(state.settings.textScale * 100) + " percent.";
     case "SET_TYPEWRITER":
       return "Dialogue animation " + (state.settings.typewriter ? "enabled." : "disabled.");
+    case "PRACTICE_CHALLENGE":
+      return action.kind === "lock" ? "Challenge answer locked." : "Encounter complete.";
     case "CLINICAL":
       if (action.kind === "submit") {
         return engine.clinicalProgress()?.review[action.id]?.correct ? "Correct. Explanation available." : "Review the feedback and try again.";
@@ -52,9 +56,14 @@ async function start() {
       throw new Error("Invalid JSON in " + file + ".");
     }
   });
-  const [bundle, chapterRelease] = await Promise.all([
+  const [bundle, chapterRelease, pilots, rankedProject] = await Promise.all([
     content, loadChapterRelease(new URL("../chapter-release.json", import.meta.url)),
+    fetch(new URL("../content/field-challenges.json", import.meta.url), { cache: "no-store" }).then(
+      (response) => response.ok ? response.json() : null,
+    ).catch(() => null),
+    loadRankedConfig(new URL("../ranked-config.json", import.meta.url)),
   ]);
+  attachFieldChallenges(bundle, pilots);
   const storage = createStorage();
   const loaded = storage.load();
   const engine = new GameEngine(bundle, loaded.value, chapterRelease);
@@ -77,7 +86,8 @@ async function start() {
     const click = interaction = { hasCue: false };
     queueMicrotask(() => {
       if (!click.hasCue && !event.defaultPrevented) {
-        audio.playEffect(control.hasAttribute("data-reveal-dialogue") ? "dialogue" : "ui-click");
+        const dialogue = control.hasAttribute("data-reveal-dialogue") || control.dataset.focusKey === "welcome-continue";
+        audio.playEffect(dialogue ? "dialogue" : "ui-click");
       }
       if (interaction === click) interaction = null;
     });
@@ -96,6 +106,18 @@ async function start() {
   };
 
   renderer = new GameRenderer(root, handleAction, bundle, audio);
+  renderer.profileEnabled = true;
+  renderer.rank = new RankedDesk({ renderer, onNickname: (value) => handleAction({ type: "SET_NICKNAME", value }) });
+  if (rankedProject) {
+    const client = new RankedClient(rankedProject);
+    renderer.rank.client = client;
+    window.addEventListener("storage", (event) => {
+      if (event.key !== client.key && event.key !== null) return;
+      let oldId;
+      try { oldId = JSON.parse(event.oldValue)?.id; } catch { /* A corrupt session has no account. */ }
+      if (event.key === null || oldId !== client.savedSession()?.id) renderer.rank.clearAccount();
+    });
+  }
   audio.onPreferencesChanged = () => renderer.syncAudioControls();
   void loadAudioManifest(manifestUrl).then((manifest) => audio.configure(manifest));
   if (!chapterRelease) renderer.chapterReleaseWarning = "Chapter releases could not be loaded. Reload to try again.";
@@ -109,8 +131,10 @@ async function start() {
     renderer.render(state, engine, action);
   });
 
+  renderer.detour = "title";
   renderer.setNotice(loaded.value ? "Saved local progress restored." : "The Physician’s Trail is ready.");
   renderer.render(engine.state, engine);
+  if (renderer.rank.client?.savedSession()) void renderer.rank.perform(() => renderer.rank.refreshAccount());
   const currentUrl = new URL(window.location.href);
   const chapter = requestedChapter(currentUrl);
   if (chapter) {
@@ -118,10 +142,12 @@ async function start() {
     window.history.replaceState(window.history.state, "", currentUrl);
     if (engine.canOpenEpisode(chapter)) {
       if (engine.state.currentEpisodeId !== chapter || engine.state.screen !== "end") {
-        engine.dispatch({ type: "START_EPISODE", episodeId: chapter });
+        renderer.openEpisode(chapter);
+      } else if (engine.state.nickname) {
+        renderer.show("end");
       }
     } else {
-      engine.dispatch({ type: "OPEN_CAMPAIGN" });
+      if (engine.state.nickname) renderer.openMap();
     }
   }
 

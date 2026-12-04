@@ -1,0 +1,184 @@
+{
+  "week-01": {
+    "week-01-patient-a": {
+      "id": "assay-during-hemolysis",
+      "prompt": "Imagine that this patient's G6PD activity was measured during the acute episode. The result is in the reference range and the reticulocyte count is high. Which interpretation best fits those results?",
+      "choices": [
+        { "id": "deficiency-excluded", "label": "The normal result rules out G6PD deficiency even during active hemolysis." },
+        { "id": "younger-cells", "label": "The younger surviving red cells can make the measured enzyme activity look normal during recovery." },
+        { "id": "unrelated-retics", "label": "The reticulocyte count can affect the blood count but cannot affect the average enzyme activity measured in red cells." },
+        { "id": "retics-lower-activity", "label": "A high reticulocyte count would make enzyme activity appear artificially low." }
+      ],
+      "correct": "younger-cells",
+      "explanation": "Older, more enzyme-deficient cells can be preferentially lost during hemolysis. The younger cells left in circulation tend to have higher G6PD activity, so a normal value in the acute episode can be misleading."
+    },
+    "week-01-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  },
+  "week-02": {
+    "week-02-patient-a": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    },
+    "week-02-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  },
+  "week-03": {
+    "week-03-patient-a": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    },
+    "week-03-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  },
+  "week-04": {
+    "week-04-patient-a": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    },
+    "week-04-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  },
+  "week-05": {
+    "week-05-patient-a": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    },
+    "week-05-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  },
+  "week-06": {
+    "week-06-patient-a": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    },
+    "week-06-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  },
+  "week-07": {
+    "week-07-patient-a": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    },
+    "week-07-patient-b": {
+      "id": "placeholder-challenge",
+      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "choices": [
+        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
+        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
+        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+      ],
+      "correct": "link-evidence",
+      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "bonusXp": 0
+    }
+  }
+}

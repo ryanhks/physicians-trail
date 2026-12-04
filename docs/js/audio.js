@@ -28,7 +28,8 @@ export async function loadAudioManifest(url, fetcher = fetch) {
 
 const screenMusic = {
   title: "main-menu", campaign: "island-map", intro: "clinical-encounter", encounter: "clinical-encounter",
-  feedback: "clinical-encounter", transition: "clinical-encounter", end: "chapter-complete",
+  feedback: "clinical-encounter", transition: "clinical-encounter", "final-challenge": "clinical-encounter",
+  welcome: "main-menu", end: "chapter-complete",
 };
 
 export class GameAudio {
@@ -44,7 +45,7 @@ export class GameAudio {
   } = {}) {
     Object.assign(this, { manifestUrl, storage, createAudio, requestFrame, cancelFrame });
     this.manifest = DEFAULT_AUDIO_MANIFEST;
-    this.preferences = { muted: false };
+    this.preferences = { muted: true };
     try {
       const saved = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "null");
       if (saved?.muted === false) this.preferences.muted = false;

@@ -15,3 +15,14 @@ export async function loadGameContent(readJson) {
   const extraEpisodes = await Promise.all(episodeFiles(catalog).map(readJson));
   return { ...catalog, episodes: [...catalog.episodes, ...extraEpisodes] };
 }
+export function attachFieldChallenges(bundle, challenges = {}) {
+  for (const episode of bundle.episodes) {
+    for (const encounter of episode.encounters) {
+      const pilot = challenges?.[episode.id]?.[encounter.id];
+      if (pilot && encounter.clinical && !encounter.clinical.finalChallenge) {
+        encounter.clinical.finalChallenge = pilot;
+      }
+    }
+  }
+  return bundle;
+}

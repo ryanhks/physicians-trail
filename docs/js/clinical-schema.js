@@ -98,6 +98,21 @@ export function validateClinical(config, path, assert) {
   check(!exercises.has(config.diagnosis.id), "diagnosis.id", "must differ from challenge IDs");
   check(config.diagnosis.type === "single", "diagnosis.type", "must be single");
   const assessments = new Map([[config.diagnosis.id, config.diagnosis], ...exercises]);
+  if (config.finalChallenge !== undefined) {
+    const challenge = config.finalChallenge;
+    object(challenge, "finalChallenge");
+    id(challenge.id, "finalChallenge.id");
+    check(!assessments.has(challenge.id), "finalChallenge.id", "must differ from core assessment IDs");
+    text(challenge.prompt, "finalChallenge.prompt");
+    text(challenge.explanation, "finalChallenge.explanation");
+    const options = index(challenge.choices, "finalChallenge.choices");
+    check(options.size >= 2 && options.size <= 8, "finalChallenge.choices", "requires two to eight options");
+    for (const [key, choice] of options) text(choice.label, "finalChallenge.choices." + key + ".label");
+    check(options.has(challenge.correct), "finalChallenge.correct", "must reference a choice");
+    check(challenge.bonusXp === undefined ||
+      (Number.isSafeInteger(challenge.bonusXp) && challenge.bonusXp >= 0 && challenge.bonusXp <= 1000),
+    "finalChallenge.bonusXp", "must be an integer from 0 to 1000");
+  }
   const sources = { node: nodes, choice: choices, investigation: investigations, pass: assessments, attempt: assessments };
 
   function conditions(values, field) {
@@ -200,6 +215,7 @@ export function validateClinical(config, path, assert) {
     optionalText(task.hint, field + ".hint");
     optionalText(task.retryFeedback, field + ".retryFeedback");
     check(task.optional === undefined || typeof task.optional === "boolean", field + ".optional", "must be a boolean");
+    check(task.mechanism === undefined || typeof task.mechanism === "boolean", field + ".mechanism", "must be a boolean");
     check(task.revealExplanation === undefined || ["correct", "attempt"].includes(task.revealExplanation), field + ".revealExplanation", "must be correct or attempt");
     check(Number.isSafeInteger(task.xp) && task.xp >= 0 && task.xp <= 1000, field + ".xp", "must be an integer from 0 to 1000");
     conditions(task.requires, field + ".requires");
