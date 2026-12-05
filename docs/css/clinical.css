@@ -183,6 +183,52 @@
   font: 700 0.86rem/1.2 var(--body);
   text-align: center;
 }
+.image-teaching-ring {
+  position: absolute;
+  width: 12%;
+  aspect-ratio: 1;
+  border: 2px solid #fff2ae;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #192d23;
+  transform: translate(-50%, -50%);
+}
+.image-teaching-ring .image-annotation {
+  top: 100%;
+  left: 50%;
+  width: max-content;
+  margin-top: 0.18rem;
+}
+.guided-specimen .trail-form { margin-top: 0.85rem; }
+.teaching-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.9rem;
+  margin-top: 0.6rem;
+}
+.teaching-script .assessment-type { margin-block: 0.55rem 0; }
+.teaching-diagram { display: grid; gap: 0.6rem; list-style: none; }
+.teaching-diagram li {
+  position: relative;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid #c0a777;
+  border-radius: 0.25rem;
+  background: #fff6df;
+}
+.teaching-diagram li + li::before {
+  position: absolute;
+  left: calc(50% - 0.2rem);
+  top: -0.5rem;
+  border-inline: 0.2rem solid transparent;
+  border-top: 0.28rem solid #826846;
+  content: "";
+}
+.teaching-diagram li:last-child { color: #284939; background: #e5edcd; font-weight: 750; }
+.teaching-evidence { padding: 0.75rem; }
+.teaching-timeline { padding-inline-start: 1.3rem; }
+.teaching-timeline li + li { margin-top: 0.65rem; }
+.teaching-timeline p { margin: 0.2rem 0; }
+.teaching-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin-top: 0.75rem; }
 .annotation-control { display: flex; gap: 0.35rem; align-items: center; font-size: 0.88rem; }
 .image-control { min-height: 2.35rem; font-size: 0.9rem; }
 .image-zoom { min-width: 3rem; margin: 0; font-weight: 750; text-align: center; }
@@ -243,7 +289,7 @@
 .episode-review-case p:not([class]) { margin-top: 0.16rem; }
 
 @media (max-width: 49rem) {
-  .episode-review-overview, .episode-review-cases { grid-template-columns: minmax(0, 1fr); }
+  .episode-review-overview, .episode-review-cases, .teaching-layout { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 64rem) {
