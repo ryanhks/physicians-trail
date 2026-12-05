@@ -45,7 +45,7 @@ export class GameAudio {
   } = {}) {
     Object.assign(this, { manifestUrl, storage, createAudio, requestFrame, cancelFrame });
     this.manifest = DEFAULT_AUDIO_MANIFEST;
-    this.preferences = { muted: true };
+    this.preferences = { muted: false };
     try {
       const saved = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "null");
       if (saved?.muted === false) this.preferences.muted = false;
