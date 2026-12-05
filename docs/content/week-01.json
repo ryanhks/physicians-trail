@@ -3,7 +3,7 @@
   "title": "The Darkened Waters",
   "block": "Hematology",
   "week": 1,
-  "intro": "Hey doc! We have patient waiting, George Stavos, he mentione that his urine is dark and he has a bad stomach ache.",
+  "intro": "Hey doc! We have a patient waiting, George Stavos, he mentioned that his urine is dark and he has a bad stomach ache.",
   "transition": "A second patient just arrived with recurrent dark urine and severe fatigue. Do you think she has the same issue?",
   "transitionScene": {
     "art": "coastal-road",
