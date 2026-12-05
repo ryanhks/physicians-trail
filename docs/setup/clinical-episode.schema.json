@@ -194,7 +194,8 @@
       "properties": {
         "id": { "$ref": "#/$defs/id" },
         "label": { "$ref": "#/$defs/text" },
-        "feedback": { "$ref": "#/$defs/text" }
+        "feedback": { "$ref": "#/$defs/text" },
+        "distractorExplanation": { "$ref": "#/$defs/text", "pattern": "\\S" }
       }
     },
     "finalChallenge": {
