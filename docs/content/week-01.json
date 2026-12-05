@@ -3,8 +3,8 @@
   "title": "The Darkened Waters",
   "block": "Hematology",
   "week": 1,
-  "intro": "Your expedition begins at the coastal clinic. Two patients need help understanding why their urine has darkened.",
-  "transition": "Nurse Hina closes the first chart. A second patient has arrived with recurrent dark urine and abnormal kidney function. Is the same mechanism responsible?",
+  "intro": "Hey doc! We have patient waiting, George Stavos, he mentione that his urine is dark and he has a bad stomach ache.",
+  "transition": "A second patient just arrived with recurrent dark urine and severe fatigue. Do you think she has the same issue?",
   "transitionScene": {
     "art": "coastal-road",
     "location": "Coastal clinic grounds",
@@ -18,7 +18,7 @@
     "portrait": "attending"
   },
   "debrief": {
-    "summary": "Both cases involve hemolysis. G6PD deficiency impairs antioxidant defenses; PNH removes complement protection through acquired loss of GPI-anchored proteins. Dark urine can reflect free hemoglobin rather than intact erythrocytes. PNH can cause pigment-associated kidney injury.",
+    "summary": "Both cases today involved hemolysis. G6PD deficiency impairs antioxidant defenses; PNH removes complement protection through acquired loss of GPI-anchored proteins. Dark urine can reflect free hemoglobin rather than intact erythrocytes. PNH can cause pigment-associated kidney injury.",
     "sources": [],
     "reviewDate": null
   },
@@ -75,7 +75,7 @@
             },
             {
               "id": "history-1",
-              "speaker": "Patient",
+              "speaker": "George Stavos",
               "portrait": "patient-01",
               "text": "They started late yesterday, just a bad stomache ache and I noticed my urine was dark this morning.",
               "choices": [
@@ -88,9 +88,9 @@
             },
             {
               "id": "history-2",
-              "speaker": "Patient",
+              "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I'm spending my Summer in Micronesia so I just started malaria prophylaxis 3 days ago.",
+              "text": "I'm spending my Summer in the Philipines so I just started malaria prophylaxis 3 days ago.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -101,7 +101,7 @@
             },
             {
               "id": "history-3",
-              "speaker": "Patient",
+              "speaker": "George Stavos",
               "portrait": "patient-01",
               "text": "I think it was primaquine, the bottle is at home.",
               "choices": [
@@ -123,7 +123,7 @@
           {
             "id": "history-2",
             "title": "Any recent medication changes?",
-            "text": "I'm spending my Summer in Micronesia so I just started malaria prophylaxis 3 days ago."
+            "text": "I'm spending my Summer in the Philipines so I just started malaria prophylaxis 3 days ago."
           },
           {
             "id": "history-3",
@@ -537,29 +537,35 @@
             "id": "management",
             "type": "management",
             "title": "Treatment principle",
-            "prompt": "What is the appropriate immediate principle?",
+            "prompt": "Three days into primaquine, the patient has cola-colored urine, abdominal pain, hemoglobin 8.4 g/dL, bite cells on smear, and a negative DAT. What is the best next step?",
             "objectives": [
               "Treatment principle"
             ],
             "options": [
               {
-                "id": "continue",
-                "label": "Continue suspected oxidant regardless of symptoms",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "id": "meth",
+                "label": "Give methylene blue for presumed methemoglobinemia",
+                "feedback": "Methylene blue needs NADPH to work, which G6PD-deficient red cells cannot supply. It is ineffective here and worsens hemolysis."
               },
               {
                 "id": "stop",
-                "label": "Stop suspected trigger and urgently assess severity",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Stop primaquine, hydrate, and recheck hemoglobin and creatinine",
+                "feedback": "Correct. Removing the oxidant ends the hemolytic stimulus. Severity then guides hydration, monitoring, and transfusion."
               },
               {
-                "id": "ignore",
-                "label": "Ignore dark urine",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "id": "steroid",
+                "label": "Start prednisone for hemolytic anemia",
+                "feedback": "Steroids treat immune hemolysis. This is oxidative hemolysis: the DAT is negative and the smear shows bite cells."
+              },
+              {
+                "id": "transfuse",
+                "label": "Transfuse two units of red cells now",
+                "feedback": "Not yet. Stop the drug first. Transfusion is for hemoglobin of 7 g/dL or less, or below 9 g/dL with persistent hemoglobinuria."
               }
+			  
             ],
             "correct": "stop",
-            "explanation": "Remove the suspected trigger and assess severity, including need for supportive care and transfusion.",
+            "explanation": "Correct. Removing the oxidant ends the hemolytic stimulus. Severity then guides hydration, monitoring, and transfusion.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -571,7 +577,7 @@
           "overview": "X-linked erythrocyte enzyme deficiency causing susceptibility to oxidant-induced hemolysis.",
           "pathophysiology": "Reduced NADPH impairs regeneration of reduced glutathione; oxidized hemoglobin forms Heinz bodies, and splenic removal produces bite cells.",
           "presentation": "Acute anemia, dark urine, possible jaundice, elevated unconjugated bilirubin, and transient splenomegaly after oxidant exposure.",
-          "labs": "Bite cells; Heinz bodies on supravital staining.",
+          "labs": "Bite cells; Heinz bodies on staining. You may also see reticulocytes, microspherocytes, and nucleated RBCs.",
           "criteria": "Quantitative G6PD activity testing; repeat after recovery if acute hemolysis yields a falsely normal result.",
           "treatment": "Avoid triggers; assess severity and provide supportive care.",
           "takeaways": "Mature erythrocytes depend on the pentose phosphate pathway for NADPH.",
@@ -591,11 +597,11 @@
     {
       "id": "week-01-patient-b",
       "title": "The Morning Mystery",
-      "vignette": "A 30-year-old woman reports recurrent tea-colored urine.",
+      "vignette": "A 30-year-old woman reports recurrent tea-colored urine and fatigue.",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
-        "speaker": "Patient",
+        "speaker": "Patricia Night",
         "portrait": "patient-02"
       },
       "sourceRefs": [],
@@ -607,9 +613,9 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Patient",
+              "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "I’ve noticed my urine turn tea-colored and I just feel so tired.",
+              "text": "I noticed this morning that my urine was tea-colored and I just feel so tired.",
               "choices": [
                 {
                   "id": "ask-history-1",
@@ -626,12 +632,36 @@
                   "recordInvestigationIds": [
                     "record-history-2"
                   ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "Any other symptoms with the dark urine?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "Have you noticed changes in how much you have been urinating?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "Any new medications or new foods?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
+                  ]
                 }
               ]
             },
             {
               "id": "history-1",
-              "speaker": "Patient",
+              "speaker": "Patricia Night",
               "portrait": "patient-02",
               "text": "It happened last year too, but I didn't have insurance at the time so didn't get checked out.",
               "choices": [
@@ -644,12 +674,51 @@
             },
             {
               "id": "history-2",
-              "speaker": "Patient",
+              "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "Last year everyone was sick with a cold, as I was just getting better my urine turned dark. I'm just getting over a cold now too.",
+              "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days.",
               "choices": [
                 {
                   "id": "return-history-2",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            }
+            {
+              "id": "history-3",
+              "speaker": "Patricia Night",
+              "portrait": "patient-02",
+              "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Patricia Night",
+              "portrait": "patient-02",
+              "text": "You know thats the weird thing. I've been drinking tons of water because I thought that would help, but I haven't really been peeing.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Patricia Night",
+              "portrait": "patient-02",
+              "text": "Just some cold medicine, but I've taken it before and not had this issue. Nothing else has really changed at all.",
+              "choices": [
+                {
+                  "id": "return-history-5",
                   "label": "Return to conversation",
                   "to": "intake"
                 }
@@ -661,17 +730,32 @@
           {
             "id": "history-1",
             "title": "Has this happened to you before?",
-            "text": "Numerous times, often in the morning."
+            "text": "It happened last year too, but I didn't have insurance at the time so didn't get checked out."
           },
           {
             "id": "history-2",
             "title": "Can you think of anything that triggered the episodes?",
-            "text": "Last year everyone was sick with a cold, as I was just getting better my urine turned dark. I'm just getting over a cold now too."
+            "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days."
           },
+		            {
+            "id": "history-3",
+            "title": "Any other symptoms with the dark urine?",
+            "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night."
+          },
+		            {
+            "id": "history-4",
+            "title": "Have you noticed changes in how much you have been urinating?",
+            "text": "You know thats the weird thing. I've been drinking tons of water because I thought that would help, but I haven't really been peeing."
+          },
+		            {
+            "id": "history-5",
+            "title": "Any new medications or new foods?",
+            "text": "Just some cold medicine, but I've taken it before and not had this issue. Nothing else has really changed at all."
+          }
           {
             "id": "urine",
             "title": "Review urine microscopy",
-            "text": "No dysmorphic red cells or casts were reported. The slide does not specify the total RBC count."
+            "text": "No dysmorphic red cells or casts observed."
           },
 
           {
@@ -692,10 +776,37 @@
           },
           {
             "id": "record-history-2",
-            "category": "medication",
+            "category": "present",
             "label": "Can you think of anything that triggered the episodes?",
             "findingIds": [
               "history-2"
+            ],
+            "dialogueOnly": true
+          },
+		            {
+            "id": "record-history-3",
+            "category": "present",
+            "label": "Any other symptoms with the dark urine?",
+            "findingIds": [
+              "history-3"
+            ],
+            "dialogueOnly": true
+          },
+		            {
+            "id": "record-history-4",
+            "category": "present",
+            "label": "Have you noticed changes in how much you have been urinating?",
+            "findingIds": [
+              "history-4"
+            ],
+            "dialogueOnly": true
+          },
+		            {
+            "id": "record-history-5",
+            "category": "present",
+            "label": "Any new medications or new foods?",
+            "findingIds": [
+              "history-5"
             ],
             "dialogueOnly": true
           },
@@ -1092,7 +1203,7 @@
             }
           ],
           "correct": "pnh",
-          "explanation": "Recurrent dark urine, markedly elevated LDH and anemia suggest intravascular hemolysis; PNH is the intended diagnosis and requires flow cytometric confirmation.",
+          "explanation": "Recurrent dark urine, markedly elevated LDH and anemia suggest intravascular hemolysis; while not specific, muscular pain and dysphagia is observed in roughly 25% of patients.",
           "xp": 100,
           "requires": [
             "investigation:review-labs",
@@ -1106,7 +1217,7 @@
             "id": "morphology",
             "type": "image",
             "title": "Morphology",
-            "prompt": "Which finding is emphasized in the teaching smear?",
+            "prompt": "What RBC morphology is most notable in the blood smear?",
             "objectives": [
               "Morphology"
             ],
@@ -1186,39 +1297,151 @@
             "id": "confirm",
             "type": "laboratory",
             "title": "Confirmatory testing",
-            "prompt": "Which test best confirms PNH?",
+            "prompt": "She has DAT-negative intravascular hemolysis with morning hemoglobinuria. Which test confirms PNH?",
             "objectives": [
               "Confirmatory testing"
             ],
             "options": [
               {
                 "id": "flow",
-                "label": "High-sensitivity flow cytometry for GPI-deficient blood cells",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Peripheral blood flow cytometry with FLAER",
+                "feedback": "Flow cytometry must show loss of GPI-anchored proteins on at least two lineages. FLAER binds the GPI anchor on neutrophils and monocytes; red cells are tested with CD59. Leukocyte clone size is the reliable number, because PNH red cells are lysed and transfused cells dilute the clone."
               },
               {
-                "id": "coombs",
-                "label": "Direct antiglobulin test alone",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "id": "marrow",
+                "label": "Bone marrow biopsy",
+                "feedback": "Not needed for diagnosis. It is reserved for significant pancytopenia to look for aplastic anemia or MDS."
               },
               {
-                "id": "iron",
-                "label": "Serum ferritin alone",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "id": "hemosiderin",
+                "label": "Urine hemosiderin",
+                "feedback": "This shows chronic intravascular hemolysis but does not identify the cause."
+              },
+              {
+                "id": "ham",
+                "label": "Ham (acidified serum) test",
+                "feedback": "Historical. It is insensitive and nonspecific, especially after transfusion, and flow cytometry has replaced it."
               }
             ],
             "correct": "flow",
-            "explanation": "Flow cytometry assesses GPI-linked markers, including FLAER on appropriate leukocytes and CD59 on erythrocytes.",
+            "explanation": "Flow cytometry must show loss of GPI-anchored proteins on at least two lineages. FLAER binds the GPI anchor on neutrophils and monocytes; red cells are tested with CD59. Leukocyte clone size is the reliable number, because PNH red cells are lysed and transfused cells dilute the clone.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ]
           },
+{
+  "id": "mechanism",
+  "type": "pathophysiology",
+  "title": "Why the cells lyse",
+  "prompt": "Why are her red cells destroyed by complement?",
+  "objectives": [
+    "Link the somatic PIGA mutation to loss of CD55 and CD59"
+  ],
+  "options": [
+    {
+      "id": "gpi",
+      "label": "Loss of GPI-anchored CD55 and CD59",
+      "feedback": "Correct. An acquired PIGA mutation removes the GPI anchor, so these complement regulators are missing from the cell surface."
+    },
+    {
+      "id": "igg",
+      "label": "IgG autoantibody coating red cells",
+      "feedback": "That is warm autoimmune hemolysis. Her DAT is negative."
+    },
+    {
+      "id": "oxidant",
+      "label": "Enzyme deficiency with oxidant injury",
+      "feedback": "That is G6PD deficiency. She has no oxidant exposure and no bite cells."
+    },
+    {
+      "id": "shear",
+      "label": "Mechanical shearing in small vessels",
+      "feedback": "That is microangiopathic hemolysis. Her smear has no schistocytes."
+    }
+  ],
+  "correct": "gpi",
+  "explanation": "PNH is an acquired clonal stem cell disorder. A somatic mutation in the X-linked PIGA gene blocks GPI anchor synthesis, so CD55 and CD59 are absent and the cells cannot stop complement on their surface. Infection amplifies complement activation, which explains the attack during her cold.",
+  "xp": 25,
+  "requires": ["pass:diagnosis"]
+},
+{
+  "id": "aki",
+  "type": "pathophysiology",
+  "title": "Kidney injury",
+  "prompt": "What is the most likely cause of her AKI?",
+  "objectives": [
+    "Recognize pigment nephropathy from hemoglobinuria",
+    "State the supportive management of AKI in PNH"
+  ],
+  "options": [
+    {
+      "id": "pigment",
+      "label": "Tubular injury from filtered free hemoglobin",
+      "feedback": "Correct. Hemoglobin is directly toxic to the tubules, and nitric oxide depletion reduces renal blood flow."
+    },
+    {
+      "id": "gn",
+      "label": "Post-infectious glomerulonephritis",
+      "feedback": "The urine is dipstick-positive for blood without red cells or casts, and the timing after the cold is too short."
+    },
+    {
+      "id": "prerenal",
+      "label": "Volume depletion from poor oral intake",
+      "feedback": "It may contribute, but it does not explain the hemoglobinuria."
+    },
+    {
+      "id": "obstruction",
+      "label": "Urinary tract obstruction",
+      "feedback": "Nothing in the history or exam suggests obstruction."
+    }
+  ],
+  "correct": "pigment",
+  "explanation": "Massive hemoglobinuria injures the tubules. Treatment is hydration and supportive care, with dialysis occasionally needed; recovery is usual. Order a renal Doppler ultrasound, because renal vein thrombosis must be excluded in PNH.",
+  "xp": 25,
+  "requires": ["pass:confirm"]
+},
+{
+  "id": "thrombosis",
+  "type": "management",
+  "title": "A dangerous complication",
+  "prompt": "On hospital day 2 she develops right upper quadrant pain, tender hepatomegaly, and new ascites. What is the best next step?",
+  "objectives": [
+    "Recognize thrombosis as the leading cause of death in PNH",
+    "Name the hepatic veins as a typical site"
+  ],
+  "options": [
+    {
+      "id": "doppler",
+      "label": "Hepatic vein Doppler ultrasound and start heparin",
+      "feedback": "Correct. Budd-Chiari syndrome is the concern, and a new clot needs anticoagulation and urgent complement inhibition."
+    },
+    {
+      "id": "dystonia",
+      "label": "Attribute it to smooth-muscle spasm and observe",
+      "feedback": "Dystonia causes abdominal pain, but not ascites or hepatomegaly. Thrombosis must be excluded."
+    },
+    {
+      "id": "fluids",
+      "label": "Stop IV fluids for presumed volume overload",
+      "feedback": "Fluid overload does not cause a tender, enlarged liver within a day. Image the hepatic veins."
+    },
+    {
+      "id": "wait_flow",
+      "label": "Wait for flow cytometry before imaging",
+      "feedback": "Do not wait. Thrombosis is an emergency whatever the flow result shows."
+    }
+  ],
+  "correct": "doppler",
+  "explanation": "Thrombosis accounts for 40-67% of deaths in PNH and favors unusual venous sites: hepatic, mesenteric, and cerebral veins. Treat a new clot with heparin and start complement inhibition within 24 hours where possible.",
+  "xp": 50,
+  "requires": ["pass:confirm"]
+},
           {
             "id": "management",
             "type": "management",
             "title": "Treatment mechanism",
-            "prompt": "Which complement component is inhibited by eculizumab?",
+            "prompt": "Which complement component does eculizumab bind?",
             "objectives": [
               "Treatment mechanism"
             ],
@@ -1226,21 +1449,26 @@
               {
                 "id": "c3",
                 "label": "C3",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "feedback": "C3 is the target of pegcetacoplan, a proximal inhibitor."
+              },
+              {
+                "id": "factor_b",
+                "label": "Factor B",
+                "feedback": "Factor B is the target of iptacopan, an oral proximal inhibitor."
               },
               {
                 "id": "c5",
                 "label": "C5",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "feedback": "Correct. Blocking C5 cleavage prevents formation of the membrane attack complex."
               },
               {
                 "id": "c1",
-                "label": "C1",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "C1s",
+                "feedback": "C1s is the target of sutimlimab, used in cold agglutinin disease, not PNH."
               }
             ],
             "correct": "c5",
-            "explanation": "Eculizumab blocks C5 cleavage and terminal complement activation. Specialist-directed therapy requires infection risk mitigation.",
+            "explanation": "Correct. Blocking C5 cleavage prevents formation of the membrane attack complex.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
