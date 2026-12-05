@@ -13,16 +13,17 @@
       "explanation": "Older, more enzyme-deficient cells can be preferentially lost during hemolysis. The younger cells left in circulation tend to have higher G6PD activity, so a normal value in the acute episode can be misleading."
     },
     "week-01-patient-b": {
-      "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "id": "no-scavenging",
+      "prompt": "During this attack she reports that food 'sticks' in her chest and she has crampy abdominal pain. Her plasma is pink, haptoglobin is undetectable, and LDH is 8x the upper limit of normal. Endoscopy is normal. Which mechanism best explains her dysphagia?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "scavenge", "label": "Free hemoglobin scavenges nitric oxide, lowering smooth muscle cGMP." },
+        { "id": "mac", "label": "Membrane attack complex lysis of esophageal smooth muscle cells." },
+        { "id": "c5a", "label": "C5a-mediated eosinophilic infiltration of the esophagus." },
+        { "id": "anemia", "label": "Iron deficiency causing an esophageal web." }
       ],
-      "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
-      "bonusXp": 0
+      "correct": "scavenge",
+      "explanation": "Correct. Once haptoglobin is saturated, free hemoglobin binds NO avidly. Less NO means less guanylyl cyclase activity and less cGMP, so esophageal and GI smooth muscle stay contracteds.",
+      "bonusXp": 100
     }
   },
   "week-02": {
