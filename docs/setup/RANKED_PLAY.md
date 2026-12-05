@@ -1,10 +1,10 @@
 # Ranked play development setup
 
-The Pages build starts in practice mode. New players meet Dr. Horio and choose a nickname. Returning players select **Continue** to reopen their saved trail. **Player record** contains the nickname and achievements view. Practice progress remains local to the browser.
+The Pages build starts in practice mode. New players meet Dr. Horio and choose a nickname. Returning players select **Continue** to reopen their saved trail. **Player record** contains the nickname and, when configured, ranked scoring controls. The [Achievements view](ACHIEVEMENTS.md) is available with or without ranking and uses local gameplay records.
 
 Ranked play uses the existing clinical questions and immediate teaching feedback. Supabase scores the first answer submitted for each question in the current playthrough using the original question weights. Practice retries can clear requirements for clinical progression. If a case has a final Challenge, its first server-accepted answer is locked before the ranked debrief. A wrong Challenge adds zero XP. Base XP, Challenge XP, and total XP are shown separately. A finished ranked case remains replayable in practice; old browser-only work is never automatically added to the standings.
 
-Student UUIDs from Supabase Auth identify ranked results. Students sharing a nickname have separate records, and changing a nickname retains existing XP. Students can see their own scores and achievements. The cohort standings in **Player record** are available to roster-authorized instructors. Case definitions, answer keys used by the server, results, and roster membership live in a private schema. Practice questions and answers are visible in the Pages bundle by design.
+Student UUIDs from Supabase Auth identify ranked results. Students sharing a nickname have separate records, and changing a nickname retains existing XP. Students can see their own ranked scores. The cohort standings in **Player record** are available to roster-authorized instructors. Case definitions, answer keys used by the server, results, and roster membership live in a private schema. Practice questions and answers are visible in the Pages bundle by design.
 
 ## Provision a development project
 
@@ -55,7 +55,7 @@ The Week 1 pilot is in `content/field-challenges.json`. The site loads it alongs
 
 To replace a placeholder, find the week and patient ID in `docs/content/field-challenges.json` and edit its `prompt`, `choices`, `correct`, and `explanation`. Keep `correct` equal to one of the choice IDs. Placeholders award zero XP. Remove `"bonusXp": 0` to use the default bonus or set a new value. GitHub Pages picks up edits after deployment. Keep the same edits in `public/content/field-challenges.json` before rebuilding locally so they carry forward.
 
-The placeholder badge is `assets/art/ui/achievement-placeholder.svg`. Cosmetic achievements award no XP. First Case, Mechanism Mastery and Challenge Solved are granted once per student, and each chapter completion requires all its ranked cases.
+The student-facing achievements use the browser's save. Ranked submissions are independent of the badge list.
 
 ## Development playtest
 
@@ -63,7 +63,7 @@ The placeholder badge is `assets/art/ui/achievement-placeholder.svg`. Cosmetic a
 2. In the configured development copy, sign in as two test students from separate browser profiles. Give them the same nickname. Finish the required core questions as each. For Patient A, choose **Open ranked assessment** and **Lock in case answers**. Correct and incorrect Challenge attempts should differ only in Challenge XP when the same core answers are submitted.
 3. Reload before a Challenge is locked and resume through **Player record**. After locking, reload and open the case again. The stored choice and award should be shown. Trying it in another tab with the same account should show the same locked result.
 4. In two same-account tabs, open the same pending Challenge, choose different answers, and submit nearly simultaneously. Both responses should show the same accepted choice and XP. Repeat with a throwaway test account while dropping or ignoring the first response after the server receives it. Retry or reopen the case to recover the original result.
-5. Complete Patient B and confirm the chapter badge appears once. Replay Patient A in practice and confirm no ranked total or achievement changes. Change the nickname and verify the same ranked score remains.
+5. Complete Patient B and check the ranked totals. Replay Patient A in practice and confirm the ranked total is preserved. Change the nickname and verify the same ranked score remains.
 6. Check that each student sees only their own score. An authenticated student’s `trail_standings` request should return permission denied. A direct insert or update to rankings should fail because there is no write grant and no RLS policy for either client role. An authorized instructor sees the two identically named rows in their cohort’s standings. Check with a second instructor in a separate cohort that the scores are invisible across cohorts.
 
 Older local saves have no stored first answers. Students can continue those saves for practice, then start a fresh playthrough of the case if they want to submit ranked score. Before locking, an unsubmitted Challenge answer may need to be reselected on refresh. Accepted answers are retained by Supabase across devices.
