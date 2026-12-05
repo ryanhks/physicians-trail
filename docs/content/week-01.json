@@ -27,7 +27,7 @@
     {
       "id": "week-01-patient-a",
       "title": "The Traveler",
-      "vignette": "A 22-year-old medical student presents with chills and dark urine.",
+      "vignette": "A 22-year-old medical student presents with stomache ache and dark urine.",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
@@ -383,7 +383,8 @@
             {
               "id": "aiha",
               "label": "Autoimmune hemolytic anemia",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "Reconsider the mechanism and review the clinical findings.",
+              "distractorExplanation": "A positive direct antiglobulin test in the setting of hemolysis would support an immune cause. The reported primaquine exposure and bite cells instead favor oxidant injury in this case."
             },
             {
               "id": "g6pd",
@@ -393,12 +394,14 @@
             {
               "id": "hs",
               "label": "Hereditary spherocytosis",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "Reconsider the mechanism and review the clinical findings.",
+              "distractorExplanation": "Splenomegaly fits hereditary spherocytosis, but spherocytes on the smear and a family history would strengthen that diagnosis. This patient's teaching smear shows bite cells after a new medication exposure."
             },
             {
               "id": "pnh",
               "label": "Paroxysmal nocturnal hemoglobinuria",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "Reconsider the mechanism and review the clinical findings.",
+              "distractorExplanation": "Dark urine can occur in PNH. A GPI-deficient blood cell population on flow cytometry would support it. The timing after reported primaquine exposure and the bite cells favor oxidant injury here."
             }
           ],
           "correct": "g6pd",
