@@ -6,7 +6,7 @@ const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
   "We’ll be traveling to multiple clinics around the island over the next 6 weeks.",
   "At each clinic I'll have you see a couple patients. We can work through the diagnoses and management together.",
-  "Before we meet our first patient, how should I introduce you?",,
+  "Before we meet our first patient, how should I introduce you?",
 ];
 
 export function nicknameInput(value = "") {
@@ -27,7 +27,7 @@ export function welcomeScreen(step, name, advance, confirm, animate) {
     { animate, focusable: true });
   const controls = element("div", "paper interlude-controls");
   if (step === 3) {
-    const input = nicknameInput();
+    const input = nicknameInput(name);
     input.addEventListener("input", () => input.setCustomValidity(""));
     controls.append(prepareForm(input, "Nickname", "Confirm nickname", () => {
       const name = nickname(input.value);

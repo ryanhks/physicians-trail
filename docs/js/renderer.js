@@ -58,6 +58,10 @@ export class GameRenderer {
     return this.detour ?? this.state.screen;
   }
 
+  get needsWelcome() {
+    return this.profileEnabled && (!this.state.nickname || !this.state.welcomeComplete);
+  }
+
   get canResume() {
     return ACTIVE_SCREENS.has(this.state.screen) && this.engine.canResumeEpisode(this.state.currentEpisodeId);
   }
@@ -140,7 +144,7 @@ export class GameRenderer {
   }
 
   openMap() {
-    if (this.profileEnabled && !this.state.nickname) {
+    if (this.needsWelcome) {
       this.showWelcome(this.state.screen === "title" ? null : () => this.openMap());
       return;
     }
@@ -163,7 +167,7 @@ export class GameRenderer {
   }
 
   openEpisode(id) {
-    if (this.profileEnabled && !this.state.nickname) {
+    if (this.needsWelcome) {
       this.showWelcome(() => this.openEpisode(id));
       return;
     }
@@ -298,9 +302,12 @@ export class GameRenderer {
       };
       if (this.state.nickname) controls.append(element("p", "welcome-name", "Welcome back, " + this.state.nickname + "."));
       controls.append(button(this.state.nickname ? "Continue" : "New Game", () => {
-        if (this.state.nickname) next();
-        else this.showWelcome(next);
+        if (this.needsWelcome) this.showWelcome(next);
+        else next();
       }, { className: "game-button amber-button", shortcut: 1, primary: true, focusKey: "title-continue" }));
+      if (!this.needsWelcome) controls.append(button("Replay introduction", () => this.showWelcome(() => this.openMap()), {
+        className: "game-button quiet-button", shortcut: 2, focusKey: "title-replay-welcome",
+      }));
       return append(stage, image, append(plaque, controls));
     }
     if (this.canResume) {
@@ -323,8 +330,10 @@ export class GameRenderer {
 
   advanceWelcome() {
     if (this.welcomeStep >= 4) {
-      if (this.afterWelcome) this.afterWelcome();
-      else this.openMap();
+      const next = this.afterWelcome ?? (() => this.openMap());
+      this.afterWelcome = null;
+      this.onAction({ type: "COMPLETE_WELCOME" });
+      next();
     } else {
       this.welcomeStep++;
       this.show("welcome");

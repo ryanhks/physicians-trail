@@ -427,9 +427,17 @@ export class GameEngine {
         const name = nickname(action.value);
         if (!name) break;
         this.state.nickname = name;
+        this.state.welcomeComplete ??= false;
         changed = true;
         break;
       }
+
+      case "COMPLETE_WELCOME":
+        if (this.state.nickname && !this.state.welcomeComplete) {
+          this.state.welcomeComplete = true;
+          changed = true;
+        }
+        break;
 
       case "REVEAL_FINDING": {
         if (this.state.screen !== "encounter") break;

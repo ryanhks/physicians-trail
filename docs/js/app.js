@@ -147,8 +147,10 @@ async function start() {
     if (engine.canOpenEpisode(chapter)) {
       if (engine.state.currentEpisodeId !== chapter || engine.state.screen !== "end") {
         renderer.openEpisode(chapter);
-      } else if (engine.state.nickname) {
-        renderer.show("end");
+      } else {
+        const report = () => renderer.show("end");
+        if (renderer.needsWelcome) renderer.showWelcome(report);
+        else report();
       }
     } else {
       if (engine.state.nickname) renderer.openMap();

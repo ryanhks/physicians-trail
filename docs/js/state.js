@@ -55,9 +55,17 @@ export function hydrateState(candidate) {
   }
 
   const textScale = Number(candidate.settings?.textScale);
+  const name = nickname(candidate.nickname);
+  const completedEpisodes = stringArray(candidate.completedEpisodes);
+  const parkedEpisodes = sessionSnapshots(candidate.parkedEpisodes);
+  // Earlier profiles have no welcome flag. Existing trail progress indicates that the profile can resume.
+  const legacyProgress = candidate.screen === "campaign" || (typeof candidate.currentEpisodeId === "string" && Boolean(candidate.currentEpisodeId)) ||
+    completedEpisodes.length > 0 || Object.keys(parkedEpisodes).length > 0;
+  const welcomeComplete = candidate.welcomeComplete === true ||
+    (candidate.welcomeComplete === undefined && legacyProgress);
   return {
     ...initial,
-    ...(nickname(candidate.nickname) ? { nickname: nickname(candidate.nickname) } : {}),
+    ...(name ? { nickname: name, welcomeComplete } : {}),
     screen: VALID_SCREENS.has(candidate.screen) ? candidate.screen : initial.screen,
     currentEpisodeId:
       typeof candidate.currentEpisodeId === "string" ? candidate.currentEpisodeId : null,
@@ -83,11 +91,11 @@ export function hydrateState(candidate) {
         ? { ...candidate.attempts }
         : {},
     completedEncounters: stringArray(candidate.completedEncounters),
-    completedEpisodes: stringArray(candidate.completedEpisodes),
+    completedEpisodes,
     achievements: restoreAchievements(candidate.achievements),
     ...(candidate.clinical && typeof candidate.clinical === "object" && !Array.isArray(candidate.clinical)
       ? { clinical: { ...candidate.clinical } } : {}),
-    ...(candidate.parkedEpisodes ? { parkedEpisodes: sessionSnapshots(candidate.parkedEpisodes) } : {}),
+    ...(candidate.parkedEpisodes ? { parkedEpisodes } : {}),
     feedback:
       candidate.feedback && typeof candidate.feedback === "object"
         ? { ...candidate.feedback }
