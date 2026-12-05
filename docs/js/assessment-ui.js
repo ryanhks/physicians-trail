@@ -1,6 +1,6 @@
 import { normalizeResponse, taskFeedback } from "./clinical-engine.js";
 import { CHALLENGE_TYPES } from "./clinical-schema.js";
-import { append, button, element, mentorHint, multilineText } from "./ui.js";
+import { append, button, distractorDetails, element, mentorHint, multilineText } from "./ui.js";
 
 export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9 } = {}) {
   const review = progress.review[task.id];
@@ -30,6 +30,9 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
     if (feedback.explanation) outcome.append(multilineText("p", "", feedback.explanation));
     if (review.correct) outcome.append(element("small", "xp-earned", "+" + progress.scores[task.id].xp + " XP credited"));
     area.append(outcome);
+    if (review.correct && !["matching", "sequence"].includes(task.type)) {
+      append(area, distractorDetails(task.options, task.correct));
+    }
   }
   if (review?.correct) return { node: area, choose: () => {} };
 

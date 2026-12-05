@@ -85,6 +85,8 @@ function validateChallenge(challenge, path) {
   const optionIds = uniqueIds(challenge.options, `${path}.options`);
   for (const [index, option] of challenge.options.entries()) {
     assert(isText(option.label), `${path}.options[${index}].label`, "is required");
+    assert(option.distractorExplanation === undefined || isText(option.distractorExplanation),
+      `${path}.options[${index}].distractorExplanation`, "must be nonempty text");
   }
 
   if (challenge.type === "sequence") {

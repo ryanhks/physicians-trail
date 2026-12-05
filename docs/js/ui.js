@@ -18,6 +18,20 @@ export function append(parent, ...children) {
   return parent;
 }
 
+export function distractorDetails(choices, correct, authoredChoices = choices) {
+  const correctIds = Array.isArray(correct) ? correct : [correct];
+  const explanations = new Map(authoredChoices.map((choice) => [choice.id, choice.distractorExplanation]));
+  const rows = [];
+  for (const { id, label } of choices) {
+    const explanation = explanations.get(id);
+    if (correctIds.includes(id) || typeof explanation !== "string" || !explanation.trim()) continue;
+    rows.push(append(element("details", "distractor-choice"),
+      multilineText("summary", "", label), multilineText("p", "", explanation)));
+  }
+  return rows.length ? append(element("details", "hint distractor-explanations"),
+    element("summary", "", "Why the other answers are wrong"), ...rows) : null;
+}
+
 export function button(label, activate, {
   className = "game-button", icon, shortcut, primary = false, disabled = false, focusKey,
 } = {}) {

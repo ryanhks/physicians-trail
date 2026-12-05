@@ -107,7 +107,10 @@ export function validateClinical(config, path, assert) {
     text(challenge.explanation, "finalChallenge.explanation");
     const options = index(challenge.choices, "finalChallenge.choices");
     check(options.size >= 2 && options.size <= 8, "finalChallenge.choices", "requires two to eight options");
-    for (const [key, choice] of options) text(choice.label, "finalChallenge.choices." + key + ".label");
+    for (const [key, choice] of options) {
+      text(choice.label, "finalChallenge.choices." + key + ".label");
+      optionalText(choice.distractorExplanation, "finalChallenge.choices." + key + ".distractorExplanation");
+    }
     check(options.has(challenge.correct), "finalChallenge.correct", "must reference a choice");
     check(challenge.bonusXp === undefined ||
       (Number.isSafeInteger(challenge.bonusXp) && challenge.bonusXp >= 0 && challenge.bonusXp <= 1000),
@@ -230,6 +233,7 @@ export function validateClinical(config, path, assert) {
     for (const [optionId, option] of options) {
       text(option.label, field + ".options." + optionId + ".label");
       optionalText(option.feedback, field + ".options." + optionId + ".feedback");
+      optionalText(option.distractorExplanation, field + ".options." + optionId + ".distractorExplanation");
       if (key === config.diagnosis.id && optionId !== task.correct) text(option.feedback, field + ".options." + optionId + ".feedback");
     }
     if (task.interaction === "hotspot") {

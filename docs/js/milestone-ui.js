@@ -1,12 +1,12 @@
-import { append, button, element, heading, multilineText, scene } from "./ui.js";
+import { append, button, distractorDetails, element, heading, multilineText, scene } from "./ui.js";
 import { finalChallengeCap, nickname, NICKNAME_LIMIT } from "./profile.js";
 import { achievementTitle } from "./achievements.js";
 
 const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
-  "We’ll travel the island together. At each clinical site, I'll have you see a couple of patients.",
-  "Work through what you think the primary diagnosis is and I'll ask you a few questions about the pathology.",
-  "Before we meet our first patient, how should I introduce you?",
+  "We’ll travel the island together. At each stop, listen to the patient and see where their clues lead you.",
+  "You can change your mind as you learn more. That’s part of taking good care of people.",
+  "Before we meet our first patient, what should I call you?",
 ];
 
 export function nicknameInput(value = "") {
@@ -94,6 +94,7 @@ export function practiceChallenge(config, progress, name, action) {
     append(panel, multilineText("p", "", challenge.prompt),
       element("p", "", "Locked answer: " + selected.label),
       feedback,
+      distractorDetails(challenge.choices, challenge.correct),
       button("Continue to the trail", () => action("continue"), {
         className: "game-button amber-button", primary: true, shortcut: 1,
       }));

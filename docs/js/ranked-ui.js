@@ -1,6 +1,6 @@
 import { assessments, canCompleteClinical } from "./clinical-engine.js";
 import { nickname } from "./profile.js";
-import { append, button, element, multilineText } from "./ui.js";
+import { append, button, distractorDetails, element, multilineText } from "./ui.js";
 import { answerFeedback, nicknameInput, prepareForm, singleChoiceForm } from "./milestone-ui.js";
 
 function actionButton(label, action, className = "game-button") {
@@ -194,12 +194,12 @@ export class RankedDesk {
   renderCase() {
     const run = this.run;
     if (!run) return actionButton("Reload saved attempt", () => void this.perform(() => this.loadCase()));
+    const engine = this.renderer.engine;
+    const episode = engine.episodes.get(run.unitId);
+    const encounter = episode?.encounters.find(({ id }) => id === run.caseId);
+    const config = encounter?.clinical;
     const panel = element("div", "trail-record");
     if (run.stage === "base") {
-      const engine = this.renderer.engine;
-      const episode = engine.episodes.get(run.unitId);
-      const encounter = episode?.encounters.find(({ id }) => id === run.caseId);
-      const config = encounter?.clinical;
       const progress = config && engine.clinicalProgress(episode, encounter);
       const ready = progress && canCompleteClinical(config, progress) &&
         assessments(config).every((task) => (task.id !== config.diagnosis.id && task.optional) ||
@@ -225,12 +225,18 @@ export class RankedDesk {
           totals({ ...run, totalXp: run.baseXp + run.challengeXp })));
       if (run.challengeResult) {
         const choice = run.challenge.choices.find(({ id }) => id === run.challengeResult.answer);
-        append(panel, element("p", "", "Locked Challenge answer: " + choice.label), answerFeedback(run.challengeResult));
+        const authored = config?.finalChallenge?.id === run.challenge.id ? config.finalChallenge.choices : [];
+        append(panel, element("p", "", "Locked Challenge answer: " + choice.label), answerFeedback(run.challengeResult),
+          distractorDetails(run.challenge.choices, run.challengeResult.correctAnswer, authored));
       }
+      const tasks = config ? assessments(config) : [];
       for (const result of run.base) {
         const question = run.questions.find(({ id }) => id === result.id);
+        const authored = tasks.find(({ id }) => id === result.id)?.options ?? [];
         append(panel, append(element("details", "hint"), multilineText("summary", "", question.prompt),
-          result.skipped ? element("p", "", "Optional question skipped.") : answerFeedback(result)));
+          result.skipped ? element("p", "", "Optional question skipped.") : answerFeedback(result),
+          result.correct && !["matching", "sequence"].includes(question.type) &&
+            distractorDetails(question.choices, result.correctAnswer, authored)));
       }
       if (this.renderer.state.screen === "encounter" && this.renderer.engine.currentEpisode()?.id === run.unitId &&
         this.renderer.engine.currentEncounter()?.id === run.caseId) {

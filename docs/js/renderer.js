@@ -1,7 +1,7 @@
 import { artImage } from "./art.js";
 import { notebookSections } from "./notebook.js";
 import { findingKey } from "./state.js";
-import { append, button, element, heading, mentorHint, multilineText, scene } from "./ui.js";
+import { append, button, distractorDetails, element, heading, mentorHint, multilineText, scene } from "./ui.js";
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
 import { episodeReview } from "./clinical-review.js";
@@ -479,11 +479,13 @@ export class GameRenderer {
     const correct = this.state.feedback?.correct === true;
     const panel = element("div", "feedback " + (correct ? "is-correct" : "is-incorrect"));
     const result = element("h3", "", correct ? "Signal confirmed" : "Try again");
+    const task = this.engine.currentEncounter()?.challenges.find(({ id }) => id === this.state.feedback?.challengeId);
     result.tabIndex = -1;
     result.dataset.feedbackHeading = "true";
     return append(panel,
       result,
       element("p", "", this.state.feedback?.message ?? "Review your observations and try again."),
+      correct && task && task.type !== "sequence" && distractorDetails(task.options, task.correct),
       button(correct ? "Continue" : "Review and retry", () => this.onAction({ type: correct ? "CONTINUE" : "RETRY" }), {
         className: "game-button amber-button", shortcut: 1, primary: true,
       }),
