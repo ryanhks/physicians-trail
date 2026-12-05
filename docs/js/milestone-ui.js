@@ -3,9 +3,9 @@ import { finalChallengeCap, nickname, NICKNAME_LIMIT } from "./profile.js";
 
 const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
-  "We’ll travel the island together. At each stop, listen to the patient and see where their clues lead you.",
-  "You can change your mind as you learn more. That’s part of taking good care of people.",
-  "Before we meet our first patient, what should I call you?",
+  "We’ll travel the island together. At each clinical site, I'll have you see a couple of patients.",
+  "Work through what you think the primary diagnosis is and I'll ask you a few questions about the pathology.",
+  "Before we meet our first patient, how should I introduce you?",
 ];
 
 export function nicknameInput(value = "") {
