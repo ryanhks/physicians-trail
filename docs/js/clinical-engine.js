@@ -21,6 +21,16 @@ export function assessments(config) {
   return [config.diagnosis, ...config.challenges];
 }
 
+export function isChoiceAssessment(task) {
+  return ["single", "multi", "image", "laboratory", "management"].includes(task.type);
+}
+
+export function remainingPracticeXp(task, score) {
+  if (score?.mastered) return 0;
+  const misses = score?.wrongChoiceIds?.length ?? 0;
+  return Math.max(0, task.xp - Math.round(task.xp / 4) * misses);
+}
+
 export function createClinicalProgress(config) {
   return {
     node: config.dialogue.start,
@@ -42,6 +52,11 @@ export function createClinicalProgress(config) {
 function knownIds(value, source) {
   const ids = new Set(source.map((item) => item.id));
   return Array.isArray(value) ? [...new Set(value.filter((item) => ids.has(item)))] : [];
+}
+
+function incorrectChoices(task, ids) {
+  const correct = Array.isArray(task.correct) ? task.correct : [task.correct];
+  return ids.filter((id) => !correct.includes(id));
 }
 
 export function normalizeResponse(task, response) {
@@ -95,7 +110,15 @@ export function restoreClinicalProgress(config, saved) {
     const savedAttempts = Number.isSafeInteger(score?.attempts) && score.attempts >= 1 ? score.attempts : 0;
     if (savedAttempts || response !== null) {
       const mastered = score?.mastered === true || progress.review[task.id]?.correct === true;
-      progress.scores[task.id] = { attempts: savedAttempts || 1, firstCorrect: score?.firstCorrect === true, mastered, xp: mastered ? task.xp : 0 };
+      const savedAward = score?.mastered === true && Number.isSafeInteger(score.xp) && score.xp >= 0;
+      const wrongChoiceIds = isChoiceAssessment(task) ? incorrectChoices(task, knownIds(score?.wrongChoiceIds, task.options)) : [];
+      progress.scores[task.id] = {
+        attempts: savedAttempts || 1,
+        firstCorrect: score?.firstCorrect === true,
+        mastered,
+        xp: mastered ? (savedAward ? score.xp : task.xp) : 0,
+        ...(wrongChoiceIds.length ? { wrongChoiceIds } : {}),
+      };
     }
   }
   return progress;
@@ -255,13 +278,19 @@ export function applyClinicalAction(config, progress, action) {
       const correct = gradeAssessment(task, response);
       const prior = progress.scores[task.id];
       const mastered = correct || prior?.mastered === true;
+      let wrongChoiceIds = prior?.wrongChoiceIds ?? [];
+      if (!correct && !prior?.mastered && isChoiceAssessment(task)) {
+        const selected = Array.isArray(response) ? response : [response];
+        wrongChoiceIds = [...new Set([...wrongChoiceIds, ...incorrectChoices(task, selected)])];
+      }
       if (!Object.hasOwn(progress.review, task.id)) progress.firstResponses[task.id] = response;
       progress.review[task.id] = { correct, response };
       progress.scores[task.id] = {
         attempts: (prior?.attempts ?? 0) + 1,
         firstCorrect: prior ? prior.firstCorrect : correct,
         mastered,
-        xp: mastered ? task.xp : 0,
+        xp: prior?.mastered ? prior.xp : correct ? remainingPracticeXp(task, prior) : 0,
+        ...(wrongChoiceIds.length ? { wrongChoiceIds } : {}),
       };
       return true;
     }

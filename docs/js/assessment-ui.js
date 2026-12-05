@@ -1,4 +1,4 @@
-import { normalizeResponse, taskFeedback } from "./clinical-engine.js";
+import { isChoiceAssessment, normalizeResponse, remainingPracticeXp, taskFeedback } from "./clinical-engine.js";
 import { CHALLENGE_TYPES } from "./clinical-schema.js";
 import { append, button, distractorDetails, element, mentorHint, multilineText } from "./ui.js";
 
@@ -28,9 +28,15 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
       }
     }
     if (feedback.explanation) outcome.append(multilineText("p", "", feedback.explanation));
-    if (review.correct) outcome.append(element("small", "xp-earned", "+" + progress.scores[task.id].xp + " XP credited"));
+    const score = progress.scores[task.id];
+    if (review.correct) outcome.append(element("small", "xp-earned", "+" + score.xp + " XP credited"));
+    else if (isChoiceAssessment(task)) {
+      outcome.append(element("p", "chart-count", score?.mastered
+        ? score.xp + " XP already credited for this question."
+        : remainingPracticeXp(task, score) + " of " + task.xp + " XP still available."));
+    }
     area.append(outcome);
-    if (review.correct && !["matching", "sequence"].includes(task.type)) {
+    if (review.correct && isChoiceAssessment(task)) {
       append(area, distractorDetails(task.options, task.correct));
     }
   }
