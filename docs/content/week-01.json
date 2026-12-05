@@ -27,7 +27,7 @@
     {
       "id": "week-01-patient-a",
       "title": "The Traveler",
-      "vignette": "A 22-year-old medical student presents with stomache ache and dark urine.",
+      "vignette": "A 22-year-old medical student presents with stomache ache, yellowing eyes, and dark urine.",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
@@ -45,11 +45,11 @@
               "id": "intake",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I started feeling really bad this morning.",
+              "text": "Morning doc, I started feeling really bad this morning.",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "When did symptoms start?",
+                  "label": "When did the symptoms start?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -57,7 +57,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Any recent medication changes?",
+                  "label": "Has this ever happened to you before?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -65,10 +65,26 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "Which medication did you take?",
+                  "label": "Any recent medication changes?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "Which medication did you take?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "Any fever, chills, or recent illness?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
                   ]
                 }
               ]
@@ -77,7 +93,7 @@
               "id": "history-1",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "They started late yesterday, just a bad stomache ache and I noticed my urine was dark this morning.",
+              "text": "They started late yesterday, just a bad stomache ache and my mom was saying my eyes looked a little yellow. I noticed my urine was dark this morning.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -90,7 +106,7 @@
               "id": "history-2",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I'm spending my Summer in the Philipines so I just started malaria prophylaxis 3 days ago.",
+              "text": "Not that I can think of, but when my mom saw my eyes she said I was really yellow as a newborn and needed phototherapy.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -103,10 +119,36 @@
               "id": "history-3",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I think it was primaquine, the bottle is at home.",
+              "text": "I'm spending my Summer visiting family in the Philipines so I just started malaria prophylaxis 3 days ago.",
               "choices": [
                 {
                   "id": "return-history-3",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "George Stavos",
+              "portrait": "patient-01",
+              "text": "I think it was primaquine, the bottle is at home.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Return to conversation",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "George Stavos",
+              "portrait": "patient-01",
+              "text": "No chills and I don't think I've had any fevers.",
+              "choices": [
+                {
+                  "id": "return-history-5",
                   "label": "Return to conversation",
                   "to": "intake"
                 }
@@ -117,18 +159,28 @@
         "findings": [
           {
             "id": "history-1",
-            "title": "When did symptoms start?",
+            "title": "When did the symptoms start?",
             "text": "They started late yesterday, just a bad stomache ache and I noticed my urine was dark this morning."
           },
           {
             "id": "history-2",
+            "title": "Has this ever happened to you before?",
+            "text": "Not that I can think of, but when my mom saw my eyes she said I was really yellow as a newborn and needed phototherapy."
+          },
+          {
+            "id": "history-3",
             "title": "Any recent medication changes?",
             "text": "I'm spending my Summer in the Philipines so I just started malaria prophylaxis 3 days ago."
           },
           {
-            "id": "history-3",
+            "id": "history-4",
             "title": "Which medication did you take?",
             "text": "I think it was primaquine, the bottle is at home."
+          },
+          {
+            "id": "history-5",
+            "title": "Any fever, chills, or recent illness?",
+            "text": "No chills and I don't think I've had any fevers."
           },
           {
             "id": "exam",
@@ -148,8 +200,8 @@
           },
           {
             "id": "record-history-2",
-            "category": "social",
-            "label": "Any recent medication changes?",
+            "category": "present",
+            "label": "Has this ever happened to you before?",
             "findingIds": [
               "history-2"
             ],
@@ -157,10 +209,28 @@
           },
           {
             "id": "record-history-3",
+            "category": "social",
+            "label": "Any recent medication changes?",
+            "findingIds": [
+              "history-3"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-history-4",
             "category": "medication",
             "label": "Which medication did you take?",
             "findingIds": [
-              "history-3"
+              "history-4"
+            ],
+            "dialogueOnly": true
+          },
+          {
+            "id": "record-history-5",
+            "category": "present",
+            "label": "Any fever, chills, or recent illness",
+            "findingIds": [
+              "history-5"
             ],
             "dialogueOnly": true
           },
@@ -411,7 +481,7 @@
             "investigation:review-labs",
             "investigation:review-smear",
             "investigation:record-history-1",
-            "investigation:record-history-2"
+            "investigation:record-history-3"
           ]
         },
         "challenges": [
@@ -629,19 +699,19 @@
                   ]
                 },
                 {
-                  "id": "ask-history-2",
-                  "label": "Can you think of anything that triggered the episodes?",
-                  "to": "history-2",
-                  "recordInvestigationIds": [
-                    "record-history-2"
-                  ]
-                },
-                {
                   "id": "ask-history-3",
-                  "label": "Any other symptoms with the dark urine?",
+                  "label": "Can you think of anything that triggered the episodes?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-other-symptoms",
+                  "label": "Any other symptoms with the dark urine?",
+                  "to": "history-other-symptoms",
+                  "recordInvestigationIds": [
+                    "record-history-other-symptoms"
                   ]
                 },
                 {
@@ -676,26 +746,26 @@
               ]
             },
             {
-              "id": "history-2",
+              "id": "history-3",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
               "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days.",
               "choices": [
                 {
-                  "id": "return-history-2",
+                  "id": "return-history-3",
                   "label": "Return to conversation",
                   "to": "intake"
                 }
               ]
             },
             {
-              "id": "history-3",
+              "id": "history-other-symptoms",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
               "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night.",
               "choices": [
                 {
-                  "id": "return-history-3",
+                  "id": "return-history-other-symptoms",
                   "label": "Return to conversation",
                   "to": "intake"
                 }
@@ -736,12 +806,12 @@
             "text": "It happened last year too, but I didn't have insurance at the time so didn't get checked out."
           },
           {
-            "id": "history-2",
+            "id": "history-3",
             "title": "Can you think of anything that triggered the episodes?",
             "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days."
           },
 		            {
-            "id": "history-3",
+            "id": "history-other-symptoms",
             "title": "Any other symptoms with the dark urine?",
             "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night."
           },
@@ -778,20 +848,20 @@
             "dialogueOnly": true
           },
           {
-            "id": "record-history-2",
+            "id": "record-history-3",
             "category": "present",
             "label": "Can you think of anything that triggered the episodes?",
             "findingIds": [
-              "history-2"
+              "history-3"
             ],
             "dialogueOnly": true
           },
 		            {
-            "id": "record-history-3",
+            "id": "record-history-other-symptoms",
             "category": "present",
             "label": "Any other symptoms with the dark urine?",
             "findingIds": [
-              "history-3"
+              "history-other-symptoms"
             ],
             "dialogueOnly": true
           },
@@ -1212,7 +1282,7 @@
             "investigation:review-labs",
             "investigation:review-smear",
             "investigation:record-history-1",
-            "investigation:record-history-2"
+            "investigation:record-history-3"
           ]
         },
         "challenges": [
