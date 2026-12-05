@@ -4,9 +4,9 @@ import { achievementTitle } from "./achievements.js";
 
 const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
-  "We’ll travel the island together. At each stop, listen to the patient and see where their clues lead you.",
-  "You can change your mind as you learn more. That’s part of taking good care of people.",
-  "Before we meet our first patient, what should I call you?",
+  "We’ll be traveling to multiple clinics around the island over the next 6 weeks.",
+  "At each clinic I'll have you see a couple patients. We can work through the diagnoses and management together.",
+  "Before we meet our first patient, how should I introduce you?",,
 ];
 
 export function nicknameInput(value = "") {
