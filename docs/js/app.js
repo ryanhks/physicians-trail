@@ -67,6 +67,8 @@ async function start() {
   const storage = createStorage();
   const loaded = storage.load();
   const engine = new GameEngine(bundle, loaded.value, chapterRelease);
+  const recovered = loaded.value && !Array.isArray(loaded.value.achievements) && engine.state.achievements.length
+    ? storage.save({ ...loaded.value, achievements: engine.state.achievements }) : loaded;
   const manifestUrl = new URL("../assets/audio/manifest.json", import.meta.url);
   const audio = new GameAudio(manifestUrl);
   audio.setHidden(document.hidden);
@@ -121,7 +123,7 @@ async function start() {
   audio.onPreferencesChanged = () => renderer.syncAudioControls();
   void loadAudioManifest(manifestUrl).then((manifest) => audio.configure(manifest));
   if (!chapterRelease) renderer.chapterReleaseWarning = "Chapter releases could not be loaded. Reload to try again.";
-  if (!loaded.ok) renderer.setStorageWarning(loaded.error);
+  if (!recovered.ok) renderer.setStorageWarning(recovered.error);
 
   engine.subscribe((state, action) => {
     const saved = action.type === "RESET" ? storage.clear() : storage.save(state);

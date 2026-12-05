@@ -1,6 +1,6 @@
 import { assessments, scoreSummary } from "./clinical-engine.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
-import { achievementList } from "./milestone-ui.js";
+import { episodeAchievements } from "./milestone-ui.js";
 
 export function episodeReview(episode, engine, returnToMap, openCodex, account) {
   const cases = episode.encounters.map((encounter) => ({
@@ -15,7 +15,6 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account) 
   }), { xp: 0, cap: 0, first: 0, attempts: 0 });
   const ranked = account?.units.find(({ unitId }) => unitId === episode.id);
   const bonus = cases.reduce((total, item) => total + (item.challenge?.xp ?? 0), 0);
-  const badges = account?.cases.filter(({ unitId }) => unitId === episode.id).flatMap((item) => item.newAchievements ?? []);
   const controls = append(element("div", "paper interlude-controls"),
     element("h2", "panel-title", "Episode progress"),
     engine.state.nickname && element("p", "", engine.state.nickname),
@@ -24,8 +23,7 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account) 
     cases.some(({ challenge }) => challenge) && element("p", "", "Practice Challenge XP: " + bonus),
     element("p", "chart-count", "First attempts: " + totals.first + " correct of " + totals.attempts),
     ranked && element("p", "", "Ranked unit score: " + ranked.baseXp + " base XP + " + ranked.challengeXp + " Challenge XP = " + ranked.totalXp + " XP"),
-    badges?.length && element("h3", "", "Ranked achievements"),
-    badges?.length && achievementList(badges),
+    episodeAchievements(engine.state.achievements, episode.id),
     button("Return to island map", returnToMap, { className: "game-button amber-button", shortcut: 1, primary: true }),
     button("Open medical codex", openCodex, { className: "game-button", icon: "codex", shortcut: 2 }),
   );

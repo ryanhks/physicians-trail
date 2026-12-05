@@ -1,4 +1,5 @@
 import { nickname } from "./profile.js";
+import { restoreAchievements } from "./achievements.js";
 
 export const STATE_VERSION = 1;
 
@@ -24,6 +25,7 @@ export function createInitialState() {
     attempts: {},
     completedEncounters: [],
     completedEpisodes: [],
+    achievements: [],
     feedback: null,
     settings: {
       textScale: 1,
@@ -82,6 +84,7 @@ export function hydrateState(candidate) {
         : {},
     completedEncounters: stringArray(candidate.completedEncounters),
     completedEpisodes: stringArray(candidate.completedEpisodes),
+    achievements: restoreAchievements(candidate.achievements),
     ...(candidate.clinical && typeof candidate.clinical === "object" && !Array.isArray(candidate.clinical)
       ? { clinical: { ...candidate.clinical } } : {}),
     ...(candidate.parkedEpisodes ? { parkedEpisodes: sessionSnapshots(candidate.parkedEpisodes) } : {}),

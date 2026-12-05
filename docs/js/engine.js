@@ -10,6 +10,7 @@ import {
 } from "./clinical-engine.js";
 import { CHAPTER_IDS } from "./chapter-release.js";
 import { lockPracticeChallenge, nickname } from "./profile.js";
+import { awardCaseAchievements, awardChallengeAchievement, awardChapterAchievement } from "./achievements.js";
 
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
 
@@ -205,6 +206,30 @@ export class GameEngine {
     this.state = hydrateState(persistedState);
     this.restoreClinicalSaves();
     this.reconcile();
+    if (persistedState && !Array.isArray(persistedState.achievements)) this.recoverAchievements();
+  }
+
+  recoverAchievements() {
+    const completed = new Set(this.state.completedEncounters);
+    const cases = new Map();
+    for (const episode of this.episodes.values()) {
+      if (!CHAPTER_IDS.includes(episode.id)) continue;
+      const current = this.state.currentEpisodeId === episode.id ? this.state : this.state.parkedEpisodes?.[episode.id];
+      for (const [index, encounter] of episode.encounters.entries()) {
+        if (encounter.clinical?.mode !== "clinical") continue;
+        const progress = this.clinicalProgress(episode, encounter);
+        if (progress.completedEver) completed.add(encounter.id);
+        const active = current?.encounterIndex === index && ["encounter", "feedback", "final-challenge"].includes(current.screen);
+        cases.set(encounter.id, { episodeId: episode.id, config: encounter.clinical, progress, active });
+      }
+    }
+    for (const id of completed) {
+      const record = cases.get(id);
+      if (record) awardCaseAchievements(this.state, record.episodeId, record.config, record.progress,
+        !record.active && canCompleteClinical(record.config, record.progress));
+    }
+    for (const { episodeId, progress } of cases.values()) awardChallengeAchievement(this.state, episodeId, progress.finalChallenge);
+    for (const episodeId of this.state.completedEpisodes) awardChapterAchievement(this.state, episodeId);
   }
 
   restoreClinicalSaves() {
@@ -330,11 +355,13 @@ export class GameEngine {
     const encounter = this.currentEncounter();
     if (!episode || !encounter) return false;
     if (!this.state.completedEncounters.includes(encounter.id)) this.state.completedEncounters.push(encounter.id);
+    awardCaseAchievements(this.state, episode.id, encounter.clinical, this.clinicalProgress(episode, encounter));
     if (this.state.encounterIndex < episode.encounters.length - 1) {
       this.state.encounterIndex += 1;
       this.state.screen = "transition";
     } else {
       if (!this.state.completedEpisodes.includes(episode.id)) this.state.completedEpisodes.push(episode.id);
+      awardChapterAchievement(this.state, episode.id);
       this.state.screen = "end";
     }
     this.state.feedback = null;
@@ -384,6 +411,7 @@ export class GameEngine {
           const result = lockPracticeChallenge(config, action.answer);
           if (!result) break;
           progress.finalChallenge = result;
+          awardChallengeAchievement(this.state, this.state.currentEpisodeId, result);
           changed = true;
         } else if (action.kind === "continue" && progress.finalChallenge) {
           progress.completedEver = true;

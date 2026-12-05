@@ -1,7 +1,7 @@
 import { assessments, canCompleteClinical } from "./clinical-engine.js";
 import { nickname } from "./profile.js";
 import { append, button, element, multilineText } from "./ui.js";
-import { achievementList, answerFeedback, nicknameInput, prepareForm, singleChoiceForm } from "./milestone-ui.js";
+import { answerFeedback, nicknameInput, prepareForm, singleChoiceForm } from "./milestone-ui.js";
 
 function actionButton(label, action, className = "game-button") {
   return button(label, action, { className });
@@ -89,7 +89,7 @@ export class RankedDesk {
 
   render(kind) {
     const title = element("h2", "panel-title", {
-      "ranked-account": "Player record", "ranked-case": "Ranked case assessment", "ranked-achievements": "Achievements",
+      "ranked-account": "Player record", "ranked-case": "Ranked case assessment",
     }[kind]);
     title.id = "dialog-title";
     title.tabIndex = -1;
@@ -105,7 +105,6 @@ export class RankedDesk {
       loading.setAttribute("role", "status");
       return append(panel, loading);
     }
-    if (kind === "ranked-achievements") return append(panel, achievementList(this.account?.achievements));
     if (kind === "ranked-case") return append(panel, this.renderCase());
     return append(panel, this.renderAccount());
   }
@@ -129,8 +128,8 @@ export class RankedDesk {
       else this.onNickname(name);
     }));
     input.addEventListener("input", () => input.setCustomValidity(""));
-    panel.append(actionButton("Achievements", () => this.renderer.openDialog("ranked-achievements")));
-    if (!this.client) return append(panel, element("p", "muted-copy", "Practice mode. Ranked accounts are not configured on this site."));
+    panel.append(actionButton("Achievements", () => this.renderer.openDialog("achievements")));
+    if (!this.client) return panel;
     if (!this.client.savedSession()) {
       const email = element("input", "trail-input");
       email.type = "email";
@@ -228,7 +227,6 @@ export class RankedDesk {
         const choice = run.challenge.choices.find(({ id }) => id === run.challengeResult.answer);
         append(panel, element("p", "", "Locked Challenge answer: " + choice.label), answerFeedback(run.challengeResult));
       }
-      if (run.newAchievements?.length) append(panel, element("h4", "", "Achievements unlocked"), achievementList(run.newAchievements));
       for (const result of run.base) {
         const question = run.questions.find(({ id }) => id === result.id);
         append(panel, append(element("details", "hint"), multilineText("summary", "", question.prompt),

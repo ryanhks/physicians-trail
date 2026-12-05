@@ -1,11 +1,12 @@
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
 import { finalChallengeCap, nickname, NICKNAME_LIMIT } from "./profile.js";
+import { achievementTitle } from "./achievements.js";
 
 const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
-  "We’ll travel the island together. At each clinical site, I'll have you see a couple of patients.",
-  "Work through what you think the primary diagnosis is and I'll ask you a few questions about the pathology.",
-  "Before we meet our first patient, how should I introduce you?",
+  "We’ll travel the island together. At each stop, listen to the patient and see where their clues lead you.",
+  "You can change your mind as you learn more. That’s part of taking good care of people.",
+  "Before we meet our first patient, what should I call you?",
 ];
 
 export function nicknameInput(value = "") {
@@ -109,15 +110,11 @@ export function answerFeedback(result, explanation = result.explanation) {
     multilineText("p", "", explanation));
 }
 
-export function achievementList(ids, empty = "Complete ranked cases to earn achievements.") {
-  if (!ids?.length) return element("p", "muted-copy", empty);
-  const names = {
-    "first-case": "First Case", "mechanism-mastery": "Mechanism Mastery", "challenge-solved": "Challenge Solved",
-  };
+export function achievementList(achievements) {
+  if (!achievements.length) return element("p", "muted-copy", "Complete clinical cases to earn achievements.");
   const list = element("ul", "trail-achievements");
-  for (const id of ids) {
-    const chapter = /^chapter:week-0([1-7])$/.exec(id);
-    const label = chapter ? "Chapter " + chapter[1] + " complete" : names[id];
+  for (const { id } of achievements) {
+    const label = achievementTitle(id);
     if (!label) continue;
     const image = element("img");
     image.src = new URL("../assets/art/ui/achievement-placeholder.svg", import.meta.url).href;
@@ -127,4 +124,10 @@ export function achievementList(ids, empty = "Complete ranked cases to earn achi
     append(list, append(element("li"), image, element("span", "", label)));
   }
   return list;
+}
+
+export function episodeAchievements(achievements, episodeId) {
+  const earned = achievements.filter((badge) => badge.episodeId === episodeId);
+  return earned.length ? append(element("section"),
+    element("h3", "", "Achievements earned in this chapter"), achievementList(earned)) : null;
 }

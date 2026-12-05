@@ -5,7 +5,7 @@ import { append, button, element, heading, mentorHint, multilineText, scene } fr
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
 import { episodeReview } from "./clinical-review.js";
-import { practiceChallenge, welcomeScreen } from "./milestone-ui.js";
+import { achievementList, episodeAchievements, practiceChallenge, welcomeScreen } from "./milestone-ui.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
@@ -189,6 +189,13 @@ export class GameRenderer {
       const control = button(label, () => this.openDialog(name), { className: "nav-button", icon: name, focusKey: "nav-" + name });
       control.setAttribute("aria-haspopup", "dialog");
       nav.append(control);
+    }
+    if (this.profileEnabled) {
+      const badges = button("Achievements", () => this.openDialog("achievements"), {
+        className: "nav-button", focusKey: "nav-achievements",
+      });
+      badges.setAttribute("aria-haspopup", "dialog");
+      nav.append(badges);
     }
     if (this.rank) nav.append(button("Player record", () => this.rank.open(), {
       className: "nav-button", focusKey: "nav-ranked-account",
@@ -536,6 +543,7 @@ export class GameRenderer {
       stats.append(append(element("div"), element("dt", "", name), element("dd", "", String(value))));
     }
     append(controls, element("h2", "panel-title", "Trail report"), stats,
+      episodeAchievements(this.state.achievements, episode.id),
       button("Return to island map", () => this.openMap(), {
         className: "game-button amber-button", shortcut: 1, primary: true,
       }));
@@ -599,6 +607,14 @@ export class GameRenderer {
 
     if (this.dialogKind?.startsWith("ranked")) {
       this.dialog.replaceChildren(this.rank.render(this.dialogKind), close);
+      return;
+    }
+
+    if (this.dialogKind === "achievements") {
+      const title = element("h2", "panel-title", "Achievements");
+      title.id = "dialog-title";
+      this.dialog.replaceChildren(title, achievementList(this.state.achievements),
+        element("p", "muted-copy", "Your badges are saved in this browser."), close);
       return;
     }
 
