@@ -684,7 +684,7 @@
                   "to": "intake"
                 }
               ]
-            }
+            },
             {
               "id": "history-3",
               "speaker": "Patricia Night",
@@ -751,7 +751,7 @@
             "id": "history-5",
             "title": "Any new medications or new foods?",
             "text": "Just some cold medicine, but I've taken it before and not had this issue. Nothing else has really changed at all."
-          }
+          },
           {
             "id": "urine",
             "title": "Review urine microscopy",
@@ -1331,8 +1331,9 @@
             ]
           },
 {
-  "id": "mechanism",
-  "type": "pathophysiology",
+  "id": "mechanism-why-cells-lyse",
+  "type": "single",
+  "mechanism": true,
   "title": "Why the cells lyse",
   "prompt": "Why are her red cells destroyed by complement?",
   "objectives": [
@@ -1367,7 +1368,8 @@
 },
 {
   "id": "aki",
-  "type": "pathophysiology",
+  "type": "single",
+  "mechanism": true,
   "title": "Kidney injury",
   "prompt": "What is the most likely cause of her AKI?",
   "objectives": [
@@ -1427,7 +1429,7 @@
       "feedback": "Fluid overload does not cause a tender, enlarged liver within a day. Image the hepatic veins."
     },
     {
-      "id": "wait_flow",
+      "id": "wait-flow",
       "label": "Wait for flow cytometry before imaging",
       "feedback": "Do not wait. Thrombosis is an emergency whatever the flow result shows."
     }
@@ -1452,7 +1454,7 @@
                 "feedback": "C3 is the target of pegcetacoplan, a proximal inhibitor."
               },
               {
-                "id": "factor_b",
+                "id": "factor-b",
                 "label": "Factor B",
                 "feedback": "Factor B is the target of iptacopan, an oral proximal inhibitor."
               },
