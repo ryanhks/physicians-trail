@@ -7,6 +7,7 @@ import {
 import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./clinical-schema.js";
 import { labTables } from "./lab-results.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
+import { guidedSpecimen, masteryWorkspace } from "./teaching-ui.js";
 import { imageWorkstation, specimenImage } from "./workstation.js";
 
 function panelHeading(title) {
@@ -207,6 +208,12 @@ function specimenWorkspace(ctx) {
     control.setAttribute("aria-pressed", String(item.id === specimen.id));
     picker.append(control);
   }
+  const guided = ctx.config.teachingSequence;
+  if (guided) {
+    return append(panel, specimens.length > 1 && picker,
+      specimen.id === guided.observation.specimenId ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
+      append(element("details", "hint"), element("summary", "", "Image requests"), actions));
+  }
   const imageTasks = ctx.config.challenges.filter((task) => task.specimenId === specimen.id && availableTask(ctx.config, ctx.progress, task));
   const imageTask = imageTasks.find(({ id }) => id === ctx.progress.challengeId) ??
     imageTasks.find(({ id }) => !ctx.progress.review[id]?.correct) ?? imageTasks[0];
@@ -261,6 +268,8 @@ function challengeWorkspace(ctx) {
 function workspace(ctx) {
   const panel = element("div", "paper clinical-workspace");
   switch (ctx.progress.tab) {
+    case "mastery":
+      return masteryWorkspace(ctx);
     case "investigation":
       return append(panel, panelHeading("Investigate the case"),
         element("p", "muted-copy", ctx.config.investigations.some((item) => item.dialogueOnly)
@@ -308,7 +317,10 @@ export function clinicalEncounter(ctx) {
   const training = ctx.config.mode === "training";
   const nav = element("nav", "clinical-nav");
   nav.setAttribute("aria-label", "Encounter workspaces");
-  for (const [id, label] of Object.entries(CLINICAL_TABS)) {
+  const guided = Boolean(ctx.config.teachingSequence);
+  const tabs = Object.entries(CLINICAL_TABS).filter(([id]) => !guided || !["diagnosis", "challenges"].includes(id));
+  if (guided && ctx.progress.teaching.masteryStarted) tabs.push(["mastery", "Mastery Check"]);
+  for (const [id, label] of tabs) {
     const control = button(label, () => ctx.action("tab", { id }), { className: "game-button", focusKey: "workspace-" + id });
     if (ctx.progress.tab === id) control.setAttribute("aria-current", "page");
     nav.append(control);
@@ -322,10 +334,10 @@ export function clinicalEncounter(ctx) {
     element("p", "xp-total", summary.xp + " XP"),
     element("p", "chart-count", cleared + " of " + required.length + " required assessments mastered"),
     element("p", "chart-count", "First attempts: " + summary.firstCorrect + " correct of " + summary.attempted),
-    ctx.openRanked && button("Open ranked assessment", ctx.openRanked, {
+    !guided && ctx.openRanked && button("Open ranked assessment", ctx.openRanked, {
       className: "game-button amber-button", disabled: !ready, focusKey: "ranked-assessment",
     }),
-    button(ctx.openRanked ? "Finish in practice mode" : "Finish encounter", () => ctx.action("complete"), {
+    !guided && button(ctx.openRanked ? "Finish in practice mode" : "Finish encounter", () => ctx.action("complete"), {
       className: ctx.openRanked ? "game-button" : "game-button amber-button", disabled: !ready, focusKey: "finish-encounter",
     }),
   );

@@ -393,6 +393,7 @@ export class GameEngine {
         if (this.state.screen !== "encounter" || !encounter?.clinical) break;
         const progress = this.clinicalProgress(episode, encounter);
         const config = encounter.clinical;
+        if (action.kind === "complete" && config.teachingSequence && !progress.teaching?.masteryStarted) break;
         const hasFinal = action.kind === "complete" && config.finalChallenge && !action.rankedFinished;
         if (hasFinal ? !canCompleteClinical(config, progress) : !applyClinicalAction(config, progress, action)) break;
         this.state.clinical ??= {};

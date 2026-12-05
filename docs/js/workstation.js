@@ -20,7 +20,7 @@ function position(mark, { x, y }) {
   return mark;
 }
 
-function createViewport(specimen, progress, hotspots, choose) {
+function createViewport(specimen, progress, hotspots, choose, highlight) {
   const viewport = element("div", "workstation-viewport");
   viewport.tabIndex = 0;
   viewport.setAttribute("role", "region");
@@ -77,7 +77,12 @@ function createViewport(specimen, progress, hotspots, choose) {
   for (const mark of annotations) {
     marks.append(position(element("span", "image-annotation", mark.label), mark));
   }
-  if (annotations.length) {
+  if (highlight) {
+    const ring = position(element("span", "image-teaching-ring"), highlight);
+    ring.setAttribute("aria-hidden", "true");
+    marks.append(append(ring, element("span", "image-annotation", highlight.label)));
+  }
+  if (annotations.length || highlight) {
     const toggle = element("input");
     toggle.type = "checkbox";
     toggle.checked = true;
@@ -116,14 +121,14 @@ function createViewport(specimen, progress, hotspots, choose) {
   return { viewport: append(viewport, append(layer, image, hotspotLayer, marks), failure), controls };
 }
 
-export function imageWorkstation(specimen, progress, hotspots = [], choose = () => {}) {
+export function imageWorkstation(specimen, progress, hotspots = [], choose = () => {}, highlight) {
   const root = element("section", "image-workstation");
   const heading = element("h3", "panel-title", specimen.title);
-  const { viewport, controls } = createViewport(specimen, progress, hotspots, choose);
+  const { viewport, controls } = createViewport(specimen, progress, hotspots, choose, highlight);
   const full = button("Full screen", () => {
     const dialog = element("dialog", "workstation-fullscreen");
     dialog.setAttribute("aria-label", specimen.title + ", full screen specimen");
-    const large = createViewport(specimen, progress, hotspots, choose);
+    const large = createViewport(specimen, progress, hotspots, choose, highlight);
     const close = button("Close full screen", () => dialog.close(), { className: "game-button" });
     close.autofocus = true;
     append(dialog, append(element("header", "fullscreen-heading"), element("h2", "panel-title", specimen.title), close),

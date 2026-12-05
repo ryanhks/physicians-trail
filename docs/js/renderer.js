@@ -108,11 +108,14 @@ export class GameRenderer {
       frame.querySelector("[data-feedback-heading]")?.focus();
     } else if (action.type === "CLINICAL" && action.kind === "submit") {
       frame.querySelector("[data-clinical-feedback]")?.focus();
+    } else if (action.type === "CLINICAL" &&
+      ["observe-smear", "teaching-next", "teaching-review", "start-mastery", "mastery-next"].includes(action.kind)) {
+      frame.querySelector("[data-teaching-focus]")?.focus();
     } else if (action.type === "CLINICAL" && action.kind.startsWith("dialogue-")) {
       frame.querySelector("[data-dialogue-focus]")?.focus({ preventScroll: true });
     } else if (action.type === "CLINICAL" && action.kind === "investigate") {
       const result = [...frame.querySelectorAll("[data-investigation-result]")].find((node) => node.dataset.investigationResult === action.id);
-      (result ?? frame.querySelector("[data-clinical-panel-heading]"))?.focus({ preventScroll: true });
+      (result ?? frame.querySelector("[data-teaching-focus]") ?? frame.querySelector("[data-clinical-panel-heading]"))?.focus({ preventScroll: true });
     } else if (action.type === "CLINICAL" && action.kind === "open-specimen") {
       frame.querySelector("[data-clinical-panel-heading]")?.focus();
     } else if (action.type === "REVEAL_FINDING") {

@@ -43,6 +43,7 @@ export function createClinicalProgress(config) {
     review: {},
     firstResponses: {},
     scores: {},
+    ...(config.teachingSequence ? { teaching: { id: config.teachingSequence.id } } : {}),
     differential: "",
     notes: "",
     completedEver: false,
@@ -92,7 +93,8 @@ export function restoreClinicalProgress(config, saved) {
   progress.investigated = knownIds(saved.investigated, config.investigations);
   if (Object.hasOwn(CLINICAL_TABS, saved.tab)) progress.tab = saved.tab;
   if (config.specimens.some((item) => item.id === saved.specimenId)) progress.specimenId = saved.specimenId;
-  if (config.challenges.some((item) => item.id === saved.challengeId)) progress.challengeId = saved.challengeId;
+  const selectableTasks = config.teachingSequence ? assessments(config) : config.challenges;
+  if (selectableTasks.some((item) => item.id === saved.challengeId)) progress.challengeId = saved.challengeId;
   for (const field of CHART_FIELDS) {
     if (typeof saved[field] === "string") progress[field] = saved[field].slice(0, CHART_LIMIT);
   }
@@ -120,6 +122,22 @@ export function restoreClinicalProgress(config, saved) {
         ...(wrongChoiceIds.length ? { wrongChoiceIds } : {}),
       };
     }
+  }
+  const sequence = config.teachingSequence;
+  if (sequence) {
+    const teaching = saved.teaching;
+    if (teaching?.id === sequence.id &&
+      sequence.observation.choices.some(({ id }) => id === teaching.answer)) {
+      const step = sequence.steps.find(({ id }) => id === teaching.stepId);
+      progress.teaching.answer = teaching.answer;
+      progress.teaching.walkthroughComplete = teaching.walkthroughComplete === true;
+      progress.teaching.stepId = step?.id ?? (progress.teaching.walkthroughComplete ? null : sequence.steps[0].id);
+      if (progress.teaching.walkthroughComplete && teaching.masteryStarted === true) {
+        progress.teaching.masteryStarted = true;
+        if (saved.tab === "mastery") progress.tab = "mastery";
+      }
+    }
+    if (["diagnosis", "challenges"].includes(progress.tab)) progress.tab = "dialogue";
   }
   return progress;
 }
@@ -192,8 +210,66 @@ export function availableSpecimens(config, progress) {
 }
 
 export function availableTask(config, progress, task) {
+  const sequence = config.teachingSequence;
+  if (sequence && !progress.teaching?.masteryStarted) return false;
   return eligible(task, progress) &&
     (task.type !== "image" || availableSpecimens(config, progress).some(({ id }) => id === task.specimenId));
+}
+
+export function canStartMastery(config, progress) {
+  const sequence = config.teachingSequence;
+  return Boolean(sequence && progress.teaching?.walkthroughComplete && eligible(sequence.mastery, progress));
+}
+
+export function masteryTask(config, progress) {
+  const order = config.teachingSequence?.mastery.order ?? [];
+  const selected = order.includes(progress.challengeId) ? progress.challengeId :
+    order.find((id) => !progress.review[id]?.correct) ?? order.at(-1);
+  return assessments(config).find(({ id }) => id === selected);
+}
+
+function applyTeachingAction(config, progress, action) {
+  const sequence = config.teachingSequence;
+  const teaching = progress.teaching;
+  if (!sequence || !teaching) return false;
+  switch (action.kind) {
+    case "observe-smear":
+      if (teaching.answer || progress.tab !== "specimens" ||
+        !availableSpecimens(config, progress).some(({ id }) => id === sequence.observation.specimenId) ||
+        !sequence.observation.choices.some(({ id }) => id === action.id)) return false;
+      teaching.answer = action.id;
+      teaching.stepId = sequence.steps[0].id;
+      return true;
+    case "teaching-next": {
+      const current = sequence.steps.findIndex(({ id }) => id === teaching.stepId);
+      if (!teaching.answer || current < 0 || action.id !== teaching.stepId) return false;
+      teaching.stepId = sequence.steps[current + 1]?.id ?? null;
+      if (teaching.stepId === null) teaching.walkthroughComplete = true;
+      return true;
+    }
+    case "teaching-review":
+      if (!teaching.walkthroughComplete || teaching.stepId !== null) return false;
+      teaching.stepId = sequence.steps[0].id;
+      return true;
+    case "start-mastery":
+      if (teaching.masteryStarted || teaching.stepId !== null || !canStartMastery(config, progress)) return false;
+      teaching.masteryStarted = true;
+      progress.challengeId = null;
+      progress.challengeId = masteryTask(config, progress).id;
+      progress.tab = "mastery";
+      return true;
+    case "mastery-next": {
+      const task = masteryTask(config, progress);
+      if (!teaching.masteryStarted || progress.tab !== "mastery" || task?.id !== action.id ||
+        (!task.optional && !progress.review[task.id]?.correct)) return false;
+      const next = sequence.mastery.order[sequence.mastery.order.indexOf(task.id) + 1];
+      if (!next) return false;
+      progress.challengeId = next;
+      return true;
+    }
+    default:
+      return false;
+  }
 }
 
 export function taskFeedback(task, review) {
@@ -247,7 +323,11 @@ export function applyClinicalAction(config, progress, action) {
       return true;
     }
     case "tab":
-      if (!Object.hasOwn(CLINICAL_TABS, action.id) || progress.tab === action.id) return false;
+      if (progress.tab === action.id) return false;
+      if (action.id === "mastery") {
+        if (!config.teachingSequence || !progress.teaching?.masteryStarted) return false;
+      } else if (!Object.hasOwn(CLINICAL_TABS, action.id) ||
+        (config.teachingSequence && ["diagnosis", "challenges"].includes(action.id))) return false;
       progress.tab = action.id;
       return true;
     case "specimen":
@@ -258,12 +338,12 @@ export function applyClinicalAction(config, progress, action) {
       if (!availableSpecimens(config, progress).some(({ id }) => id === action.id)) return false;
       progress.tab = "specimens";
       progress.specimenId = action.id;
-      if (config.challenges.some((task) => task.id === action.challengeId && task.specimenId === action.id)) {
+      if (!config.teachingSequence && config.challenges.some((task) => task.id === action.challengeId && task.specimenId === action.id)) {
         progress.challengeId = action.challengeId;
       }
       return true;
     case "challenge":
-      if (!config.challenges.some(({ id }) => id === action.id) || progress.challengeId === action.id) return false;
+      if (config.teachingSequence || !config.challenges.some(({ id }) => id === action.id) || progress.challengeId === action.id) return false;
       progress.challengeId = action.id;
       return true;
     case "edit-chart":
@@ -273,6 +353,7 @@ export function applyClinicalAction(config, progress, action) {
     case "submit": {
       const task = assessments(config).find(({ id }) => id === action.id);
       if (!task || !availableTask(config, progress, task) || progress.review[task.id]?.correct) return false;
+      if (config.teachingSequence && (progress.tab !== "mastery" || masteryTask(config, progress)?.id !== task.id)) return false;
       const response = normalizeResponse(task, action.response);
       if (response === null) return false;
       const correct = gradeAssessment(task, response);
@@ -299,6 +380,6 @@ export function applyClinicalAction(config, progress, action) {
       progress.completedEver = true;
       return true;
     default:
-      return false;
+      return applyTeachingAction(config, progress, action);
   }
 }

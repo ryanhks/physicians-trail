@@ -39,6 +39,8 @@ function noticeFor(action, state, engine) {
         return engine.clinicalProgress()?.review[action.id]?.correct ? "Correct. Explanation available." : "Review the feedback and try again.";
       }
       if (action.kind === "investigate") return "Investigation recorded in the field notebook.";
+      if (action.kind === "observe-smear") return "Observation recorded. Dr. Horio’s walkthrough is ready.";
+      if (action.kind === "start-mastery") return "Mastery Check started.";
       if (action.kind === "complete") return "Encounter complete.";
       return "";
     default:

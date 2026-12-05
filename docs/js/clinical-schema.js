@@ -128,6 +128,65 @@ export function validateClinical(config, path, assert) {
     }
   }
 
+  if (config.teachingSequence !== undefined) {
+    const teaching = config.teachingSequence;
+    object(teaching, "teachingSequence");
+    id(teaching.id, "teachingSequence.id");
+    const observation = teaching.observation;
+    object(observation, "teachingSequence.observation");
+    check(specimens.has(observation.specimenId), "teachingSequence.observation.specimenId", "must reference a specimen");
+    text(observation.prompt, "teachingSequence.observation.prompt");
+    text(observation.visualDescription, "teachingSequence.observation.visualDescription");
+    const responses = index(observation.choices, "teachingSequence.observation.choices");
+    check(responses.size >= 2 && responses.size <= 8, "teachingSequence.observation.choices", "requires two to eight choices");
+    for (const [key, choice] of responses) {
+      text(choice.label, "teachingSequence.observation.choices." + key + ".label");
+      text(choice.feedback, "teachingSequence.observation.choices." + key + ".feedback");
+    }
+    check(responses.has(observation.correct), "teachingSequence.observation.correct", "must reference a choice");
+    object(observation.highlight, "teachingSequence.observation.highlight");
+    for (const axis of ["x", "y"]) {
+      const value = observation.highlight[axis];
+      check(Number.isFinite(value) && value >= 0 && value <= 1, "teachingSequence.observation.highlight." + axis, "must be a normalized coordinate from 0 to 1");
+    }
+    text(observation.highlight.label, "teachingSequence.observation.highlight.label");
+    text(observation.highlight.description, "teachingSequence.observation.highlight.description");
+    object(teaching.mentor, "teachingSequence.mentor");
+    text(teaching.mentor.speaker, "teachingSequence.mentor.speaker");
+    id(teaching.mentor.portrait, "teachingSequence.mentor.portrait");
+    const steps = index(teaching.steps, "teachingSequence.steps");
+    check(steps.size > 0, "teachingSequence.steps", "requires a teaching step");
+    for (const [key, step] of steps) {
+      text(step.text, "teachingSequence.steps." + key + ".text");
+      strings(step.diagram, "teachingSequence.steps." + key + ".diagram", true);
+    }
+    object(teaching.synthesis, "teachingSequence.synthesis");
+    text(teaching.synthesis.text, "teachingSequence.synthesis.text");
+    const timeline = index(teaching.synthesis.timeline, "teachingSequence.synthesis.timeline");
+    check(timeline.size > 0, "teachingSequence.synthesis.timeline", "requires a timeline entry");
+    for (const [key, entry] of timeline) {
+      text(entry.label, "teachingSequence.synthesis.timeline." + key + ".label");
+      check(findings.has(entry.findingId), "teachingSequence.synthesis.timeline." + key + ".findingId", "must reference a finding");
+    }
+    object(teaching.mastery, "teachingSequence.mastery");
+    optionalText(teaching.mastery.preparation, "teachingSequence.mastery.preparation");
+    conditions(teaching.mastery.requires, "teachingSequence.mastery.requires");
+    check(!(teaching.mastery.requires ?? []).some((condition) => /^(pass|attempt):/.test(condition)),
+      "teachingSequence.mastery.requires", "must use evidence available before grading");
+    const order = teaching.mastery.order;
+    references(order, assessments, "teachingSequence.mastery.order");
+    check(order?.length === assessments.size, "teachingSequence.mastery.order", "must list every core question exactly once");
+    for (const [position, key] of order.entries()) {
+      for (const requirement of assessments.get(key).requires ?? []) {
+        const match = /^(?:pass|attempt):(.+)$/.exec(requirement);
+        if (!match || !assessments.has(match[1])) continue;
+        const prerequisite = assessments.get(match[1]);
+        check(order.slice(0, position).includes(match[1]) && (!prerequisite.optional || prerequisite === config.diagnosis),
+          "teachingSequence.mastery.order", key + " must follow its required question " + match[1]);
+      }
+    }
+  }
+
   const dialogueInvestigations = new Set();
   for (const [nodeId, node] of nodes) {
     for (const choice of node.choices) {
