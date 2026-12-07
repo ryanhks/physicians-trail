@@ -13,6 +13,7 @@ export const ART = {
   "patient-01": { path: "assets/art/portraits/patients/patient-01.png", width: 128, height: 128 },
   "patient-02": { path: "assets/art/portraits/patients/patient-02.png", width: 128, height: 128 },
   "week-02-patient-1": { path: "assets/art/portraits/patients/week-02-patient-1.png", width: 128, height: 128 },
+  "alan-mom": { path: "assets/art/portraits/patients/alan-mom.png", width: 128, height: 128 },
   "week-02-patient-2": { path: "assets/art/portraits/patients/week-02-patient-2.png", width: 128, height: 128 },
   "week-03-patient-1": { path: "assets/art/portraits/patients/week-03-patient-1.png", width: 128, height: 128 },
   "week-03-patient-2": { path: "assets/art/portraits/patients/week-03-patient-2.png", width: 128, height: 128 },
