@@ -571,7 +571,7 @@ export class GameRenderer {
 
   renderIntro() {
     const episode = this.engine.currentEpisode();
-    const page = element("section", "interlude");
+    const page = element("section", "interlude scene-interlude");
     const controls = append(element("div", "paper interlude-controls"),
       element("h2", "panel-title", "Clinical intake"),
       element("p", "", episode.encounters.length + " encounters"),
@@ -585,7 +585,7 @@ export class GameRenderer {
   renderTransition() {
     const episode = this.engine.currentEpisode();
     const next = this.engine.currentEncounter();
-    const page = element("section", "interlude");
+    const page = element("section", "interlude scene-interlude");
     const controls = element("div", "paper interlude-controls");
     const clinical = this.clinicalEpisodeIds.has(episode.id);
     append(controls, element("h2", "panel-title", "Next stop"), element("p", "", next?.scene?.location ?? next?.title),
