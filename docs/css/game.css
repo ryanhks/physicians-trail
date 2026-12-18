@@ -99,7 +99,7 @@ img { display: block; }
 
 .game-main { flex: 1; padding-block: 1.1rem 0.8rem; }
 .game-main:focus:not(:focus-visible) { outline: none; }
-.page-heading { margin-bottom: 0.75rem; }
+.page-heading { margin-bottom: 1rem; }
 .eyebrow {
   margin: 0 0 0.34rem;
   color: var(--gold);
@@ -162,7 +162,7 @@ img { display: block; }
   display: grid;
   align-items: center;
   isolation: isolate;
-  min-height: clamp(24rem, calc(100svh - 9rem), 48.5rem);
+  min-height: clamp(33rem, calc(100svh - 9rem), 48.5rem);
   overflow: hidden;
   padding: clamp(1.35rem, 4vw, 4.7rem);
   border: 1px solid #a98a51;
@@ -310,10 +310,7 @@ img { display: block; }
   background: #304d3b;
   box-shadow: var(--shadow);
 }
-.scene-art { width: 100%; height: 100%; object-fit: cover; }
-.interlude-layout > .scene .scene-frame {
-  max-height: 46svh;
-}
+.scene-art { width: 100%; height: 100%; object-fit: contain; }
 .location-label {
   position: absolute;
   inset: auto auto 0.68rem 0.7rem;
@@ -515,19 +512,6 @@ img { display: block; }
 
 @media (min-width: 49.001rem) and (max-height: 54rem) {
   .masthead-inner { min-height: 3.35rem; }
-  .game-main { padding-block: 0.7rem 0.55rem; }
-  .page-title { font-size: clamp(1.9rem, 3.5vw, 3rem); }
-  .page-subtitle { margin-top: 0.35rem; }
-  .dialogue-panel { gap: 0.65rem; margin-top: 0.5rem; border-width: 0.5rem; }
-  .portrait { width: min(24%, 4rem); }
-  .game-footer { min-height: 1.8rem; padding-bottom: 0.25rem; }
-}
-
-@media (min-width: 49.001rem) and (max-height: 46rem) {
-  .waypoints { padding: 0.6rem; }
-  .waypoint-list { gap: 0.2rem; margin-top: 0.4rem; }
-  .waypoint-button { padding-block: 0.2rem; }
-  .game-frame:has(.map-screen) .game-footer { display: none; }
 }
 
 @media (max-width: 66rem) {
