@@ -34,7 +34,7 @@
   "encounters": [
     {
       "id": "week-05-patient-a",
-      "title": "After the finish line",
+      "title": "After the Finish Line",
       "vignette": "A 35-year-old woman was taken to Queen’s after fainting on the shuttle from the Honolulu Marathon. You’re reviewing the emergency evaluation and how she did overnight.",
       "patientCaption": "35-year-old woman",
       "scene": {
@@ -84,6 +84,30 @@
                   "requires": [
                     "choice:ask-history-1"
                   ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "How did your legs feel toward the end of the race?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "What did you notice when you went to the bathroom after the race?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
+                  ]
+                },
+                {
+                  "id": "ask-history-6",
+                  "label": "What were you able to drink while you were running?",
+                  "to": "history-6",
+                  "recordInvestigationIds": [
+                    "record-history-6"
+                  ]
                 }
               ]
             },
@@ -125,6 +149,45 @@
                   "to": "intake"
                 }
               ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Marathon runner",
+              "portrait": "week-05-patient-1",
+              "text": "My thighs and calves were aching the last few miles. They were still sore enough that getting up the shuttle steps was hard.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Back to history",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Marathon runner",
+              "portrait": "week-05-patient-1",
+              "text": "The first time I went at the hospital, my pee looked like dark tea. It’s lighter this morning, but I’ve barely gone.",
+              "choices": [
+                {
+                  "id": "return-history-5",
+                  "label": "Back to history",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-6",
+              "speaker": "Marathon runner",
+              "portrait": "week-05-patient-1",
+              "text": "A few little cups of water at the aid stations. I missed a couple near the end. My mouth was pretty dry by the finish.",
+              "choices": [
+                {
+                  "id": "return-history-6",
+                  "label": "Back to history",
+                  "to": "intake"
+                }
+              ]
             }
           ]
         },
@@ -143,6 +206,21 @@
             "id": "history-3",
             "title": "Past history",
             "text": "She reports no prior medical problems."
+          },
+          {
+            "id": "history-4",
+            "title": "Muscle symptoms",
+            "text": "Bilateral thigh and calf pain developed late in the race and persisted after she stopped running."
+          },
+          {
+            "id": "history-5",
+            "title": "Urine after the race",
+            "text": "Tea-colored urine after the race. The color has lightened while urine output has fallen."
+          },
+          {
+            "id": "history-6",
+            "title": "Fluid intake during exertion",
+            "text": "Reports small amounts of water at aid stations and dry mouth by the finish."
           },
           {
             "id": "vitals",
@@ -186,6 +264,33 @@
             "dialogueOnly": true,
             "findingIds": [
               "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "How did your legs feel toward the end of the race?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
+            "id": "record-history-5",
+            "label": "What did you notice when you went to the bathroom after the race?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-5"
+            ]
+          },
+          {
+            "id": "record-history-6",
+            "label": "What were you able to drink while you were running?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-6"
             ]
           },
           {
@@ -574,6 +679,12 @@
                 "id": "option-3",
                 "label": "A bland hyaline cast from concentrated urine",
                 "distractorExplanation": "A hyaline cast is relatively smooth and translucent. The dense granularity in this field supports epithelial debris."
+              },
+              {
+                "id": "option-4",
+                "label": "A white cell cast from tubulointerstitial inflammation",
+                "feedback": "White cell casts contain recognizable leukocytes. The coarse material in this field is more consistent with tubular epithelial debris.",
+                "distractorExplanation": "White cell casts contain recognizable leukocytes. The coarse material in this field is more consistent with tubular epithelial debris."
               }
             ],
             "correct": "option-1",
@@ -626,51 +737,43 @@
           },
           {
             "id": "connect-evidence",
-            "type": "matching",
-            "title": "Use each result for the inference it supports",
-            "prompt": "Match each finding to the question it helps answer on rounds. What is in the urine, how is filtration changing, and where is the injury?",
+            "type": "single",
+            "title": "Identify the likely source of urinary heme",
+            "prompt": "The overnight team asks what supports a muscle source for the urine heme signal. Which finding best connects that signal to her race?",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
-            ],
-            "items": [
-              {
-                "id": "clue-1",
-                "label": "4+ heme with no urinary RBCs"
-              },
-              {
-                "id": "clue-2",
-                "label": "Creatinine rises from 0.9 to 2.8"
-              },
-              {
-                "id": "clue-3",
-                "label": "Necrotic tubular epithelial cast"
-              }
+              "Use the history, urine microscopy, and a muscle injury marker to distinguish pigmenturia from bleeding into the urine."
             ],
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Supports worsening filtration over time"
-              },
-              {
-                "id": "meaning-3",
-                "label": "Points to injured tubular epithelium"
+                "label": "The heme dipstick is strongly positive, so intact red cells must have entered the urine.",
+                "feedback": "The heme pad also reacts with dissolved myoglobin and hemoglobin. Microscopy shows no intact red cells.",
+                "distractorExplanation": "The heme pad also reacts with dissolved myoglobin and hemoglobin. Microscopy shows no intact red cells."
               },
               {
                 "id": "meaning-1",
-                "label": "Suggests a dissolved heme pigment such as myoglobin"
+                "label": "The urine contains no intact red cells, and CK rises sharply after prolonged exertion."
+              },
+              {
+                "id": "meaning-4",
+                "label": "The creatinine rise identifies the heme pigment as myoglobin.",
+                "feedback": "Creatinine tracks kidney function. The clinical context, CK, and urine microscopy support a likely muscle source.",
+                "distractorExplanation": "Creatinine tracks kidney function. The clinical context, CK, and urine microscopy support a likely muscle source."
+              },
+              {
+                "id": "meaning-3",
+                "label": "The tubular cast indicates that the heme signal came from the injured kidney itself.",
+                "feedback": "The cast helps localize kidney injury. The high CK and exercise history point to skeletal muscle as the likely pigment source.",
+                "distractorExplanation": "The cast helps localize kidney injury. The high CK and exercise history point to skeletal muscle as the likely pigment source."
               }
             ],
-            "correct": {
-              "clue-1": "meaning-1",
-              "clue-2": "meaning-2",
-              "clue-3": "meaning-3"
-            },
-            "explanation": "Heme with no intact red cells raises the possibility of dissolved pigment. The creatinine trend supports worsening filtration. The tubular epithelial cast adds direct evidence of the nephron compartment involved.",
+            "correct": "meaning-1",
+            "explanation": "In this setting the markedly elevated CK points to injured skeletal muscle. Heme on dipstick without intact red cells is compatible with a dissolved pigment such as myoglobin. The fit comes from combining the blood test, urine microscopy, and exercise history.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "The pad reports a chemical signal. Creatinine tracks a functional change. Sediment can give you a structural clue."
+            "retryFeedback": "Choose the result that localizes injury to muscle and pair it with the urine finding that identifies pigment rather than intact cells."
           },
           {
             "id": "interpret-results",
@@ -694,6 +797,12 @@
               {
                 "id": "option-1",
                 "label": "Creatinine rises and urine output falls."
+              },
+              {
+                "id": "option-4",
+                "label": "Creatine kinase rises while the urine heme signal fades.",
+                "feedback": "The CK rise supports muscle injury and fading urine heme reflects pigment in a different compartment. Neither directly measures filtration or urine output.",
+                "distractorExplanation": "The CK rise supports muscle injury and fading urine heme reflects pigment in a different compartment. Neither directly measures filtration or urine output."
               }
             ],
             "correct": "option-1",
@@ -726,6 +835,12 @@
                 "id": "option-3",
                 "label": "Decide on dialysis from the creatinine rise before checking volume or electrolytes.",
                 "distractorExplanation": "The change in creatinine signals injury. Dialysis decisions also depend on clinical complications, including severe electrolyte or volume problems."
+              },
+              {
+                "id": "option-4",
+                "label": "Trend muscle enzymes and defer further electrolyte checks until creatinine starts falling.",
+                "feedback": "Electrolyte changes can become dangerous while kidney function is worsening. CK is useful for tracking muscle injury and cannot substitute for repeat electrolytes.",
+                "distractorExplanation": "Electrolyte changes can become dangerous while kidney function is worsening. CK is useful for tracking muscle injury and cannot substitute for repeat electrolytes."
               }
             ],
             "correct": "option-1",
@@ -766,7 +881,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Compare the urine and renal trends",
+            "title": "Compare the Urine and Renal Trends",
             "requires": [
               "investigation:record-history-1",
               "investigation:review-vitals",
@@ -829,8 +944,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Creatinine went from 0.9 to 2.8 mg/dL and she made only 150 mL in eight hours. Those findings indicate worsening kidney function even as the heme pad lightens."
+                      "label": "The creatinine rise tracks the severity of muscle damage, so kidney function is still uncertain.",
+                      "feedback": "Creatinine and urine output together suggest declining kidney function. CK is the more direct measure of skeletal muscle injury."
                     }
                   ]
                 }
@@ -874,7 +989,7 @@
     },
     {
       "id": "week-05-patient-b",
-      "title": "The fall from a horse",
+      "title": "The Fall from a Horse",
       "vignette": "A 25-year-old man was evaluated for lower back pain and an abdominal ache after coming off his horse.",
       "patientCaption": "25-year-old man",
       "scene": {
@@ -913,6 +1028,30 @@
                   "recordInvestigationIds": [
                     "record-history-2"
                   ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "Can you walk me through how you landed?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "Have you noticed any change when you pee since the fall?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "Did you ever have similar pain before the fall?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
+                  ]
                 }
               ]
             },
@@ -941,6 +1080,45 @@
                   "to": "intake"
                 }
               ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Patient after a riding injury",
+              "portrait": "week-05-patient-2",
+              "text": "The horse turned and I came off sideways. I hit the ground hard across my side and back. I was able to get up on my own.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Back to history",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Patient after a riding injury",
+              "portrait": "week-05-patient-2",
+              "text": "It hasn’t looked red to me. I’ve been able to go, and it hasn’t burned.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Back to history",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Patient after a riding injury",
+              "portrait": "week-05-patient-2",
+              "text": "No. I’ve never had a kidney stone that I know of. This is the first time I’ve had that back pain and the ache in my belly together.",
+              "choices": [
+                {
+                  "id": "return-history-5",
+                  "label": "Back to history",
+                  "to": "intake"
+                }
+              ]
             }
           ]
         },
@@ -954,6 +1132,21 @@
             "id": "history-2",
             "title": "Past history",
             "text": "He reports no significant prior medical history."
+          },
+          {
+            "id": "history-3",
+            "title": "Blunt impact",
+            "text": "Fell sideways from the horse and landed against his side and back."
+          },
+          {
+            "id": "history-4",
+            "title": "Urinary symptoms after the fall",
+            "text": "No visible blood, dysuria, or difficulty voiding. Microscopy was obtained separately."
+          },
+          {
+            "id": "history-5",
+            "title": "Symptoms before the injury",
+            "text": "No prior similar pain or known kidney stones. The new symptoms began after the impact."
           },
           {
             "id": "vitals",
@@ -983,6 +1176,33 @@
             "dialogueOnly": true,
             "findingIds": [
               "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "Can you walk me through how you landed?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "Have you noticed any change when you pee since the fall?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
+            "id": "record-history-5",
+            "label": "Did you ever have similar pain before the fall?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-5"
             ]
           },
           {
@@ -1201,6 +1421,12 @@
               {
                 "id": "option-1",
                 "label": "Continuous renal tissue bridges the midline in front of the spine."
+              },
+              {
+                "id": "option-4",
+                "label": "Both renal collecting systems face anteriorly, without a visible connection.",
+                "feedback": "Orientation can be an indirect clue. Continuity of renal tissue across the midline directly shows fusion.",
+                "distractorExplanation": "Orientation can be an indirect clue. Continuity of renal tissue across the midline directly shows fusion."
               }
             ],
             "correct": "option-1",
@@ -1226,6 +1452,10 @@
                 "label": "The fused kidneys begin to ascend"
               },
               {
+                "id": "step-4",
+                "label": "The connected kidneys remain lower than usual."
+              },
+              {
                 "id": "step-3",
                 "label": "The isthmus limits ascent near the inferior mesenteric artery"
               },
@@ -1237,7 +1467,8 @@
             "correct": [
               "step-1",
               "step-2",
-              "step-3"
+              "step-3",
+              "step-4"
             ],
             "explanation": "Fusion happens during development before the kidneys complete ascent. The midline isthmus limits further ascent near the inferior mesenteric artery in the classic teaching model. This explains the low, joined kidneys seen later in life.",
             "xp": 50,
@@ -1248,51 +1479,43 @@
           },
           {
             "id": "connect-evidence",
-            "type": "matching",
-            "title": "Distinguish bleeding, anatomy, and mechanism of injury",
-            "prompt": "Match each finding to the one conclusion it most directly supports. Some of these findings can coexist without sharing a cause.",
+            "type": "single",
+            "title": "Explain the findings after the fall",
+            "prompt": "The rider asks whether the joined kidneys explain the blood in his urine. Which explanation best fits what is known so far?",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
-            ],
-            "items": [
-              {
-                "id": "clue-1",
-                "label": "Numerous urinary red cells"
-              },
-              {
-                "id": "clue-2",
-                "label": "Tissue crossing the midline on CT"
-              },
-              {
-                "id": "clue-3",
-                "label": "History of blunt trauma"
-              }
+              "Separate a congenital imaging finding from the possible causes of hematuria after a new injury."
             ],
             "options": [
               {
+                "id": "meaning-4",
+                "label": "The stone on imaging establishes the source of bleeding, even though the pain started after the impact.",
+                "feedback": "A stone is one possible source. The temporal link with blunt trauma still matters and the study does not settle the cause of bleeding.",
+                "distractorExplanation": "A stone is one possible source. The temporal link with blunt trauma still matters and the study does not settle the cause of bleeding."
+              },
+              {
                 "id": "meaning-2",
-                "label": "The renal regions are fused"
+                "label": "The fall joined the kidneys at the midline, which accounts for the red cells in the urine.",
+                "feedback": "The continuous bridge is a developmental feature. Assess for an acute injury separately.",
+                "distractorExplanation": "The continuous bridge is a developmental feature. Assess for an acute injury separately."
               },
               {
                 "id": "meaning-3",
-                "label": "Traumatic injury remains a separate possibility"
+                "label": "He had no visible blood before the fall, so the stone cannot be contributing now.",
+                "feedback": "Microscopic bleeding may be invisible. The symptom history alone cannot decide which finding explains the red cells.",
+                "distractorExplanation": "Microscopic bleeding may be invisible. The symptom history alone cannot decide which finding explains the red cells."
               },
               {
                 "id": "meaning-1",
-                "label": "Intact red cells entered the urine"
+                "label": "The images show congenital fusion and a stone. We still need to assess whether the stone or the fall contributed to the bleeding."
               }
             ],
-            "correct": {
-              "clue-1": "meaning-1",
-              "clue-2": "meaning-2",
-              "clue-3": "meaning-3"
-            },
-            "explanation": "Intact red cells establish hematuria. The bridge identifies congenital fusion. The fall gives a reason to consider traumatic injury, even when a pre-existing stone or anatomic variant is found.",
+            "correct": "meaning-1",
+            "explanation": "Here imaging establishes the anatomy and stone. Urine microscopy establishes hematuria. Neither identifies the sole source of bleeding, so the onset after the fall remains important.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "One clue is microscopic, one is anatomic, and one changes how you interpret the onset of the pain."
+            "retryFeedback": "Think about what the scans can show and what the timing of his pain means for your assessment."
           },
           {
             "id": "interpret-results",
@@ -1316,6 +1539,12 @@
                 "id": "option-2",
                 "label": "The rider’s dipstick shows a strongly positive heme reaction.",
                 "distractorExplanation": "Either red cells or dissolved pigment can give a strong heme reaction. The grade alone does not distinguish them."
+              },
+              {
+                "id": "option-4",
+                "label": "The rider’s urine has a higher specific gravity.",
+                "feedback": "Specific gravity measures concentration. The presence of intact red cells on microscopy supports bleeding into the urinary tract.",
+                "distractorExplanation": "Specific gravity measures concentration. The presence of intact red cells on microscopy supports bleeding into the urinary tract."
               }
             ],
             "correct": "option-1",
@@ -1348,6 +1577,12 @@
               {
                 "id": "option-1",
                 "label": "Assess for traumatic injury and stone complications even if the fusion needs no intervention."
+              },
+              {
+                "id": "option-4",
+                "label": "Treat it as a musculoskeletal strain because the abdomen is soft on examination.",
+                "feedback": "A soft abdomen does not account for microscopic hematuria after blunt impact. Review the mechanism and assess the urinary tract findings in parallel.",
+                "distractorExplanation": "A soft abdomen does not account for microscopic hematuria after blunt impact. Review the mechanism and assess the urinary tract findings in parallel."
               }
             ],
             "correct": "option-1",
@@ -1389,7 +1624,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Trace the kidney anatomy",
+            "title": "Trace the Kidney Anatomy",
             "requires": [
               "investigation:record-history-1",
               "investigation:review-vitals",
@@ -1432,8 +1667,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Find the vertebra first. Immediately in front of it, follow the bridging tissue from one renal region to the other."
+                      "label": "The structure crossing the midline is separate from both kidneys.",
+                      "feedback": "Trace the medial border of each kidney. The anterior bridge is continuous with the renal tissue on both sides."
                     }
                   ]
                 }

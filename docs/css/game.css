@@ -471,6 +471,12 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
 .interlude { width: min(100%, 71rem); margin-inline: auto; }
 .interlude-layout { display: grid; grid-template-columns: minmax(0, 1.8fr) minmax(14rem, 1fr); align-items: start; gap: 1rem; }
 .interlude-controls > p { margin: 0.4rem 0 0.85rem; }
+.welcome-conversation { display: grid; gap: 0.75rem; min-width: 0; }
+.welcome-conversation .dialogue-panel { margin-top: 0; }
+.welcome-history { padding: 0.45rem 0.75rem; }
+.welcome-history > summary { cursor: pointer; }
+.welcome-history ol { margin-block: 0.5rem 0; padding-inline-start: 1.3rem; }
+.welcome-history li + li { margin-top: 0.35rem; }
 .trail-stats { margin-block: 0.65rem 0.9rem; }
 .trail-stats div { display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.38rem 0; border-bottom: 1px solid #d5bb88; }
 .trail-stats dd { margin: 0; font-weight: 750; }
@@ -586,7 +592,7 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
   .game-dialog .notebook-body { display: block; }
 }
 @media (max-width: 49rem) {
-  .map-layout { grid-template-columns: minmax(0, 1fr); }
+  .map-layout, .welcome-layout { grid-template-columns: minmax(0, 1fr); }
   .waypoint-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .title-art { object-position: 63% center; }
   .title-plaque { width: min(100%, 28rem); }

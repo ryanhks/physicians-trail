@@ -87,6 +87,14 @@
                   "recordInvestigationIds": [
                     "record-history-5"
                   ]
+                },
+                {
+                  "id": "ask-history-yellow-eyes",
+                  "label": "Has anyone noticed a change in the color of your eyes?",
+                  "to": "history-yellow-eyes",
+                  "recordInvestigationIds": [
+                    "record-history-yellow-eyes"
+                  ]
                 }
               ]
             },
@@ -154,6 +162,19 @@
                   "to": "intake"
                 }
               ]
+            },
+            {
+              "id": "history-yellow-eyes",
+              "speaker": "George Stavos",
+              "portrait": "patient-01",
+              "text": "My mom said the whites of my eyes looked yellow this morning. I looked in the mirror and could see it too.",
+              "choices": [
+                {
+                  "id": "return-history-yellow-eyes",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
             }
           ]
         },
@@ -182,6 +203,11 @@
             "id": "history-5",
             "title": "Any recent fever or chills?",
             "text": "I haven’t noticed either."
+          },
+          {
+            "id": "history-yellow-eyes",
+            "title": "New yellowing of the eyes",
+            "text": "New yellowing of the sclerae this morning, around the time the dark urine appeared."
           },
           {
             "id": "vitals",
@@ -239,6 +265,15 @@
               "history-5"
             ],
             "dialogueOnly": true
+          },
+          {
+            "id": "record-history-yellow-eyes",
+            "label": "Has anyone noticed a change in the color of your eyes?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-yellow-eyes"
+            ]
           },
           {
             "id": "review-vitals",
@@ -1020,8 +1055,8 @@
               },
               {
                 "id": "unsure",
-                "label": "I’d like help reading the field.",
-                "feedback": "Use the ring to find one cell with a smooth notch. Then look for that same shape in other cells that aren’t touching."
+                "label": "One cell has a darker rim than its neighbors.",
+                "feedback": "A darker rim can reflect how cells overlap or take up stain. A repeated indentation on separate cells is stronger evidence."
               }
             ],
             "highlight": {
@@ -1089,8 +1124,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure yet.",
-                      "feedback": "Think through the order. Oxidant stress damages hemoglobin before the red cell reaches the spleen. Reduced glutathione limits the damage inside the cell."
+                      "label": "More clumps form because NADPH speeds up oxidation.",
+                      "feedback": "Glutathione recycling uses NADPH to limit oxidation. With more protection, fewer damaged hemoglobin clumps should form."
                     }
                   ]
                 }
@@ -2239,7 +2274,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Compare charts",
+            "title": "Compare Charts",
             "requires": [
               "investigation:record-history-1",
               "investigation:record-history-3",
@@ -2298,8 +2333,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure yet.",
-                      "feedback": "Look for what the blood count adds. Both patients have a low hemoglobin as well as dark urine."
+                      "label": "Both have a high creatinine on the renal panel.",
+                      "feedback": "Patricia’s creatinine is high, whereas George’s is 1.04 mg/dL. The low hemoglobin is what both charts share."
                     }
                   ]
                 },
@@ -2326,8 +2361,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure yet.",
-                      "feedback": "Focus on the mismatch first. There’s a strong signal without enough intact cells to account for it. Then use the signs of hemolysis in her blood."
+                      "label": "The urine is dark because it contains conjugated bilirubin.",
+                      "feedback": "Her urine bilirubin test is negative. The heme signal and blood tests are more consistent with hemoglobin in her urine."
                     }
                   ]
                 },
@@ -2354,8 +2389,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure yet.",
-                      "feedback": "We need to see what is present on individual cells. Flow cytometry can test for the surface markers that are lost in PNH."
+                      "label": "Use a direct antiglobulin test to look for complement on red cells.",
+                      "feedback": "The direct antiglobulin test looks for antibody or complement coating red cells. It cannot identify a clone lacking GPI-linked proteins."
                     }
                   ]
                 }

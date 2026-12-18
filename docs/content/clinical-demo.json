@@ -16,7 +16,7 @@
   "encounters": [
     {
       "id": "lantern-orientation",
-      "title": "The lantern keeper’s check-in",
+      "title": "The Lantern Keeper’s Check-In",
       "vignette": "Investigate a fictional lantern fault using the chart, test bench, and prop diagrams. All measurements and diagnosis choices describe equipment.",
       "scene": { "art": "clinic-exterior", "location": "Rainline Pass · Training clinic", "portrait": "nurse", "speaker": "Nurse Hina" },
       "sourceRefs": [],
@@ -102,7 +102,8 @@
             "hotspots": [
               { "id": "left", "label": "Left fitting", "x": 0.222, "y": 0.505 },
               { "id": "center", "label": "Center fitting", "x": 0.5, "y": 0.505 },
-              { "id": "right", "label": "Right fitting", "x": 0.778, "y": 0.505 }
+              { "id": "right", "label": "Right fitting", "x": 0.778, "y": 0.505 },
+              { "id": "housing", "label": "Lower housing edge", "x": 0.5, "y": 0.71 }
             ],
             "annotations": [
               { "id": "gap", "label": "The center ring has an offset gap.", "x": 0.5, "y": 0.698, "requires": ["pass:locate-ring"] }
@@ -130,7 +131,8 @@
           "options": [
             { "id": "clouded-lens", "label": "Clouded lens", "feedback": "Clouding could reduce light output but would not explain the rattle or the low return signal. Check the housing and optical sweep." },
             { "id": "weak-cell", "label": "Weak training cell", "feedback": "A weak cell could make the lantern dim. The charge on the indicator panel is in range." },
-            { "id": "offset-ring", "label": "Misaligned seal ring" }
+            { "id": "offset-ring", "label": "Misaligned seal ring" },
+            { "id": "open-harness", "label": "Open harness connection", "feedback": "Review the continuity check and look for the fault at one of the fittings." }
           ],
           "correct": "offset-ring",
           "hint": "Compare the sound from the center fitting with the charge reading and front view.",
@@ -142,7 +144,7 @@
             "id": "locate-ring", "type": "image", "interaction": "hotspot", "specimenId": "front-view",
             "title": "Locate the shifted fitting", "prompt": "Which region shows an offset ring?",
             "objectives": ["Use the visual difference between the three fittings to localize the fault."],
-            "options": [{ "id": "left", "label": "Left fitting" }, { "id": "center", "label": "Center fitting" }, { "id": "right", "label": "Right fitting" }],
+            "options": [{ "id": "left", "label": "Left fitting" }, { "id": "center", "label": "Center fitting" }, { "id": "right", "label": "Right fitting" }, { "id": "housing", "label": "Lower housing edge" }],
             "correct": "center", "hint": "Zoom in and compare the ring edges.",
             "explanation": "The center ring has an offset gap. The two outer rings have continuous edges.", "xp": 50
           },
@@ -151,7 +153,7 @@
             "title": "Read the indicator panel", "prompt": "Which released reading is below its training reference range?",
             "objectives": ["Read the result, unit, reference interval, and flag together."],
             "requires": ["investigation:indicator-panel"],
-            "options": [{ "id": "charge", "label": "Charge reading" }, { "id": "return", "label": "Return signal" }, { "id": "neither", "label": "Neither reading" }],
+            "options": [{ "id": "charge", "label": "Charge reading only" }, { "id": "return", "label": "Return signal only" }, { "id": "neither", "label": "Neither numeric reading" }, { "id": "both", "label": "Both numeric readings" }],
             "correct": "return", "explanation": "The return signal is 2 bench ticks, below its training interval of 4–6. Charge is within its interval.", "xp": 25
           },
           {
@@ -159,18 +161,17 @@
             "prompt": "Put the events in order, from the mechanical shift to the observed symptom.",
             "objectives": ["Build a causal chain from a structural change to the observable effect."],
             "requires": ["pass:diagnose"],
-            "options": [{ "id": "dim", "label": "The lantern goes dim" }, { "id": "shift", "label": "The ring shifts in its fitting" }, { "id": "signal", "label": "The return signal fluctuates" }],
-            "correct": ["shift", "signal", "dim"],
-            "explanation": "The mechanical shift comes first, followed by the unstable signal and then the visible change in light.", "xp": 50
+            "options": [{ "id": "dim", "label": "The lantern stays dim" }, { "id": "shift", "label": "The ring shifts in its fitting" }, { "id": "signal", "label": "The return signal fluctuates" }, { "id": "flicker", "label": "The light briefly flickers" }],
+            "correct": ["shift", "signal", "flicker", "dim"],
+            "explanation": "The mechanical shift destabilizes the return signal. The light flickers before it stays dim.", "xp": 50
           },
           {
-            "id": "match-evidence", "type": "matching", "title": "Match the evidence",
-            "prompt": "Match each evidence source with the finding it provides.",
-            "objectives": ["Distinguish observations from test results and visual evidence."],
+            "id": "match-evidence", "type": "single", "title": "Localize the Fault",
+            "prompt": "The timing and panel suggest an intermittent fault. Which observation best localizes it to one fitting?",
+            "objectives": ["Identify the evidence that localizes an intermittent problem."],
             "requires": ["pass:diagnose"],
-            "items": [{ "id": "interview", "label": "Keeper interview" }, { "id": "panel", "label": "Indicator panel" }, { "id": "diagram", "label": "Front diagram" }],
-            "options": [{ "id": "flicker", "label": "Flickering after transport" }, { "id": "low", "label": "Low return signal" }, { "id": "gap", "label": "Offset ring gap" }],
-            "correct": { "interview": "flicker", "panel": "low", "diagram": "gap" },
+            "options": [{ "id": "flicker", "label": "Flickering after transport" }, { "id": "low", "label": "Low return signal" }, { "id": "gap", "label": "An offset ring gap in the center fitting" }, { "id": "clear-optics", "label": "A clear optical sweep" }],
+            "correct": "gap",
             "explanation": "The interview supplies the timeline, the panel measures the signal, and the diagram localizes the visible fault.", "xp": 15
           },
           {
@@ -178,7 +179,7 @@
             "prompt": "What next step would best verify that the training fault has been addressed?",
             "objectives": ["Choose a follow-up check that tests the explanation directly."],
             "requires": ["pass:diagnose"],
-            "options": [{ "id": "recheck", "label": "Reseat the ring and repeat the indicator panel" }, { "id": "clean", "label": "Clean the already-clear lens" }, { "id": "leave", "label": "File the report without a repeat check" }],
+            "options": [{ "id": "recheck", "label": "Reseat the ring and repeat the indicator panel" }, { "id": "clean", "label": "Clean the already-clear lens" }, { "id": "leave", "label": "File the report without a repeat check" }, { "id": "replace-cell", "label": "Replace the cell and repeat only the charge reading" }],
             "correct": "recheck", "explanation": "Repeating the same panel after reseating the prop ring checks whether the return signal recovers.", "xp": 20
           },
           {
@@ -186,7 +187,7 @@
             "prompt": "Select every finding that directly supports an intermittent fitting fault.",
             "objectives": ["Separate findings that support the explanation from reassuring but nonspecific findings."],
             "requires": ["pass:diagnose"],
-            "options": [{ "id": "rattle", "label": "Rattle from the center fitting" }, { "id": "return", "label": "Low return signal" }, { "id": "clear", "label": "Clear lens" }],
+            "options": [{ "id": "rattle", "label": "Rattle from the center fitting" }, { "id": "return", "label": "Low return signal" }, { "id": "clear", "label": "Clear lens" }, { "id": "charge", "label": "Normal charge reading" }],
             "correct": ["rattle", "return"], "explanation": "The rattle and low return signal support a fitting fault. A clear lens helps rule out an alternative.", "xp": 20
           },
           {
@@ -194,7 +195,7 @@
             "prompt": "Which finding argues most directly against a weak training cell?",
             "objectives": ["Identify evidence that discriminates between two explanations."],
             "requires": ["investigation:indicator-panel"],
-            "options": [{ "id": "charge", "label": "Normal charge reading" }, { "id": "lens", "label": "Clean lens" }, { "id": "trail", "label": "Uneven trail" }],
+            "options": [{ "id": "charge", "label": "Normal charge reading" }, { "id": "lens", "label": "Clean lens" }, { "id": "trail", "label": "Uneven trail" }, { "id": "harness", "label": "A continuous harness" }],
             "correct": "charge", "explanation": "Normal charge directly tests the weak-cell explanation. The other observations describe the setting or a different component.", "xp": 20
           }
         ],

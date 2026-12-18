@@ -85,6 +85,31 @@ export function gradeAssessment(task, response) {
   return response === task.correct;
 }
 
+function restoreAssessmentResponse(task, response) {
+  const normalized = normalizeResponse(task, response);
+  if (normalized !== null) return normalized;
+
+  // Carry forward credit for the retired matching questions without creating new submissions.
+  if (task.type === "single" && isRecord(response) && Object.keys(response).length === 3) {
+    if (task.id === "connect-evidence" && response["clue-1"] === "meaning-1" &&
+        response["clue-2"] === "meaning-2" && response["clue-3"] === "meaning-3") return task.correct;
+    if (task.id === "match-evidence" && response.interview === "flicker" &&
+        response.panel === "low" && response.diagram === "gap") return task.correct;
+  }
+
+  if (task.type === "sequence" && task.options.length === 4 && Array.isArray(response) && response.length === 3) {
+    const added = task.id === "mechanism" ? "step-4" : task.id === "trace-chain" ? "flicker" : null;
+    const position = task.correct.indexOf(added);
+    if (position >= 0 && !response.includes(added)) {
+      // Keep the learner's original ordering when inserting the newly authored step.
+      const expanded = [...response];
+      expanded.splice(position, 0, added);
+      return normalizeResponse(task, expanded);
+    }
+  }
+  return null;
+}
+
 export function restoreClinicalProgress(config, saved) {
   const progress = createClinicalProgress(config);
   if (!isRecord(saved)) return progress;
@@ -106,9 +131,9 @@ export function restoreClinicalProgress(config, saved) {
     if (result) progress.finalChallenge = result;
   }
   for (const task of assessments(config)) {
-    const response = normalizeResponse(task, saved.review?.[task.id]?.response);
+    const response = restoreAssessmentResponse(task, saved.review?.[task.id]?.response);
     if (response !== null) progress.review[task.id] = { response, correct: gradeAssessment(task, response) };
-    const first = normalizeResponse(task, saved.firstResponses?.[task.id]);
+    const first = restoreAssessmentResponse(task, saved.firstResponses?.[task.id]);
     if (first !== null) progress.firstResponses[task.id] = first;
     const score = saved.scores?.[task.id];
     const savedAttempts = Number.isSafeInteger(score?.attempts) && score.attempts >= 1 ? score.attempts : 0;

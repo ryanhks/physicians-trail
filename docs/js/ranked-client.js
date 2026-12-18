@@ -105,7 +105,7 @@ export class RankedClient {
     const session = await this.currentSession();
     if (!session) throw new Error("Sign in with your roster-linked account to play ranked.");
     const result = await this.request("/rest/v1/rpc/trail_" + name, params, session.access_token);
-    if (this.savedSession()?.id !== session.id) throw new Error("The signed-in account changed. Reopen Player record.");
+    if (this.savedSession()?.id !== session.id) throw new Error("The signed-in account changed. Reopen Player Record.");
     return result;
   }
 
