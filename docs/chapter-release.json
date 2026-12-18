@@ -1,9 +1,9 @@
 {
   "week-01": true,
   "week-02": true,
-  "week-03": false,
-  "week-04": false,
-  "week-05": false,
-  "week-06": false,
-  "week-07": false
+  "week-03": true,
+  "week-04": true,
+  "week-05": true,
+  "week-06": true,
+  "week-07": true
 }
