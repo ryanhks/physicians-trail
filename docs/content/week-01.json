@@ -445,7 +445,7 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Diagnostic commitment",
-          "prompt": "Which diagnosis best explains this presentation?",
+          "prompt": "George’s hemoglobin is low, most of his excess bilirubin is indirect, and the smear shows notched red cells. Symptoms began soon after he started a new drug. Which diagnosis brings those findings together?",
           "objectives": [
             "Diagnostic commitment"
           ],
@@ -453,29 +453,29 @@
             {
               "id": "aiha",
               "label": "Autoimmune hemolytic anemia",
-              "feedback": "Reconsider the mechanism and review the clinical findings.",
+              "feedback": "An immune cause is possible with hemolysis. Look for a mechanism that fits both the smear and the medication timeline.",
               "distractorExplanation": "A positive direct antiglobulin test in the setting of hemolysis would support an immune cause. The reported primaquine exposure and bite cells instead favor oxidant injury in this case."
             },
             {
               "id": "g6pd",
               "label": "G6PD deficiency",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "The chart ties the onset of hemolysis to an oxidant exposure and shows a smear clue that fits that mechanism."
             },
             {
               "id": "hs",
               "label": "Hereditary spherocytosis",
-              "feedback": "Reconsider the mechanism and review the clinical findings.",
+              "feedback": "A palpable spleen can fit this diagnosis. The edge of the red cell and the timeline help distinguish it from other causes.",
               "distractorExplanation": "Splenomegaly fits hereditary spherocytosis, but spherocytes on the smear and a family history would strengthen that diagnosis. This patient's teaching smear shows bite cells after a new medication exposure."
             },
             {
               "id": "pnh",
               "label": "Paroxysmal nocturnal hemoglobinuria",
-              "feedback": "Reconsider the mechanism and review the clinical findings.",
+              "feedback": "PNH can explain dark urine. Look for the explanation that also accounts for the notched cells.",
               "distractorExplanation": "Dark urine can occur in PNH. A GPI-deficient blood cell population on flow cytometry would support it. The timing after reported primaquine exposure and the bite cells favor oxidant injury here."
             }
           ],
           "correct": "g6pd",
-          "explanation": "Acute hemolysis after an oxidant medication exposure and bite-cell morphology favor G6PD deficiency.",
+          "explanation": "The bilirubin pattern and anemia support hemolysis. Bite cells and the timing of the suspected primaquine exposure favor an episode of oxidative hemolysis due to G6PD deficiency.",
           "xp": 100,
           "requires": [
             "investigation:review-labs",
@@ -488,38 +488,38 @@
           {
             "id": "morphology",
             "type": "image",
-            "title": "Morphology",
-            "prompt": "A different patient develops a notch like the one on this smear after an oxidant exposure. Which process produces the notch?",
+            "title": "Where the notch comes from",
+            "prompt": "A second patient develops acute anemia after an oxidant exposure. A special stain reveals Heinz bodies, and cells on the routine smear resemble those shown here. What links the two findings?",
             "objectives": [
               "Morphology"
             ],
             "options": [
               {
                 "id": "target",
-                "label": "Hemoglobin is distributed in a ring and a central spot.",
-                "feedback": "Compare how much of the outer edge is visible.",
-                "distractorExplanation": "That describes a target cell, whose outer border remains intact."
+                "label": "The clumps shift hemoglobin toward the center and rim of an intact cell.",
+                "feedback": "Check the outline. A central spot and outer ring can form without a break in the edge.",
+                "distractorExplanation": "This describes a target cell. The rounded indentation reflects lost membrane."
               },
               {
                 "id": "bite",
-                "label": "The spleen removes a hemoglobin clump and a piece of membrane.",
-                "feedback": "Splenic removal leaves the rounded defect."
+                "label": "Splenic macrophages remove the clumps along with a piece of red cell membrane.",
+                "feedback": "That explains how a finding inside the cell leads to a defect in its outline."
               },
               {
                 "id": "sickle",
-                "label": "The red cell elongates as deoxygenated hemoglobin polymerizes.",
-                "feedback": "That process changes the shape of the whole cell.",
-                "distractorExplanation": "Polymerization of deoxygenated hemoglobin S produces elongated sickle cells."
+                "label": "The clumps stretch the cell into a crescent when oxygen levels fall.",
+                "feedback": "Compare the shape of the entire cell with the change in just one part of its edge.",
+                "distractorExplanation": "Deoxygenated hemoglobin S polymerizes and distorts the whole cell. A Heinz body is denatured hemoglobin."
               },
               {
                 "id": "rouleaux",
-                "label": "Red cells stick to their neighbors and line up.",
-                "feedback": "A stack describes multiple cells. Check the edge of one cell.",
-                "distractorExplanation": "Rouleaux are stacks of red cells, with each cell’s edge intact."
+                "label": "The clumps promote red cells stacking, which makes their outlines look irregular.",
+                "feedback": "Look for an indentation you can follow in a single cell.",
+                "distractorExplanation": "Rouleaux changes the layout of neighboring cells. It does not remove a piece of membrane from one cell."
               }
             ],
             "correct": "bite",
-            "explanation": "The spleen removes a clump of oxidized hemoglobin called a Heinz body together with adjacent red cell membrane. The missing membrane leaves the bite-shaped defect.",
+            "explanation": "Heinz bodies are clumps of denatured hemoglobin. In the spleen, their removal along with a piece of red cell membrane creates the notch seen on the routine smear.",
             "xp": 50,
             "specimenId": "smear",
             "requires": [
@@ -530,30 +530,30 @@
             "id": "mechanism",
             "type": "sequence",
             "title": "Reconstruct oxidative injury",
-            "prompt": "Arrange events from enzyme defect to erythrocyte injury.",
+            "prompt": "Start with the inherited enzyme deficiency. Arrange the steps that explain how an oxidant exposure leaves a notch in a mature red cell.",
             "objectives": [
               "Reconstruct oxidative injury"
             ],
             "options": [
               {
                 "id": "heinz",
-                "label": "Hemoglobin precipitates into Heinz bodies",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Oxidized hemoglobin clumps into Heinz bodies",
+                "feedback": "The clumps form inside the circulating red cell."
               },
               {
                 "id": "nadph",
-                "label": "Reduced NADPH generation and impaired glutathione regeneration",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Less NADPH and impaired regeneration of reduced glutathione",
+                "feedback": "Place the loss of antioxidant protection before hemoglobin damage."
               },
               {
                 "id": "bite",
-                "label": "Splenic removal of precipitates, damaging RBCs",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Splenic removal of a Heinz body and nearby membrane",
+                "feedback": "Loss of membrane is the last change before the notch becomes visible."
               },
               {
                 "id": "enzyme",
-                "label": "X-linked recessive inheritance of deffective G6PD",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Low G6PD activity",
+                "feedback": "Start with the inherited enzyme deficiency."
               }
             ],
             "correct": [
@@ -562,7 +562,7 @@
               "heinz",
               "bite"
             ],
-            "explanation": "G6PD supplies NADPH through the pentose phosphate pathway, supporting reduced glutathione and protection from oxidants.",
+            "explanation": "With low G6PD activity, red cells make less NADPH and struggle to regenerate reduced glutathione. Oxidized hemoglobin forms Heinz bodies. Splenic removal of a clump with adjacent membrane creates a bite cell.",
             "xp": 75,
             "requires": []
           },
@@ -570,30 +570,31 @@
             "id": "triggers",
             "type": "multi",
             "title": "Oxidant exposures",
-            "prompt": "Select all exposures listed in the teaching case as potential triggers.",
+            "prompt": "A patient with known G6PD deficiency calls about yellow eyes and dark urine. Which recent exposures would you flag as possible oxidative triggers while reviewing the history?",
             "objectives": [
               "Oxidant exposures"
             ],
             "options": [
               {
                 "id": "prima",
-                "label": "Primaquine",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Started a standard daily course of primaquine",
+                "feedback": "Standard daily primaquine can generate enough oxidant stress to trigger hemolysis."
               },
               {
                 "id": "fava",
-                "label": "Fava beans",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Ate a meal containing fava beans",
+                "feedback": "Fava beans can trigger oxidative hemolysis in susceptible people."
               },
               {
                 "id": "sulfa",
-                "label": "Bactrim",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Started taking dapsone",
+                "feedback": "Dapsone carries a high risk of hemolysis in G6PD deficiency."
               },
               {
                 "id": "water",
-                "label": "Plain drinking water",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Resumed a folic acid supplement",
+                "feedback": "Folic acid supports red cell production and is not a typical oxidative trigger.",
+                "distractorExplanation": "The relevant exposures in this list are fava beans and specific oxidizing drugs."
               }
             ],
             "correct": [
@@ -601,7 +602,7 @@
               "fava",
               "sulfa"
             ],
-            "explanation": "Oxidant exposures can precipitate hemolysis in susceptible patients.",
+            "explanation": "Fava beans, standard daily doses of primaquine, and dapsone can trigger oxidative hemolysis in G6PD deficiency. The specific drug and dose matter when reviewing the chart.",
             "xp": 50,
             "requires": []
           },
@@ -609,34 +610,37 @@
             "id": "management",
             "type": "management",
             "title": "Treatment principle",
-            "prompt": "Three days into primaquine, the patient has cola-colored urine, abdominal pain, hemoglobin 8.4 g/dL, bite cells on smear, and a negative DAT. What is the best next step?",
+            "prompt": "George’s hemoglobin is 7.1 g/dL three days after starting the reported malaria drug. You suspect ongoing oxidative hemolysis. What should happen now while the team assesses how severe it is?",
             "objectives": [
               "Treatment principle"
             ],
             "options": [
               {
                 "id": "meth",
-                "label": "Give methylene blue for presumed methemoglobinemia",
-                "feedback": "Methylene blue needs NADPH to work, which G6PD-deficient red cells cannot supply. It is ineffective here and worsens hemolysis."
+                "label": "Give methylene blue right away for the change in urine color.",
+                "feedback": "Dark urine in this case points to hemolysis. Methylene blue can cause or worsen hemolysis in people with G6PD deficiency.",
+                "distractorExplanation": "Dark urine in this case points to hemolysis. Methylene blue can cause or worsen hemolysis in people with G6PD deficiency."
               },
               {
                 "id": "stop",
-                "label": "Stop primaquine, hydrate, and recheck hemoglobin and creatinine",
-                "feedback": "Correct. Removing the oxidant ends the hemolytic stimulus. Severity then guides hydration, monitoring, and transfusion."
+                "label": "Hold the suspected drug and urgently reassess anemia and kidney function.",
+                "feedback": "Start by removing the likely trigger while you assess for ongoing hemolysis and its complications."
               },
               {
                 "id": "steroid",
-                "label": "Start prednisone for hemolytic anemia",
-                "feedback": "Steroids treat immune hemolysis. This is oxidative hemolysis: the DAT is negative and the smear shows bite cells."
+                "label": "Start prednisone to slow antibody-mediated red cell destruction.",
+                "feedback": "The timing and smear suggest oxidant injury. The case does not give evidence that antibodies are driving the hemolysis.",
+                "distractorExplanation": "The timing and smear suggest oxidant injury. The case does not give evidence that antibodies are driving the hemolysis."
               },
               {
                 "id": "transfuse",
-                "label": "Transfuse two units of red cells now",
-                "feedback": "Not yet. Stop the drug first. Transfusion is for hemoglobin of 7 g/dL or less, or below 9 g/dL with persistent hemoglobinuria."
+                "label": "Base the whole plan on the hemoglobin and give two units immediately.",
+                "feedback": "George may need a transfusion. Assess symptoms, hemodynamics, and the hemoglobin trend while addressing the trigger and monitoring kidney function.",
+                "distractorExplanation": "George may need a transfusion. Assess symptoms, hemodynamics, and the hemoglobin trend while addressing the trigger and monitoring kidney function."
               }
             ],
             "correct": "stop",
-            "explanation": "Correct. Removing the oxidant ends the hemolytic stimulus. Severity then guides hydration, monitoring, and transfusion.",
+            "explanation": "Stop the suspected oxidant and assess urgently. Follow hemoglobin, kidney function, urine output, and clinical status. Symptoms, hemodynamics, and the trend guide decisions about fluids and transfusion.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -659,7 +663,9 @@
             "smear"
           ],
           "references": [
-            "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
+            "MD3 Hematology Week 1 teaching case, teaching slides 1–2.",
+            "CPIC. Expanded guideline for medication use in G6PD deficiency. https://doi.org/10.1002/cpt.2735",
+            "CDC Yellow Book. Malaria. Quantitative G6PD testing before primaquine. https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html"
           ]
         },
         "labNote": "Units and reference intervals are illustrative.",
@@ -667,29 +673,29 @@
           "id": "g6pd-guided",
           "observation": {
             "specimenId": "smear",
-            "prompt": "Some red cells look different from their neighbors. How would you describe their edges?",
-            "visualDescription": "Most cells in this field have a round outline. A few near the center have a smooth inward curve interrupting one edge, as if a small round section of the outline were missing.",
+            "prompt": "You spot an unusual red cell on George’s smear. A classmate thinks it’s just two cells overlapping. What would make you more confident the shape is real?",
+            "visualDescription": "Most cells are round. Near the center, several red cells can be traced all the way around without touching a neighbor. A few have a smooth inward curve along one edge. Where cells touch elsewhere in the field, their outlines are harder to follow.",
             "correct": "rounded-gap",
             "choices": [
               {
                 "id": "long-curved",
-                "label": "A long, curved outline",
-                "feedback": "Trace this one cell. Most of its outline is round, with a small notch along one edge."
+                "label": "One unusually shaped cell sits at the edge of the field.",
+                "feedback": "One odd shape at the edge could be an artifact. Look for a pattern that repeats away from the edge."
               },
               {
                 "id": "rounded-gap",
-                "label": "A smooth notch in the edge",
-                "feedback": "You found the indentation. We call that a bite cell."
+                "label": "The same rounded indentation appears in several cells that aren’t touching.",
+                "feedback": "Seeing the notch in separate cells makes overlap less likely. We call these bite cells. Let’s work out what took the bite."
               },
               {
                 "id": "stacked",
-                "label": "Several cells stacked together",
-                "feedback": "Focus on one cell. Its outline turns inward at the marked spot."
+                "label": "The unusual shape is easiest to see where several cells touch.",
+                "feedback": "Where cells touch, it’s hard to tell which outline belongs to which cell. Compare a few cells you can trace all the way around."
               },
               {
                 "id": "unsure",
-                "label": "I’m not sure.",
-                "feedback": "Start at the mark and follow the rim. That little indentation is the bite."
+                "label": "I’d like help reading the field.",
+                "feedback": "Use the ring to find one cell with a smooth notch. Then look for that same shape in other cells that aren’t touching."
               }
             ],
             "highlight": {
@@ -706,7 +712,7 @@
           "steps": [
             {
               "id": "protection",
-              "text": "G6PD helps red cells make NADPH. NADPH helps restore reduced glutathione, which protects the cells from oxidants.",
+              "text": "Look at when George felt ill. A new drug can put red cells under oxidant stress. G6PD helps these cells make NADPH, which they use to regenerate reduced glutathione. That’s one of their main defenses against oxidants.",
               "diagram": [
                 "G6PD helps make NADPH",
                 "NADPH helps restore reduced glutathione",
@@ -715,7 +721,7 @@
             },
             {
               "id": "hemoglobin",
-              "text": "When that protection is limited, an oxidant exposure can damage hemoglobin. The damaged hemoglobin clumps into Heinz bodies.",
+              "text": "If the red cell can’t keep up with the oxidant load, hemoglobin can unfold and clump. Those clumps are Heinz bodies. They form inside the cell.",
               "diagram": [
                 "Oxidant exposure with limited protection",
                 "Hemoglobin is damaged",
@@ -724,7 +730,7 @@
             },
             {
               "id": "spleen",
-              "text": "The spleen can remove the clump and a bit of the membrane with it. The notch is what remains.",
+              "text": "Picture that red cell passing through the spleen. A macrophage plucks out a Heinz body and takes a bit of membrane with it. On the smear, we see the missing piece.",
               "diagram": [
                 "The spleen encounters a red cell with a Heinz body",
                 "A clump and part of the membrane are removed",
@@ -736,34 +742,34 @@
               "questions": [
                 {
                   "id": "predict-oxidant-damage",
-                  "prompt": "Two red cells face the same oxidant exposure. What would you predict for the cell that can regenerate more reduced glutathione?",
-                  "hint": "Think about what reduced glutathione protects before the red cell reaches the spleen.",
+                  "prompt": "Two people take the same oxidant drug. One makes enough NADPH to keep regenerating reduced glutathione. What difference would you expect to see before either person’s red cells reach the spleen?",
+                  "hint": "The spleen acts downstream. Think about damage inside a red cell that can keep its antioxidant defense working.",
                   "correct": "less-damage",
                   "choices": [
                     {
                       "id": "less-damage",
-                      "label": "Less hemoglobin damage and less Heinz body formation.",
-                      "feedback": "Yes. Greater antioxidant protection limits damage to hemoglobin."
+                      "label": "Fewer clumps of damaged hemoglobin form.",
+                      "feedback": "Right. Reduced glutathione helps prevent oxidant damage, so fewer Heinz bodies form."
                     },
                     {
                       "id": "more-damage",
-                      "label": "More hemoglobin damage and more Heinz body formation.",
-                      "feedback": "Think about the direction of the change. Stronger antioxidant protection limits hemoglobin damage."
+                      "label": "Hemoglobin clumps form at the same rate, then get cleared faster.",
+                      "feedback": "The difference begins inside the cell. Stronger antioxidant defenses limit how many clumps form in the first place."
                     },
                     {
                       "id": "same-damage",
-                      "label": "The same amount of hemoglobin damage.",
-                      "feedback": "The exposure is the same, but the cells differ in how well they can protect their hemoglobin."
+                      "label": "Hemoglobin is equally protected in both people because the dose is the same.",
+                      "feedback": "The same dose places a similar stress on both people. Their red cells can differ in how well they handle it."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Start with protection. The cell with more reduced glutathione can better withstand the oxidant exposure."
+                      "label": "I’m not sure yet.",
+                      "feedback": "Think through the order. Oxidant stress damages hemoglobin before the red cell reaches the spleen. Reduced glutathione limits the damage inside the cell."
                     }
                   ]
                 }
               ],
-              "text": "The cell that can regenerate more reduced glutathione has better antioxidant protection. It is less likely to accumulate damaged hemoglobin."
+              "text": "People can tolerate the same exposure differently. In G6PD deficiency, fava beans and strongly oxidizing drugs such as dapsone or standard-dose primaquine can outrun the red cell’s defenses. In practice, verify the drug and dose and check a reliable drug reference."
             }
           ],
           "synthesis": {
@@ -1385,7 +1391,7 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Diagnostic commitment",
-          "prompt": "Which disorder best explains recurrent hemoglobinuria, anemia and kidney injury?",
+          "prompt": "Patricia has recurrent episodes of dark urine, low haptoglobin, high LDH, and a negative direct antiglobulin test. Her platelet and white cell counts are also low. Which diagnosis could tie together hemolysis in the circulation and abnormalities in other blood-cell lines?",
           "objectives": [
             "Diagnostic commitment"
           ],
@@ -1393,26 +1399,29 @@
             {
               "id": "g6pd",
               "label": "G6PD deficiency",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "Think about which parts of the chart an isolated red cell enzyme deficiency would leave unexplained.",
+              "distractorExplanation": "G6PD deficiency can cause episodic hemolysis, including during an infection. The accompanying low white cell and platelet counts point you toward a broader marrow and blood-cell process."
             },
             {
               "id": "pnh",
               "label": "Paroxysmal nocturnal hemoglobinuria",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "This diagnosis can connect intravascular hemolysis with low counts in other blood-cell lines."
             },
             {
               "id": "iga",
               "label": "IgA nephropathy",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "Review how many red cells were actually seen on urine microscopy.",
+              "distractorExplanation": "IgA nephropathy can cause hematuria around a respiratory infection. It would not account for the blood tests supporting intravascular hemolysis, and there are few intact red cells in her urine."
             },
             {
               "id": "hs",
               "label": "Hereditary spherocytosis",
-              "feedback": "Reconsider the mechanism and review the clinical findings."
+              "feedback": "Consider where red cells are mainly cleared in this condition.",
+              "distractorExplanation": "In hereditary spherocytosis, red cells are typically cleared in the spleen. The chart favors substantial intravascular hemolysis along with abnormalities in other cell lines."
             }
           ],
           "correct": "pnh",
-          "explanation": "Recurrent dark urine, markedly elevated LDH and anemia suggest intravascular hemolysis; while not specific, muscular pain and dysphagia is observed in roughly 25% of patients.",
+          "explanation": "PNH starts in a hematopoietic stem cell. It can cause complement-mediated intravascular hemolysis and coexist with marrow failure. Confirm the suspected clone with high-sensitivity flow cytometry.",
           "xp": 100,
           "requires": [
             "investigation:review-labs",
@@ -1425,35 +1434,38 @@
           {
             "id": "morphology",
             "type": "image",
-            "title": "Morphology",
-            "prompt": "What RBC morphology is most notable in the blood smear?",
+            "title": "What the marrow is doing",
+            "prompt": "Look at the smear alongside Patricia’s elevated reticulocyte count. Which feature supports the idea that the marrow is releasing young red cells in response to anemia?",
             "objectives": [
               "Morphology"
             ],
             "options": [
               {
                 "id": "poly",
-                "label": "Polychromasia",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Blue-gray red cells, consistent with polychromasia",
+                "feedback": "The color is a clue to red cell age."
               },
               {
                 "id": "bite",
-                "label": "Bite cells",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Red cells with rounded notches from splenic removal of membrane",
+                "feedback": "Think about a finding that reflects red cell production.",
+                "distractorExplanation": "Bite cells reflect oxidative injury and splenic processing. They do not tell you how many young cells are being released."
               },
               {
                 "id": "sickle",
-                "label": "Sickle cells",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Crescent-shaped cells formed by hemoglobin polymerization",
+                "feedback": "Compare the tint of the cells as well as their shape.",
+                "distractorExplanation": "Sickling reflects hemoglobin S polymerization under certain conditions. Polychromasia is a different observation."
               },
               {
                 "id": "blast",
-                "label": "Blasts",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Large nucleated blasts entering the circulation",
+                "feedback": "Focus on red cells and what a rise in reticulocytes represents.",
+                "distractorExplanation": "A blast is an immature precursor cell. The question asks about young red cells, which are already enucleated when they enter the blood as reticulocytes."
               }
             ],
             "correct": "poly",
-            "explanation": "Polychromasia suggests increased young erythrocytes and can accompany hemolysis; it is not specific for PNH.",
+            "explanation": "Polychromasia is the blue-gray tint of young red cells with residual RNA. With reticulocytosis, it supports a marrow response to anemia. You still need other evidence to identify the cause of hemolysis.",
             "xp": 50,
             "specimenId": "smear",
             "requires": [
@@ -1464,30 +1476,30 @@
             "id": "mechanism",
             "type": "sequence",
             "title": "Complement protection",
-            "prompt": "Order the mechanism of PNH.",
+            "prompt": "The laboratory finds that Patricia’s abnormal blood-cell population lacks GPI-linked proteins. Work back to the first event, then order the steps that account for hemolysis in the circulation.",
             "objectives": [
               "Complement protection"
             ],
             "options": [
               {
                 "id": "lysis",
-                "label": "Complement-mediated binds to RBCs and hemolysis occurs",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Complement lyses susceptible red cells in the circulation",
+                "feedback": "The hemolysis is the downstream consequence."
               },
               {
                 "id": "anchor",
-                "label": "GPI anchors are lost on RBCs",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "The affected cell population cannot make normal GPI anchors",
+                "feedback": "The anchors hold certain proteins at the cell surface."
               },
               {
                 "id": "piga",
-                "label": "Acquired PIGA mutation",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "A marrow stem cell acquires a PIGA mutation",
+                "feedback": "Start with the change that can be passed to multiple blood-cell lineages."
               },
               {
                 "id": "protect",
-                "label": "CD55/DAF and CD59/MIRL cannot bind to RBC surface and complement protection is lost",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "The cell surface loses protection from CD55 and CD59",
+                "feedback": "Loss of these regulators permits complement injury."
               }
             ],
             "correct": [
@@ -1496,7 +1508,7 @@
               "protect",
               "lysis"
             ],
-            "explanation": "An acquired stem-cell clone loses GPI-anchored complement regulators, predisposing erythrocytes to intravascular hemolysis.",
+            "explanation": "An acquired PIGA change in a marrow stem cell impairs GPI anchor synthesis. Some of its descendants then lack CD55 and CD59 at the surface, allowing complement to lyse susceptible red cells.",
             "xp": 75,
             "requires": [
               "pass:diagnosis"
@@ -1506,37 +1518,37 @@
             "id": "confirm",
             "type": "laboratory",
             "title": "Confirmatory testing",
-            "prompt": "A different patient has recurrent dark urine and laboratory evidence of intravascular hemolysis. Urine hemosiderin is positive. Which finding would establish that a PNH clone is present?",
+            "prompt": "A patient with suspected PNH has just received a red cell transfusion. The sample now contains a mixture of donor and patient red cells. Which result would most directly identify the patient’s abnormal blood-cell clone?",
             "objectives": [
               "Confirmatory testing"
             ],
             "options": [
               {
                 "id": "flow",
-                "label": "A blood-cell population missing GPI-linked markers on high-sensitivity flow cytometry",
-                "feedback": "Flow cytometry can characterize the markers on blood cells."
+                "label": "A granulocyte and monocyte population missing GPI-linked markers on flow cytometry.",
+                "feedback": "These cells can reveal the affected clone even when donor cells dilute the red-cell finding."
               },
               {
                 "id": "marrow",
-                "label": "Marrow biopsy showing low cellularity",
-                "feedback": "Low cellularity suggests a problem with marrow function.",
-                "distractorExplanation": "A marrow biopsy may evaluate associated marrow failure, but low cellularity does not identify a PNH clone."
+                "label": "Low cellularity on a marrow biopsy.",
+                "feedback": "Low cellularity points to marrow failure. The question asks what identifies the abnormal clone.",
+                "distractorExplanation": "A marrow biopsy can investigate associated marrow failure. Low cellularity alone cannot establish the presence of a PNH clone."
               },
               {
                 "id": "hemosiderin",
-                "label": "Another positive urine hemosiderin test",
-                "feedback": "Urine hemosiderin reflects heme breakdown downstream.",
-                "distractorExplanation": "Urine hemosiderin can support intravascular hemolysis. Identifying the clone requires assessment of surface markers."
+                "label": "A urine stain that remains positive for hemosiderin.",
+                "feedback": "Urine hemosiderin records the consequences of hemolysis.",
+                "distractorExplanation": "Urine hemosiderin can support intravascular hemolysis without telling you which blood cells carry the defect."
               },
               {
                 "id": "ham",
-                "label": "A positive Ham (acidified serum) test",
-                "feedback": "Look for a method that identifies and measures the affected blood cells.",
-                "distractorExplanation": "The Ham test is a historical hemolysis assay. High-sensitivity flow cytometry is the current preferred method for clone detection."
+                "label": "Lower LDH after the red cell transfusion.",
+                "feedback": "A change in a hemolysis marker is different from identifying abnormal cells.",
+                "distractorExplanation": "LDH helps track hemolysis. It cannot show whether a GPI-deficient population is present."
               }
             ],
             "correct": "flow",
-            "explanation": "High-sensitivity flow cytometry detects populations of blood cells that lack GPI-linked surface markers. This identifies a PNH clone.",
+            "explanation": "High-sensitivity flow cytometry can detect a GPI-deficient population among granulocytes and monocytes. That is especially helpful when donor red cells could make the affected red-cell population look smaller.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
@@ -1546,35 +1558,38 @@
             "id": "mechanism-why-cells-lyse",
             "type": "single",
             "mechanism": true,
-            "title": "Why the cells lyse",
-            "prompt": "Why are her red cells destroyed by complement?",
+            "title": "Locate the defect",
+            "prompt": "In a lab demonstration, Patricia’s red cells and healthy donor red cells are exposed to the same active complement. Patricia’s cells are much more likely to lyse. Which difference best explains the result?",
             "objectives": [
               "Link the somatic PIGA mutation to loss of CD55 and CD59"
             ],
             "options": [
               {
                 "id": "gpi",
-                "label": "Loss of GPI-anchored CD55 and CD59",
-                "feedback": "Correct. An acquired PIGA mutation removes the GPI anchor, so these complement regulators are missing from the cell surface."
+                "label": "Patricia’s red cells lack GPI-anchored CD55 and CD59.",
+                "feedback": "Right. The two samples see the same complement. The difference is protection at the red cell surface."
               },
               {
                 "id": "igg",
                 "label": "IgG autoantibody coating red cells",
-                "feedback": "That is warm autoimmune hemolysis. Her DAT is negative."
+                "feedback": "Antibodies can target red cells. Patricia’s negative direct antiglobulin test and suspected GPI-deficient population support a different mechanism.",
+                "distractorExplanation": "Antibodies can target red cells. Patricia’s negative direct antiglobulin test and suspected GPI-deficient population support a different mechanism."
               },
               {
                 "id": "oxidant",
                 "label": "Enzyme deficiency with oxidant injury",
-                "feedback": "That is G6PD deficiency. She has no oxidant exposure and no bite cells."
+                "feedback": "Oxidant injury would fit an exposure like George’s. The demonstration isolates susceptibility to complement.",
+                "distractorExplanation": "Oxidant injury would fit an exposure like George’s. The demonstration isolates susceptibility to complement."
               },
               {
                 "id": "shear",
                 "label": "Mechanical shearing in small vessels",
-                "feedback": "That is microangiopathic hemolysis. Her smear has no schistocytes."
+                "feedback": "Mechanical hemolysis requires physical stress on the cells. The difference here occurs under the same complement exposure.",
+                "distractorExplanation": "Mechanical hemolysis requires physical stress on the cells. The difference here occurs under the same complement exposure."
               }
             ],
             "correct": "gpi",
-            "explanation": "PNH is an acquired clonal stem cell disorder. A somatic mutation in the X-linked PIGA gene blocks GPI anchor synthesis, so CD55 and CD59 are absent and the cells cannot stop complement on their surface. Infection amplifies complement activation, which explains the attack during her cold.",
+            "explanation": "CD55 and CD59 are GPI-anchored proteins that help limit complement activity at the cell surface. The PNH clone lacks these defenses, so the same complement exposure causes more injury to its cells.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1585,35 +1600,37 @@
             "type": "single",
             "mechanism": true,
             "title": "Kidney injury",
-            "prompt": "What is the most likely cause of her AKI?",
+            "prompt": "Patricia is making less urine and her creatinine is 4.0 mg/dL. The dipstick strongly detects heme, but microscopy shows few intact red cells and no casts. What mechanism best connects the kidney injury to her hemolysis?",
             "objectives": [
-              "Recognize pigment nephropathy from hemoglobinuria",
-              "State the supportive management of AKI in PNH"
+              "Connect intravascular hemolysis to pigment-associated tubular injury"
             ],
             "options": [
               {
                 "id": "pigment",
                 "label": "Tubular injury from filtered free hemoglobin",
-                "feedback": "Correct. Hemoglobin is directly toxic to the tubules, and nitric oxide depletion reduces renal blood flow."
+                "feedback": "Free hemoglobin can reach the tubules and contribute to injury."
               },
               {
                 "id": "gn",
                 "label": "Post-infectious glomerulonephritis",
-                "feedback": "The urine is dipstick-positive for blood without red cells or casts, and the timing after the cold is too short."
+                "feedback": "Glomerular bleeding typically brings intact red cells into the urine, sometimes with dysmorphic cells or red cell casts.",
+                "distractorExplanation": "Glomerular bleeding typically brings intact red cells into the urine, sometimes with dysmorphic cells or red cell casts."
               },
               {
                 "id": "prerenal",
                 "label": "Volume depletion from poor oral intake",
-                "feedback": "It may contribute, but it does not explain the hemoglobinuria."
+                "feedback": "Volume depletion could contribute to the creatinine rise. It would not explain the connection to the hemolysis and heme pigment.",
+                "distractorExplanation": "Volume depletion could contribute to the creatinine rise. It would not explain the connection to the hemolysis and heme pigment."
               },
               {
                 "id": "obstruction",
                 "label": "Urinary tract obstruction",
-                "feedback": "Nothing in the history or exam suggests obstruction."
+                "feedback": "Reduced urine output can occur with obstruction. Look for a mechanism that also accounts for the urine and hemolysis findings.",
+                "distractorExplanation": "Reduced urine output can occur with obstruction. Look for a mechanism that also accounts for the urine and hemolysis findings."
               }
             ],
             "correct": "pigment",
-            "explanation": "Massive hemoglobinuria injures the tubules. Treatment is hydration and supportive care, with dialysis occasionally needed; recovery is usual. Order a renal Doppler ultrasound, because renal vein thrombosis must be excluded in PNH.",
+            "explanation": "When intravascular hemolysis releases more hemoglobin than haptoglobin can bind, free hemoglobin can be filtered. The heme pigment can damage renal tubules. The clinical team still evaluates other contributors to acute kidney injury.",
             "xp": 25,
             "requires": [
               "pass:confirm"
@@ -1623,35 +1640,37 @@
             "id": "thrombosis",
             "type": "management",
             "title": "A dangerous complication",
-            "prompt": "On hospital day 2 she develops right upper quadrant pain, tender hepatomegaly, and new ascites. What is the best next step?",
+            "prompt": "The next day, Patricia has new right upper abdominal pain, a tender enlarged liver, and ascites. Which action best addresses the most concerning explanation for this change?",
             "objectives": [
-              "Recognize thrombosis as the leading cause of death in PNH",
-              "Name the hepatic veins as a typical site"
+              "Recognize hepatic venous thrombosis as an urgent complication of PNH"
             ],
             "options": [
               {
                 "id": "doppler",
-                "label": "Hepatic vein Doppler ultrasound and start heparin",
-                "feedback": "Correct. Budd-Chiari syndrome is the concern, and a new clot needs anticoagulation and urgent complement inhibition."
+                "label": "Urgently image the hepatic veins for thrombosis.",
+                "feedback": "The combination raises concern for hepatic venous outflow obstruction. Doppler ultrasound is an appropriate initial study."
               },
               {
                 "id": "dystonia",
-                "label": "Attribute it to smooth-muscle spasm and observe",
-                "feedback": "Dystonia causes abdominal pain, but not ascites or hepatomegaly. Thrombosis must be excluded."
+                "label": "Treat presumed smooth muscle spasm and observe.",
+                "feedback": "Hemolysis in PNH can cause smooth muscle symptoms. New ascites and tender hepatomegaly raise a different concern.",
+                "distractorExplanation": "Hemolysis in PNH can cause smooth muscle symptoms. New ascites and tender hepatomegaly raise a different concern."
               },
               {
                 "id": "fluids",
-                "label": "Stop IV fluids for presumed volume overload",
-                "feedback": "Fluid overload does not cause a tender, enlarged liver within a day. Image the hepatic veins."
+                "label": "Stop fluids and treat the finding as simple volume overload.",
+                "feedback": "The focal pain and tender enlarged liver call for investigating an acute hepatic process.",
+                "distractorExplanation": "The focal pain and tender enlarged liver call for investigating an acute hepatic process."
               },
               {
                 "id": "wait-flow",
-                "label": "Wait for flow cytometry before imaging",
-                "feedback": "Do not wait. Thrombosis is an emergency whatever the flow result shows."
+                "label": "Wait for flow cytometry before deciding whether to image.",
+                "feedback": "Imaging for a possible acute clot should proceed while the hematologic workup is pending.",
+                "distractorExplanation": "Imaging for a possible acute clot should proceed while the hematologic workup is pending."
               }
             ],
             "correct": "doppler",
-            "explanation": "Thrombosis accounts for 40-67% of deaths in PNH and favors unusual venous sites: hepatic, mesenteric, and cerebral veins. Treat a new clot with heparin and start complement inhibition within 24 hours where possible.",
+            "explanation": "Budd–Chiari syndrome is hepatic venous outflow obstruction. PNH increases the risk of thrombosis at this and other unusual sites. New pain, tender hepatomegaly, and ascites warrant urgent imaging and evaluation.",
             "xp": 50,
             "requires": [
               "pass:confirm"
@@ -1661,7 +1680,7 @@
             "id": "management",
             "type": "management",
             "title": "Treatment mechanism",
-            "prompt": "Which complement component does eculizumab bind?",
+            "prompt": "Dr. Horio explains that eculizumab blocks a late step in the complement cascade. The goal is to prevent assembly of the membrane attack complex on red cells. Which target best fits that mechanism?",
             "objectives": [
               "Treatment mechanism"
             ],
@@ -1669,26 +1688,29 @@
               {
                 "id": "c3",
                 "label": "C3",
-                "feedback": "C3 is the target of pegcetacoplan, a proximal inhibitor."
+                "feedback": "C3 acts earlier in the cascade and helps tag cells for clearance. Eculizumab blocks the downstream step that initiates the membrane attack complex.",
+                "distractorExplanation": "C3 acts earlier in the cascade and helps tag cells for clearance. Eculizumab blocks the downstream step that initiates the membrane attack complex."
               },
               {
                 "id": "factor-b",
                 "label": "Factor B",
-                "feedback": "Factor B is the target of iptacopan, an oral proximal inhibitor."
+                "feedback": "Factor B participates in the alternative pathway upstream of membrane attack complex assembly.",
+                "distractorExplanation": "Factor B participates in the alternative pathway upstream of membrane attack complex assembly."
               },
               {
                 "id": "c5",
                 "label": "C5",
-                "feedback": "Correct. Blocking C5 cleavage prevents formation of the membrane attack complex."
+                "feedback": "Cleavage of C5 supplies C5b, which initiates assembly of the membrane attack complex."
               },
               {
                 "id": "c1",
                 "label": "C1s",
-                "feedback": "C1s is the target of sutimlimab, used in cold agglutinin disease, not PNH."
+                "feedback": "C1s acts near the start of the classical pathway.",
+                "distractorExplanation": "C1s acts near the start of the classical pathway."
               }
             ],
             "correct": "c5",
-            "explanation": "Correct. Blocking C5 cleavage prevents formation of the membrane attack complex.",
+            "explanation": "Eculizumab binds C5 and prevents its cleavage. Without C5b to initiate membrane attack complex assembly, susceptible red cells are less likely to lyse in the circulation.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1711,7 +1733,8 @@
             "smear"
           ],
           "references": [
-            "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
+            "MD3 Hematology Week 1 teaching case, teaching slides 3–4.",
+            "Brodsky RA. How I treat paroxysmal nocturnal hemoglobinuria. Blood. 2021. https://doi.org/10.1182/blood.2019003812"
           ]
         },
         "labNote": "Units and reference intervals are illustrative.",
@@ -1760,90 +1783,90 @@
               "questions": [
                 {
                   "id": "shared-presentation",
-                  "prompt": "George and Patricia both noticed dark urine. What other finding do their charts share?",
-                  "hint": "Compare how the urine looked and what the CBC tells you about hemoglobin.",
+                  "prompt": "George and Patricia both came in for dark urine. Before you assume they have the same disease, which shared finding makes it worth investigating red cell loss in both?",
+                  "hint": "Use the blood count to decide whether the urine color is part of a more general problem.",
                   "correct": "dark-urine-anemia",
                   "choices": [
                     {
                       "id": "dark-urine-anemia",
-                      "label": "Low hemoglobin.",
-                      "feedback": "Both have anemia. George’s medication exposure and bite cells help explain his case."
+                      "label": "Both have a low hemoglobin on the CBC.",
+                      "feedback": "Both have anemia. That makes red cell loss worth investigating. George’s drug timeline and smear help localize his cause."
                     },
                     {
                       "id": "new-primaquine",
-                      "label": "Symptoms after starting primaquine.",
-                      "feedback": "Primaquine appears in George’s chart. Patricia reports episodes around an illness."
+                      "label": "Both episodes started after the same new prescription.",
+                      "feedback": "Only George reported starting primaquine. Ask what triggered each patient’s symptoms."
                     },
                     {
                       "id": "same-smear",
-                      "label": "Bite cells on both smears.",
-                      "feedback": "Bite cells are the clue from George’s smear. The two patients can share symptoms without sharing the same morphology."
+                      "label": "Both smears have the same abnormal red cell shape.",
+                      "feedback": "Bite cells are the clue from George’s smear. A shared symptom can have different mechanisms."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Both patients describe dark urine, and their charts show low hemoglobin."
+                      "label": "I’m not sure yet.",
+                      "feedback": "Look for what the blood count adds. Both patients have a low hemoglobin as well as dark urine."
                     }
                   ]
                 },
                 {
                   "id": "heme-mismatch",
-                  "prompt": "Patricia’s dipstick has a strong blood signal, but microscopy shows few intact red cells. Does the dipstick alone identify the pigment?",
-                  "hint": "Several heme-containing substances can produce a positive signal on the blood pad.",
+                  "prompt": "Patricia’s urine dipstick reads 4+ for blood, but there are only 0–2 red cells per high-power field. Which interpretation best uses both the urine and blood results?",
+                  "hint": "A dipstick can detect heme in either hemoglobin or myoglobin. What else has changed in Patricia’s blood?",
                   "correct": "use-chart",
                   "choices": [
                     {
                       "id": "hemoglobin",
-                      "label": "Yes, hemoglobin.",
-                      "feedback": "Hemoglobin fits her other results. The blood pad alone does not distinguish it from myoglobin."
+                      "label": "The dipstick itself identifies free hemoglobin.",
+                      "feedback": "Free hemoglobin fits the case. The dipstick also reacts with myoglobin, so use the other results to make the distinction."
                     },
                     {
                       "id": "myoglobin",
-                      "label": "Yes, myoglobin.",
-                      "feedback": "A positive blood pad can reflect myoglobin, but Patricia’s other blood tests support hemolysis."
+                      "label": "The low number of intact red cells points specifically to muscle breakdown.",
+                      "feedback": "Myoglobin is one possibility with this urine pattern. Her anemia and low haptoglobin make intravascular hemolysis a better fit."
                     },
                     {
                       "id": "use-chart",
-                      "label": "Use the rest of the chart.",
-                      "feedback": "Anemia, high LDH, and low haptoglobin make free hemoglobin a better fit for Patricia."
+                      "label": "The urine suggests free heme pigment. Anemia, high LDH, and low haptoglobin favor hemoglobin.",
+                      "feedback": "Exactly. The dipstick and microscopy point to pigment, and the blood results tell you where to look for its source."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Pair the urine with the blood tests. The blood pad detects heme, and her other results support hemolysis."
+                      "label": "I’m not sure yet.",
+                      "feedback": "Focus on the mismatch first. There’s a strong signal without enough intact cells to account for it. Then use the signs of hemolysis in her blood."
                     }
                   ]
                 },
                 {
                   "id": "distinguish-evidence",
-                  "prompt": "Which result would identify a PNH clone?",
-                  "hint": "Look for the test that examines the cells themselves.",
+                  "prompt": "We have evidence that red cells are breaking down in the circulation. What would let you tell Dr. Horio that Patricia has a distinct population of cells with faulty complement protection?",
+                  "hint": "Pick a test that can distinguish one population of blood cells from another.",
                   "correct": "flow",
                   "choices": [
                     {
                       "id": "flow",
-                      "label": "Flow cytometry showing a cell population missing GPI-linked surface markers.",
-                      "feedback": "Yes. This can identify a PNH clone. The urine pattern provides a clue to hemolysis."
+                      "label": "Find a population missing GPI-linked markers by flow cytometry.",
+                      "feedback": "Flow cytometry can distinguish that population of cells from cells with normal markers."
                     },
                     {
                       "id": "repeat-ua",
-                      "label": "Repeat the dipstick to see if it stays positive.",
-                      "feedback": "A repeat dipstick can show persistent heme signal. It cannot identify the underlying blood cell clone."
+                      "label": "Document hemoglobin in another urine sample during an episode.",
+                      "feedback": "That would support recurrent intravascular hemolysis. It would leave the cause open."
                     },
                     {
                       "id": "repeat-cbc",
-                      "label": "Repeat the CBC to see if hemoglobin falls.",
-                      "feedback": "A repeat CBC can track anemia. It cannot identify why the red cells are being destroyed."
+                      "label": "Show that hemoglobin keeps falling and LDH keeps rising.",
+                      "feedback": "That would track the severity of hemolysis. It would not show whether there’s a distinct group of abnormal cells."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Look for a test of the cells themselves. Flow cytometry can look for a population missing specific surface proteins."
+                      "label": "I’m not sure yet.",
+                      "feedback": "We need to see what is present on individual cells. Flow cytometry can test for the surface markers that are lost in PNH."
                     }
                   ]
                 }
               ],
-              "text": "Patricia’s urine and blood tests support red cells breaking down in the circulation. In PNH, an acquired change in a marrow stem cell can leave its descendants without some surface proteins that normally restrain complement. Flow cytometry can identify that affected cell population.",
+              "text": "So far, Patricia’s chart tells us where the red cells are breaking down. Now ask why. In PNH, an acquired change in a marrow stem cell leaves some of its descendants without surface proteins that restrain complement. Flow cytometry can identify those cells.",
               "diagram": [
                 "Shared presentation · dark urine and anemia",
                 "George · oxidant damage",
