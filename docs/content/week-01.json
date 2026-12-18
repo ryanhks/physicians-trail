@@ -3,8 +3,8 @@
   "title": "The Darkened Waters",
   "block": "Hematology",
   "week": 1,
-  "intro": "Hey doc! We have a patient waiting, George Stavos, he mentioned that his urine is dark and he has a bad stomach ache.",
-  "transition": "A second patient just arrived with recurrent dark urine and severe fatigue. Do you think she has the same issue?",
+  "intro": "George noticed dark urine this morning. He had belly pain last night, and his mother noticed that his eyes looked yellow. He’s ready to talk.",
+  "transition": "Patricia arrived with another episode of dark urine and severe fatigue. Ask what happened around each episode.",
   "transitionScene": {
     "art": "coastal-road",
     "location": "Coastal clinic grounds",
@@ -18,7 +18,7 @@
     "portrait": "attending"
   },
   "debrief": {
-    "summary": "Both cases today involved hemolysis. G6PD deficiency impairs antioxidant defenses; PNH removes complement protection through acquired loss of GPI-anchored proteins. Dark urine can reflect free hemoglobin rather than intact erythrocytes. PNH can cause pigment-associated kidney injury.",
+    "summary": "For George, the medication timing gave us a lead. The shape of his red cells helped explain how the exposure could cause anemia. With Patricia, flow cytometry can identify a clone with impaired protection from complement. When two patients share a symptom, ask which findings describe what is happening and which identify why it is happening.",
     "sources": [],
     "reviewDate": null
   },
@@ -27,7 +27,7 @@
     {
       "id": "week-01-patient-a",
       "title": "The Traveler",
-      "vignette": "A 22-year-old medical student presents with stomache ache, yellowing eyes, and dark urine.",
+      "vignette": "A 22-year-old medical student presents with abdominal pain, yellowing eyes, and dark urine.",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
@@ -45,11 +45,11 @@
               "id": "intake",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "Morning doc, I started feeling really bad this morning.",
+              "text": "I started feeling really bad last night. The dark urine this morning worried me.",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "When did the symptoms start?",
+                  "label": "When did this start?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -57,7 +57,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Has this ever happened to you before?",
+                  "label": "Has this happened before?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -65,7 +65,7 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "Any recent medication changes?",
+                  "label": "Did you start anything new?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
@@ -73,7 +73,7 @@
                 },
                 {
                   "id": "ask-history-4",
-                  "label": "Which medication did you take?",
+                  "label": "Do you remember the name of the medication?",
                   "to": "history-4",
                   "recordInvestigationIds": [
                     "record-history-4"
@@ -81,7 +81,7 @@
                 },
                 {
                   "id": "ask-history-5",
-                  "label": "Any fever, chills, or recent illness?",
+                  "label": "Any recent fever or chills?",
                   "to": "history-5",
                   "recordInvestigationIds": [
                     "record-history-5"
@@ -93,7 +93,7 @@
               "id": "history-1",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "They started late yesterday, just a bad stomache ache and my mom was saying my eyes looked a little yellow. I noticed my urine was dark this morning.",
+              "text": "My stomach started hurting last night. This morning my urine was much darker than usual.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -106,7 +106,7 @@
               "id": "history-2",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "Not that I can think of, but when my mom saw my eyes she said I was really yellow as a newborn and needed phototherapy.",
+              "text": "I don’t remember it happening before. My mom says I was very yellow as a newborn and needed light treatment.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -119,7 +119,7 @@
               "id": "history-3",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I'm spending my Summer visiting family in the Philipines so I just started malaria prophylaxis 3 days ago.",
+              "text": "I started malaria-prevention tablets three days ago. I’m visiting family in the Philippines this summer.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -132,7 +132,7 @@
               "id": "history-4",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I think it was primaquine, the bottle is at home.",
+              "text": "I think it was primaquine. I left the bottle at home.",
               "choices": [
                 {
                   "id": "return-history-4",
@@ -145,7 +145,7 @@
               "id": "history-5",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "No chills and I don't think I've had any fevers.",
+              "text": "I haven’t noticed either.",
               "choices": [
                 {
                   "id": "return-history-5",
@@ -159,28 +159,28 @@
         "findings": [
           {
             "id": "history-1",
-            "title": "When did the symptoms start?",
-            "text": "They started late yesterday, just a bad stomache ache and I noticed my urine was dark this morning."
+            "title": "When did this start?",
+            "text": "My stomach started hurting last night. This morning my urine was much darker than usual."
           },
           {
             "id": "history-2",
-            "title": "Has this ever happened to you before?",
-            "text": "Not that I can think of, but when my mom saw my eyes she said I was really yellow as a newborn and needed phototherapy."
+            "title": "Has this happened before?",
+            "text": "I don’t remember it happening before. My mom says I was very yellow as a newborn and needed light treatment."
           },
           {
             "id": "history-3",
-            "title": "Any recent medication changes?",
-            "text": "I'm spending my Summer in the Philipines so I just started malaria prophylaxis 3 days ago."
+            "title": "Did you start anything new?",
+            "text": "I started malaria-prevention tablets three days ago. I’m visiting family in the Philippines this summer."
           },
           {
             "id": "history-4",
-            "title": "Which medication did you take?",
-            "text": "I think it was primaquine, the bottle is at home."
+            "title": "Do you remember the name of the medication?",
+            "text": "I think it was primaquine. I left the bottle at home."
           },
           {
             "id": "history-5",
-            "title": "Any fever, chills, or recent illness?",
-            "text": "No chills and I don't think I've had any fevers."
+            "title": "Any recent fever or chills?",
+            "text": "I haven’t noticed either."
           },
           {
             "id": "exam",
@@ -192,7 +192,7 @@
           {
             "id": "record-history-1",
             "category": "present",
-            "label": "When did symptoms start?",
+            "label": "When did this start?",
             "findingIds": [
               "history-1"
             ],
@@ -201,7 +201,7 @@
           {
             "id": "record-history-2",
             "category": "present",
-            "label": "Has this ever happened to you before?",
+            "label": "Has this happened before?",
             "findingIds": [
               "history-2"
             ],
@@ -210,7 +210,7 @@
           {
             "id": "record-history-3",
             "category": "social",
-            "label": "Any recent medication changes?",
+            "label": "Did you start anything new?",
             "findingIds": [
               "history-3"
             ],
@@ -219,7 +219,7 @@
           {
             "id": "record-history-4",
             "category": "medication",
-            "label": "Which medication did you take?",
+            "label": "Do you remember the name of the medication?",
             "findingIds": [
               "history-4"
             ],
@@ -228,7 +228,7 @@
           {
             "id": "record-history-5",
             "category": "present",
-            "label": "Any fever, chills, or recent illness",
+            "label": "Any recent fever or chills?",
             "findingIds": [
               "history-5"
             ],
@@ -488,34 +488,37 @@
             "id": "morphology",
             "type": "image",
             "title": "Morphology",
-            "prompt": "A new patient has red cells containing Heinz bodies after an oxidant exposure. If splenic macrophages remove the clumps along with part of the membrane, what shape would you predict?",
+            "prompt": "A different patient develops a notch like the one on this smear after an oxidant exposure. Which process produces the notch?",
             "objectives": [
               "Morphology"
             ],
             "options": [
               {
                 "id": "target",
-                "label": "Target cells",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Hemoglobin is distributed in a ring and a central spot.",
+                "feedback": "Compare how much of the outer edge is visible.",
+                "distractorExplanation": "That describes a target cell, whose outer border remains intact."
               },
               {
                 "id": "bite",
-                "label": "Bite cells",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "The spleen removes a hemoglobin clump and a piece of membrane.",
+                "feedback": "Splenic removal leaves the rounded defect."
               },
               {
                 "id": "sickle",
-                "label": "Sickle cells",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "The red cell elongates as deoxygenated hemoglobin polymerizes.",
+                "feedback": "That process changes the shape of the whole cell.",
+                "distractorExplanation": "Polymerization of deoxygenated hemoglobin S produces elongated sickle cells."
               },
               {
                 "id": "rouleaux",
-                "label": "Rouleaux",
-                "feedback": "Reconsider the mechanism and review the clinical findings."
+                "label": "Red cells stick to their neighbors and line up.",
+                "feedback": "A stack describes multiple cells. Check the edge of one cell.",
+                "distractorExplanation": "Rouleaux are stacks of red cells, with each cell’s edge intact."
               }
             ],
             "correct": "bite",
-            "explanation": "Splenic macrophages remove precipitated oxidized hemoglobin, producing bite cells.",
+            "explanation": "The spleen removes a clump of oxidized hemoglobin called a Heinz body together with adjacent red cell membrane. The missing membrane leaves the bite-shaped defect.",
             "xp": 50,
             "specimenId": "smear",
             "requires": [
@@ -663,29 +666,29 @@
           "id": "g6pd-guided",
           "observation": {
             "specimenId": "smear",
-            "prompt": "Look at the shape of the red cells. Which description best matches the abnormal cells?",
+            "prompt": "Some red cells look different from their neighbors. How would you describe their edges?",
             "visualDescription": "Most cells in this field have a round outline. A few near the center have a smooth inward curve interrupting one edge, as if a small round section of the outline were missing.",
             "correct": "rounded-gap",
             "choices": [
               {
                 "id": "long-curved",
-                "label": "Some cells are long and curved.",
-                "feedback": "Compare the edges near the center. The highlighted cell keeps its rounded shape, with a rounded piece missing from one edge."
+                "label": "A long, curved outline",
+                "feedback": "Trace this one cell. Most of its outline is round, with a small notch along one edge."
               },
               {
                 "id": "rounded-gap",
-                "label": "Some cells have a rounded piece missing from the edge.",
-                "feedback": "Yes. You noticed the rounded gap at the edge of a red cell. We call this a bite cell."
+                "label": "A smooth notch in the edge",
+                "feedback": "You found the indentation. We call that a bite cell."
               },
               {
                 "id": "stacked",
-                "label": "Some cells are stacked in long rows.",
-                "feedback": "Look at a single cell near the center. Its edge curves inward where a rounded piece is missing."
+                "label": "Several cells stacked together",
+                "feedback": "Focus on one cell. Its outline turns inward at the marked spot."
               },
               {
                 "id": "unsure",
                 "label": "I’m not sure.",
-                "feedback": "Start with the highlighted cell near the center. Follow its outline until you see the rounded gap along one edge."
+                "feedback": "Start at the mark and follow the rim. That little indentation is the bite."
               }
             ],
             "highlight": {
@@ -702,7 +705,7 @@
           "steps": [
             {
               "id": "protection",
-              "text": "G6PD helps red cells make NADPH. They use NADPH to keep glutathione in its reduced form, ready to protect the cell from oxidants.",
+              "text": "G6PD helps red cells make NADPH. NADPH helps restore reduced glutathione, which protects the cells from oxidants.",
               "diagram": [
                 "G6PD helps make NADPH",
                 "NADPH helps restore reduced glutathione",
@@ -720,7 +723,7 @@
             },
             {
               "id": "spleen",
-              "text": "The spleen removes those clumps along with part of the red cell membrane. That leaves the bite you saw on the smear.",
+              "text": "The spleen can remove the clump and a bit of the membrane with it. The notch is what remains.",
               "diagram": [
                 "The spleen encounters a red cell with a Heinz body",
                 "A clump and part of the membrane are removed",
@@ -732,7 +735,7 @@
               "questions": [
                 {
                   "id": "predict-oxidant-damage",
-                  "prompt": "Two red cells face the same oxidant exposure. One can keep more glutathione in its reduced form. What would you expect in that cell?",
+                  "prompt": "Two red cells face the same oxidant exposure. What would you predict for the cell that can regenerate more reduced glutathione?",
                   "hint": "Think about what reduced glutathione protects before the red cell reaches the spleen.",
                   "correct": "less-damage",
                   "choices": [
@@ -759,11 +762,11 @@
                   ]
                 }
               ],
-              "text": "Reduced glutathione helps protect hemoglobin. With better protection, fewer damaged hemoglobin clumps form for the spleen to remove."
+              "text": "The cell that can regenerate more reduced glutathione has better antioxidant protection. It is less likely to accumulate damaged hemoglobin."
             }
           ],
           "synthesis": {
-            "text": "Compare when the new medication started with what you saw on the smear. Think about how those two clues support a mechanism for the anemia.",
+            "text": "Put the smear next to the medication timeline. The timing gave us a lead. The shape of the cells helped explain how the exposure could cause the anemia.",
             "timeline": [
               {
                 "id": "before-symptoms",
@@ -822,11 +825,11 @@
               "id": "intake",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "I noticed this morning that my urine was tea-colored and I just feel so tired.",
+              "text": "My urine looked like tea this morning. I feel worn out, and I’ve been making much less urine even though I’ve been drinking water.",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "Has this happened to you before?",
+                  "label": "Has it happened before?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -834,7 +837,7 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "Can you think of anything that triggered the episodes?",
+                  "label": "What was happening around each episode?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
@@ -842,7 +845,7 @@
                 },
                 {
                   "id": "ask-history-other-symptoms",
-                  "label": "Any other symptoms with the dark urine?",
+                  "label": "What else have you noticed?",
                   "to": "history-other-symptoms",
                   "recordInvestigationIds": [
                     "record-history-other-symptoms"
@@ -850,7 +853,7 @@
                 },
                 {
                   "id": "ask-history-4",
-                  "label": "Have you noticed changes in how much you have been urinating?",
+                  "label": "Are you making less urine?",
                   "to": "history-4",
                   "recordInvestigationIds": [
                     "record-history-4"
@@ -858,7 +861,7 @@
                 },
                 {
                   "id": "ask-history-5",
-                  "label": "Any new medications or new foods?",
+                  "label": "Any new medicine or food?",
                   "to": "history-5",
                   "recordInvestigationIds": [
                     "record-history-5"
@@ -870,7 +873,7 @@
               "id": "history-1",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "It happened last year too, but I didn't have insurance at the time so didn't get checked out.",
+              "text": "Once last year. I didn’t have insurance then, so I never got it checked.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -883,7 +886,7 @@
               "id": "history-3",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days.",
+              "text": "Last time I had a cold. I’ve been congested these last few days, too.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -896,7 +899,7 @@
               "id": "history-other-symptoms",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night.",
+              "text": "My back and belly are sore. Sometimes food feels like it sticks when I swallow.",
               "choices": [
                 {
                   "id": "return-history-other-symptoms",
@@ -909,7 +912,7 @@
               "id": "history-4",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "You know thats the weird thing. I've been drinking tons of water because I thought that would help, but I haven't really been peeing.",
+              "text": "A lot less than usual.",
               "choices": [
                 {
                   "id": "return-history-4",
@@ -922,7 +925,7 @@
               "id": "history-5",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "Just some cold medicine, but I've taken it before and not had this issue. Nothing else has really changed at all.",
+              "text": "Just cold medicine I’ve taken before. I can’t think of anything else.",
               "choices": [
                 {
                   "id": "return-history-5",
@@ -936,28 +939,28 @@
         "findings": [
           {
             "id": "history-1",
-            "title": "Has this happened to you before?",
-            "text": "It happened last year too, but I didn't have insurance at the time so didn't get checked out."
+            "title": "Has it happened before?",
+            "text": "Once last year. I didn’t have insurance then, so I never got it checked."
           },
           {
             "id": "history-3",
-            "title": "Can you think of anything that triggered the episodes?",
-            "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days."
+            "title": "What was happening around each episode?",
+            "text": "Last time I had a cold. I’ve been congested these last few days, too."
           },
           {
             "id": "history-other-symptoms",
-            "title": "Any other symptoms with the dark urine?",
-            "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night."
+            "title": "What else have you noticed?",
+            "text": "My back and belly are sore. Sometimes food feels like it sticks when I swallow."
           },
           {
             "id": "history-4",
-            "title": "Have you noticed changes in how much you have been urinating?",
-            "text": "You know thats the weird thing. I've been drinking tons of water because I thought that would help, but I haven't really been peeing."
+            "title": "Are you making less urine?",
+            "text": "A lot less than usual."
           },
           {
             "id": "history-5",
-            "title": "Any new medications or new foods?",
-            "text": "Just some cold medicine, but I've taken it before and not had this issue. Nothing else has really changed at all."
+            "title": "Any new medicine or food?",
+            "text": "Just cold medicine I’ve taken before. I can’t think of anything else."
           },
           {
             "id": "urine",
@@ -974,7 +977,7 @@
           {
             "id": "record-history-1",
             "category": "present",
-            "label": "Has this happened to you before?",
+            "label": "Has it happened before?",
             "findingIds": [
               "history-1"
             ],
@@ -983,7 +986,7 @@
           {
             "id": "record-history-3",
             "category": "present",
-            "label": "Can you think of anything that triggered the episodes?",
+            "label": "What was happening around each episode?",
             "findingIds": [
               "history-3"
             ],
@@ -992,7 +995,7 @@
           {
             "id": "record-history-other-symptoms",
             "category": "present",
-            "label": "Any other symptoms with the dark urine?",
+            "label": "What else have you noticed?",
             "findingIds": [
               "history-other-symptoms"
             ],
@@ -1001,7 +1004,7 @@
           {
             "id": "record-history-4",
             "category": "present",
-            "label": "Have you noticed changes in how much you have been urinating?",
+            "label": "Are you making less urine?",
             "findingIds": [
               "history-4"
             ],
@@ -1010,7 +1013,7 @@
           {
             "id": "record-history-5",
             "category": "present",
-            "label": "Any new medications or new foods?",
+            "label": "Any new medicine or food?",
             "findingIds": [
               "history-5"
             ],
@@ -1501,34 +1504,37 @@
             "id": "confirm",
             "type": "laboratory",
             "title": "Confirmatory testing",
-            "prompt": "A patient with similar episodes also has positive urine hemosiderin. Which test would still be needed to identify a PNH clone?",
+            "prompt": "A different patient has recurrent dark urine and laboratory evidence of intravascular hemolysis. Urine hemosiderin is positive. Which finding would establish that a PNH clone is present?",
             "objectives": [
               "Confirmatory testing"
             ],
             "options": [
               {
                 "id": "flow",
-                "label": "Peripheral blood flow cytometry with FLAER",
-                "feedback": "Flow cytometry must show loss of GPI-anchored proteins on at least two lineages. FLAER binds the GPI anchor on neutrophils and monocytes; red cells are tested with CD59. Leukocyte clone size is the reliable number, because PNH red cells are lysed and transfused cells dilute the clone."
+                "label": "A blood-cell population missing GPI-linked markers on high-sensitivity flow cytometry",
+                "feedback": "Flow cytometry can characterize the markers on blood cells."
               },
               {
                 "id": "marrow",
-                "label": "Bone marrow biopsy",
-                "feedback": "Not needed for diagnosis. It is reserved for significant pancytopenia to look for aplastic anemia or MDS."
+                "label": "Marrow biopsy showing low cellularity",
+                "feedback": "Low cellularity suggests a problem with marrow function.",
+                "distractorExplanation": "A marrow biopsy may evaluate associated marrow failure, but low cellularity does not identify a PNH clone."
               },
               {
                 "id": "hemosiderin",
-                "label": "Urine hemosiderin",
-                "feedback": "This shows chronic intravascular hemolysis but does not identify the cause."
+                "label": "Another positive urine hemosiderin test",
+                "feedback": "Urine hemosiderin reflects heme breakdown downstream.",
+                "distractorExplanation": "Urine hemosiderin can support intravascular hemolysis. Identifying the clone requires assessment of surface markers."
               },
               {
                 "id": "ham",
-                "label": "Ham (acidified serum) test",
-                "feedback": "Historical. It is insensitive and nonspecific, especially after transfusion, and flow cytometry has replaced it."
+                "label": "A positive Ham (acidified serum) test",
+                "feedback": "Look for a method that identifies and measures the affected blood cells.",
+                "distractorExplanation": "The Ham test is a historical hemolysis assay. High-sensitivity flow cytometry is the current preferred method for clone detection."
               }
             ],
             "correct": "flow",
-            "explanation": "Flow cytometry must show loss of GPI-anchored proteins on at least two lineages. FLAER binds the GPI anchor on neutrophils and monocytes; red cells are tested with CD59. Leukocyte clone size is the reliable number, because PNH red cells are lysed and transfused cells dilute the clone.",
+            "explanation": "High-sensitivity flow cytometry detects populations of blood cells that lack GPI-linked surface markers. This identifies a PNH clone.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
@@ -1752,14 +1758,14 @@
               "questions": [
                 {
                   "id": "shared-presentation",
-                  "prompt": "What finding do the two charts share?",
+                  "prompt": "George and Patricia both noticed dark urine. What other finding do their charts share?",
                   "hint": "Compare how the urine looked and what the CBC tells you about hemoglobin.",
                   "correct": "dark-urine-anemia",
                   "choices": [
                     {
                       "id": "dark-urine-anemia",
-                      "label": "Dark urine with low hemoglobin.",
-                      "feedback": "Exactly. Both cases present with dark urine and anemia."
+                      "label": "Low hemoglobin.",
+                      "feedback": "Both have anemia. George’s medication exposure and bite cells help explain his case."
                     },
                     {
                       "id": "new-primaquine",
@@ -1779,14 +1785,42 @@
                   ]
                 },
                 {
+                  "id": "heme-mismatch",
+                  "prompt": "Patricia’s dipstick has a strong blood signal, but microscopy shows few intact red cells. Does the dipstick alone identify the pigment?",
+                  "hint": "Several heme-containing substances can produce a positive signal on the blood pad.",
+                  "correct": "use-chart",
+                  "choices": [
+                    {
+                      "id": "hemoglobin",
+                      "label": "Yes, hemoglobin.",
+                      "feedback": "Hemoglobin fits her other results. The blood pad alone does not distinguish it from myoglobin."
+                    },
+                    {
+                      "id": "myoglobin",
+                      "label": "Yes, myoglobin.",
+                      "feedback": "A positive blood pad can reflect myoglobin, but Patricia’s other blood tests support hemolysis."
+                    },
+                    {
+                      "id": "use-chart",
+                      "label": "Use the rest of the chart.",
+                      "feedback": "Anemia, high LDH, and low haptoglobin make free hemoglobin a better fit for Patricia."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Pair the urine with the blood tests. The blood pad detects heme, and her other results support hemolysis."
+                    }
+                  ]
+                },
+                {
                   "id": "distinguish-evidence",
-                  "prompt": "Patricia’s urine dipstick is strongly positive for blood, but microscopy shows few red cells. Which next test could identify a cause specific to her case?",
-                  "hint": "The urine pattern can support hemoglobin in the urine. Think of a test that looks directly at the surface of blood cells.",
+                  "prompt": "Which result would identify a PNH clone?",
+                  "hint": "Look for the test that examines the cells themselves.",
                   "correct": "flow",
                   "choices": [
                     {
                       "id": "flow",
-                      "label": "Flow cytometry looking for a population missing protective surface proteins.",
+                      "label": "Flow cytometry showing a cell population missing GPI-linked surface markers.",
                       "feedback": "Yes. This can identify a PNH clone. The urine pattern provides a clue to hemolysis."
                     },
                     {
@@ -1807,7 +1841,7 @@
                   ]
                 }
               ],
-              "text": "Both patients are losing red cells. George’s cells were vulnerable to oxidant injury. Patricia’s cells may lack surface protections against complement, allowing red cells to rupture in the circulation. Her urine pattern supports hemoglobinuria. Flow cytometry can confirm PNH by identifying the affected clone.",
+              "text": "Patricia’s urine and blood tests support red cells breaking down in the circulation. In PNH, an acquired change in a marrow stem cell can leave its descendants without some surface proteins that normally restrain complement. Flow cytometry can identify that affected cell population.",
               "diagram": [
                 "Shared presentation · dark urine and anemia",
                 "George · oxidant damage",
@@ -1816,7 +1850,7 @@
             }
           ],
           "synthesis": {
-            "text": "Keep the evidence in two groups. Hemolysis findings tell us what is happening to red cells. A test for the clone can tell us why."
+            "text": "George’s smear pointed us toward oxidant injury. Patricia’s results point toward a different cause of hemolysis. Ask which findings describe what is happening and which identify why it is happening."
           },
           "mastery": {
             "requires": [

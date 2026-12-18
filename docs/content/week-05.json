@@ -550,7 +550,7 @@
               },
               {
                 "id": "meaning-1",
-                "label": "Pigment can explain the dipstick"
+                "label": "Filtered pigment such as myoglobin can explain the dipstick"
               }
             ],
             "correct": {
@@ -558,7 +558,7 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "A weaker dipstick signal the next day does not guarantee recovering filtration.",
+            "explanation": "Filtered myoglobin can trigger the heme pad even when microscopy shows no intact red cells. The exertion makes muscle pigment plausible. The creatinine rise and sediment support the renal injury.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
@@ -569,26 +569,26 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "Which source comparison is most important for recognizing acute kidney injury?",
+            "prompt": "Which pair supports worsening kidney function despite a weaker urine heme signal?",
             "objectives": [
-              "Which source comparison is most important for recognizing acute kidney injury?"
+              "Which pair supports worsening kidney function despite a weaker urine heme signal?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "BUN 40 initially and 40 the next morning alone"
+                "label": "Weaker dipstick heme and unchanged BUN"
               },
               {
                 "id": "option-3",
-                "label": "A lower heme grade as evidence the kidneys recovered"
+                "label": "Unchanged BUN and no red cells seen"
               },
               {
                 "id": "option-1",
-                "label": "Creatinine 0.9 on arrival and 2.8 the next morning"
+                "label": "Rising creatinine and falling urine output"
               }
             ],
             "correct": "option-1",
-            "explanation": "Serial creatinine and reduced urine output are more informative here than the stable BUN or weaker heme signal.",
+            "explanation": "Creatinine rose from 0.9 to 2.8 mg/dL while urine output fell. The heme grade weakened over the same interval.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -647,7 +647,116 @@
             "MD3 REN 1 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "marathon-renal-trend",
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "activity": {
+            "title": "Compare the urine and renal trends",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-panel-3",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Ask about her usual running distance and open the vital signs, exam, labs, and original images. Review the arrival chemistry to unlock the next-morning panel.",
+            "cards": [
+              {
+                "title": "On arrival",
+                "testIds": [
+                  "panel-1-result-2",
+                  "panel-2-result-3",
+                  "panel-2-result-5"
+                ]
+              },
+              {
+                "title": "The next morning",
+                "findingIds": [
+                  "exam-2"
+                ],
+                "testIds": [
+                  "panel-3-result-2",
+                  "panel-3-result-3",
+                  "panel-3-result-4"
+                ]
+              }
+            ]
+          },
+          "steps": [
+            {
+              "id": "compare-arrival-and-morning",
+              "text": "The dipstick tells you about the heme signal. Follow the creatinine and urine output to track the kidney course.",
+              "questions": [
+                {
+                  "id": "pin-renal-trend",
+                  "prompt": "The urine heme signal weakened overnight. Which change tells you her kidney function worsened?",
+                  "hint": "Compare the creatinine from arrival with the next-morning value and review the urine output in the chart.",
+                  "correct": "rising-creatinine",
+                  "choices": [
+                    {
+                      "id": "rising-creatinine",
+                      "label": "Creatinine rose and urine output fell.",
+                      "feedback": "Those changes support worsening kidney function despite a weaker heme signal."
+                    },
+                    {
+                      "id": "weaker-heme",
+                      "label": "The dipstick heme signal weakened.",
+                      "feedback": "The dipstick tracks a heme signal. Use the creatinine and the amount of urine to assess the kidney course."
+                    },
+                    {
+                      "id": "absent-red-cells",
+                      "label": "No red cells were seen in either urine sample.",
+                      "feedback": "The sediment helps interpret the heme signal. The change in filtration is better captured by the creatinine and urine output."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start with the creatinine. It rose from 0.9 to 2.8 mg/dL, and the chart describes less urine the next morning."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "interpret-tubular-sediment",
+              "evidence": {
+                "title": "Next-morning sediment",
+                "specimenId": "specimen-2",
+                "recap": "The microscopy field shows a dense, brown granular structure."
+              },
+              "text": "Heme on the dipstick with no red cells in sediment raises the possibility of pigment. The race makes muscle pigment plausible. The source labels this structure a tubular epithelial cast, which adds evidence of tubular injury. The chart gives no creatine kinase measurement."
+            }
+          ],
+          "synthesis": {
+            "text": "Separate the clues. The dipstick and microscopy help explain the urine. The creatinine and urine output show the kidney course."
+          },
+          "mastery": {
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-panel-3",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Record the exercise history, vital signs, exam, urine findings, both chemistry time points, and original images.",
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ]
+          }
+        }
       }
     },
     {
@@ -807,7 +916,7 @@
           },
           {
             "id": "review-teaching-images",
-            "label": "Review additional teaching images",
+            "label": "Review the gross anatomy reference",
             "category": "imaging",
             "specimenIds": [
               "specimen-3"
@@ -878,12 +987,12 @@
             "assetPath": "assets/specimens/week-05-b-2.jpg",
             "width": 200,
             "height": 200,
-            "alt": "Axial abdominal section through the kidneys and anterior to the spine.",
+            "alt": "Axial abdominal CT through both renal regions. Tissue crosses the midline between them, just in front of the vertebra.",
             "attribution": "MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission."
           },
           {
             "id": "specimen-3",
-            "title": "Anatomic teaching specimen",
+            "title": "Gross anatomy reference",
             "modality": "Gross anatomy",
             "assetPath": "assets/specimens/week-05-b-3.jpg",
             "width": 232,
@@ -943,9 +1052,9 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "Which anatomic feature is the strongest clue on this axial slice?",
+            "prompt": "Which feature identifies the fused anatomy on this axial slice?",
             "objectives": [
-              "Which anatomic feature is the strongest clue on this axial slice?"
+              "Which feature identifies the fused anatomy on this axial slice?"
             ],
             "options": [
               {
@@ -962,7 +1071,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The answer identifies fused kidneys. Interpret the CT with the radiograph and the separately staged gross teaching specimen.",
+            "explanation": "The bridge of renal tissue anterior to the spine supports fusion. The clinical history and other findings are needed to interpret the post-traumatic symptoms.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -1056,26 +1165,26 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "Which sediment finding separates this case from the preceding one?",
+            "prompt": "What distinguishes this urine sample from the marathon runner’s?",
             "objectives": [
-              "Which sediment finding separates this case from the preceding one?"
+              "What distinguishes this urine sample from the marathon runner’s?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Granular cast with a negative blood dipstick"
+                "label": "The urine color alone establishes the cause."
               },
               {
                 "id": "option-1",
-                "label": "Numerous intact red cells"
+                "label": "Numerous intact red cells are present in this sediment."
               },
               {
                 "id": "option-2",
-                "label": "No red cells in the sediment"
+                "label": "Heme pigment is detected without any visible red cells."
               }
             ],
             "correct": "option-1",
-            "explanation": "The trauma case has actual red cells in sediment. The preceding case has dipstick heme without urinary red cells.",
+            "explanation": "The rider’s urine sediment shows numerous red cells. The runner’s heme pad was positive without visible red cells in sediment.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1135,7 +1244,89 @@
             "MD3 REN 1 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "riding-trauma-anatomy",
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "activity": {
+            "title": "Trace the kidney anatomy",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Ask where the patient hurts, then open the vital signs, exam, urine microscopy, trauma workup, and original images."
+          },
+          "steps": [
+            {
+              "id": "find-renal-bridge",
+              "evidence": {
+                "title": "Axial CT through both kidneys",
+                "specimenId": "specimen-2",
+                "recap": "Use the spine as a landmark."
+              },
+              "questions": [
+                {
+                  "id": "localize-renal-tissue",
+                  "prompt": "Where does the renal tissue appear joined?",
+                  "hint": "Use the vertebra as a landmark. Look toward the front of the image for tissue that crosses the midline.",
+                  "correct": "anterior-bridge",
+                  "choices": [
+                    {
+                      "id": "anterior-bridge",
+                      "label": "A bridge crosses the midline in front of the spine.",
+                      "feedback": "The bridge is the fusion clue. The faculty report describes a calculus as a separate finding."
+                    },
+                    {
+                      "id": "posterior-bridge",
+                      "label": "A bridge crosses the midline behind the spine.",
+                      "feedback": "Move forward from the vertebra. The bridging tissue is anterior to it."
+                    },
+                    {
+                      "id": "no-bridge",
+                      "label": "The two renal regions stay completely separate.",
+                      "feedback": "The teaching image shows tissue crossing between the two renal regions. Look just in front of the spine."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start at the spine and look just anterior to it. The midline bridge connects the renal tissue."
+                    }
+                  ]
+                }
+              ],
+              "text": "That bridge of tissue identifies the fusion. The calculus is a second finding. The history of trauma and the intact red cells in urine still matter when you consider the cause of his symptoms."
+            }
+          ],
+          "synthesis": {
+            "text": "Use the CT for anatomy and the sediment to identify intact urinary red cells. The gross anatomy image is a separate teaching reference available after the diagnosis."
+          },
+          "mastery": {
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Record the trauma history, vital signs, exam, urine microscopy, trauma workup, and original images.",
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ]
+          }
+        }
       }
     }
   ]

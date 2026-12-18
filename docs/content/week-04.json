@@ -54,7 +54,7 @@
             {
               "id": "intake",
               "speaker": "Ogden Carr’s caregiver",
-              "text": "He’s had pneumonia before. This time we were told it was Haemophilus, even though he had been vaccinated for it.",
+              "text": "He’s had pneumonia before. This time we were told it was Haemophilus.",
               "portrait": "week-04-patient-1",
               "choices": [
                 {
@@ -322,9 +322,9 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "Which portion of the tracing is strikingly reduced?",
+            "prompt": "Which feature of this tracing supports a humoral immune defect?",
             "objectives": [
-              "Which portion of the tracing is strikingly reduced?"
+              "Which feature of this tracing supports a humoral immune defect?"
             ],
             "options": [
               {
@@ -341,7 +341,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "A flattened gamma region supports markedly reduced circulating immunoglobulins. The answer slide reports a gamma fraction of zero.",
+            "explanation": "The report identifies a markedly reduced gamma globulin fraction. An albumin or beta peak does not account for that absent signal.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -440,26 +440,28 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "What test pair would characterize the suspected defect?",
+            "prompt": "Which pair of tests evaluates the suspected defect?",
             "objectives": [
-              "What test pair would characterize the suspected defect?"
+              "Which pair of tests evaluates the suspected defect?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Quantitative immunoglobulins and circulating B-cell enumeration"
+                "label": "Quantitative immunoglobulins and circulating B-cell numbers"
               },
               {
                 "id": "option-2",
-                "label": "Serum creatinine and blood glucose only"
+                "label": "BUN and creatinine",
+                "distractorExplanation": "Renal screening helps evaluate protein loss or kidney injury. It does not directly measure either part of the immune hypothesis."
               },
               {
                 "id": "option-3",
-                "label": "Coagulation time and D-dimer only"
+                "label": "A WBC count and differential alone",
+                "distractorExplanation": "A WBC count and routine differential do not specifically enumerate B cells or measure immunoglobulin levels."
               }
             ],
             "correct": "option-1",
-            "explanation": "Immunoglobulin levels and B-cell numbers test a specific hypothesis from the tracing. Their values are not supplied in the original vignette.",
+            "explanation": "Quantitative immunoglobulins evaluate antibody levels, while enumerating circulating B cells evaluates the mature B-cell compartment. Neither measurement is supplied in the vignette.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -514,10 +516,129 @@
             "specimen-1"
           ],
           "references": [
-            "MD3 HEM 4 faculty teaching material · slides 1–2."
+            "MD3 HEM 4 faculty teaching material · slides 1–2.",
+            "GeneReviews. X-linked agammaglobulinemia. https://www.ncbi.nlm.nih.gov/books/NBK1453/"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "absent-gamma-signal",
+          "activity": {
+            "title": "Read the missing signal",
+            "preparation": "Ask about prior infections, review the electrophoresis report, and request the original tracing.",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-panel-3",
+              "investigation:review-specimens"
+            ]
+          },
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "steps": [
+            {
+              "id": "locate-antibody-signal",
+              "text": "The gamma region is markedly reduced. That directs us toward humoral, or antibody-mediated, defense. BTK helps B cells mature. A block in that process can leave very few mature B cells and very low levels of circulating immunoglobulins.",
+              "evidence": {
+                "title": "Serum electrophoresis",
+                "testIds": [
+                  "panel-3-result-1"
+                ],
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "region-pick",
+                  "prompt": "Which region of the tracing normally shows much of the immunoglobulin signal?",
+                  "correct": "gamma",
+                  "hint": "The signal in question is the region reported as zero in the electrophoresis result.",
+                  "choices": [
+                    {
+                      "id": "albumin",
+                      "label": "The albumin peak",
+                      "feedback": "The large albumin peak reflects a different serum protein. Look farther along the tracing."
+                    },
+                    {
+                      "id": "gamma",
+                      "label": "The gamma region",
+                      "feedback": "This region contains much of the immunoglobulin signal. It is markedly reduced in the supplied trace."
+                    },
+                    {
+                      "id": "beta",
+                      "label": "The beta region",
+                      "feedback": "Some immunoglobulins can migrate elsewhere. The notably absent signal in this chart is the gamma region."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "The gamma region is the antibody signal to focus on here. Compare it with the prominent albumin peak."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "choose-characterization",
+              "text": "The tracing raises a hypothesis. Quantitative immunoglobulins and the number of circulating B cells would let us test it. The source does not supply organism serotype or postvaccination antibody measurements.",
+              "evidence": {
+                "title": "Infection history",
+                "findingIds": [
+                  "history-1",
+                  "history-2"
+                ]
+              },
+              "questions": [
+                {
+                  "id": "test-humoral-defect",
+                  "prompt": "Which pair checks antibody levels and the mature B-cell compartment?",
+                  "correct": "ig-and-b-cells",
+                  "hint": "You need one measurement of a protein in serum and one count of a cell population.",
+                  "choices": [
+                    {
+                      "id": "ig-and-b-cells",
+                      "label": "Quantitative immunoglobulins and circulating B-cell count",
+                      "feedback": "Those tests measure the two pieces of the hypothesis directly."
+                    },
+                    {
+                      "id": "renal",
+                      "label": "BUN and creatinine",
+                      "feedback": "These measurements describe renal function. They do not directly measure humoral defense."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Pair the antibody measurements with a count that identifies circulating B cells."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Connect the low gamma signal with recurrent bacterial infection. Use the tracing to describe the pattern and additional tests to characterize it."
+          },
+          "mastery": {
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ],
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-panel-3",
+              "investigation:review-specimens",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2"
+            ],
+            "preparation": "Review the infection history, vital signs and exam, CBC, renal screening, electrophoresis report, and original tracing."
+          }
+        }
       }
     },
     {
@@ -779,26 +900,28 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "What should the round thick-walled structures prompt the learner to evaluate?",
+            "prompt": "How should you interpret the two tissue fields together?",
             "objectives": [
-              "What should the round thick-walled structures prompt the learner to evaluate?"
+              "How should you interpret the two tissue fields together?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "A fungal process"
+                "label": "Renal barrier injury and a possible separate fungal process"
               },
               {
                 "id": "option-2",
-                "label": "An isolated vacuolated podocyte"
+                "label": "Confirmation of cryptococcal disease stage",
+                "distractorExplanation": "The source gives a morphology clue and does not establish how far infection has spread."
               },
               {
                 "id": "option-3",
-                "label": "An erythrocyte cast"
+                "label": "One tissue finding accounts for both processes",
+                "distractorExplanation": "The timed urine and renal field address protein loss. The second field addresses a possible fungal infection."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source identifies PAS-positive fungal walls and notes that mucicarmine can demonstrate a capsule, supporting cryptococcal infection.",
+            "explanation": "The renal finding helps explain protein loss in the context of HIV. The second field supports investigating a cryptococcal process. It leaves the tissue site and disease extent open.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -892,26 +1015,28 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "Which result can be interpreted quantitatively without correcting a source error?",
+            "prompt": "Which numeric result can you carry directly into the summary?",
             "objectives": [
-              "Which result can be interpreted quantitatively without correcting a source error?"
+              "Which numeric result can you carry directly into the summary?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Creatinine 5.4 g/dL compared with the usual mg/dL interval"
+                "label": "The printed creatinine interpreted as mg/dL",
+                "distractorExplanation": "The source prints a different unit. Converting or relabeling it without verification would introduce an assumption."
               },
               {
                 "id": "option-3",
-                "label": "A CD4 count inferred from the pathology"
+                "label": "A CD4 count inferred from the biopsy",
+                "distractorExplanation": "Tissue morphology does not give a measured CD4 count."
               },
               {
                 "id": "option-1",
-                "label": "Urine protein 2.5 g over 24 hours"
+                "label": "The measured 24-hour urine protein"
               }
             ],
             "correct": "option-1",
-            "explanation": "The timed protein result is interpretable. The printed creatinine unit must be verified, and a CD4 count is not given.",
+            "explanation": "The timed urine protein of 2.5 g over 24 hours is interpretable as printed. Verify the creatinine unit before applying a reference interval. The case does not give a CD4 count.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -967,10 +1092,131 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 4 faculty teaching material · slides 3–4."
+            "MD3 HEM 4 faculty teaching material · slides 3–4.",
+            "HIVMA/IDSA. Chronic kidney disease in HIV. https://www.idsociety.org/practice-guideline/chronic-kidney-disease-in-hiv/",
+            "NIH ClinicalInfo. Cryptococcosis. https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "renal-and-fungal-tracks",
+          "activity": {
+            "title": "Sort the two fields",
+            "preparation": "Open the kidney chemistry and timed urine result. Request the renal field and the second tissue field.",
+            "requires": [
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens"
+            ],
+            "cards": [
+              {
+                "title": "Verify source unit",
+                "recap": "The printed creatinine unit needs verification.",
+                "testIds": [
+                  "panel-1-result-1"
+                ]
+              }
+            ]
+          },
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "steps": [
+            {
+              "id": "sort-renal-field",
+              "text": "The kidney field and the measured protein loss belong together. Injury to the glomerular filtration barrier can let more protein pass into urine. Keep the printed creatinine unit separate until the source can be checked.",
+              "evidence": {
+                "title": "Renal field and timed urine",
+                "testIds": [
+                  "panel-2-result-1"
+                ],
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "place-renal-evidence",
+                  "prompt": "Which line of reasoning do the timed urine result and renal field belong in?",
+                  "correct": "protein-loss",
+                  "hint": "The urine result represents an amount of protein collected over a full day.",
+                  "choices": [
+                    {
+                      "id": "fungal",
+                      "label": "Possible fungal infection",
+                      "feedback": "The second tissue field raises that question. Start here by explaining why the urine contains more protein."
+                    },
+                    {
+                      "id": "protein-loss",
+                      "label": "Protein leak from kidney injury",
+                      "feedback": "The timed urine result quantifies protein loss. The renal field helps you think about the barrier that normally limits that loss."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start with what was measured. This card combines urine protein with the renal field."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sort-second-field",
+              "text": "The round structures raise a second question about fungal infection. The teaching image supports investigating cryptococcal infection, but the supplied source does not give the tissue site or describe disease extent.",
+              "evidence": {
+                "title": "Second tissue field",
+                "recap": "The original annotation marks a round structure. The source does not identify the tissue site.",
+                "specimenId": "specimen-2"
+              },
+              "questions": [
+                {
+                  "id": "place-second-field",
+                  "prompt": "Where does the second tissue field belong?",
+                  "correct": "fungal",
+                  "hint": "Use the original marker and ask what kind of structure is shown.",
+                  "choices": [
+                    {
+                      "id": "protein-loss",
+                      "label": "Protein leak from kidney injury",
+                      "feedback": "Use the renal field and timed urine to explain protein loss. The round structures in this field support a different line of investigation."
+                    },
+                    {
+                      "id": "fungal",
+                      "label": "Possible fungal infection",
+                      "feedback": "The source identifies round fungal structures in this teaching field. It does not state the site or extent of infection."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "The original marker points to a round structure. The teaching source identifies a fungal finding."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Keep the renal mechanism and the possible fungal process distinct as you explain the two fields. Use the measured urine protein and flag the creatinine unit for verification."
+          },
+          "mastery": {
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ],
+            "requires": [
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens",
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam"
+            ],
+            "preparation": "Record the renal referral, vital signs and exam, kidney chemistry, urinary protein and infection record, and both fields."
+          }
+        }
       }
     }
   ]

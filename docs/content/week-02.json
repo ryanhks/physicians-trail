@@ -3,14 +3,14 @@
   "title": "Beneath the Surface",
   "block": "HEM 2",
   "week": 2,
-  "intro": "Good morning! We have two patients waiting, the first is a little boy brought in by his parents who has been refusing to walk and the other has been having shortness of breath.",
+  "intro": "Two patients are waiting this morning. Alan’s family is worried because he’s stopped walking. Amy has had trouble catching her breath.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
     "location": "Coastal clinic · Intake",
     "art": "clinic-exterior"
   },
-  "transition": "Nurse Hina closes the child’s chart and brings the laboratory’s next referral. This time the blood and urine arrive together.",
+  "transition": "Nurse Hina closes Alan’s chart. “Amy is ready to talk. Her blood work and urine results are in, too.”",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "The first case redirects attention from a fall and high calcium to lymphoblasts and evolving counts. The second pairs a myeloid smear with crystal-associated kidney injury before cytotoxic treatment. Both show how a marrow disorder can announce itself outside the marrow.",
+    "summary": "Alan’s first blood count was one moment in time. The repeat showed what changed, and the marrow gave us a way to explain it. In Amy’s case, the smear helped identify the cell lineage, and the timing of the kidney findings mattered. Both cases asked us to connect what we saw in the blood with what the patient was experiencing.",
     "sources": [
       "MD3 HEM 2 faculty teaching material · slides 1–4."
     ],
@@ -37,8 +37,8 @@
       "title": "The boy who would not walk",
       "vignette": "Alan Lau is a 4-year-old boy brought in for back pain and refusal to walk.",
       "scene": {
-        "speaker": "Alan Lau’s caregiver",
-        "portrait": "week-02-patient-1",
+        "speaker": "Christina Lau",
+        "portrait": "alan-mom",
         "location": "Coastal clinic · Examination room",
         "art": "examination-room"
       },
@@ -53,13 +53,13 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Alan Lau’s caregiver",
-              "text": "A tired appearing boy looks up at you smiling weakly, his mother is sitting next to him.",
-              "portrait": "week-02-patient-1",
+              "speaker": "Christina Lau",
+              "text": "He won’t walk much now. He’s also been getting tired so easily. He fell asleep at his cousin’s birthday party, and that’s not like him.",
+              "portrait": "alan-mom",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "When did you first notice he wasn't himself?",
+                  "label": "When did you first notice a change?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -67,7 +67,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Tell me about these spots?",
+                  "label": "What did the spots look like?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -95,7 +95,7 @@
               "id": "history-1",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "About 3 or 4 weeks ago. He just kept catching colds, and he's been so tired. He fell asleep at his cousin's birthday party, which he never does. This week he just started getting these little spots all over",
+              "text": "Three or four weeks ago. He kept catching colds, and he’s been worn out. Now he’s limping and wants me to carry him.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -108,7 +108,7 @@
               "id": "history-2",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "They're little red dots on his legs and he's been getting these bruises, but says he hasn't been falling or anything.",
+              "text": "Little red dots on his legs. He’s been getting bruises I can’t explain.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -121,7 +121,7 @@
               "id": "history-3",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "His gums started to bleed when we brushed his teeth last night.",
+              "text": "His gums bled when we brushed his teeth last night.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -132,9 +132,9 @@
             },
             {
               "id": "history-4",
-              "speaker": "Alan Lau’s caregiver",
-              "portrait": "week-02-patient-1",
-              "text": "No bleeding problems that I can think of, my sister had breast cancer.",
+              "speaker": "Christina Lau",
+              "portrait": "alan-mom",
+              "text": "No bleeding problems that I know of. My sister had breast cancer.",
               "choices": [
                 {
                   "id": "return-history-4",
@@ -148,23 +148,23 @@
         "findings": [
           {
             "id": "history-1",
-            "title": "Timeline",
-            "text": "Approximately 1 month history of recurrent colds followed by limping."
+            "title": "When did you first notice a change?",
+            "text": "Three or four weeks ago. He kept catching colds, and he’s been worn out. Now he’s limping and wants me to carry him."
           },
           {
             "id": "history-2",
-            "title": "Mobility",
-            "text": "Mother noticed red dots and bruising on extremities."
+            "title": "What did the spots look like?",
+            "text": "Little red dots on his legs. He’s been getting bruises I can’t explain."
           },
           {
             "id": "history-3",
-            "title": "Mobility",
-            "text": "Gums bleeding when brushing teeth."
+            "title": "Any unusual bleeding?",
+            "text": "His gums bled when we brushed his teeth last night."
           },
           {
             "id": "history-4",
-            "title": "Mobility",
-            "text": "No family history of bleeding disorders."
+            "title": "Any family history of blood problems or cancer?",
+            "text": "No bleeding problems that I know of. My sister had breast cancer."
           },
           {
             "id": "vitals",
@@ -180,7 +180,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "When did you first notice he wasn't himself?",
+            "label": "When did you first notice a change?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -189,7 +189,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "Tell me about these spots?",
+            "label": "What did the spots look like?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -436,7 +436,7 @@
             {
               "id": "option-3",
               "label": "Isolated traumatic injury",
-              "feedback": "A fall can explain pain temporally, but does not explain the evolving CBC or lymphoblast expansion."
+              "feedback": "An isolated injury could explain pain. It would leave the falling counts and lymphoblast expansion unexplained."
             },
             {
               "id": "option-4",
@@ -504,7 +504,7 @@
             "id": "mechanism",
             "type": "sequence",
             "title": "Trace the mechanism",
-            "prompt": "In a child with the same marrow findings, the first CBC is still normal. Which sequence explains why several counts could fall later?",
+            "prompt": "Another child has marrow expanded by lymphoblasts. The first CBC is in range, then hemoglobin and the white count fall. Which sequence connects the marrow findings to those changes?",
             "objectives": [
               "Place the causal steps in order."
             ],
@@ -527,7 +527,7 @@
               "step-2",
               "step-3"
             ],
-            "explanation": "Marrow expansion can precede obvious peripheral count changes. A normal first CBC does not make the subsequent trend irrelevant.",
+            "explanation": "Expanding lymphoblasts can interfere with production of multiple cell lines. The counts can fall later even if the first CBC is in range. The total white count alone cannot establish neutropenia.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
@@ -695,7 +695,7 @@
                   "panel-3-result-1"
                 ]
               },
-              "text": "Alan’s first hemoglobin was reported as normal. It fell on the repeat CBC. A falling hemoglobin can help explain why he looks pale and tires easily. Use the change alongside what you saw on his exam.",
+              "text": "His first hemoglobin was in range. On repeat it had fallen. That change helps explain why he’s pale and tires easily.",
               "diagram": [
                 "Hemoglobin was initially normal",
                 "Hemoglobin declined on repeat",
@@ -716,35 +716,35 @@
               },
               "questions": [
                 {
-                  "id": "connect-white-cells",
-                  "prompt": "Alan’s white count also fell. Which part of his history would make you look more closely at the types and numbers of white cells?",
-                  "hint": "Which blood cells help the body fight infection?",
-                  "correct": "repeated-colds",
+                  "id": "check-differential",
+                  "prompt": "His total white count also fell. Which report would help you assess whether his neutrophil count is low?",
+                  "hint": "The total count includes several types of white blood cells.",
+                  "correct": "cbc-diff",
                   "choices": [
                     {
-                      "id": "repeated-colds",
-                      "label": "He had repeated colds.",
-                      "feedback": "Yes. The history raises a question about infection defenses. The reported change in total white cells alone does not establish a low neutrophil count."
+                      "id": "cbc-diff",
+                      "label": "Repeat CBC with differential",
+                      "feedback": "The differential shows the neutrophil proportion. Combine that with the total white count to assess the absolute neutrophil count."
                     },
                     {
-                      "id": "pallor",
-                      "label": "He looks pale.",
-                      "feedback": "Pallor is better connected to the hemoglobin trend. White cells help defend against infection."
+                      "id": "calcium-pth",
+                      "label": "Calcium and PTH",
+                      "feedback": "Those results help explain the high calcium. Look for a report that distinguishes the different white cell types."
                     },
                     {
-                      "id": "bruising",
-                      "label": "His mother noticed bruising.",
-                      "feedback": "Bruising prompts a look at platelets and other causes of bleeding. The white cell differential helps assess infection defenses."
+                      "id": "radiograph",
+                      "label": "Spine radiograph",
+                      "feedback": "The radiograph evaluates a different question. Look for a report that distinguishes the white cell types."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "The repeated illnesses make the white cell differential worth a closer look."
+                      "feedback": "A differential helps distinguish neutrophils from other white cells."
                     }
                   ]
                 }
               ],
-              "text": "Check which white cells are changing before inferring how well Alan can fight infection. The case documents a fall in total white cells without giving a repeat differential."
+              "text": "Alan’s chart documents a fall in total white cells. The repeat differential is missing, so we can’t tell from this report if his neutrophil count is low."
             },
             {
               "id": "marrow-synthesis",
@@ -756,7 +756,7 @@
                 ],
                 "specimenId": "specimen-2"
               },
-              "text": "The marrow is crowded with immature lymphoid cells. Their expansion can interfere with normal blood cell production. This gives us one way to connect the falling hemoglobin and white count.",
+              "text": "There are many immature lymphoid cells in this marrow. As they build up, normal blood cell production can be disrupted. That helps explain why more than one count fell.",
               "diagram": [
                 "Immature lymphoid cells expand in the marrow",
                 "Normal blood cell production is disrupted",
@@ -765,7 +765,7 @@
             }
           ],
           "synthesis": {
-            "text": "Use the symptoms, the change across the two CBCs, and the marrow report together. Each tells you something different about Alan’s chart."
+            "text": "The first CBC was one moment in time. The repeat CBC showed us what changed. The marrow gave us a way to explain it."
           },
           "mastery": {
             "requires": [
@@ -891,7 +891,7 @@
           {
             "id": "history-2",
             "title": "Timing of kidney injury",
-            "text": "The deck classifies the lysis as spontaneous, before chemotherapy."
+            "text": "The kidney findings and urine sample were documented before chemotherapy."
           },
           {
             "id": "vitals",
@@ -1071,9 +1071,9 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "Which inclusion in the highlighted cell supports the lineage favored by the deck?",
+            "prompt": "Which finding in the original blood field supports a myeloid lineage?",
             "objectives": [
-              "Which inclusion in the highlighted cell supports the lineage favored by the deck?"
+              "Which finding in the original blood field supports a myeloid lineage?"
             ],
             "options": [
               {
@@ -1090,7 +1090,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The answer slide labels an Auer rod in the blast. Interpret the original low-resolution image alongside the marked teaching identification.",
+            "explanation": "The source identifies a needle-like Auer rod in a blast. The low hemoglobin can help explain her breathlessness but gives little information about the lineage. The image is low resolution, so use the source identification with the field.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -1189,26 +1189,28 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "Which pattern warrants attention to kidney function as well as anemia?",
+            "prompt": "What makes spontaneous tumor lysis plausible in this chart?",
             "objectives": [
-              "Which pattern warrants attention to kidney function as well as anemia?"
+              "What makes spontaneous tumor lysis plausible in this chart?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Only an isolated abnormal blood smear"
+                "label": "An Auer rod by itself",
+                "distractorExplanation": "An Auer rod helps classify the blast’s lineage. It does not establish lysis or its timing."
               },
               {
                 "id": "option-1",
-                "label": "Hemoglobin 7 with BUN 30 and creatinine 3"
+                "label": "Renal impairment and urine crystals before therapy"
               },
               {
                 "id": "option-2",
-                "label": "Hemoglobin 7 with no renal results available"
+                "label": "A month of fatigue and low hemoglobin",
+                "distractorExplanation": "This helps explain the presenting symptoms. It provides little evidence about the cause of her kidney impairment."
               }
             ],
             "correct": "option-1",
-            "explanation": "The low hemoglobin and abnormal renal results are separate findings. They support a two-part explanation.",
+            "explanation": "Kidney impairment and source-identified uric acid crystals appeared before therapy, supporting the case interpretation. The record omits the full chemistry panel required to assign a formal tumor lysis classification.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1264,10 +1266,127 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 2 faculty teaching material · slides 3–4."
+            "MD3 HEM 2 faculty teaching material · slides 3–4.",
+            "Merck Manual Professional Edition. Acute myeloid leukemia. https://www.merckmanuals.com/professional/oncology/leukemias/acute-myeloid-leukemia-aml",
+            "eviQ. Prevention of tumour lysis syndrome. https://www.eviq.org.au/clinical-resources/side-effect-and-toxicity-management/prophylaxis-and-treatment/108-prevention-of-tumour-lysis-syndrome"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "amy-evidence-tracks",
+          "activity": {
+            "title": "Sort the evidence",
+            "preparation": "Ask about treatment timing, review the renal chemistry, and request the original smear and urine images.",
+            "requires": [
+              "investigation:record-history-2",
+              "investigation:review-panel-2",
+              "investigation:review-specimens"
+            ]
+          },
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "steps": [
+            {
+              "id": "separate-lineage",
+              "text": "The source identifies a thin, rod-shaped inclusion in this blast. It is an Auer rod. That tells us something about the cell’s lineage.",
+              "evidence": {
+                "title": "Peripheral blood",
+                "recap": "The original low-resolution field marks a narrow, rod-shaped inclusion in a large immature cell.",
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "smear-lane",
+                  "prompt": "Which question does the marked blood-smear finding help answer?",
+                  "correct": "lineage",
+                  "hint": "This image shows a blood cell. Think about the information that a shape inside a cell can add.",
+                  "choices": [
+                    {
+                      "id": "renal-injury",
+                      "label": "What might explain the kidney injury?",
+                      "feedback": "The blood smear helps establish the kind of abnormal cell. Use kidney chemistry, urine sediment, and timing to explore renal injury."
+                    },
+                    {
+                      "id": "lineage",
+                      "label": "What kind of cell is this?",
+                      "feedback": "The thin inclusion in the blast supports a myeloid lineage."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start by identifying what the image shows. It is a blood field with a blast containing a thin inclusion."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "separate-renal",
+              "text": "When cells break down, their nucleic acids supply material that can be converted to uric acid. The kidney findings appeared before chemotherapy. The chart does not give all the chemistry values needed for a formal tumor lysis classification.",
+              "evidence": {
+                "title": "Kidney evidence",
+                "findingIds": [
+                  "history-2"
+                ],
+                "testIds": [
+                  "panel-2-result-1",
+                  "panel-2-result-2"
+                ],
+                "specimenId": "specimen-2"
+              },
+              "questions": [
+                {
+                  "id": "urine-lane",
+                  "prompt": "What does the urine field help us explain when paired with the timing and kidney tests?",
+                  "correct": "renal-injury",
+                  "hint": "Look for the evidence from the urine, the chemistry, and the timing of the sample.",
+                  "choices": [
+                    {
+                      "id": "lineage",
+                      "label": "The lineage of the abnormal blood cell",
+                      "feedback": "The urine field contributes a kidney clue. The inclusion on the blood smear addresses lineage."
+                    },
+                    {
+                      "id": "renal-injury",
+                      "label": "A possible cause of kidney injury",
+                      "feedback": "The crystals support the case’s lysis explanation when interpreted alongside kidney impairment that preceded treatment."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "This specimen is urine sediment. The teaching source identifies the angular structures as uric acid crystals."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Present the blood-smear and kidney findings separately. Then use the treatment timeline to explain why the source calls the lysis spontaneous."
+          },
+          "mastery": {
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ],
+            "requires": [
+              "investigation:record-history-2",
+              "investigation:review-panel-2",
+              "investigation:review-specimens",
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1"
+            ],
+            "preparation": "Recheck the symptom history, treatment timing, vital signs, exam, CBC, renal chemistry, and specimens before the Mastery Check."
+          }
+        }
       }
     }
   ]
