@@ -3,14 +3,14 @@
   "title": "The Missing Signal",
   "block": "HEM 4",
   "week": 4,
-  "intro": "Two referrals prompt questions about host defenses. Nurse Hina sets out the chart and the laboratory leaves the original figures for review.",
+  "intro": "Ogden’s caregiver is here with another pneumonia referral. When you’ve heard what happened, I’ll bring the lab tracing in. There’s a young man waiting after him who wants help making sense of a kidney biopsy.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
     "location": "Coastal clinic · Intake",
     "art": "clinic-exterior"
   },
-  "transition": "The electrophoresis report goes back into the first chart. The second referral arrives with kidney findings and two tissue fields.",
+  "transition": "Peter’s brought the lab report and two images. He’s had a few appointments already, but he’s still waiting to hear what the biopsy found.",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "The first case uses an absent gamma fraction and recurrent respiratory infection to point to deficient antibody production. The second uses tissue patterns to distinguish HIV-associated kidney disease from a concurrent opportunistic infection.",
+    "summary": "Ogden’s infections came back because his antibody defenses were weak. The missing gamma signal gave us a way to test that idea. Peter’s results called for two explanations. The kidney findings explain the protein leak, and the separate tissue field raises a question about an opportunistic infection.",
     "sources": [
       "MD3 HEM 4 faculty teaching material · slides 1–4."
     ],
@@ -35,7 +35,7 @@
     {
       "id": "week-04-patient-a",
       "title": "A returning pneumonia",
-      "vignette": "Ogden Carr, an 8-year-old boy, has Haemophilus influenzae pneumonia and a history of recurrent bacterial pneumonias.",
+      "vignette": "Ogden Carr is 8. He’s being seen for another bacterial pneumonia, this time attributed to Haemophilus influenzae. His caregiver wants to know why it keeps happening.",
       "patientCaption": "8-year-old boy",
       "scene": {
         "speaker": "Ogden Carr’s caregiver",
@@ -55,12 +55,12 @@
             {
               "id": "intake",
               "speaker": "Ogden Carr’s caregiver",
-              "text": "He’s had pneumonia before. This time we were told it was Haemophilus.",
+              "text": "The doctor said it’s pneumonia again. I know a kid can get sick more than once, but this keeps getting into his lungs. Is there a reason for that?",
               "portrait": "week-04-patient-1",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "Has he had infections like this before?",
+                  "label": "Has Ogden had pneumonia before this illness?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -68,7 +68,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What do you know about his vaccinations?",
+                  "label": "What do you remember about Ogden’s childhood shots?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -80,11 +80,11 @@
               "id": "history-1",
               "speaker": "Ogden Carr’s caregiver",
               "portrait": "week-04-patient-1",
-              "text": "Yes, he’s had bacterial pneumonia before.",
+              "text": "Yes, more than once. They told us those were bacterial pneumonias, too. That’s what has me worried.",
               "choices": [
                 {
                   "id": "return-history-1",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -93,11 +93,11 @@
               "id": "history-2",
               "speaker": "Ogden Carr’s caregiver",
               "portrait": "week-04-patient-1",
-              "text": "He was vaccinated against Haemophilus influenzae, but still had this pneumonia.",
+              "text": "I remember him getting the Hib shot. When the doctor said \"Haemophilus,\" I thought that was the same thing. I can ask his pediatrician for the shot record.",
               "choices": [
                 {
                   "id": "return-history-2",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -108,12 +108,12 @@
           {
             "id": "history-1",
             "title": "Infection pattern",
-            "text": "Previous episodes of bacterial pneumonia."
+            "text": "Caregiver reports multiple prior bacterial pneumonias. The ages and organisms from those episodes are unknown."
           },
           {
             "id": "history-2",
             "title": "Vaccine history",
-            "text": "Source reports vaccination for H. influenzae. Dose timing and organism serotype are not stated."
+            "text": "The caregiver recalls Hib vaccination. Vaccine dates and the serotype of the current infection are unknown."
           },
           {
             "id": "vitals",
@@ -129,7 +129,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "Has he had infections like this before?",
+            "label": "Has Ogden had pneumonia before this illness?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -138,7 +138,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What do you know about his vaccinations?",
+            "label": "What do you remember about Ogden’s childhood shots?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -277,10 +277,10 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Explain the recurrent pneumonias",
+          "prompt": "An 8-year-old boy has recurrent bacterial pneumonias and an almost absent gamma region. His urine has no protein. Which diagnosis best accounts for that combination?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "An 8-year-old boy has recurrent bacterial pneumonias and an almost absent gamma region. His urine has no protein. Which diagnosis best accounts for that combination?"
           ],
           "options": [
             {
@@ -289,22 +289,25 @@
             },
             {
               "id": "option-2",
-              "label": "Isolated selective IgA deficiency",
-              "feedback": "Selective deficiency does not usually eliminate the entire gamma fraction."
+              "label": "Selective IgA deficiency",
+              "feedback": "A selective IgA deficiency typically preserves IgG and IgM. That would leave much of the gamma signal present.",
+              "distractorExplanation": "A selective IgA deficiency typically preserves IgG and IgM. That would leave much of the gamma signal present."
             },
             {
               "id": "option-3",
-              "label": "Nephrotic syndrome with antibody loss",
-              "feedback": "The source urinalysis does not show proteinuria to support a nephrotic loss mechanism."
+              "label": "Nephrotic syndrome with urinary antibody loss",
+              "feedback": "Antibodies can be lost in nephrotic syndrome. Ogden’s urine has no protein to support that explanation.",
+              "distractorExplanation": "Antibodies can be lost in nephrotic syndrome. Ogden’s urine has no protein to support that explanation."
             },
             {
               "id": "option-4",
-              "label": "Isolated complement-mediated susceptibility",
-              "feedback": "Complement defects do not explain the absent gamma fraction by themselves."
+              "label": "Terminal complement deficiency",
+              "feedback": "A complement defect can predispose to bacterial infection. By itself it leaves the marked loss of circulating immunoglobulin signal unexplained.",
+              "distractorExplanation": "A complement defect can predispose to bacterial infection. By itself it leaves the marked loss of circulating immunoglobulin signal unexplained."
             }
           ],
           "correct": "option-1",
-          "explanation": "The source labels Bruton agammaglobulinemia. Recurrent bacterial pneumonia in a boy and a profoundly low gamma fraction favor a B-cell maturation disorder.",
+          "explanation": "X-linked agammaglobulinemia ties these clues together. A block in B-cell maturation explains broadly reduced antibodies. The clean urine makes urinary protein loss a poor explanation. Quantitative immunoglobulins, B-cell enumeration, and BTK testing can characterize and confirm the suspected defect.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -315,57 +318,59 @@
             "investigation:review-panel-3",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Compare a problem making antibodies, a problem losing them, and an immune defect in a different pathway.",
+          "retryFeedback": "Look for a disorder that can lower several classes of antibody enough to flatten the gamma region."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "Which feature of this tracing supports a humoral immune defect?",
+            "title": "Connect the tracing to antibody levels",
+            "prompt": "Use the shape of Ogden’s tracing to predict his quantitative immunoglobulin results. Which pattern best fits?",
             "objectives": [
-              "Which feature of this tracing supports a humoral immune defect?"
+              "Use the shape of Ogden’s tracing to predict his quantitative immunoglobulin results. Which pattern best fits?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Beta region"
+                "label": "Low IgA with preserved IgG and IgM",
+                "distractorExplanation": "IgG contributes substantially to the gamma region. Preserved IgG makes a near-flat gamma region harder to explain."
               },
               {
                 "id": "option-1",
-                "label": "Gamma region"
+                "label": "Very low levels across several immunoglobulin classes"
               },
               {
                 "id": "option-2",
-                "label": "Albumin peak"
+                "label": "Low albumin with broadly preserved immunoglobulins",
+                "distractorExplanation": "The albumin peak is prominent. The most striking reduction is where much of the antibody signal normally lies."
               }
             ],
             "correct": "option-1",
-            "explanation": "The report identifies a markedly reduced gamma globulin fraction. An albumin or beta peak does not account for that absent signal.",
+            "explanation": "The gamma region contains much of the circulating immunoglobulin signal. Its near absence makes a marked reduction in several antibody classes more likely than isolated IgA deficiency. Immunoglobulin levels still need to be measured.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-1",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Look across the whole tracing. The key is which group of serum proteins contributes most to the flattened region."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace the source’s BTK mechanism.",
+            "title": "Trace the defect from BTK to infection",
+            "prompt": "Start with the altered signal inside the B cell. Arrange the steps that explain why Ogden keeps getting bacterial pneumonias.",
             "objectives": [
               "Place the causal steps in order."
             ],
             "options": [
               {
                 "id": "step-3",
-                "label": "Markedly reduced antibody production"
+                "label": "Production of circulating antibodies falls"
               },
               {
                 "id": "step-4",
-                "label": "Recurrent bacterial infection"
+                "label": "Bacterial respiratory infections recur"
               },
               {
                 "id": "step-1",
@@ -373,7 +378,7 @@
               },
               {
                 "id": "step-2",
-                "label": "Impaired B-cell maturation"
+                "label": "B-cell maturation stalls"
               }
             ],
             "correct": [
@@ -382,18 +387,18 @@
               "step-3",
               "step-4"
             ],
-            "explanation": "The source links Bruton tyrosine kinase dysfunction to failed B-cell development and ineffective humoral protection.",
+            "explanation": "BTK signaling supports B-cell maturation. When that step fails, fewer mature B cells are available to become antibody-producing cells. The shortage of antibodies weakens protection against bacteria.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Put the change in B-cell development before the change in serum proteins and before the clinical consequence."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match findings to their interpretation.",
+            "title": "Separate three kinds of evidence",
+            "prompt": "On rounds, explain what each clue contributes to the question of whether Ogden is making enough antibodies.",
             "objectives": [
               "Distinguish what each piece of evidence can tell you."
             ],
@@ -414,15 +419,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "No support for nephrotic loss in this case"
+                "label": "Weakens urinary protein loss as the explanation"
               },
               {
                 "id": "meaning-3",
-                "label": "Pattern compatible with impaired humoral defense"
+                "label": "Raises concern for ineffective antibody-mediated defense"
               },
               {
                 "id": "meaning-1",
-                "label": "Marked hypogammaglobulinemia"
+                "label": "Suggests a broad shortage of circulating antibodies"
               }
             ],
             "correct": {
@@ -430,74 +435,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "A low gamma fraction identifies an antibody problem. History and renal screening help distinguish production from loss.",
+            "explanation": "The gamma fraction flags a deficit in serum antibody signal. The urine result weakens urinary loss as the cause. The infection history tells us why poor humoral protection would matter for this child.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Separate the clue that measures serum proteins, the clue that tests an alternative, and the clue that gives the clinical pattern."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "Which pair of tests evaluates the suspected defect?",
+            "title": "Test a specific prediction",
+            "prompt": "You suspect that Ogden’s gamma region is flat because very few B cells matured. Which two results would test both parts of that prediction directly?",
             "objectives": [
-              "Which pair of tests evaluates the suspected defect?"
+              "You suspect that Ogden’s gamma region is flat because very few B cells matured. Which two results would test both parts of that prediction directly?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Quantitative immunoglobulins and circulating B-cell numbers"
+                "label": "Quantitative immunoglobulins and a circulating B-cell count"
               },
               {
                 "id": "option-2",
-                "label": "BUN and creatinine",
-                "distractorExplanation": "Renal screening helps evaluate protein loss or kidney injury. It does not directly measure either part of the immune hypothesis."
+                "label": "Serum albumin and urine protein quantification",
+                "distractorExplanation": "These can investigate protein loss. They leave the size of the circulating B-cell compartment unknown."
               },
               {
                 "id": "option-3",
-                "label": "A WBC count and differential alone",
-                "distractorExplanation": "A WBC count and routine differential do not specifically enumerate B cells or measure immunoglobulin levels."
+                "label": "A repeat CBC with differential and C-reactive protein",
+                "distractorExplanation": "These can show a response to infection. A routine differential does not distinguish mature B cells from other lymphocytes."
               }
             ],
             "correct": "option-1",
-            "explanation": "Quantitative immunoglobulins evaluate antibody levels, while enumerating circulating B cells evaluates the mature B-cell compartment. Neither measurement is supplied in the vignette.",
+            "explanation": "Quantitative immunoglobulins measure the antibody supply. Flow cytometry can count the circulating mature B cells. The two measurements let you distinguish a shortage of antibodies from the cellular defect you're proposing.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Choose one measurement of the products and one measurement of the cells needed to make them."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "Which long-term principle comes from the deck?",
+            "title": "Consider how to prevent the next infection",
+            "prompt": "Ogden’s current infection is being treated. Immunology confirms a profound B-cell maturation defect. Which long-term approach addresses the underlying gap in protection?",
             "objectives": [
-              "Which long-term principle comes from the deck?"
+              "Ogden’s current infection is being treated. Immunology confirms a profound B-cell maturation defect. Which long-term approach addresses the underlying gap in protection?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Avoid treating bacterial pneumonia because it is recurrent"
+                "label": "A plan to treat each new pneumonia when it occurs",
+                "distractorExplanation": "Prompt treatment helps with individual infections. On its own, this plan leaves the baseline antibody deficit in place."
               },
               {
                 "id": "option-1",
-                "label": "Specialist-directed immunoglobulin replacement and infection prevention"
+                "label": "Immunoglobulin replacement with an infection prevention plan"
               },
               {
                 "id": "option-2",
-                "label": "Repeat vaccination alone to replace missing immunoglobulins"
+                "label": "A repeat Hib series as the main preventive strategy",
+                "distractorExplanation": "A vaccine depends on the recipient mounting an immune response. A profound B-cell defect can limit that response."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source names intravenous immunoglobulin replacement. Specific routes, schedules, and vaccine plans require specialist guidance.",
+            "explanation": "Specialist-directed immunoglobulin replacement supplies antibodies he cannot make in adequate amounts. A plan to prevent and promptly address infections is also important. His existing infection still needs its own care.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Ask which option supplies a functional product that his B cells cannot reliably produce."
           }
         ],
         "codex": {
@@ -518,10 +525,12 @@
           ],
           "references": [
             "MD3 HEM 4 faculty teaching material · slides 1–2.",
-            "GeneReviews. X-linked agammaglobulinemia. https://www.ncbi.nlm.nih.gov/books/NBK1453/"
+            "GeneReviews. X-linked agammaglobulinemia. https://www.ncbi.nlm.nih.gov/books/NBK1453/",
+            "CDC. Clinical Overview of Haemophilus influenzae Disease. https://www.cdc.gov/hi-disease/hcp/clinicians/",
+            "CDC. Clinical Overview of Haemophilus influenzae Disease. https://www.cdc.gov/hi-disease/hcp/clinicians/"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The tracing describes serum protein fractions. The chart includes neither quantitative immunoglobulins nor a count of circulating B cells. Confirm those separately.",
         "teachingSequence": {
           "id": "absent-gamma-signal",
           "activity": {
@@ -540,7 +549,7 @@
           "steps": [
             {
               "id": "locate-antibody-signal",
-              "text": "The gamma region is markedly reduced. That directs us toward humoral, or antibody-mediated, defense. BTK helps B cells mature. A block in that process can leave very few mature B cells and very low levels of circulating immunoglobulins.",
+              "text": "I’d set Ogden’s CBC beside the tracing. A high white count makes sense during pneumonia, and he can still be short on antibodies. The flat gamma region is our clue. BTK passes along signals that help B cells mature, so a defect there can leave too few cells to supply antibodies.",
               "evidence": {
                 "title": "Serum electrophoresis",
                 "testIds": [
@@ -551,29 +560,29 @@
               "questions": [
                 {
                   "id": "region-pick",
-                  "prompt": "Which region of the tracing normally shows much of the immunoglobulin signal?",
+                  "prompt": "Ogden’s white count rose during this infection. Where would you look on this tracing for a separate clue about his antibody supply?",
                   "correct": "gamma",
-                  "hint": "The signal in question is the region reported as zero in the electrophoresis result.",
+                  "hint": "A white count and a serum protein tracing measure different things. Look for a broad region where antibodies usually migrate.",
                   "choices": [
                     {
                       "id": "albumin",
-                      "label": "The albumin peak",
-                      "feedback": "The large albumin peak reflects a different serum protein. Look farther along the tracing."
+                      "label": "The tall albumin peak",
+                      "feedback": "Albumin is abundant in serum. Antibodies contribute mostly to a different region on the tracing."
                     },
                     {
                       "id": "gamma",
-                      "label": "The gamma region",
-                      "feedback": "This region contains much of the immunoglobulin signal. It is markedly reduced in the supplied trace."
+                      "label": "The near-flat gamma region",
+                      "feedback": "The gamma region reflects much of the circulating antibody signal. Its near absence is meaningful even with an elevated total white count."
                     },
                     {
                       "id": "beta",
                       "label": "The beta region",
-                      "feedback": "Some immunoglobulins can migrate elsewhere. The notably absent signal in this chart is the gamma region."
+                      "feedback": "Some immunoglobulins can migrate there. The conspicuous deficit in this tracing is farther toward gamma."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "The gamma region is the antibody signal to focus on here. Compare it with the prominent albumin peak."
+                      "feedback": "The tall peak shows albumin. Scan across to the flatter gamma region, where much of the antibody signal usually sits."
                     }
                   ]
                 }
@@ -581,7 +590,7 @@
             },
             {
               "id": "choose-characterization",
-              "text": "The tracing raises a hypothesis. Quantitative immunoglobulins and the number of circulating B cells would let us test it. The source does not supply organism serotype or postvaccination antibody measurements.",
+              "text": "I’d measure the antibodies and count the B cells before settling on a mechanism. I’d also ask the lab for the organism’s serotype. Hib vaccination targets type b. Ogden’s record identifies H. influenzae without specifying the serotype.",
               "evidence": {
                 "title": "Infection history",
                 "findingIds": [
@@ -592,24 +601,24 @@
               "questions": [
                 {
                   "id": "test-humoral-defect",
-                  "prompt": "Which pair checks antibody levels and the mature B-cell compartment?",
+                  "prompt": "Ogden’s caregiver asks whether the vaccine failed. Which follow-up can tell us whether he has a broader problem making antibodies?",
                   "correct": "ig-and-b-cells",
-                  "hint": "You need one measurement of a protein in serum and one count of a cell population.",
+                  "hint": "Think about what you would measure even if the lab later reports an H. influenzae serotype other than type b.",
                   "choices": [
                     {
                       "id": "ig-and-b-cells",
-                      "label": "Quantitative immunoglobulins and circulating B-cell count",
-                      "feedback": "Those tests measure the two pieces of the hypothesis directly."
+                      "label": "Measure several immunoglobulin classes and count B cells.",
+                      "feedback": "Those tests can reveal a broad antibody shortage and whether the pool of circulating B cells is reduced."
                     },
                     {
                       "id": "renal",
-                      "label": "BUN and creatinine",
-                      "feedback": "These measurements describe renal function. They do not directly measure humoral defense."
+                      "label": "Recheck kidney filtration with BUN and creatinine.",
+                      "feedback": "Kidney chemistry can answer other questions. It cannot measure the circulating antibodies or the cells that produce them."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "Pair the antibody measurements with a count that identifies circulating B cells."
+                      "feedback": "An infection name alone cannot tell us what Ogden’s immune system can produce. Quantify immunoglobulins and identify his circulating B cells."
                     }
                   ]
                 }
@@ -617,7 +626,7 @@
             }
           ],
           "synthesis": {
-            "text": "Connect the low gamma signal with recurrent bacterial infection. Use the tracing to describe the pattern and additional tests to characterize it."
+            "text": "Here’s the case I’d hand off. Ogden keeps getting bacterial lung infections, and the tracing shows a missing antibody signal. We can test whether a shortage of mature B cells explains it."
           },
           "mastery": {
             "order": [
@@ -645,7 +654,7 @@
     {
       "id": "week-04-patient-b",
       "title": "Two fields from a biopsy review",
-      "vignette": "Peter Schiff, a 24-year-old man, is referred after abnormal kidney tests and a biopsy.",
+      "vignette": "Peter Schiff is 24. He’s here to go over abnormal kidney tests and the results of a recent kidney biopsy.",
       "patientCaption": "24-year-old man",
       "scene": {
         "speaker": "Peter Schiff",
@@ -665,12 +674,12 @@
             {
               "id": "intake",
               "speaker": "Peter Schiff",
-              "text": "The team told me my kidney tests were abnormal. A biopsy was done to find out what’s going on.",
+              "text": "I did the urine collection and then had the biopsy. I’ve heard a lot of different test names. Can you tell me which results matter?",
               "portrait": "week-04-patient-2",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "What did the clinic tell you about the urine?",
+                  "label": "What did they tell you after the urine collection?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -678,7 +687,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What was done after the blood and urine tests?",
+                  "label": "What did they do to look for the cause?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -690,11 +699,11 @@
               "id": "history-1",
               "speaker": "Peter Schiff",
               "portrait": "week-04-patient-2",
-              "text": "They measured the protein in my urine over a day. I wasn’t given a diagnosis at that point.",
+              "text": "They had me keep all my urine for a day. The doctor called and said there was more protein than there should be. I don’t remember the number.",
               "choices": [
                 {
                   "id": "return-history-1",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -703,11 +712,11 @@
               "id": "history-2",
               "speaker": "Peter Schiff",
               "portrait": "week-04-patient-2",
-              "text": "They took a kidney biopsy.",
+              "text": "They took a sample from my kidney to look at under the microscope. I know why they did it, but nobody’s sat down with me to go over what they saw.",
               "choices": [
                 {
                   "id": "return-history-2",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -718,12 +727,12 @@
           {
             "id": "history-1",
             "title": "Kidney referral",
-            "text": "The source 24-hour urine protein is 2.5 g. No presenting symptoms are supplied."
+            "text": "Peter reports being told he had excess protein in a timed urine collection. The report records 2.5 g over 24 hours."
           },
           {
             "id": "history-2",
             "title": "Procedure history",
-            "text": "Kidney biopsy performed. Source also supplies an infection-associated teaching field."
+            "text": "A kidney biopsy was performed to investigate the proteinuria. A second histology field accompanies the referral with no tissue site listed."
           },
           {
             "id": "vitals",
@@ -739,7 +748,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "What did the clinic tell you about the urine?",
+            "label": "What did they tell you after the urine collection?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -748,7 +757,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What was done after the blood and urine tests?",
+            "label": "What did they do to look for the cause?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -857,34 +866,37 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Put the renal and fungal clues together",
+          "prompt": "Peter has HIV, substantial proteinuria, and a biopsy with glomerular and tubulointerstitial changes. Another field shows encapsulated yeast. Which working assessment accounts for both lines of evidence?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Peter has HIV, substantial proteinuria, and a biopsy with glomerular and tubulointerstitial changes. Another field shows encapsulated yeast. Which working assessment accounts for both lines of evidence?"
           ],
           "options": [
             {
               "id": "option-2",
-              "label": "Diabetic nephropathy without infection",
-              "feedback": "No diabetes history is supplied, and this does not account for the fungal structures or specific biopsy findings."
+              "label": "Diabetic kidney disease with a concurrent cryptococcal process",
+              "feedback": "This fits the fungal clue, but no diabetes history is supplied and the reported kidney findings favor HIV-associated nephropathy.",
+              "distractorExplanation": "This fits the fungal clue, but no diabetes history is supplied and the reported kidney findings favor HIV-associated nephropathy."
             },
             {
               "id": "option-3",
-              "label": "Minimal change disease alone",
-              "feedback": "This does not explain the glomerular and tubulointerstitial changes described in the source."
+              "label": "Minimal change disease with a concurrent cryptococcal process",
+              "feedback": "Minimal change can cause proteinuria through podocyte injury. It would not explain the focal structural and tubulointerstitial lesions described here.",
+              "distractorExplanation": "Minimal change can cause proteinuria through podocyte injury. It would not explain the focal structural and tubulointerstitial lesions described here."
             },
             {
               "id": "option-4",
-              "label": "Cryptococcal infection as the sole explanation",
-              "feedback": "The fungal finding is important, but the glomerular lesion also merits a separate interpretation in this HIV-positive patient."
+              "label": "Cryptococcal involvement of the kidney as the sole process",
+              "feedback": "The fungal field’s site is unknown and the pattern in the kidney has its own explanation. The image does not establish fungal invasion of the kidney.",
+              "distractorExplanation": "The fungal field’s site is unknown and the pattern in the kidney has its own explanation. The image does not establish fungal invasion of the kidney."
             },
             {
               "id": "option-1",
-              "label": "HIV-associated nephropathy with cryptococcal infection"
+              "label": "HIV-associated nephropathy with a concurrent cryptococcal process"
             }
           ],
           "correct": "option-1",
-          "explanation": "The source identifies a characteristic renal lesion in an HIV-positive patient together with cryptococcal organisms in a teaching field.",
+          "explanation": "The glomerular and tubular abnormalities fit HIV-associated nephropathy. The separate field supports cryptococcal infection. The supplied record leaves the anatomical site and clinical extent of infection indeterminate.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -894,63 +906,63 @@
             "investigation:review-panel-2",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Compare the renal histology with the capsule-bearing structures. Each finding can contribute to a different diagnosis.",
+          "retryFeedback": "Choose an assessment that explains both the filtration barrier injury and the encapsulated organisms."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "How should you interpret the two tissue fields together?",
+            "title": "Decide what the two images support",
+            "prompt": "The renal field helps explain the 24-hour urine protein. The second image has an arrow at a round structure and no tissue site listed. What can you responsibly put in your assessment?",
             "objectives": [
-              "How should you interpret the two tissue fields together?"
+              "The renal field helps explain the 24-hour urine protein. The second image has an arrow at a round structure and no tissue site listed. What can you responsibly put in your assessment?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Renal barrier injury and a possible separate fungal process"
+                "label": "Glomerular barrier injury plus evidence of a possible fungal process"
               },
               {
                 "id": "option-2",
-                "label": "Confirmation of cryptococcal disease stage",
-                "distractorExplanation": "The source gives a morphology clue and does not establish how far infection has spread."
+                "label": "Glomerular barrier injury plus confirmed disseminated fungal disease",
+                "distractorExplanation": "The fungal morphology is important. Confirmation of dissemination requires information about the affected sites."
               },
               {
                 "id": "option-3",
-                "label": "One tissue finding accounts for both processes",
-                "distractorExplanation": "The timed urine and renal field address protein loss. The second field addresses a possible fungal infection."
+                "label": "Protein loss caused by fungal invasion of the kidney",
+                "distractorExplanation": "The second field has no tissue site listed. The renal field gives a separate reason for protein leaking into urine."
               }
             ],
             "correct": "option-1",
-            "explanation": "The renal finding helps explain protein loss in the context of HIV. The second field supports investigating a cryptococcal process. It leaves the tissue site and disease extent open.",
+            "explanation": "The renal findings support an injured filtration barrier. The second field shows morphology compatible with Cryptococcus, so possible fungal disease needs a separate evaluation. The image alone leaves the tissue site and extent unknown.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-2",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Ask what the two images each show directly and what would need a separate result to establish."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace a plausible pathway from the kidney lesion to the urine result.",
+            "title": "Follow the protein across the filtration barrier",
+            "prompt": "Begin with the injured cell. Order the steps that lead to Peter losing more protein into his urine.",
             "objectives": [
               "Place the causal steps in order."
             ],
             "options": [
               {
                 "id": "step-3",
-                "label": "Increased passage of protein into urine"
+                "label": "More protein passes into the filtrate and reaches the urine"
               },
               {
                 "id": "step-1",
-                "label": "HIV-associated podocyte injury"
+                "label": "Podocytes in the glomerulus are injured"
               },
               {
                 "id": "step-2",
-                "label": "Disrupted glomerular filtration barrier"
+                "label": "The filtration barrier loses part of its ability to retain protein"
               }
             ],
             "correct": [
@@ -958,18 +970,18 @@
               "step-2",
               "step-3"
             ],
-            "explanation": "The source links the focal glomerular lesion and podocyte changes to HIV-associated nephropathy. Proteinuria reflects barrier injury.",
+            "explanation": "Podocytes wrap glomerular capillaries and help limit protein leakage into filtrate. Injury to these cells disrupts that barrier. More protein then reaches the urine.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Trace the direction from cellular injury to failure of the barrier and then to the lab measurement."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match each observation with the relevant process.",
+            "title": "Localize each biopsy clue",
+            "prompt": "For your presentation, link the findings to the compartment or process they identify.",
             "objectives": [
               "Distinguish what each piece of evidence can tell you."
             ],
@@ -990,15 +1002,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Tubulointerstitial injury"
+                "label": "Tubulointerstitial involvement in the renal lesion"
               },
               {
                 "id": "meaning-3",
-                "label": "Support for cryptococcal infection"
+                "label": "Morphology supporting a concurrent cryptococcal process"
               },
               {
                 "id": "meaning-1",
-                "label": "Glomerular injury"
+                "label": "Glomerular injury that can explain protein leakage"
               }
             ],
             "correct": {
@@ -1006,74 +1018,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "The renal and fungal fields contribute distinct evidence and should be interpreted with the source’s HIV result.",
+            "explanation": "Podocytes point to the glomerular tuft. Dilated tubules and the inflammatory cells around them locate injury in the tubulointerstitium. The stained capsule supports a fungal identification.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Use the structure named in each clue to locate the abnormality before deciding what it means."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "Which numeric result can you carry directly into the summary?",
+            "title": "Write a defensible handoff",
+            "prompt": "You need one quantified abnormality for Peter’s handoff. The creatinine value has an unusual printed unit, and no lymphocyte subset count is supplied. Which statement can you report directly?",
             "objectives": [
-              "Which numeric result can you carry directly into the summary?"
+              "You need one quantified abnormality for Peter’s handoff. The creatinine value has an unusual printed unit, and no lymphocyte subset count is supplied. Which statement can you report directly?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "The printed creatinine interpreted as mg/dL",
-                "distractorExplanation": "The source prints a different unit. Converting or relabeling it without verification would introduce an assumption."
+                "label": "Serum creatinine is 5.4 mg/dL.",
+                "distractorExplanation": "The report has a different unit. Changing the units without a verified value could misstate how impaired his filtration is."
               },
               {
                 "id": "option-3",
-                "label": "A CD4 count inferred from the biopsy",
-                "distractorExplanation": "Tissue morphology does not give a measured CD4 count."
+                "label": "The biopsy establishes a CD4 count below 100 cells/µL.",
+                "distractorExplanation": "An opportunistic infection can suggest immunosuppression. A quantitative CD4 count requires a blood test."
               },
               {
                 "id": "option-1",
-                "label": "The measured 24-hour urine protein"
+                "label": "The 24-hour urine collection contains 2.5 g of protein."
               }
             ],
             "correct": "option-1",
-            "explanation": "The timed urine protein of 2.5 g over 24 hours is interpretable as printed. Verify the creatinine unit before applying a reference interval. The case does not give a CD4 count.",
+            "explanation": "The timed urine establishes 2.5 g of protein excretion over 24 hours. A verified creatinine and an appropriate comparison would be needed to interpret filtration. Tissue findings do not give a CD4 count.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Distinguish a result with an interpretable unit from a value you would need to verify or measure."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What is the appropriate general next step?",
+            "title": "Plan two parallel evaluations",
+            "prompt": "The renal findings support HIV-associated nephropathy. You also have a possible cryptococcal infection with no established site. Which plan deals with both issues?",
             "objectives": [
-              "What is the appropriate general next step?"
+              "The renal findings support HIV-associated nephropathy. You also have a possible cryptococcal infection with no established site. Which plan deals with both issues?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Coordinate renal and infectious disease care, including assessment of fungal disease and ART timing"
+                "label": "Evaluate the kidney injury and clarify the fungal syndrome with the HIV and infectious disease teams."
               },
               {
                 "id": "option-2",
-                "label": "Proceed directly to transplantation based on the biopsy alone"
+                "label": "Focus on kidney treatment first and wait for fungal symptoms before assessing the second field.",
+                "distractorExplanation": "The second field already gives a reason to assess possible opportunistic infection. Sites and extent can alter the timing of HIV therapy."
               },
               {
                 "id": "option-3",
-                "label": "Use the urine protein alone to select antifungal therapy"
+                "label": "Choose antifungal treatment from the appearance on the slide and apply the same plan regardless of site.",
+                "distractorExplanation": "The image can suggest an organism. Disease site and extent help determine the treatment plan."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source links HIV treatment and transplant consideration after infection control. Timing and choices require clinical assessment and current guidance.",
+            "explanation": "Arrange coordinated renal, HIV, and infectious disease evaluation. Work up the cryptococcal finding to establish the site and extent of infection, which can influence treatment and when to start ART.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Ask what is still missing about the fungal finding and whether it could affect the HIV treatment plan."
           }
         ],
         "codex": {
@@ -1099,7 +1113,7 @@
             "NIH ClinicalInfo. Cryptococcosis. https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The timed urine protein is interpretable as reported. Call the lab to verify the serum creatinine unit or obtain a verified repeat before using it to estimate kidney function.",
         "teachingSequence": {
           "id": "renal-and-fungal-tracks",
           "activity": {
@@ -1127,7 +1141,7 @@
           "steps": [
             {
               "id": "sort-renal-field",
-              "text": "The kidney field and the measured protein loss belong together. Injury to the glomerular filtration barrier can let more protein pass into urine. Keep the printed creatinine unit separate until the source can be checked.",
+              "text": "Start with what Peter asked us to explain. His urine contains 2.5 grams of protein over a day. Podocytes are cells that help keep proteins inside the glomerular circulation. When they’re injured, the filter can leak. I’d check that creatinine unit with the lab before quoting a value.",
               "evidence": {
                 "title": "Renal field and timed urine",
                 "testIds": [
@@ -1138,24 +1152,24 @@
               "questions": [
                 {
                   "id": "place-renal-evidence",
-                  "prompt": "Which line of reasoning do the timed urine result and renal field belong in?",
+                  "prompt": "The urine collection tells you how much protein Peter lost. Which explanation does the renal field add?",
                   "correct": "protein-loss",
-                  "hint": "The urine result represents an amount of protein collected over a full day.",
+                  "hint": "Focus on the tuft of capillaries that normally limits how much protein enters the filtrate.",
                   "choices": [
                     {
                       "id": "fungal",
-                      "label": "Possible fungal infection",
-                      "feedback": "The second tissue field raises that question. Start here by explaining why the urine contains more protein."
+                      "label": "The field localizes a fungal infection to the kidney.",
+                      "feedback": "The second tissue field raises a fungal question, and its site is unknown. The renal field here addresses the glomerular lesion."
                     },
                     {
                       "id": "protein-loss",
-                      "label": "Protein leak from kidney injury",
-                      "feedback": "The timed urine result quantifies protein loss. The renal field helps you think about the barrier that normally limits that loss."
+                      "label": "Injury to the glomerular barrier provides a route for protein to enter urine.",
+                      "feedback": "The timed urine quantifies the loss. The renal field gives you a plausible mechanism for that loss."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "Start with what was measured. This card combines urine protein with the renal field."
+                      "feedback": "Look at the glomerulus. The urine result measures what got lost, while the field shows a structure that normally holds those proteins back."
                     }
                   ]
                 }
@@ -1163,7 +1177,7 @@
             },
             {
               "id": "sort-second-field",
-              "text": "The round structures raise a second question about fungal infection. The teaching image supports investigating cryptococcal infection, but the supplied source does not give the tissue site or describe disease extent.",
+              "text": "Now cover the renal image and look at the arrow on this slide. We have evidence of a possible cryptococcal process from the yeast morphology. I’d want the specimen label and further testing before drawing a conclusion about where the infection is.",
               "evidence": {
                 "title": "Second tissue field",
                 "recap": "The original annotation marks a round structure. The source does not identify the tissue site.",
@@ -1172,24 +1186,24 @@
               "questions": [
                 {
                   "id": "place-second-field",
-                  "prompt": "Where does the second tissue field belong?",
+                  "prompt": "Suppose the lab confirms that the round structure has a mucicarmine-positive capsule. What question would that result help answer?",
                   "correct": "fungal",
-                  "hint": "Use the original marker and ask what kind of structure is shown.",
+                  "hint": "Capsule staining can tell you something about the organism even if the slide has no tissue label.",
                   "choices": [
                     {
                       "id": "protein-loss",
-                      "label": "Protein leak from kidney injury",
-                      "feedback": "Use the renal field and timed urine to explain protein loss. The round structures in this field support a different line of investigation."
+                      "label": "Whether the glomerular lesion is the cause of Peter’s protein loss",
+                      "feedback": "The renal field answers the filtration question. A capsular stain helps interpret the round structure in this separate field."
                     },
                     {
                       "id": "fungal",
-                      "label": "Possible fungal infection",
-                      "feedback": "The source identifies round fungal structures in this teaching field. It does not state the site or extent of infection."
+                      "label": "Whether the organism’s morphology fits Cryptococcus",
+                      "feedback": "A mucicarmine-positive capsule supports Cryptococcus. The tissue label and clinical testing are needed to establish site and extent."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "The original marker points to a round structure. The teaching source identifies a fungal finding."
+                      "feedback": "Think of the stain as a way to identify what you’re seeing. A positive capsule stain can suggest the organism even before you know its location."
                     }
                   ]
                 }
@@ -1197,7 +1211,7 @@
             }
           ],
           "synthesis": {
-            "text": "Keep the renal mechanism and the possible fungal process distinct as you explain the two fields. Use the measured urine protein and flag the creatinine unit for verification."
+            "text": "If Peter asks what the two slides mean, I’d explain them separately. The kidney changes give us a reason for the protein leak. The second sample raises a separate infection question. Tell him what we know and what we still need to check."
           },
           "mastery": {
             "order": [

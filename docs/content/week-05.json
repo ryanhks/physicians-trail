@@ -3,14 +3,14 @@
   "title": "What the Urine Leaves Behind",
   "block": "REN 1",
   "week": 5,
-  "intro": "An emergency referral arrives after the Honolulu Marathon. A second chart is waiting after an injury on horseback. The dipstick and the microscope will help separate their stories.",
+  "intro": "The first referral came from Queen’s. She finished the Honolulu Marathon, then passed out on the shuttle. I have the emergency department notes and the follow-up labs for when you’re ready.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
     "location": "Coastal clinic · Intake",
     "art": "clinic-exterior"
   },
-  "transition": "Nurse Hina sets aside the serial urine results and opens the trauma referral. This chart has both true urinary red cells and an image finding that may predate the accident.",
+  "transition": "Our next patient came off his horse. He’s worried about his back, and the team sent over the urine microscopy and the abdominal images from his trauma workup.",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "The runner has dipstick heme without intact red cells, followed by a creatinine rise and a tubular cast. The second case instead has numerous urinary red cells, a calculus, and fused renal anatomy. A urine color or dipstick result alone cannot localize either process.",
+    "summary": "Start with what’s actually in the urine. The runner had a positive heme pad with no intact red cells, then developed evidence of tubular injury. The rider had intact red cells and two findings on imaging. His scan tells us what anatomy is there. His history still matters when deciding what caused the bleeding.",
     "sources": [
       "MD3 REN 1 faculty teaching material · slides 1–4."
     ],
@@ -35,7 +35,7 @@
     {
       "id": "week-05-patient-a",
       "title": "After the finish line",
-      "vignette": "A 35-year-old woman fainted on a shuttle after finishing the Honolulu Marathon in under five hours.",
+      "vignette": "A 35-year-old woman was taken to Queen’s after fainting on the shuttle from the Honolulu Marathon. You’re reviewing the emergency evaluation and how she did overnight.",
       "patientCaption": "35-year-old woman",
       "scene": {
         "speaker": "Marathon runner",
@@ -55,12 +55,12 @@
             {
               "id": "intake",
               "speaker": "Marathon runner",
-              "text": "I run up to ten kilometers regularly, but I’d never gone farther before this marathon. I fainted on the shuttle afterward.",
+              "text": "I’d crossed the finish line and made it onto the shuttle. Then I passed out. I thought I’d be telling everyone how the race went, not trying to piece together what happened afterward.",
               "portrait": "week-05-patient-1",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "What was your usual running distance?",
+                  "label": "What was your longest run before race day?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -68,7 +68,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What happened after the finish?",
+                  "label": "Walk me through what happened after you finished.",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -76,7 +76,7 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "Any earlier medical problems?",
+                  "label": "Had you been treated for any medical problems before the race?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
@@ -91,11 +91,11 @@
               "id": "history-1",
               "speaker": "Marathon runner",
               "portrait": "week-05-patient-1",
-              "text": "Ten kilometers at most. I had never run farther before the marathon.",
+              "text": "About ten kilometers. That’s a distance I run pretty regularly. I’d never gone farther than that before this race.",
               "choices": [
                 {
                   "id": "return-history-1",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -104,11 +104,11 @@
               "id": "history-2",
               "speaker": "Marathon runner",
               "portrait": "week-05-patient-1",
-              "text": "I fainted on the shuttle back to the staging area and was taken to Queen’s.",
+              "text": "I finished in just under five hours. I got on the shuttle back to the staging area and fainted. They took me to Queen’s and gave me fluids through an IV.",
               "choices": [
                 {
                   "id": "return-history-2",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -117,11 +117,11 @@
               "id": "history-3",
               "speaker": "Marathon runner",
               "portrait": "week-05-patient-1",
-              "text": "I haven’t had any medical problems before this.",
+              "text": "No, I haven’t had any medical problems before this.",
               "choices": [
                 {
                   "id": "return-history-3",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -132,17 +132,17 @@
           {
             "id": "history-1",
             "title": "Exercise history",
-            "text": "Fit runner, regular runs up to 10K, first longer distance."
+            "text": "Runs regularly up to 10 km. The Honolulu Marathon was her first run beyond that distance."
           },
           {
             "id": "history-2",
             "title": "Event timeline",
-            "text": "Finished under five hours, fainted afterward, and received IV normal saline in the ED."
+            "text": "Finished in under five hours, fainted on the shuttle, and received IV normal saline in the emergency department."
           },
           {
             "id": "history-3",
             "title": "Past history",
-            "text": "No prior medical problems reported."
+            "text": "She reports no prior medical problems."
           },
           {
             "id": "vitals",
@@ -163,7 +163,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "What was your usual running distance?",
+            "label": "What was your longest run before race day?",
             "category": "social",
             "dialogueOnly": true,
             "findingIds": [
@@ -172,7 +172,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What happened after the finish?",
+            "label": "Walk me through what happened after you finished.",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -181,7 +181,7 @@
           },
           {
             "id": "record-history-3",
-            "label": "Any earlier medical problems?",
+            "label": "Had you been treated for any medical problems before the race?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -406,26 +406,29 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Explain the urine and overnight decline",
+          "prompt": "After her first marathon, the runner’s dipstick is strongly heme positive with no red cells seen. After fluids, creatinine rises and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "After her first marathon, the runner’s dipstick is strongly heme positive with no red cells seen. After fluids, creatinine rises and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?"
           ],
           "options": [
             {
               "id": "option-2",
-              "label": "Exercise-associated hematuria alone",
-              "feedback": "Intact urinary red cells are absent in both samples."
+              "label": "Transient exercise-associated hematuria",
+              "feedback": "That would imply red cells entering the urine. Both samples lack intact red cells, and transient hematuria alone leaves the tubular cast and renal trend unexplained.",
+              "distractorExplanation": "That would imply red cells entering the urine. Both samples lack intact red cells, and transient hematuria alone leaves the tubular cast and renal trend unexplained."
             },
             {
               "id": "option-3",
-              "label": "Transient hypovolemia alone",
-              "feedback": "Hypovolemia contributed, but the rising creatinine after hydration and cast suggest superimposed tubular injury."
+              "label": "Low renal perfusion from volume depletion alone",
+              "feedback": "The initial presentation could include volume depletion. The tubular cast suggests epithelial injury, and pigment can account for the urine heme finding.",
+              "distractorExplanation": "The initial presentation could include volume depletion. The tubular cast suggests epithelial injury, and pigment can account for the urine heme finding."
             },
             {
               "id": "option-4",
-              "label": "Primary glomerular bleeding",
-              "feedback": "The sediment lacks intact or dysmorphic red cells, and the cast appearance favors tubular injury."
+              "label": "Glomerulonephritis with red cell casts",
+              "feedback": "Glomerular bleeding would generally be supported by red cells in the sediment or a red cell cast. Here the cast contains tubular epithelial debris.",
+              "distractorExplanation": "Glomerular bleeding would generally be supported by red cells in the sediment or a red cell cast. Here the cast contains tubular epithelial debris."
             },
             {
               "id": "option-1",
@@ -433,7 +436,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The deck identifies rhabdomyolysis followed by acute tubular necrosis. Dipstick heme without intact RBCs and the creatinine rise after exertion favor this synthesis.",
+          "explanation": "The combination favors exertional rhabdomyolysis with pigment-associated acute tubular injury. Myoglobin from damaged muscle can react on the dipstick without intact urinary red cells. The sediment and creatinine trend suggest superimposed tubular injury. A serum CK would help confirm muscle breakdown.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -444,65 +447,67 @@
             "investigation:review-panel-3",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Use the exercise history to identify a likely pigment source. Then use the sediment and creatinine to localize the renal injury.",
+          "retryFeedback": "Separate the explanation for the heme signal from the explanation for the later rise in creatinine."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "Which description best fits this sediment structure?",
+            "title": "Localize the injury with urine sediment",
+            "prompt": "The overnight creatinine rises even after initial fluids. Which interpretation of the structure in this urine field favors tubular injury over reduced perfusion alone?",
             "objectives": [
-              "Which description best fits this sediment structure?"
+              "The overnight creatinine rises even after initial fluids. Which interpretation of the structure in this urine field favors tubular injury over reduced perfusion alone?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "A granular cast with tubular cell debris"
+                "label": "A granular cast with tubular epithelial debris"
               },
               {
                 "id": "option-2",
-                "label": "A cluster of intact red cells"
+                "label": "An erythrocyte cast from glomerular bleeding",
+                "distractorExplanation": "The field does not show recognizable packed red cells. The coarse debris is more consistent with a damaged tubular epithelium."
               },
               {
                 "id": "option-3",
-                "label": "A needle-shaped crystal bundle"
+                "label": "A bland hyaline cast from concentrated urine",
+                "distractorExplanation": "A hyaline cast is relatively smooth and translucent. The dense granularity in this field supports epithelial debris."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source labels this a necrotic tubular epithelial cast, supporting tubular injury in the clinical context.",
+            "explanation": "The teaching image shows a cast with granular and tubular epithelial debris. Material shed from injured tubular cells can take the shape of the tubule. In this context it supports an intrinsic tubular component to the acute kidney injury.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-2",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Compare the contents of the cast. Cells shed from renal tubules can leave a different pattern from protein matrix alone or intact red cells."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace one mechanism of pigment-related tubular injury.",
+            "title": "Follow muscle pigment into the nephron",
+            "prompt": "Arrange the causal path from a skeletal muscle cell injured during the race to an injured renal tubule.",
             "objectives": [
               "Place the causal steps in order."
             ],
             "options": [
               {
                 "id": "step-4",
-                "label": "Tubular injury and falling urine output follow"
+                "label": "Tubular injury develops and urine output falls"
               },
               {
                 "id": "step-1",
-                "label": "Prolonged exertion injures skeletal muscle"
+                "label": "Prolonged exertion damages skeletal muscle cells"
               },
               {
                 "id": "step-2",
-                "label": "Myoglobin enters the bloodstream and filtrate"
+                "label": "Released myoglobin enters the blood and is filtered"
               },
               {
                 "id": "step-3",
-                "label": "Pigment and proteins aggregate in tubules"
+                "label": "Filtered pigment contributes to cast formation in the tubules"
               }
             ],
             "correct": [
@@ -511,18 +516,18 @@
               "step-3",
               "step-4"
             ],
-            "explanation": "The faculty answer includes obstruction, direct toxicity, and vasoconstriction as contributing mechanisms. The sequence illustrates one of them.",
+            "explanation": "Damaged muscle releases myoglobin. It reaches the filtrate, where it can contribute to casts and help injure tubules. Direct pigment toxicity and reduced renal perfusion can contribute alongside cast formation.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Begin in the muscle. Then follow the released pigment from the circulation to the tubule."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match the observation to the inference.",
+            "title": "Use each result for the inference it supports",
+            "prompt": "Match each finding to the question it helps answer on rounds. What is in the urine, how is filtration changing, and where is the injury?",
             "objectives": [
               "Distinguish what each piece of evidence can tell you."
             ],
@@ -543,15 +548,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Kidney function worsened over the interval"
+                "label": "Supports worsening filtration over time"
               },
               {
                 "id": "meaning-3",
-                "label": "Sediment supports tubular injury"
+                "label": "Points to injured tubular epithelium"
               },
               {
                 "id": "meaning-1",
-                "label": "Filtered pigment such as myoglobin can explain the dipstick"
+                "label": "Suggests a dissolved heme pigment such as myoglobin"
               }
             ],
             "correct": {
@@ -559,72 +564,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "Filtered myoglobin can trigger the heme pad even when microscopy shows no intact red cells. The exertion makes muscle pigment plausible. The creatinine rise and sediment support the renal injury.",
+            "explanation": "Heme with no intact red cells raises the possibility of dissolved pigment. The creatinine trend supports worsening filtration. The tubular epithelial cast adds direct evidence of the nephron compartment involved.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "The pad reports a chemical signal. Creatinine tracks a functional change. Sediment can give you a structural clue."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "Which pair supports worsening kidney function despite a weaker urine heme signal?",
+            "title": "Decide whether renal function is recovering",
+            "prompt": "The urine looks lighter the next morning, and the heme pad falls from 4+ to 1+. A colleague calls that renal recovery. Which two trends most directly challenge that conclusion?",
             "objectives": [
-              "Which pair supports worsening kidney function despite a weaker urine heme signal?"
+              "The urine looks lighter the next morning, and the heme pad falls from 4+ to 1+. A colleague calls that renal recovery. Which two trends most directly challenge that conclusion?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Weaker dipstick heme and unchanged BUN"
+                "label": "Dipstick heme falls and BUN stays unchanged.",
+                "distractorExplanation": "The dipstick tracks heme in urine. BUN can be influenced by several factors, and its stability does not outweigh the clear worsening in creatinine and output."
               },
               {
                 "id": "option-3",
-                "label": "Unchanged BUN and no red cells seen"
+                "label": "The urine remains free of intact red cells and BUN stays unchanged.",
+                "distractorExplanation": "Red cells help distinguish hematuria from pigmenturia. Their absence does not tell you how filtration is changing."
               },
               {
                 "id": "option-1",
-                "label": "Rising creatinine and falling urine output"
+                "label": "Creatinine rises and urine output falls."
               }
             ],
             "correct": "option-1",
-            "explanation": "Creatinine rose from 0.9 to 2.8 mg/dL while urine output fell. The heme grade weakened over the same interval.",
+            "explanation": "Her serum creatinine rose from 0.9 to 2.8 mg/dL and her urine output declined. Those trends suggest worsening kidney function despite the weaker urinary heme signal.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Choose the results that reflect kidney performance over time."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What should be monitored after the initial saline?",
+            "title": "Reassess after the first fluids",
+            "prompt": "She received saline overnight, yet she is now making less urine and creatinine has climbed. Which next step best addresses the risks of muscle breakdown and acute kidney injury?",
             "objectives": [
-              "What should be monitored after the initial saline?"
+              "She received saline overnight, yet she is now making less urine and creatinine has climbed. Which next step best addresses the risks of muscle breakdown and acute kidney injury?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Reassess volume status, urine output, renal function and electrolytes"
+                "label": "Reassess volume status and track urine output, renal function, and electrolytes."
               },
               {
                 "id": "option-2",
-                "label": "Judge renal recovery from urine color alone"
+                "label": "Continue escalating fluids using urine color as the main endpoint.",
+                "distractorExplanation": "Urine color can improve while renal function worsens. Giving more fluid without reassessing volume can be harmful when urine output drops."
               },
               {
                 "id": "option-3",
-                "label": "Assume dialysis is mandatory for any positive heme dipstick"
+                "label": "Decide on dialysis from the creatinine rise before checking volume or electrolytes.",
+                "distractorExplanation": "The change in creatinine signals injury. Dialysis decisions also depend on clinical complications, including severe electrolyte or volume problems."
               }
             ],
             "correct": "option-1",
-            "explanation": "Hydration was provided in the source, but oliguria and the creatinine rise require reassessment and management of complications.",
+            "explanation": "Reassess her volume status and follow urine output, creatinine, and electrolytes, especially potassium. Muscle injury can release potassium and impaired renal clearance can compound the rise. Further fluids depend on reassessment, including the risk of overload.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Ask what muscle can release into the blood and what the kidneys may now have trouble clearing."
           }
         ],
         "codex": {
@@ -645,10 +654,11 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 REN 1 faculty teaching material · slides 1–2."
+            "MD3 REN 1 faculty teaching material · slides 1–2.",
+            "American Association for the Surgery of Trauma. Rhabdomyolysis clinical consensus document. https://tsaco.bmj.com/content/7/1/e000836"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "Follow the creatinine and urine output across the two time points, alongside the dipstick and sediment. The original record gives no creatine kinase result or measured overnight urine volume.",
         "teachingSequence": {
           "id": "marathon-renal-trend",
           "mentor": {
@@ -692,33 +702,33 @@
           "steps": [
             {
               "id": "compare-arrival-and-morning",
-              "text": "The dipstick tells you about the heme signal. Follow the creatinine and urine output to track the kidney course.",
+              "text": "I’d put the two time points side by side. The heme pad got lighter, but her kidneys are making less urine and creatinine is climbing. Those are different stories. Follow the filtration marker and urine output when you’re deciding whether the kidneys are recovering.",
               "questions": [
                 {
                   "id": "pin-renal-trend",
-                  "prompt": "The urine heme signal weakened overnight. Which change tells you her kidney function worsened?",
-                  "hint": "Compare the creatinine from arrival with the next-morning value and review the urine output in the chart.",
+                  "prompt": "The two cards look better in one way and worse in another. Which interpretation makes sense of both?",
+                  "hint": "Separate what the dipstick is detecting from what the creatinine and urine output say together.",
                   "correct": "rising-creatinine",
                   "choices": [
                     {
                       "id": "rising-creatinine",
-                      "label": "Creatinine rose and urine output fell.",
-                      "feedback": "Those changes support worsening kidney function despite a weaker heme signal."
+                      "label": "Kidney function worsened as the heme signal weakened.",
+                      "feedback": "Creatinine rose and output fell. A fading pigment signal can coexist with evolving kidney injury."
                     },
                     {
                       "id": "weaker-heme",
-                      "label": "The dipstick heme signal weakened.",
-                      "feedback": "The dipstick tracks a heme signal. Use the creatinine and the amount of urine to assess the kidney course."
+                      "label": "The lighter heme signal indicates that filtration recovered.",
+                      "feedback": "The dipstick is a urine chemistry test. Filtration is better assessed with the creatinine trend and urine output."
                     },
                     {
                       "id": "absent-red-cells",
-                      "label": "No red cells were seen in either urine sample.",
-                      "feedback": "The sediment helps interpret the heme signal. The change in filtration is better captured by the creatinine and urine output."
+                      "label": "The unchanged red cell count indicates stable kidney function.",
+                      "feedback": "Neither sample has intact red cells. That helps explain the urine appearance. It leaves the creatinine rise and falling output to be explained."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "Start with the creatinine. It rose from 0.9 to 2.8 mg/dL, and the chart describes less urine the next morning."
+                      "feedback": "Creatinine went from 0.9 to 2.8 mg/dL and the chart describes less urine. Those are adverse changes even if the dipstick is lighter."
                     }
                   ]
                 }
@@ -731,11 +741,11 @@
                 "specimenId": "specimen-2",
                 "recap": "The microscopy field shows a dense, brown granular structure."
               },
-              "text": "Heme on the dipstick with no red cells in sediment raises the possibility of pigment. The race makes muscle pigment plausible. The source labels this structure a tubular epithelial cast, which adds evidence of tubular injury. The chart gives no creatine kinase measurement."
+              "text": "A urine heme pad can react to myoglobin as well as hemoglobin. The race makes muscle the likely source here. Look at the cast now. The debris gives us evidence of injured tubular cells. I’d want a creatine kinase to back up the muscle injury because the chart leaves that unmeasured."
             }
           ],
           "synthesis": {
-            "text": "Separate the clues. The dipstick and microscopy help explain the urine. The creatinine and urine output show the kidney course."
+            "text": "If you’re calling the next team, give them both trends. Suspected muscle pigment explains the heme-positive urine with no red cells. Later the creatinine, urine output, and cast point to worsening tubular injury."
           },
           "mastery": {
             "requires": [
@@ -763,7 +773,7 @@
     {
       "id": "week-05-patient-b",
       "title": "The fall from a horse",
-      "vignette": "A 25-year-old man with no significant medical history reports lower back pain and vague abdominal pain after a fall from his horse.",
+      "vignette": "A 25-year-old man was evaluated for lower back pain and an abdominal ache after coming off his horse.",
       "patientCaption": "25-year-old man",
       "scene": {
         "speaker": "Patient after a riding injury",
@@ -783,12 +793,12 @@
             {
               "id": "intake",
               "speaker": "Patient after a riding injury",
-              "text": "I fell off my horse and have had lower back pain and a vague ache in my abdomen since then.",
+              "text": "My back started hurting after I came off the horse. I figured I’d be sore, but there’s this dull ache in my belly too. That’s what made me get checked.",
               "portrait": "week-05-patient-2",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "Where is the pain?",
+                  "label": "Where do you feel the pain since the fall?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -796,7 +806,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Any significant medical history?",
+                  "label": "Before the fall, were you being seen for any ongoing medical problems?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -808,11 +818,11 @@
               "id": "history-1",
               "speaker": "Patient after a riding injury",
               "portrait": "week-05-patient-2",
-              "text": "My lower back hurts most, and I’ve had a vague ache in my abdomen.",
+              "text": "It’s strongest across my lower back. The ache in my belly is harder to point to. Both started after the fall.",
               "choices": [
                 {
                   "id": "return-history-1",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -821,11 +831,11 @@
               "id": "history-2",
               "speaker": "Patient after a riding injury",
               "portrait": "week-05-patient-2",
-              "text": "Nothing significant that I know of.",
+              "text": "No, nothing I’ve been getting treated for. This started after the fall.",
               "choices": [
                 {
                   "id": "return-history-2",
-                  "label": "Return to questions",
+                  "label": "Back to history",
                   "to": "intake"
                 }
               ]
@@ -836,12 +846,12 @@
           {
             "id": "history-1",
             "title": "Pain pattern",
-            "text": "Lower back and vague abdominal pain after a fall from a horse."
+            "text": "Lower back pain is the most prominent symptom. He also reports a poorly localized abdominal ache. Both followed a fall from his horse."
           },
           {
             "id": "history-2",
             "title": "Past history",
-            "text": "No significant medical history reported."
+            "text": "He reports no significant prior medical history."
           },
           {
             "id": "vitals",
@@ -857,7 +867,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "Where is the pain?",
+            "label": "Where do you feel the pain since the fall?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -866,7 +876,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "Any significant medical history?",
+            "label": "Before the fall, were you being seen for any ongoing medical problems?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -1009,21 +1019,23 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Name the findings and keep the cause open",
+          "prompt": "The trauma images show a calculus and continuous renal tissue crossing the midline. The urine contains many red cells. Which diagnosis captures what the imaging establishes?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "The trauma images show a calculus and continuous renal tissue crossing the midline. The urine contains many red cells. Which diagnosis captures what the imaging establishes?"
           ],
           "options": [
             {
               "id": "option-3",
-              "label": "Isolated simple renal cyst",
-              "feedback": "The defining image observation is joined renal tissue, and the answer sheet labels a calculus."
+              "label": "Horseshoe kidney with a renal cyst as the reported second finding",
+              "feedback": "The bridge supports fusion. The other reported finding is a calculus.",
+              "distractorExplanation": "The bridge supports fusion. The other reported finding is a calculus."
             },
             {
               "id": "option-4",
-              "label": "Glomerulonephritis as the primary image diagnosis",
-              "feedback": "The case describes a stone and congenital fusion. The urine sediment lacks a reported dysmorphic red cell or cast assessment."
+              "label": "Traumatic renal disruption accounting for the midline bridge",
+              "feedback": "The bridge has the appearance of congenital continuity. Trauma could be relevant to the hematuria and deserves its own evaluation.",
+              "distractorExplanation": "The bridge has the appearance of congenital continuity. Trauma could be relevant to the hematuria and deserves its own evaluation."
             },
             {
               "id": "option-1",
@@ -1031,12 +1043,13 @@
             },
             {
               "id": "option-2",
-              "label": "Isolated exertional pigmenturia",
-              "feedback": "The sediment has numerous intact red cells and imaging shows structural findings."
+              "label": "Kidney stone in two separate low-lying kidneys",
+              "feedback": "A calculus is present, but the midline bridge means the two renal regions are connected.",
+              "distractorExplanation": "A calculus is present, but the midline bridge means the two renal regions are connected."
             }
           ],
           "correct": "option-1",
-          "explanation": "The deck identifies a calculus and fused kidneys. The source does not establish that the stone caused the pain or bleeding.",
+          "explanation": "The study describes both a calculus and a horseshoe kidney. The fusion is congenital. Either the stone or trauma could be relevant to symptoms, and the selected images do not establish the source of bleeding.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1046,61 +1059,63 @@
             "investigation:review-panel-2",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Look for the option that accounts for the calculus and the bridge as separate imaging findings.",
+          "retryFeedback": "Use both structural findings in your answer without assuming which one caused the pain."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "Which feature identifies the fused anatomy on this axial slice?",
+            "title": "Recognize a congenital fusion on CT",
+            "prompt": "Which feature on this axial image distinguishes renal fusion from two separate kidneys that lie close to the midline?",
             "objectives": [
-              "Which feature identifies the fused anatomy on this axial slice?"
+              "Which feature on this axial image distinguishes renal fusion from two separate kidneys that lie close to the midline?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "The kidneys cannot be seen because both are absent"
+                "label": "Both kidneys sit low and look close to the midline.",
+                "distractorExplanation": "Low position can accompany fusion, but proximity alone cannot show that the kidneys are connected."
               },
               {
                 "id": "option-3",
-                "label": "The abnormality is confined to the urinary bladder"
+                "label": "A calcification projects over a renal region.",
+                "distractorExplanation": "That can support a calculus. Renal fusion is shown by continuity of tissue between the kidneys."
               },
               {
                 "id": "option-1",
-                "label": "Renal tissue appears joined anterior to the spine"
+                "label": "Continuous renal tissue bridges the midline in front of the spine."
               }
             ],
             "correct": "option-1",
-            "explanation": "The bridge of renal tissue anterior to the spine supports fusion. The clinical history and other findings are needed to interpret the post-traumatic symptoms.",
+            "explanation": "The tissue bridge joins the two renal regions anterior to the spine. An unusually low position can occur for other reasons. A continuous connection between the kidneys is the feature that establishes fusion here.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-2",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Low position describes where the kidneys sit. Look for a feature that tells you whether they are joined."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Order the developmental events emphasized by the deck.",
+            "title": "Explain the low position from development",
+            "prompt": "If a patient with the same anatomy had never fallen, these kidneys would still sit low. Arrange the developmental events that explain their position in the classic model.",
             "objectives": [
               "Place the causal steps in order."
             ],
             "options": [
               {
                 "id": "step-2",
-                "label": "The fused kidneys begin ascending"
+                "label": "The fused kidneys begin to ascend"
               },
               {
                 "id": "step-3",
-                "label": "The isthmus limits ascent at the level of the inferior mesenteric artery"
+                "label": "The isthmus limits ascent near the inferior mesenteric artery"
               },
               {
                 "id": "step-1",
-                "label": "Developing renal poles fuse"
+                "label": "The renal poles fuse during development"
               }
             ],
             "correct": [
@@ -1108,18 +1123,18 @@
               "step-2",
               "step-3"
             ],
-            "explanation": "The classic teaching model is fusion before ascent and arrest below the inferior mesenteric artery. The variant can be incidental in adulthood.",
+            "explanation": "Fusion happens during development before the kidneys complete ascent. The midline isthmus limits further ascent near the inferior mesenteric artery in the classic teaching model. This explains the low, joined kidneys seen later in life.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Start with how the isthmus forms. Then follow the kidneys as they move upward."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match the clue to its role.",
+            "title": "Distinguish bleeding, anatomy, and mechanism of injury",
+            "prompt": "Match each finding to the one conclusion it most directly supports. Some of these findings can coexist without sharing a cause.",
             "objectives": [
               "Distinguish what each piece of evidence can tell you."
             ],
@@ -1140,15 +1155,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Support for renal fusion"
+                "label": "The renal regions are fused"
               },
               {
                 "id": "meaning-3",
-                "label": "Reason to evaluate injury independently"
+                "label": "Traumatic injury remains a separate possibility"
               },
               {
                 "id": "meaning-1",
-                "label": "Support for true hematuria"
+                "label": "Intact red cells entered the urine"
               }
             ],
             "correct": {
@@ -1156,72 +1171,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "A structural variant, a calculus, and a traumatic presentation may coexist. Each clue answers a different question.",
+            "explanation": "Intact red cells establish hematuria. The bridge identifies congenital fusion. The fall gives a reason to consider traumatic injury, even when a pre-existing stone or anatomic variant is found.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "One clue is microscopic, one is anatomic, and one changes how you interpret the onset of the pain."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "What distinguishes this urine sample from the marathon runner’s?",
+            "title": "Use microscopy to test the meaning of heme",
+            "prompt": "Imagine that the rider’s dipstick is heme positive, just as the runner’s was. What result would distinguish hematuria in the rider from the runner’s likely pigmenturia?",
             "objectives": [
-              "What distinguishes this urine sample from the marathon runner’s?"
+              "Imagine that the rider’s dipstick is heme positive, just as the runner’s was. What result would distinguish hematuria in the rider from the runner’s likely pigmenturia?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "The urine color alone establishes the cause."
+                "label": "The rider’s urine is visibly darker than the runner’s.",
+                "distractorExplanation": "Different pigments and intact red cells can darken the urine. Appearance alone does not identify what is present."
               },
               {
                 "id": "option-1",
-                "label": "Numerous intact red cells are present in this sediment."
+                "label": "The rider has many intact red cells on urine microscopy."
               },
               {
                 "id": "option-2",
-                "label": "Heme pigment is detected without any visible red cells."
+                "label": "The rider’s dipstick shows a strongly positive heme reaction.",
+                "distractorExplanation": "Either red cells or dissolved pigment can give a strong heme reaction. The grade alone does not distinguish them."
               }
             ],
             "correct": "option-1",
-            "explanation": "The rider’s urine sediment shows numerous red cells. The runner’s heme pad was positive without visible red cells in sediment.",
+            "explanation": "The rider’s sediment has numerous intact red cells, which establishes hematuria. A heme pad reacts with heme in intact cells and in pigments. Microscopy identifies intact cells and helps separate those mechanisms.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "A dipstick and a microscope are doing different jobs. Choose the result that identifies whole cells."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What is the appropriate management principle for this vignette?",
+            "title": "Avoid stopping at an incidental diagnosis",
+            "prompt": "The team finds a stone and a horseshoe kidney. He has stable vital signs, hematuria, and pain that began after the fall. What should guide the next assessment?",
             "objectives": [
-              "What is the appropriate management principle for this vignette?"
+              "The team finds a stone and a horseshoe kidney. He has stable vital signs, hematuria, and pain that began after the fall. What should guide the next assessment?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Separate fused kidneys simply because they are fused"
+                "label": "Refer for correction of the fusion as the first step toward resolving his hematuria.",
+                "distractorExplanation": "The fusion is congenital and may be incidental. Management depends on actual symptoms and complications."
               },
               {
                 "id": "option-3",
-                "label": "Assume the stone rules out traumatic injury"
+                "label": "Treat the stone as the established source of bleeding because he is hemodynamically stable.",
+                "distractorExplanation": "Stable vitals help inform the trauma assessment. They do not establish that a calculus caused the bleeding."
               },
               {
                 "id": "option-1",
-                "label": "Evaluate injury and stone risk while recognizing fusion itself may need no treatment"
+                "label": "Assess for traumatic injury and stone complications even if the fusion needs no intervention."
               }
             ],
             "correct": "option-1",
-            "explanation": "The faculty source recommends no intervention in this case. That outcome does not replace assessment of trauma, obstruction, infection, or symptoms.",
+            "explanation": "The cause of the new pain and hematuria still needs assessment. Interpret the trauma mechanism and full imaging for possible injury, and consider whether the stone is causing a complication. Congenital fusion alone often requires no treatment.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Ask what the congenital finding establishes and what the new symptoms still require you to consider."
           }
         ],
         "codex": {
@@ -1243,10 +1262,12 @@
             "specimen-3"
           ],
           "references": [
-            "MD3 REN 1 faculty teaching material · slides 3–4."
+            "MD3 REN 1 faculty teaching material · slides 3–4.",
+            "American Urological Association. Urotrauma Guideline. https://www.auanet.org/documents/Guidelines/PDF/Urotrauma-JU.pdf",
+            "Shah and Ojili. Multimodality imaging spectrum of complications of horseshoe kidney. https://pmc.ncbi.nlm.nih.gov/articles/PMC5510309/"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "Red cell identification comes from microscopy. This chart includes selected images and omits the creatinine and a detailed trauma imaging interpretation.",
         "teachingSequence": {
           "id": "riding-trauma-anatomy",
           "mentor": {
@@ -1276,38 +1297,38 @@
               "questions": [
                 {
                   "id": "localize-renal-tissue",
-                  "prompt": "Where does the renal tissue appear joined?",
-                  "hint": "Use the vertebra as a landmark. Look toward the front of the image for tissue that crosses the midline.",
+                  "prompt": "As you trace the medial edge of each kidney, what observation distinguishes congenital fusion from two adjacent kidneys?",
+                  "hint": "Use the vertebra to orient yourself. Decide whether there is a continuous structure connecting both sides.",
                   "correct": "anterior-bridge",
                   "choices": [
                     {
                       "id": "anterior-bridge",
-                      "label": "A bridge crosses the midline in front of the spine.",
-                      "feedback": "The bridge is the fusion clue. The faculty report describes a calculus as a separate finding."
+                      "label": "The renal tissue is continuous in front of the vertebra.",
+                      "feedback": "The tissue crossing the midline anterior to the vertebra is the isthmus connecting the renal regions."
                     },
                     {
                       "id": "posterior-bridge",
-                      "label": "A bridge crosses the midline behind the spine.",
-                      "feedback": "Move forward from the vertebra. The bridging tissue is anterior to it."
+                      "label": "The apparent connection is behind the vertebra.",
+                      "feedback": "Check the orientation of the axial image. The bridge of renal tissue is anterior to the spine."
                     },
                     {
                       "id": "no-bridge",
-                      "label": "The two renal regions stay completely separate.",
-                      "feedback": "The teaching image shows tissue crossing between the two renal regions. Look just in front of the spine."
+                      "label": "The medial edges approach one another and stop.",
+                      "feedback": "Close position alone is possible, but in this image a bridge crosses the midline. Continue following the medial margin in front of the spine."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "Start at the spine and look just anterior to it. The midline bridge connects the renal tissue."
+                      "feedback": "Find the vertebra first. Immediately in front of it, follow the bridging tissue from one renal region to the other."
                     }
                   ]
                 }
               ],
-              "text": "That bridge of tissue identifies the fusion. The calculus is a second finding. The history of trauma and the intact red cells in urine still matter when you consider the cause of his symptoms."
+              "text": "Start with the vertebra and follow the tissue forward. The bridge connects the two renal regions. That connection would have been there before the fall. Now go back to why he came in. With new pain and red cells in the urine, we still have to decide how much the fall and the stone each matter."
             }
           ],
           "synthesis": {
-            "text": "Use the CT for anatomy and the sediment to identify intact urinary red cells. The gross anatomy image is a separate teaching reference available after the diagnosis."
+            "text": "I'd tell him what we found and take his concern about the fall seriously. There’s a stone and his kidneys are joined, but the timing and the urine findings mean we still need to assess the injury. The separate gross specimen after the diagnosis can help you picture the anatomy."
           },
           "mastery": {
             "requires": [

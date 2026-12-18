@@ -3,14 +3,14 @@
   "title": "Signs in the Smear",
   "block": "HEM 3",
   "week": 3,
-  "intro": "The clinic is receiving two urgent referrals. Begin with the story and the smear, then ask what mechanism best accounts for the changes.",
+  "intro": "Nurse Hina has two urgent referrals this morning. The first patient is struggling to answer questions, so the person who brought him in is at the bedside.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
     "location": "Coastal clinic · Intake",
     "art": "clinic-exterior"
   },
-  "transition": "As the first chart closes, the Laboratory Technician carries in another smear. The new referral includes a travel history and a recent medication.",
+  "transition": "Nurse Hina is on the phone arranging Alan’s transfer. She sets a new chart beside you. “Grover’s back from working overseas. His fever came back, and the lab sent over his blood smear.”",
   "transitionScene": {
     "speaker": "Laboratory Technician",
     "portrait": "scientist",
@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Fragmentation with profound thrombocytopenia and abnormal coagulation in the first case points toward sepsis-associated consumption. In the second, an intraerythrocytic parasite and dark urine support infection-associated hemolysis. Similar anemia clues can require different timelines, tests, and responses. The first patient’s ADAMTS13 activity, reported later, was above 40%.",
+    "summary": "Alan’s smear showed cell fragments and small inclusions. The coagulation studies helped explain the fragments, and his surgical history explained the inclusions. Grover’s smear also showed two distinct clues. The structure inside a red cell changed the urgency of his travel workup. In the original case, Alan died before his ADAMTS13 result came back. The reported activity was above 40%.",
     "sources": [
       "MD3 HEM 3 faculty teaching material · slides 1–4."
     ],
@@ -35,10 +35,10 @@
     {
       "id": "week-03-patient-a",
       "title": "A cough followed by bruising",
-      "vignette": "Alan Spelan, a 45-year-old man, is brought in with fever, dyspnea, bruising, and increasing confusion.",
+      "vignette": "Alan Spelan, 45, comes in with fever, worsening shortness of breath, and new bruises. He’s having trouble following the conversation, so the person who brought him gives the history.",
       "patientCaption": "45-year-old man",
       "scene": {
-        "speaker": "Alan Spelan’s accompanying historian",
+        "speaker": "Alan’s companion",
         "portrait": "week-03-patient-1",
         "location": "Coastal clinic · Examination room",
         "art": "examination-room"
@@ -54,13 +54,13 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Alan Spelan’s accompanying historian",
-              "text": "The cough started a week ago. In the last four days he’s been getting worse, and now he’s confused.",
+              "speaker": "Alan’s companion",
+              "text": "He’s breathing hard, and it’s like he can’t keep track of what I’m saying. He started coughing about a week ago. I’ve been with him since then, so you can ask me what I saw.",
               "portrait": "week-03-patient-1",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "What changed over the last four days?",
+                  "label": "What changed after the cough started?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -68,7 +68,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Has he ever had major surgery?",
+                  "label": "Has Alan had any operations or serious injuries?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -78,9 +78,9 @@
             },
             {
               "id": "history-1",
-              "speaker": "Alan Spelan’s accompanying historian",
+              "speaker": "Alan’s companion",
               "portrait": "week-03-patient-1",
-              "text": "His breathing got worse. He had a fever, was tired, bruised easily, had diarrhea, and became harder to talk to.",
+              "text": "Over the last four days he’s been running a fever and getting more winded. He was worn out and had diarrhea. Then I noticed bruises I couldn’t explain, and it got harder to have a conversation with him.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -91,9 +91,9 @@
             },
             {
               "id": "history-2",
-              "speaker": "Alan Spelan’s accompanying historian",
+              "speaker": "Alan’s companion",
               "portrait": "week-03-patient-1",
-              "text": "His spleen was removed years ago after it ruptured in an injury.",
+              "text": "He had an injury years ago that tore his spleen. They had to take it out.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -108,12 +108,12 @@
           {
             "id": "history-1",
             "title": "Illness timeline",
-            "text": "Cough for one week. Four days of dyspnea, fever, fatigue, bruising, diarrhea, and increasing confusion."
+            "text": "One week of cough, with worsening dyspnea, fever, fatigue, unexplained bruising, diarrhea, and confusion over the last four days."
           },
           {
             "id": "history-2",
             "title": "Surgical history",
-            "text": "Remote splenectomy for traumatic rupture, from the answer slide."
+            "text": "Remote splenectomy after traumatic rupture."
           },
           {
             "id": "vitals",
@@ -134,7 +134,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "What changed over the last four days?",
+            "label": "What changed after the cough started?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -143,7 +143,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "Has he ever had major surgery?",
+            "label": "Has Alan had any operations or serious injuries?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -407,16 +407,17 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Explain the bleeding and fragmentation",
+          "prompt": "Alan is confused and has severe thrombocytopenia and schistocytes. Which diagnosis best explains those findings together with his PT, PTT, and blood culture?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Use coagulation testing and infection evidence to distinguish consumptive coagulopathy from other causes of hemolysis and thrombocytopenia."
           ],
           "options": [
             {
               "id": "option-4",
-              "label": "Warm autoimmune hemolytic anemia",
-              "feedback": "The negative DAT and schistocytes with severe thrombocytopenia do not support this as the unifying explanation."
+              "label": "Warm autoimmune hemolytic anemia with immune thrombocytopenia",
+              "feedback": "That combination could lower both cell counts. It leaves the fragmentation and abnormal clotting times unexplained, and Alan’s direct antiglobulin test is negative.",
+              "distractorExplanation": "That combination could lower both cell counts. It leaves the fragmentation and abnormal clotting times unexplained, and Alan’s direct antiglobulin test is negative."
             },
             {
               "id": "option-1",
@@ -425,16 +426,18 @@
             {
               "id": "option-2",
               "label": "Immune thrombotic thrombocytopenic purpura",
-              "feedback": "Thrombocytopenia and schistocytes can raise concern for TTP. The infection and abnormal coagulation studies favor another cause in this chart."
+              "feedback": "TTP can cause schistocytes, thrombocytopenia, and confusion. The prolonged PT and PTT in the setting of pneumococcal sepsis favor DIC.",
+              "distractorExplanation": "TTP can cause schistocytes, thrombocytopenia, and confusion. The prolonged PT and PTT in the setting of pneumococcal sepsis favor DIC."
             },
             {
               "id": "option-3",
-              "label": "Shiga toxin-associated HUS",
-              "feedback": "Diarrhea is a clue, but the toxin test is negative and the positive culture and coagulation profile support the source diagnosis."
+              "label": "Shiga toxin-associated hemolytic uremic syndrome",
+              "feedback": "Diarrhea raises this possibility. The negative Shiga toxin result and the coagulation abnormalities during documented bacteremia favor DIC.",
+              "distractorExplanation": "Diarrhea raises this possibility. The negative Shiga toxin result and the coagulation abnormalities during documented bacteremia favor DIC."
             }
           ],
           "correct": "option-1",
-          "explanation": "The deck attributes DIC to pneumococcal sepsis after remote splenectomy. Coagulation abnormalities, thrombocytopenia, and fragmentation support this synthesis.",
+          "explanation": "Pneumococcal sepsis provides a trigger for DIC. Fibrin deposition can fragment red cells. Consumption of platelets and coagulation factors explains the bruising and abnormal clotting times.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -445,67 +448,67 @@
             "investigation:review-panel-3",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "The smear gives a mechanism for hemolysis. Look for evidence that the coagulation factors are being consumed too.",
+          "retryFeedback": "Both DIC and TTP can produce fragments and very low platelets. Check the clotting times and ask what might be triggering coagulation."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "What do the schistocytes in this field contribute to the differential?",
+            "title": "Read the two blood fields",
+            "prompt": "Alan has evidence of hemolysis and had his spleen removed years ago. Which interpretation of Field A best explains the active hemolysis?",
             "objectives": [
-              "What do the schistocytes in this field contribute to the differential?"
+              "Distinguish mechanical red-cell fragmentation from retention of nuclear remnants after splenectomy."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Confirmation of immune hemolysis",
-                "distractorExplanation": "Schistocytes are a morphology clue. They do not establish an immune mechanism."
+                "label": "The field supports antibody-mediated removal of intact red cells.",
+                "distractorExplanation": "The angular pieces support fragmentation. Alan’s negative direct antiglobulin test also weighs against an antibody-mediated explanation."
               },
               {
                 "id": "option-3",
-                "label": "Evidence of reduced splenic filtration",
-                "distractorExplanation": "The small dark inclusions in Field B fit his splenectomy history. These fragments look different."
+                "label": "Nuclear remnants in the field explain the ongoing hemolysis after splenectomy.",
+                "distractorExplanation": "Retained nuclear remnants explain the small dark dots in Field B. They do not explain the pieces of red cells in Field A."
               },
               {
                 "id": "option-1",
-                "label": "Evidence of red-cell fragmentation"
+                "label": "Broken red-cell outlines support mechanical fragmentation."
               }
             ],
             "correct": "option-1",
-            "explanation": "Schistocytes provide evidence of red-cell fragmentation. The infection context and coagulation profile help determine the cause.",
+            "explanation": "Schistocytes are pieces of red cells after mechanical fragmentation. Small dots in intact cells in the other field are Howell–Jolly bodies, which fit loss of splenic filtration.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-1",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Look at the cell’s outline as well as its contents. Loss of splenic filtration leaves a different clue from mechanical injury."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace a pathway from infection to the blood findings.",
+            "title": "Why clotting and bleeding coexist",
+            "prompt": "How can a bloodstream infection lead to both red-cell fragments and bruising? Put the events in order.",
             "objectives": [
-              "Place the causal steps in order."
+              "Connect infection-driven coagulation activation to fibrin deposition, consumption, and mechanical hemolysis."
             ],
             "options": [
               {
                 "id": "step-2",
-                "label": "Systemic coagulation activation"
+                "label": "Coagulation is activated throughout the circulation"
               },
               {
                 "id": "step-3",
-                "label": "Platelet and coagulation factor consumption"
+                "label": "Fibrin forms as platelets and coagulation factors are consumed"
               },
               {
                 "id": "step-4",
-                "label": "Thrombocytopenia and red cell fragmentation"
+                "label": "Red cells fragment in small vessels and the risk of bleeding rises"
               },
               {
                 "id": "step-1",
-                "label": "Pneumococcal sepsis"
+                "label": "Pneumococcal sepsis triggers a systemic inflammatory response"
               }
             ],
             "correct": [
@@ -514,20 +517,20 @@
               "step-3",
               "step-4"
             ],
-            "explanation": "Systemic coagulation activation with consumption explains the prolonged clotting tests and fragmentation in this case.",
+            "explanation": "Sepsis activates coagulation throughout the circulation. Fibrin in small vessels can shear red cells as they pass. Meanwhile, ongoing clot formation uses up platelets and clotting factors, increasing bleeding risk.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Start with the infection. Place widespread clotting before depletion of the components needed to make a new clot."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match evidence to the interpretation it supports.",
+            "title": "Separate three kinds of evidence",
+            "prompt": "Alan’s remote operation and his acute illness both affect the blood film. Match each observation to the process it supports.",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
+              "Distinguish reduced splenic filtration, erythrocyte fragmentation, and systemic coagulation activation."
             ],
             "items": [
               {
@@ -546,15 +549,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Red cell fragmentation"
+                "label": "Mechanical damage to red cells in the circulation"
               },
               {
                 "id": "meaning-3",
-                "label": "Coagulation activation and consumption"
+                "label": "Widespread clotting with consumption of hemostatic components"
               },
               {
                 "id": "meaning-1",
-                "label": "Reduced splenic filtration"
+                "label": "Reduced removal of nuclear remnants from otherwise intact red cells"
               }
             ],
             "correct": {
@@ -562,74 +565,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "The two smear fields illustrate distinct findings. Splenic history explains the inclusions, while coagulation testing sets the fragments in context.",
+            "explanation": "Howell–Jolly bodies tell you about filtering of intact cells by the spleen. Schistocytes tell you that cell outlines have broken. The coagulation panel shows that Alan’s acute illness is also affecting coagulation throughout the circulation.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Ask whether the clue describes something retained inside a cell, the cell’s shape, or the way blood clots."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "Which result pattern tips the case toward consumption?",
+            "title": "What tips the differential?",
+            "prompt": "A teammate suspects TTP because of the confusion, schistocytes, and low platelets. Which additional finding most strongly shifts your working diagnosis toward DIC while the ADAMTS13 result is pending?",
             "objectives": [
-              "Which result pattern tips the case toward consumption?"
+              "Compare a hemolysis pattern shared by both disorders with coagulation findings that favor consumption."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Red-cell inclusions alone",
-                "distractorExplanation": "The inclusions fit the splenectomy. They do not explain the abnormal clotting times."
+                "label": "Negative direct antiglobulin test with severe thrombocytopenia",
+                "distractorExplanation": "That pattern weighs against antibody-mediated hemolysis of red cells but remains compatible with either DIC or TTP."
               },
               {
                 "id": "option-1",
-                "label": "Thrombocytopenia, prolonged PT and PTT, and a positive D-dimer"
+                "label": "Prolonged PT and PTT with a positive D-dimer"
               },
               {
                 "id": "option-2",
-                "label": "Low haptoglobin alone",
-                "distractorExplanation": "A low haptoglobin supports hemolysis. The broader coagulation pattern gives you evidence about consumption."
+                "label": "Low haptoglobin and elevated LDH",
+                "distractorExplanation": "These findings support hemolysis, which occurs in both DIC and TTP."
               }
             ],
             "correct": "option-1",
-            "explanation": "Thrombocytopenia, prolonged PT and PTT, and a positive D-dimer support consumption when interpreted with the infection and fragmentation.",
+            "explanation": "DIC can consume coagulation factors and generate fibrin breakdown products, which explains the prolonged PT and PTT alongside the positive D-dimer. Standard clotting times are usually preserved in TTP. Either disorder can cause a low haptoglobin level or an elevated LDH.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Find the result that adds evidence about clot formation and breakdown beyond the evidence of hemolysis."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What is the source-supported immediate care principle?",
+            "title": "What needs attention now?",
+            "prompt": "You are giving the initial handoff. Alan has a suspected serious infection, but the specialized results have yet to return. Which plan fits the first hours of care?",
             "objectives": [
-              "What is the source-supported immediate care principle?"
+              "Identify immediate infection treatment while evaluation for a competing emergency continues."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Defer treatment until ADAMTS13 returns"
+                "label": "Complete the specialized hemolysis workup before deciding whether the infection needs treatment.",
+                "distractorExplanation": "The immediate infection risk is high enough to act while the specialized workup proceeds."
               },
               {
                 "id": "option-3",
-                "label": "Treat the bruising without addressing infection"
+                "label": "Correct the platelet count and clotting tests first, then reassess whether infection explains those changes.",
+                "distractorExplanation": "Support may be needed, but correcting the laboratory abnormalities alone leaves the trigger untreated."
               },
               {
                 "id": "option-1",
-                "label": "Treat sepsis urgently and provide supportive care while evaluating causes of fragmentation"
+                "label": "Treat suspected sepsis urgently, assess organ and bleeding complications, and evaluate other causes of fragmentation in parallel."
               }
             ],
             "correct": "option-1",
-            "explanation": "The deck reports antibiotics and supportive care. It notes that the patient died before ADAMTS13 returned.",
+            "explanation": "Alan needs urgent sepsis treatment and supportive care. Hematology can evaluate possible thrombotic microangiopathy in parallel. A later ADAMTS13 result can clarify the diagnosis but should not delay urgent care.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Separate what the team can act on now from what a delayed test might clarify later."
           }
         ],
         "codex": {
@@ -658,7 +663,7 @@
         "teachingSequence": {
           "id": "sepsis-smear-comparison",
           "activity": {
-            "title": "Compare the smear fields",
+            "title": "One smear, two mechanisms",
             "preparation": "Ask about past surgery, review the CBC and coagulation panels, and request both smear fields.",
             "requires": [
               "investigation:record-history-2",
@@ -674,7 +679,7 @@
           "steps": [
             {
               "id": "look-at-fragment",
-              "text": "These broken red-cell pieces are schistocytes. They tell us that fragmentation occurred. To work out the cause, put the field beside the platelet count and coagulation tests.",
+              "text": "Those sharp-edged pieces are schistocytes. They tell me red cells are being damaged in the circulation. They don’t tell me what’s causing the damage. That’s where the platelet count and the clotting studies earn their place on this chart.",
               "evidence": {
                 "title": "Peripheral blood field A",
                 "testIds": [
@@ -688,24 +693,24 @@
               "questions": [
                 {
                   "id": "identify-fragment",
-                  "prompt": "Which feature in Field A looks like a broken red cell?",
+                  "prompt": "If a patient has many red-cell fragments like the ones in Field A, which mechanism is most directly supported?",
                   "correct": "irregular-fragments",
-                  "hint": "Compare the edges of the smaller pieces with the outlines of nearby whole cells.",
+                  "hint": "Compare the outline of a fragment with that of an intact red cell. An inclusion can change the contents without changing the outline.",
                   "choices": [
                     {
                       "id": "intact-inclusions",
-                      "label": "A small dot in an otherwise intact cell",
-                      "feedback": "That is the pattern to look for in Field B. In this field, follow the irregular outlines of the broken pieces."
+                      "label": "Intact red cells are holding onto material that the spleen normally removes.",
+                      "feedback": "That can explain a small dot inside an intact cell. It cannot account for these sharp-edged fragments."
                     },
                     {
                       "id": "irregular-fragments",
-                      "label": "Small red-cell pieces with irregular outlines",
-                      "feedback": "The cell outline has been disrupted. This is fragmentation."
+                      "label": "Circulating red cells are being mechanically sheared.",
+                      "feedback": "Schistocytes are fragments of red cells. They can appear in more than one disease, so we still need the rest of the chart."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Compare an irregular red-cell piece with a nearby whole cell. The shape gives you the first clue."
+                      "label": "I’d like to compare the two shapes first.",
+                      "feedback": "Follow the edges of the marked structures and compare them with a whole red cell. Field A contains fragments rather than intact cells with inclusions."
                     }
                   ]
                 }
@@ -713,7 +718,7 @@
             },
             {
               "id": "look-at-inclusion",
-              "text": "Those round inclusions fit the history of splenectomy. Fragments in the other field tell a different story. During severe infection, very low platelets, prolonged clotting times, and a positive D-dimer support widespread activation and consumption of clotting components.",
+              "text": "These dots are Howell–Jolly bodies, bits of nuclear material that Alan’s spleen would normally remove. His surgery also increased his risk of pneumococcal infection. That history gives us context, and the very low platelets and prolonged clotting times tell us what the current illness is doing.",
               "evidence": {
                 "title": "Peripheral blood field B",
                 "findingIds": [
@@ -724,24 +729,24 @@
               "questions": [
                 {
                   "id": "identify-inclusion",
-                  "prompt": "What finding distinguishes Field B from Field A?",
+                  "prompt": "If Alan had a smear checked before this illness, which of the two findings would you expect could already be present because of his old surgery?",
                   "correct": "intact-inclusions",
-                  "hint": "Focus on the small dark structures. Check whether the cell around each one still has a complete outline.",
+                  "hint": "The spleen can remove small inclusions from circulating red cells. Think about which field shows intact cells with something left inside.",
                   "choices": [
                     {
                       "id": "intact-inclusions",
-                      "label": "A small dark dot within a whole red cell",
-                      "feedback": "An intact cell with a dot demonstrates an inclusion. Loss of splenic filtration helps explain why it is visible."
+                      "label": "The small dark inclusions inside otherwise intact red cells",
+                      "feedback": "That pattern can persist after splenectomy. It does not require the new infection."
                     },
                     {
                       "id": "irregular-fragments",
-                      "label": "Shards with no intact red-cell outline",
-                      "feedback": "The shards are in Field A. Here, look for a dot contained within a whole cell."
+                      "label": "The angular fragments of red cells",
+                      "feedback": "Fragmentation points to mechanical injury in the circulation. An old splenectomy alone does not explain that change."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Field B shows whole red cells with small round inclusions. His surgical history helps explain them."
+                      "label": "I’d like to review the surgical history again.",
+                      "feedback": "Alan’s spleen was removed years ago. Intact cells can keep small nuclear remnants without splenic filtration."
                     }
                   ]
                 }
@@ -749,7 +754,7 @@
             }
           ],
           "synthesis": {
-            "text": "Tie the fragmentation and coagulation profile to the infection, and interpret the inclusions in light of the surgical history."
+            "text": "Imagine you’re calling the receiving team. Explain which smear finding fits Alan’s old surgery, then say how the clotting studies change your interpretation of the new fragmentation."
           },
           "mastery": {
             "order": [
@@ -770,7 +775,7 @@
               "investigation:review-exam",
               "investigation:review-panel-3"
             ],
-            "preparation": "Review the illness and surgical history, vital signs and exam, both initial lab panels, the microbiology orders, and both smear fields."
+            "preparation": "Finish the collateral history and exam, then check the blood counts, coagulation tests, cultures, and both smear fields."
           }
         }
       }
@@ -778,7 +783,7 @@
     {
       "id": "week-03-patient-b",
       "title": "The returning clinic volunteer",
-      "vignette": "Grover Washington, a 24-year-old medical student, returns from summer clinical work in the Philippines with fever and dark urine.",
+      "vignette": "Grover Washington, a 24-year-old medical student, returns from a summer clinic placement in the Philippines. His fever and chills have come back, and he’s noticed tea-colored urine.",
       "patientCaption": "24-year-old medical student",
       "scene": {
         "speaker": "Grover Washington",
@@ -798,12 +803,12 @@
             {
               "id": "intake",
               "speaker": "Grover Washington",
-              "text": "I was working in a rural clinic in the Philippines. The chills came back, and then I noticed my urine was dark.",
+              "text": "I thought I’d gotten over whatever I picked up this summer. Then the chills came back. What got me here was looking down and seeing that my urine was the color of strong tea.",
               "portrait": "week-03-patient-2",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "Where did you spend the summer?",
+                  "label": "Where were you this summer, and what were you doing there?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -811,7 +816,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What did you take for the first illness?",
+                  "label": "What symptoms did you have the first time, and what were you given?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -819,7 +824,7 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "What happened when the fever returned?",
+                  "label": "How soon after the antibiotic did you feel sick again?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
@@ -827,7 +832,7 @@
                 },
                 {
                   "id": "ask-pharmacist",
-                  "label": "Discuss the medication timeline with the Pharmacist",
+                  "label": "Ask the pharmacist about the antibiotic timing",
                   "to": "pharmacist",
                   "requires": [
                     "choice:ask-history-1"
@@ -839,7 +844,7 @@
               "id": "history-1",
               "speaker": "Grover Washington",
               "portrait": "week-03-patient-2",
-              "text": "At a rural clinic in the Philippines.",
+              "text": "I spent the summer in the Philippines, helping in a rural clinic. I was there for a clinical placement.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -852,7 +857,7 @@
               "id": "history-2",
               "speaker": "Grover Washington",
               "portrait": "week-03-patient-2",
-              "text": "I was given cefotetan when I first had cough, chills, and fever.",
+              "text": "I was coughing and had a fever and chills then, too. They gave me cefotetan. I remember checking the name on the medication record.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -865,7 +870,7 @@
               "id": "history-3",
               "speaker": "Grover Washington",
               "portrait": "week-03-patient-2",
-              "text": "I had more chills and fever, then dark urine and abdominal pain.",
+              "text": "About a week later. The chills and fever came back, and this time my stomach hurt. That’s when I noticed the dark urine.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -878,7 +883,7 @@
               "id": "pharmacist",
               "speaker": "Pharmacist",
               "portrait": "pharmacist",
-              "text": "Record when the antibiotic was given and when the symptoms returned. The timing is evidence, but it cannot identify the cause on its own.",
+              "text": "The antibiotic was already on board before the urine changed. Keep a drug reaction in mind, then check whether it would explain the fever and what the lab sees on the smear.",
               "choices": [
                 {
                   "id": "return-pharmacist",
@@ -893,17 +898,17 @@
           {
             "id": "history-1",
             "title": "Travel and work",
-            "text": "Summer clinical work in a rural Philippine clinic."
+            "text": "Summer clinical placement in a rural clinic in the Philippines."
           },
           {
             "id": "history-2",
             "title": "Medication exposure",
-            "text": "Cefotetan given for cough, chills, and fever."
+            "text": "Cefotetan was given for the initial cough, chills, and fever."
           },
           {
             "id": "history-3",
             "title": "Second symptom cluster",
-            "text": "One week after cefotetan, recurrent chills and fever with dark urine and abdominal pain."
+            "text": "Chills and fever recurred about one week after cefotetan, now accompanied by abdominal pain and dark urine."
           },
           {
             "id": "vitals",
@@ -919,7 +924,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "Where did you spend the summer?",
+            "label": "Where were you this summer, and what were you doing there?",
             "category": "social",
             "dialogueOnly": true,
             "findingIds": [
@@ -928,7 +933,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What did you take for the first illness?",
+            "label": "What symptoms did you have the first time, and what were you given?",
             "category": "medication",
             "dialogueOnly": true,
             "findingIds": [
@@ -937,7 +942,7 @@
           },
           {
             "id": "record-history-3",
-            "label": "What happened when the fever returned?",
+            "label": "How soon after the antibiotic did you feel sick again?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -1076,10 +1081,10 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Reconcile the travel, medication, and smear",
+          "prompt": "Grover’s fever returned after cefotetan. The smear shows both an intraerythrocytic ring and a crescent-shaped red cell. Which working diagnosis best accounts for those two findings?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Weigh a drug exposure against evidence of a parasitic infection and distinguish an associated hemoglobin trait."
           ],
           "options": [
             {
@@ -1089,21 +1094,24 @@
             {
               "id": "option-2",
               "label": "Cefotetan-associated immune hemolysis alone",
-              "feedback": "The drug timing merits investigation, but that explanation alone does not account for the intact intraerythrocytic parasite in the source."
+              "feedback": "The timeline makes this a reasonable consideration. An immune drug reaction does not explain an intraerythrocytic parasite form.",
+              "distractorExplanation": "The timeline makes this a reasonable consideration. An immune drug reaction does not explain an intraerythrocytic parasite form."
             },
             {
               "id": "option-3",
-              "label": "Sickle cell trait without infection",
-              "feedback": "The marked ring plus febrile travel history supports infection in addition to the source’s reported trait."
+              "label": "Hemolysis from sickling alone in a patient with sickle cell trait",
+              "feedback": "A sickling explanation would not account for a ring within a different red cell and leaves the fever after travel unaddressed.",
+              "distractorExplanation": "A sickling explanation would not account for a ring within a different red cell and leaves the fever after travel unaddressed."
             },
             {
               "id": "option-4",
-              "label": "Glomerular hematuria from IgA nephropathy",
-              "feedback": "Dark urine can be glomerular, but this source ties the presentation to hemolysis and parasite morphology. Urine sediment is not supplied."
+              "label": "IgA nephropathy causing glomerular hematuria after a respiratory illness",
+              "feedback": "The respiratory symptoms and dark urine make this worth considering. Glomerular bleeding would not explain the intracellular smear finding, and the chart does not provide urine sediment to support it.",
+              "distractorExplanation": "The respiratory symptoms and dark urine make this worth considering. Glomerular bleeding would not explain the intracellular smear finding, and the chart does not provide urine sediment to support it."
             }
           ],
           "correct": "option-1",
-          "explanation": "The deck identifies a P. falciparum ring and a sickled cell, and calls the dark urine malaria-associated hemoglobinuria.",
+          "explanation": "The teaching case identifies the ring as a P. falciparum form and reports sickle cell trait. The crescent-shaped red cell indicates sickling morphology. Confirming the trait would require hemoglobin analysis, and the pattern is concerning for malaria regardless of trait status.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1113,22 +1121,23 @@
             "investigation:review-panel-2",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "The two markers on the smear need not have the same cause. Draw your conclusion from the one that matters most for fever after travel.",
+          "retryFeedback": "Ask which diagnosis can explain the structure inside the red cell, then account for the shape of the separate red cell."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "Which site shows the finding that most directly redirects the workup for fever after travel?",
+            "title": "Which finding changes the workup?",
+            "prompt": "The antibiotic is a possible clue to hemolysis. Select the site on the blood film that provides direct evidence for a different explanation of Grover’s fever after travel.",
             "objectives": [
-              "Which site shows the finding that most directly redirects the workup for fever after travel?"
+              "Identify a structure within a red cell that shifts the differential toward infection."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Site 3"
+                "label": "Site 3",
+                "distractorExplanation": "This site marks a red cell without the characteristic intracellular ring that raises concern for malaria."
               },
               {
                 "id": "option-1",
@@ -1136,39 +1145,40 @@
               },
               {
                 "id": "option-2",
-                "label": "Site 2"
+                "label": "Site 2",
+                "distractorExplanation": "The crescent-shaped red cell supports sickling morphology. The shape change does not explain fever after travel."
               }
             ],
             "correct": "option-1",
-            "explanation": "Site 1 is the intraerythrocytic ring identified near the long arrow. It points toward a parasite. The separate arrowhead marks a crescent-shaped red cell.",
+            "explanation": "Site 1 marks the ring inside a red cell, a finding concerning for a malaria parasite in this setting. The arrowhead marks a different finding, the crescent-shaped outline of a red cell.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-1",
-            "retryFeedback": "Compare the original arrow with the separate arrowhead. Select the target within a red cell.",
+            "retryFeedback": "Compare the structure inside a red cell with the change in the outline of a different cell.",
             "interaction": "hotspot"
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Follow the source explanation for the urine color.",
+            "title": "How free hemoglobin can reach urine",
+            "prompt": "Suppose follow-up urine testing supports hemoglobinuria. Put the events in order to explain how Grover’s blood infection could change the urine color.",
             "objectives": [
-              "Place the causal steps in order."
+              "Connect erythrocyte infection to intravascular hemolysis and urinary hemoglobin."
             ],
             "options": [
               {
                 "id": "step-2",
-                "label": "Red cell destruction releases hemoglobin"
+                "label": "Intravascular hemolysis releases hemoglobin into plasma"
               },
               {
                 "id": "step-3",
-                "label": "Free hemoglobin reaches the urine"
+                "label": "Free hemoglobin is filtered into urine"
               },
               {
                 "id": "step-1",
-                "label": "Parasite infects red cells"
+                "label": "Parasites infect circulating red cells"
               }
             ],
             "correct": [
@@ -1176,20 +1186,20 @@
               "step-2",
               "step-3"
             ],
-            "explanation": "The deck describes hemoglobinuria from parasite-associated hemolysis, historically termed blackwater fever in this teaching case.",
+            "explanation": "Parasite-associated intravascular hemolysis can raise free plasma hemoglobin enough for it to appear in urine. Dark urine alone does not distinguish hemoglobinuria from hematuria or other pigments.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Start with what happens to red cells in the circulation before any pigment appears in the urine."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match the feature to the inference.",
+            "title": "One chart, three separate clues",
+            "prompt": "A colleague has folded all three clues into a single explanation. Match each clue to the inference you can make directly from it.",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
+              "Distinguish an organism clue, a change in cell shape, and a possible medication-related cause of hemolysis."
             ],
             "items": [
               {
@@ -1208,15 +1218,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Sickling morphology"
+                "label": "Sickling morphology that does not establish hemoglobin genotype"
               },
               {
                 "id": "meaning-3",
-                "label": "Alternative hemolysis trigger to evaluate"
+                "label": "Possible competing trigger for immune hemolysis"
               },
               {
                 "id": "meaning-1",
-                "label": "Intraerythrocytic parasite"
+                "label": "Evidence for a parasite inside a red cell"
               }
             ],
             "correct": {
@@ -1224,74 +1234,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "The image shows two distinct structures. The medication history remains relevant without replacing what the smear shows.",
+            "explanation": "The ring is an organism clue. The crescent describes a cell shape. Cefotetan is an exposure to keep on the differential. Evaluating each clue separately helps avoid anchoring on the medication history.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Compare what each clue represents. There is one structure inside a cell, one change in the cell as a whole, and one exposure in the timeline."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "What additional test information would help assess this malaria episode?",
+            "title": "What information guides treatment?",
+            "prompt": "The lab’s preliminary read is concerning for malaria. Beyond detecting infection, which information from urgent microscopy will best guide assessment and treatment?",
             "objectives": [
-              "What additional test information would help assess this malaria episode?"
+              "Explain how species and the proportion of infected red cells add information to a preliminary positive result."
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Species confirmation and parasite density"
+                "label": "The Plasmodium species and the proportion of infected red cells"
               },
               {
                 "id": "option-2",
-                "label": "Urine color on a repeat specimen",
-                "distractorExplanation": "Urine color does not measure parasite burden."
+                "label": "Whether red-cell pigment is still detectable on a repeat urine sample",
+                "distractorExplanation": "Urine studies can characterize the dark urine. They do not measure the parasite burden."
               },
               {
                 "id": "option-3",
-                "label": "The date of antibiotic exposure alone",
-                "distractorExplanation": "The antibiotic history matters for the differential, but it cannot identify the parasite or measure its burden."
+                "label": "Whether a rapid malaria antigen test is positive, without microscopy",
+                "distractorExplanation": "A rapid test can support prompt treatment. It does not quantify parasitemia, and it cannot reliably establish the exact species."
               }
             ],
             "correct": "option-1",
-            "explanation": "Species confirmation and parasite density together add information about the organism and burden. The source supplies no quantitative parasitemia or independent species confirmation.",
+            "explanation": "Thick and thin blood smears help confirm infection. Thin smears help identify the Plasmodium species and quantify parasitemia, the proportion of red cells infected. Parasitemia and clinical findings together inform the severity assessment.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "The preliminary result suggests infection. Ask what would measure its burden and help identify the organism."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What is the safest general care principle?",
+            "title": "Choose the urgency",
+            "prompt": "Grover is still alert and can walk into clinic. The lab cannot provide an expert malaria read today. What plan fits the risk suggested by his travel history and the intracellular ring?",
             "objectives": [
-              "What is the safest general care principle?"
+              "Recognize suspected falciparum malaria as urgent despite a reassuring appearance at the initial exam."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Wait for dark urine to resolve before evaluating the fever"
+                "label": "Arrange a next-day review if the fever returns because he looks stable and sickle cell trait offers some protection.",
+                "distractorExplanation": "Trait provides incomplete protection against severe malaria. Current stability gives you no basis for postponing assessment of suspected infection."
               },
               {
                 "id": "option-1",
-                "label": "Arrange urgent malaria assessment and severity-guided treatment"
+                "label": "Arrange urgent evaluation with rapid access to malaria testing and start severity-guided treatment as indicated."
               },
               {
                 "id": "option-2",
-                "label": "Rely on sickle cell trait as proof of protection"
+                "label": "Prioritize testing for drug-induced hemolysis and defer malaria evaluation until those results return.",
+                "distractorExplanation": "Cefotetan is relevant, but possible malaria requires urgent assessment in parallel."
               }
             ],
             "correct": "option-1",
-            "explanation": "Sickle cell trait is incompletely protective. Prompt evaluation and therapy are required for suspected falciparum malaria.",
+            "explanation": "Arrange immediate evaluation at a facility equipped to test for and treat malaria. Clinical appearance can change quickly, especially with falciparum malaria. A report of sickle cell trait does not rule out infection or severe disease.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Ask what could become dangerous while you wait. A stable initial appearance does not establish low parasite burden."
           }
         ],
         "codex": {
@@ -1319,7 +1331,7 @@
         "teachingSequence": {
           "id": "travel-fever-smear",
           "activity": {
-            "title": "Read two smear marks",
+            "title": "Two marks on the blood smear",
             "preparation": "Ask about travel, the antibiotic, and when the symptoms came back. Then request the original smear.",
             "requires": [
               "investigation:record-history-1",
@@ -1345,33 +1357,33 @@
           "steps": [
             {
               "id": "contrast-smear-marks",
-              "text": "The ring is inside a red cell and points to a parasite. The other marker describes the shape of a different cell. In a traveler with fever, a possible parasite redirects the workup.",
+              "text": "The long arrow points to a ring inside a red cell. That makes me worry about malaria. The antibiotic history still matters, but a reaction to a medication wouldn’t put a parasite inside a red cell.",
               "evidence": {
                 "title": "Original peripheral smear",
-              "recap": "The long arrow and separate arrowhead mark different observations in the original field.",
+                "recap": "The long arrow and separate arrowhead mark different observations in the original field.",
                 "specimenId": "specimen-1"
               },
               "questions": [
                 {
                   "id": "locate-ring",
-                  "prompt": "Which mark points you to the ring within a red cell?",
+                  "prompt": "Which mark shows why a reaction to cefotetan is unlikely to explain the whole presentation?",
                   "correct": "arrow",
-                  "hint": "Follow the long arrow. Look just to the lower right of its tip.",
+                  "hint": "Look for something inside a red cell. The red cell with the altered outline is a separate finding.",
                   "choices": [
                     {
                       "id": "arrowhead",
-                      "label": "The separate arrowhead",
-                      "feedback": "The separate arrowhead points to a crescent-shaped red cell. Compare its outline with the small ring inside another cell."
+                      "label": "The arrowhead by the crescent-shaped cell",
+                      "feedback": "That marker gives a different clue about red-cell shape. It does not show an organism."
                     },
                     {
                       "id": "arrow",
-                      "label": "The long arrow",
-                      "feedback": "The ring indicated near the long arrow is a structure inside a red cell."
+                      "label": "The long arrow near the small ring inside a cell",
+                      "feedback": "That intracellular ring is concerning for a malaria parasite. It fits fever after travel and warrants prompt evaluation."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "The long arrow indicates the intraerythrocytic ring. Use the two markers to keep the findings distinct."
+                      "label": "I’d like to compare both markers first.",
+                      "feedback": "Follow the long arrow and look inside the nearby red cell. The separate arrowhead points to a whole-cell shape."
                     }
                   ]
                 }
@@ -1379,7 +1391,7 @@
             },
             {
               "id": "separate-cell-shape",
-              "text": "Parasite-associated red-cell destruction can release hemoglobin that reaches the urine. The case also reports sickle cell trait. Keep the cell shape and the reason for the febrile workup separate as you review this timeline.",
+              "text": "The cell at the arrowhead is sickled. The case reports sickle cell trait, which would need hemoglobin testing to verify. For the dark urine, think about hemoglobin released when red cells break apart. The color gives you a clue to investigate, and urgent malaria testing can proceed while you investigate it.",
               "evidence": {
                 "title": "Return to the smear",
                 "specimenId": "specimen-1"
@@ -1387,24 +1399,24 @@
               "questions": [
                 {
                   "id": "locate-crescent",
-                  "prompt": "Where does the original field mark a crescent-shaped red cell?",
+                  "prompt": "If you saw only the finding marked by the arrowhead, what could you tell the receiving team about the fever?",
                   "correct": "arrowhead",
-                  "hint": "Look at the entire red-cell outline instead of looking inside the cell.",
+                  "hint": "The arrowhead points to an altered shape of a whole cell. Ask whether that proves the cause of an acute febrile illness.",
                   "choices": [
                     {
                       "id": "arrowhead",
-                      "label": "At the separate arrowhead",
-                      "feedback": "This marker points to the crescent-shaped outline of the red cell."
+                      "label": "We see a sickled cell, and the fever still needs an explanation.",
+                      "feedback": "That shape is a useful finding, but it does not resolve the cause or exclude malaria."
                     },
                     {
                       "id": "arrow",
-                      "label": "At the long arrow",
-                      "feedback": "The long arrow points toward the ring inside a red cell. Look for the other marker to find a whole-cell shape."
+                      "label": "This red-cell shape is enough to diagnose malaria.",
+                      "feedback": "Detection of an organism inside a red cell is a different clue. Cell shape by itself does not identify the infection."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "Use the separate arrowhead to find the crescent-shaped cell, then review the travel and symptom timeline."
+                      "label": "I’d check what a second marker adds.",
+                      "feedback": "The arrowhead shows the sickled cell. The long arrow points to the ring that drives the urgent infectious workup."
                     }
                   ]
                 }
@@ -1412,7 +1424,7 @@
             }
           ],
           "synthesis": {
-            "text": "Read the marker inside the cell separately from the marker beside a cell’s outline. Ask which finding is most relevant to fever after travel."
+            "text": "Start your handoff with the fever, travel, and ring inside a red cell. Then mention the separate sickling finding and why the timing of cefotetan leaves you with another possibility to evaluate."
           },
           "mastery": {
             "order": [
@@ -1433,7 +1445,7 @@
               "investigation:review-panel-1",
               "investigation:review-panel-2"
             ],
-            "preparation": "Review the travel and medication history, exam and vital signs, available hematology and urine results, and the original smear."
+            "preparation": "Finish the travel and medication history, examination, and review of the available blood and urine reports. Open the blood smear before starting."
           }
         }
       }

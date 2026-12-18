@@ -3,14 +3,14 @@
   "title": "Two Paths to the Kidney",
   "block": "REN 2",
   "week": 6,
-  "intro": "The coastal clinic is reviewing two kidney referrals. One includes abrupt lung symptoms. The other brings an abnormal protein tracing and several months of weight loss.",
+  "intro": "I have two kidney referrals for you. Hans came in short of breath and worried about blood in his urine. Ben has had a longer workup, and the outside clinic sent his lab reports and biopsy images.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
     "location": "Coastal clinic · Intake",
     "art": "clinic-exterior"
   },
-  "transition": "The first lung and kidney fields are filed together. The Laboratory Technician pulls up a new biopsy and a tracing for the second review.",
+  "transition": "I’ve pulled up Ben’s protein tracing and the kidney biopsy from his outside workup. He’s waiting to talk. You can ask him what led to the referral before you open the reports.",
   "transitionScene": {
     "speaker": "Laboratory Technician",
     "portrait": "scientist",
@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "The first case links pulmonary disease and active glomerular sediment to inflammatory small-vessel injury. The second links a monoclonal protein to glomerular deposits. The patterns can both impair filtration, but the initiating mechanisms and confirmatory studies differ.",
+    "summary": "Hans and Ben both had impaired filtration. In Hans, red cell casts directed us toward glomerular inflammation, and the lung and kidney biopsies helped connect it to a systemic disease. In Ben, the protein studies and tissue stain raised different questions about the circulating protein and what had deposited in the kidney.",
     "sources": [
       "MD3 REN 2 faculty teaching material · slides 1–4."
     ],
@@ -35,7 +35,7 @@
     {
       "id": "week-06-patient-a",
       "title": "When lungs and urine change together",
-      "vignette": "Hans Schumann, a 40-year-old welder recently arrived from rural Illinois, develops acute fever, dyspnea, hemoptysis, and hematuria.",
+      "vignette": "Hans Schumann is a 40-year-old welder who recently arrived from rural Illinois. He comes in after suddenly feeling feverish and short of breath. He is worried about blood that he has noticed when coughing and when urinating.",
       "patientCaption": "40-year-old welder",
       "scene": {
         "speaker": "Hans Schumann",
@@ -55,12 +55,12 @@
             {
               "id": "intake",
               "speaker": "Hans Schumann",
-              "text": "It came on fast. I had a fever, felt short of breath, started coughing up blood, and saw blood in my urine.",
+              "text": "I’m having trouble catching my breath. When I coughed, there was blood. And now my pee looks bloody, too. Could those be from the same thing?",
               "portrait": "week-06-patient-1",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "How did the symptoms begin?",
+                  "label": "Can you walk me through when the fever, breathing trouble, and bleeding started?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -68,7 +68,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What do you do and where did you live?",
+                  "label": "What kind of work do you do? Where were you living before you came here?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -80,7 +80,7 @@
               "id": "history-1",
               "speaker": "Hans Schumann",
               "portrait": "week-06-patient-1",
-              "text": "They came on suddenly. I had a fever, shortness of breath, blood when I coughed, and blood in my urine.",
+              "text": "It all came on pretty fast. I felt feverish and winded, then I saw blood when I coughed. I hadn’t noticed blood in my urine before this either.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -93,7 +93,7 @@
               "id": "history-2",
               "speaker": "Hans Schumann",
               "portrait": "week-06-patient-1",
-              "text": "I’m a welder and recently came from rural Illinois.",
+              "text": "I weld for a living. I was in a small town in Illinois until recently.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -108,12 +108,12 @@
           {
             "id": "history-1",
             "title": "Symptom onset",
-            "text": "Acute fever, dyspnea, hemoptysis, and hematuria."
+            "text": "Fever, dyspnea, hemoptysis, and visible hematuria developed during the same acute illness."
           },
           {
             "id": "history-2",
             "title": "Occupational and residence history",
-            "text": "Welder, recently arrived from rural Illinois. Specific occupational exposure was not documented."
+            "text": "Works as a welder and recently arrived from rural Illinois. No specific workplace exposure was documented."
           },
           {
             "id": "vitals",
@@ -123,13 +123,13 @@
           {
             "id": "exam-1",
             "title": "Chest",
-            "text": "Crackles are documented in the source. The distribution is not reported."
+            "text": "Crackles on auscultation. Distribution unspecified."
           }
         ],
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "How did the symptoms begin?",
+            "label": "Can you walk me through when the fever, breathing trouble, and bleeding started?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -138,7 +138,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What do you do and where did you live?",
+            "label": "What kind of work do you do? Where were you living before you came here?",
             "category": "social",
             "dialogueOnly": true,
             "findingIds": [
@@ -347,34 +347,37 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the lung granuloma, crescentic renal biopsy, and positive c-ANCA?",
+          "title": "Explain the pulmonary–renal presentation",
+          "prompt": "Hans has hemoptysis with a granuloma on lung biopsy and red cell casts with crescents on kidney biopsy. How do you integrate these findings with c-ANCA positivity and negative anti-GBM serology?",
           "objectives": [
-            "Connect the lung, kidney, and serology findings to a unifying diagnosis."
+            "Differentiate causes of pulmonary–renal injury using histology and supporting serology."
           ],
           "options": [
             {
               "id": "option-3",
-              "label": "Immune-complex lupus nephritis",
-              "feedback": "Normal complement and no supporting lupus data make that a weaker unifying explanation here."
+              "label": "Lupus with immune-complex glomerulonephritis",
+              "feedback": "Lupus can cause glomerulonephritis and pulmonary disease. The chart lacks corroborating lupus findings, and the granulomatous lung lesion favors a different explanation.",
+              "distractorExplanation": "Lupus can cause glomerulonephritis and pulmonary disease. The chart lacks corroborating lupus findings, and the granulomatous lung lesion favors a different explanation."
             },
             {
               "id": "option-4",
-              "label": "Isolated lower urinary tract bleeding",
-              "feedback": "Dysmorphic red cells, red cell casts, and kidney impairment support a glomerular source."
+              "label": "Microscopic polyangiitis with crescentic glomerulonephritis",
+              "feedback": "Microscopic polyangiitis can injure lung and kidney capillaries. The granuloma is the important clue favoring GPA over another ANCA-associated vasculitis.",
+              "distractorExplanation": "Microscopic polyangiitis can injure lung and kidney capillaries. The granuloma is the important clue favoring GPA over another ANCA-associated vasculitis."
             },
             {
               "id": "option-1",
-              "label": "Granulomatosis with polyangiitis with crescentic glomerulonephritis"
+              "label": "Granulomatosis with polyangiitis and crescentic glomerulonephritis"
             },
             {
               "id": "option-2",
               "label": "Anti-GBM disease",
-              "feedback": "Pulmonary-renal findings raise it, but the source anti-GBM is negative and the granuloma and c-ANCA support the teaching diagnosis."
+              "feedback": "Anti-GBM disease can cause pulmonary hemorrhage and crescentic nephritis. The lung granuloma, positive c-ANCA, and negative anti-GBM result shift the balance toward GPA in this case.",
+              "distractorExplanation": "Anti-GBM disease can cause pulmonary hemorrhage and crescentic nephritis. The lung granuloma, positive c-ANCA, and negative anti-GBM result shift the balance toward GPA in this case."
             }
           ],
           "correct": "option-1",
-          "explanation": "The deck combines pulmonary granuloma, positive c-ANCA, and active glomerular urine sediment with a crescentic renal biopsy.",
+          "explanation": "GPA best accounts for the granulomatous lung lesion and crescentic nephritis together. The c-ANCA result supports the diagnosis in this setting. Crescents indicate severe glomerular injury and occur in more than one disease.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -385,65 +388,69 @@
             "investigation:review-panel-3",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Anti-GBM disease and microscopic polyangiitis can also affect both organs. Which feature of the lung biopsy separates GPA from those alternatives?",
+          "retryFeedback": "Compare the lung pathology as well as the kidney pathology. The serology helps weigh the alternatives."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "What inflammatory pattern does the teaching caption identify in the lung biopsy?",
+            "title": "Use the lung biopsy to narrow the differential",
+            "prompt": "Hemoptysis alone leaves several diagnoses open. What does this lung biopsy add?",
             "objectives": [
-              "What inflammatory pattern does the teaching caption identify in the lung biopsy?"
+              "Use a biopsy finding to distinguish granulomatous disease from other explanations for pulmonary bleeding."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "A tubular epithelial cast"
+                "label": "Blood in airspaces without an organized inflammatory lesion.",
+                "feedback": "Airspace blood could account for hemoptysis, but the caption identifies an organized granuloma in this field.",
+                "distractorExplanation": "Airspace blood could account for hemoptysis, but the caption identifies an organized granuloma in this field."
               },
               {
                 "id": "option-3",
-                "label": "An amyloid nodule demonstrated by Congo red"
+                "label": "A diffuse neutrophilic airspace infiltrate consistent with bacterial pneumonia.",
+                "feedback": "Crackles and fever can occur with pneumonia. The annotated field instead shows an organized granulomatous lesion.",
+                "distractorExplanation": "Crackles and fever can occur with pneumonia. The annotated field instead shows an organized granulomatous lesion."
               },
               {
                 "id": "option-1",
-                "label": "A granuloma"
+                "label": "An organized collection of inflammatory cells consistent with a granuloma."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source labels a granuloma in the lung and a crescent in the separately supplied kidney field.",
+            "explanation": "The lung field shows a granuloma, an organized collection of inflammatory cells. Granulomas have several causes. The kidney biopsy and ANCA result help you decide which cause fits both organs.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-1",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Look for an organized inflammatory structure in the lung field. The crescent is in the separate kidney image."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace the proposed renal injury.",
+            "title": "How does capillary injury produce a crescent?",
+            "prompt": "Starting in the glomerular capillaries, order the changes that can lead to a drop in filtration.",
             "objectives": [
-              "Place the causal steps in order."
+              "Explain how capillary wall injury produces crescent formation and impairs filtration."
             ],
             "options": [
               {
                 "id": "step-2",
-                "label": "Blood and inflammatory material cross the injured barrier"
+                "label": "Plasma proteins leak into Bowman’s space, where fibrin can accumulate."
               },
               {
                 "id": "step-3",
-                "label": "Crescents form in Bowman’s space"
+                "label": "Cells accumulate in Bowman’s space, forming a crescent."
               },
               {
                 "id": "step-4",
-                "label": "Filtration falls and urine sediment becomes active"
+                "label": "Severe injury and crescent formation can reduce filtration."
               },
               {
                 "id": "step-1",
-                "label": "Inflammation injures glomerular capillaries"
+                "label": "Small-vessel inflammation damages glomerular capillary walls."
               }
             ],
             "correct": [
@@ -452,20 +459,20 @@
               "step-3",
               "step-4"
             ],
-            "explanation": "Crescents are a response to severe glomerular injury. The source’s biopsy and lung finding help identify the underlying disease.",
+            "explanation": "Injury to capillary walls lets plasma proteins enter Bowman’s space. Fibrin and inflammatory material accumulate there and contribute to crescent formation. Crescents can crowd the glomerular tuft and accompany a rapid drop in filtration.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Place the wall injury and the resulting leak before the response in Bowman’s space."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "Match a clinical finding with its role.",
+            "title": "What does each finding add?",
+            "prompt": "You have three clues. Match each one to the question it helps answer.",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
+              "Distinguish localization, tissue pattern, and supportive serology."
             ],
             "items": [
               {
@@ -484,15 +491,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Supports a granulomatous process"
+                "label": "Identifies the lung inflammation as granulomatous"
               },
               {
                 "id": "meaning-3",
-                "label": "Supports the vasculitis hypothesis in this context"
+                "label": "Supports an ANCA-associated cause in the context of the tissue findings"
               },
               {
                 "id": "meaning-1",
-                "label": "Localize bleeding to the nephron and suggest a glomerular source"
+                "label": "Localizes the urinary bleeding to a likely glomerular source"
               }
             ],
             "correct": {
@@ -500,74 +507,80 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "Pulmonary findings and urine sediment help localize disease. Serology supports interpretation without substituting for pathology.",
+            "explanation": "The sediment localizes the kidney injury, the granuloma characterizes the lung lesion, and the serology helps connect them. Each clue advances a different part of the argument.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Ask whether each clue comes from sediment, tissue, or blood testing."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "Creatinine is elevated and the urine dipstick is positive for blood. Which result best localizes the bleeding to the glomerulus?",
+            "title": "Localize a positive urine heme result",
+            "prompt": "A second patient has the same positive urine heme dipstick and elevated creatinine as Hans. Which additional finding would make a glomerular source of bleeding more likely?",
             "objectives": [
-              "Use urine sediment to localize glomerular bleeding."
+              "Recognize the microscopic findings that localize hematuria despite a nonspecific heme dipstick result."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Elevated serum creatinine",
-                "feedback": "Creatinine reflects filtration and gives little information about the site of bleeding."
+                "label": "A heme-positive dipstick with very few red cells on microscopy",
+                "feedback": "That discordance can reflect free hemoglobin or myoglobin. It does not establish that red cells crossed the glomerulus.",
+                "distractorExplanation": "That discordance can reflect free hemoglobin or myoglobin. It does not establish that red cells crossed the glomerulus."
               },
               {
                 "id": "option-1",
-                "label": "Dysmorphic erythrocytes and red cell casts"
+                "label": "Dysmorphic red cells with red cell casts"
               },
               {
                 "id": "option-2",
-                "label": "Negative nitrite",
-                "feedback": "Nitrite helps assess bacterial infection. Red cell morphology and casts give more direct localization."
+                "label": "Numerous normally shaped red cells without casts",
+                "feedback": "That confirms hematuria but does less to localize its source. Casts form within tubules, and dysmorphism supports a glomerular origin.",
+                "distractorExplanation": "That confirms hematuria but does less to localize its source. Casts form within tubules, and dysmorphism supports a glomerular origin."
               }
             ],
             "correct": "option-1",
-            "explanation": "Dysmorphic red cells and red cell casts point toward the glomerulus. Creatinine tells you how well the kidneys filter. Nitrite adds context about bacterial infection.",
+            "explanation": "Dysmorphic red cells and red cell casts strongly support glomerular bleeding. A heme dipstick can also respond to free hemoglobin or myoglobin, and elevated creatinine helps assess filtration.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Use the shape of the red cells and whether they form a cast."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What should this pulmonary-renal presentation prompt?",
+            "title": "Prioritize the lung and kidney risk",
+            "prompt": "The vasculitis workup is incomplete, but Hans has ongoing hemoptysis and evidence of severe glomerular injury. What is the most appropriate immediate priority?",
             "objectives": [
-              "What should this pulmonary-renal presentation prompt?"
+              "Recognize organ-threatening pulmonary–renal disease before confirmatory testing is complete."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Wait for routine outpatient monitoring of urine color"
+                "label": "Wait for the antigen-specific ANCA result before escalating care.",
+                "feedback": "The antigen result can refine the diagnosis. Lung bleeding and severe kidney injury make waiting hazardous.",
+                "distractorExplanation": "The antigen result can refine the diagnosis. Lung bleeding and severe kidney injury make waiting hazardous."
               },
               {
                 "id": "option-3",
-                "label": "Assume any positive c-ANCA automatically requires plasma exchange"
+                "label": "Select plasma exchange immediately based on the positive c-ANCA result.",
+                "feedback": "A c-ANCA result does not establish a treatment indication. The organ involvement and overall clinical picture guide specialist-directed therapy.",
+                "distractorExplanation": "A c-ANCA result does not establish a treatment indication. The organ involvement and overall clinical picture guide specialist-directed therapy."
               },
               {
                 "id": "option-1",
-                "label": "Urgent specialist evaluation for organ-threatening vasculitis"
+                "label": "Arrange urgent hospital and specialist assessment while confirmatory evaluation proceeds."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source discusses intensive immunosuppression and plasma exchange. The latter depends on clinical context and current guidance.",
+            "explanation": "Simultaneous lung bleeding and significant glomerular injury warrant urgent evaluation. Diagnostic confirmation and care can proceed together, with the management plan guided by specialists and disease severity.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Ask what might be lost if you wait to address both involved organs."
           }
         ],
         "codex": {
@@ -591,7 +604,7 @@
             "MD3 REN 2 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The serology report gives a c-ANCA staining pattern. An antigen-specific result is unavailable.",
         "teachingSequence": {
           "id": "hans-lung-kidney",
           "mentor": {
@@ -607,14 +620,14 @@
               "investigation:review-panel-3",
               "investigation:review-specimens"
             ],
-            "preparation": "Ask how the symptoms began, review the renal chemistry, urinalysis and serology, and request the original specimens."
+            "preparation": "Ask Hans about the onset. Review his kidney tests, urine microscopy, and serology. Request both tissue fields."
           },
           "steps": [
             {
               "id": "pin-two-clues",
               "evidence": {
                 "title": "Lung and kidney evidence",
-                "recap": "Lung · Hans reports coughing up blood with shortness of breath.",
+                "recap": "Hans describes coughing up blood during an acute episode of breathlessness.",
                 "testIds": [
                   "panel-2-result-1",
                   "panel-2-result-5",
@@ -625,34 +638,34 @@
               "questions": [
                 {
                   "id": "clue-pair",
-                  "prompt": "Which lung and kidney clues would you present together to localize the problem?",
-                  "hint": "Start with a symptom that localizes to the lung. Now look for a kidney clue more specific than dipstick blood.",
+                  "prompt": "A urine dipstick can turn positive when it detects heme. What would you present on rounds to argue that both the lungs and the glomeruli are involved?",
+                  "hint": "Pair something Hans observed with the microscopy result that tells you where the urinary blood came from.",
                   "correct": "hemoptysis-casts",
                   "choices": [
                     {
                       "id": "hemoptysis-casts",
-                      "label": "Coughing up blood and red cell casts.",
-                      "feedback": "Coughing up blood points to the respiratory tract. Red cell casts put the urinary bleeding in the kidney."
+                      "label": "Hemoptysis paired with red cell casts on urine microscopy.",
+                      "feedback": "The first clue points to the respiratory tract. The second indicates that red cells entered the urine within the kidney."
                     },
                     {
                       "id": "dyspnea-creatinine",
-                      "label": "Shortness of breath and elevated creatinine.",
-                      "feedback": "Those findings describe dysfunction. Red cell casts can tell us more about where the urinary blood is coming from."
+                      "label": "Dyspnea paired with a creatinine of 2.5 mg/dL.",
+                      "feedback": "These symptoms and results identify important problems, but impaired filtration alone cannot localize the bleeding to the glomeruli."
                     },
                     {
                       "id": "fever-dipstick",
-                      "label": "Fever and a positive heme dipstick.",
-                      "feedback": "Fever occurs in many illnesses. The dipstick detects heme, and microscopy helps locate the source."
+                      "label": "Fever paired with 3+ on a urine heme dipstick.",
+                      "feedback": "Fever and heme both deserve attention. Microscopy supplies the more specific clue about the kidney compartment."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure yet.",
-                      "feedback": "Start by pairing the blood Hans coughed up with the cast that formed inside the kidney."
+                      "label": "Help me put the symptom and microscopy together.",
+                      "feedback": "Start with the blood Hans coughed up. In the urine, red cells embedded in a cast point to bleeding that entered the nephron."
                     }
                   ]
                 }
               ],
-              "text": "Dysmorphic red cells and red cell casts point toward glomerular bleeding. Let’s see whether the tissue fields help connect the lung and kidney clues."
+              "text": "Red cell casts form inside kidney tubules. Together with dysmorphic red cells, they point to blood crossing the glomerular barrier. Now look at the lung tissue. Does it give us a clue beyond where the bleeding is?"
             },
             {
               "id": "review-lung-field",
@@ -660,7 +673,7 @@
                 "title": "Lung biopsy · teaching field",
                 "specimenId": "specimen-1"
               },
-              "text": "The teaching caption identifies a granuloma in this lung field. That finding adds context to the hemoptysis."
+              "text": "The caption identifies a granuloma, a cluster of organized inflammatory cells. That shifts the differential. A granuloma can have an infectious or inflammatory cause, so keep the other findings in view."
             },
             {
               "id": "review-kidney-field",
@@ -671,11 +684,11 @@
                   "panel-3-result-3"
                 ]
               },
-              "text": "The kidney biopsy shows crescentic injury. The lung granuloma, glomerular injury, and positive c-ANCA together support granulomatosis with polyangiitis."
+              "text": "This crescent sits in Bowman’s space, around the glomerular tuft. It signals severe glomerular injury. The lung granuloma and c-ANCA result together make granulomatosis with polyangiitis the best fit for Hans."
             }
           ],
           "synthesis": {
-            "text": "Use the urine sediment to localize the bleeding. The two tissue fields and serology help explain why the lung and kidney are involved together."
+            "text": "Here’s how I’d present it. The sediment shows glomerular bleeding. The kidney biopsy shows how severe the injury is. The lung granuloma and ANCA result help explain why both organs are involved."
           },
           "mastery": {
             "requires": [
@@ -687,7 +700,7 @@
               "investigation:review-panel-2",
               "investigation:review-panel-3"
             ],
-            "preparation": "Ask about the history, then review the vital signs, exam, lab panels, and specimens in any available order.",
+            "preparation": "Complete the vital signs, exam, and any outstanding lab or tissue review before the Mastery Check.",
             "order": [
               "interpret-specimen",
               "diagnosis",
@@ -703,7 +716,7 @@
     {
       "id": "week-06-patient-b",
       "title": "An unexpected protein trace",
-      "vignette": "Ben Jones, a 55-year-old man with type 2 diabetes for ten years, presents after several months of unintended weight loss.",
+      "vignette": "Ben Jones is 55 and has had type 2 diabetes for ten years. Over the past several months he has lost weight without trying. His referring clinic found reduced kidney function and protein in his urine and sent the results of its workup.",
       "patientCaption": "55-year-old man",
       "scene": {
         "speaker": "Ben Jones",
@@ -723,12 +736,12 @@
             {
               "id": "intake",
               "speaker": "Ben Jones",
-              "text": "I’ve had diabetes for ten years. Lately I’ve been losing weight without trying.",
+              "text": "I came in because I keep losing weight without trying. Then the other clinic called about my kidney tests. I thought this visit was just going to be about my diabetes.",
               "portrait": "week-06-patient-2",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "How long have you had diabetes?",
+                  "label": "What have you been told about your diabetes? When was it diagnosed?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -736,7 +749,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What else has changed?",
+                  "label": "How long have you been losing weight? Have you noticed any change in your urine?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -744,7 +757,7 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "What tests were performed?",
+                  "label": "What did the other clinic check after your kidney tests came back?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
@@ -759,7 +772,7 @@
               "id": "history-1",
               "speaker": "Ben Jones",
               "portrait": "week-06-patient-2",
-              "text": "Ten years. I was diagnosed with type 2 diabetes.",
+              "text": "It’s type 2. They told me about ten years ago.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -772,7 +785,7 @@
               "id": "history-2",
               "speaker": "Ben Jones",
               "portrait": "week-06-patient-2",
-              "text": "I’ve been losing weight for several months without trying. My urine has looked frothy.",
+              "text": "It’s been several months. I wasn’t trying to lose weight. I’ve also noticed more foam in the toilet when I pee.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -785,7 +798,7 @@
               "id": "history-3",
               "speaker": "Ben Jones",
               "portrait": "week-06-patient-2",
-              "text": "They checked my blood and urine and did a kidney biopsy.",
+              "text": "They took blood and had me leave a urine sample. Then I went back for a kidney biopsy. I was hoping you could tell me what all of those pieces mean.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -800,17 +813,17 @@
           {
             "id": "history-1",
             "title": "Chronic history",
-            "text": "Ten years of type 2 diabetes."
+            "text": "Type 2 diabetes diagnosed ten years ago."
           },
           {
             "id": "history-2",
             "title": "Recent symptoms",
-            "text": "Unintended weight loss for several months in editable text. Frothy urine appears in the raster text."
+            "text": "Several months of unintentional weight loss. Frothy urine recorded in the scanned history."
           },
           {
             "id": "history-3",
             "title": "Test chronology",
-            "text": "Creatinine 4 and proteinuria prompted biopsy and other studies."
+            "text": "Elevated creatinine and proteinuria prompted further blood and urine testing and a kidney biopsy."
           },
           {
             "id": "vitals",
@@ -826,7 +839,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "How long have you had diabetes?",
+            "label": "What have you been told about your diabetes? When was it diagnosed?",
             "category": "past",
             "dialogueOnly": true,
             "findingIds": [
@@ -835,7 +848,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What else has changed?",
+            "label": "How long have you been losing weight? Have you noticed any change in your urine?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -844,7 +857,7 @@
           },
           {
             "id": "record-history-3",
-            "label": "What tests were performed?",
+            "label": "What did the other clinic check after your kidney tests came back?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -988,34 +1001,37 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "title": "Identify the process injuring the glomerulus",
+          "prompt": "Ben has longstanding diabetes, a narrow M spike, and Congo red-positive birefringent glomerular deposits. Which diagnosis best fits the faculty case when you integrate the tracing and the tissue finding?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Use characteristic biopsy staining to discriminate renal AL amyloidosis from other causes of kidney disease in a patient with a monoclonal protein."
           ],
           "options": [
             {
               "id": "option-4",
-              "label": "Postinfectious glomerulonephritis",
-              "feedback": "The key source clues are a monoclonal protein and amyloid-type deposits rather than a preceding infection."
+              "label": "Nonamyloid light-chain deposition disease",
+              "feedback": "This can cause nodular glomerular deposits in a monoclonal disorder. Congo red-positive birefringence favors amyloid.",
+              "distractorExplanation": "This can cause nodular glomerular deposits in a monoclonal disorder. Congo red-positive birefringence favors amyloid."
             },
             {
               "id": "option-1",
-              "label": "Multiple myeloma with renal AL amyloidosis"
+              "label": "Renal AL amyloidosis in the setting of multiple myeloma"
             },
             {
               "id": "option-2",
-              "label": "Diabetic nephropathy alone",
-              "feedback": "Diabetes can cause nodules and proteinuria, but does not explain the monoclonal findings or amyloid staining."
+              "label": "Diabetic glomerulosclerosis alone",
+              "feedback": "Diabetic glomerulosclerosis can produce nodules and proteinuria. It does not explain Congo red-positive birefringent deposits.",
+              "distractorExplanation": "Diabetic glomerulosclerosis can produce nodules and proteinuria. It does not explain Congo red-positive birefringent deposits."
             },
             {
               "id": "option-3",
               "label": "Isolated myeloma cast nephropathy",
-              "feedback": "Myeloma can cause tubular injury, but the supplied teaching tissue and staining support glomerular amyloid deposition."
+              "feedback": "Light chains can also form tubular casts. This case highlights deposits in glomeruli with the staining pattern of amyloid.",
+              "distractorExplanation": "Light chains can also form tubular casts. This case highlights deposits in glomeruli with the staining pattern of amyloid."
             }
           ],
           "correct": "option-1",
-          "explanation": "The answer slide combines monoclonal light-chain evidence, an M spike, and Congo red-positive renal deposits with birefringence.",
+          "explanation": "The teaching case identifies myeloma with renal AL amyloidosis. The biopsy stain supports tissue amyloid, and the narrow M spike with monoclonal light-chain evidence raises suspicion for AL. To establish the diagnosis independently, type the amyloid and evaluate the clone against myeloma criteria.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1025,65 +1041,69 @@
             "investigation:review-panel-2",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Diabetes and several monoclonal protein disorders can all produce kidney disease. Which process explains the polarized Congo red finding?",
+          "retryFeedback": "Look at where the deposit is and how it behaves under polarized light."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "What feature argues for a monoclonal protein rather than a broad polyclonal rise?",
+            "title": "Read the shape of the protein tracing",
+            "prompt": "Ben’s tracing has an abnormality in the gamma region. Which feature would support a single dominant immunoglobulin rather than an increase in many different immunoglobulins?",
             "objectives": [
-              "What feature argues for a monoclonal protein rather than a broad polyclonal rise?"
+              "Use the contour of an electrophoresis peak to distinguish a possible monoclonal protein from a polyclonal response."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "An isolated change in the albumin peak without a spike"
+                "label": "A diminished albumin peak with no discrete gamma peak.",
+                "feedback": "A lower albumin peak may fit several clinical settings, including protein loss. It does not identify a dominant immunoglobulin.",
+                "distractorExplanation": "A lower albumin peak may fit several clinical settings, including protein loss. It does not identify a dominant immunoglobulin."
               },
               {
                 "id": "option-1",
-                "label": "A narrow spike in the gamma region"
+                "label": "A sharply defined, narrow peak in the gamma region."
               },
               {
                 "id": "option-2",
-                "label": "A wide flat baseline across the entire trace"
+                "label": "A broad increase spanning much of the gamma region.",
+                "feedback": "A wide increase is more consistent with many immunoglobulins migrating across the gamma region. Look for a discrete peak.",
+                "distractorExplanation": "A wide increase is more consistent with many immunoglobulins migrating across the gamma region. Look for a discrete peak."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source identifies an M spike. A narrow peak suggests a monoclonal protein, whose type and significance require further testing.",
+            "explanation": "A narrow peak suggests that one protein predominates. The shape of the serum tracing can raise suspicion for a monoclonal protein, while immunofixation helps characterize it.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-2",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Compare the width of the abnormality with the spread you would expect from a mixture of proteins."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace the process from plasma cells to kidney injury.",
+            "title": "From an abnormal plasma cell to proteinuria",
+            "prompt": "Order the steps connecting the plasma cell abnormality to protein loss through the glomerulus.",
             "objectives": [
-              "Place the causal steps in order."
+              "Connect a circulating monoclonal light chain to fibril deposition and altered glomerular barrier function."
             ],
             "options": [
               {
                 "id": "step-3",
-                "label": "Amyloid deposits in the glomerulus"
+                "label": "Fibrils deposit in glomeruli."
               },
               {
                 "id": "step-4",
-                "label": "Glomerular barrier function deteriorates"
+                "label": "The glomerular filtration barrier becomes leaky to protein."
               },
               {
                 "id": "step-1",
-                "label": "Clonal plasma cells produce light chains"
+                "label": "A plasma cell clone produces a monoclonal light chain."
               },
               {
                 "id": "step-2",
-                "label": "Light chains misfold and aggregate as amyloid"
+                "label": "Some of that light chain misfolds and forms amyloid fibrils."
               }
             ],
             "correct": [
@@ -1092,20 +1112,20 @@
               "step-3",
               "step-4"
             ],
-            "explanation": "The source attributes the deposit to immunoglobulin light chains. Amyloid typing is important because morphology alone does not specify the precursor.",
+            "explanation": "In AL amyloidosis, the abnormal light chain is the amyloid precursor. Fibrils that collect in glomeruli can disrupt the filtration barrier and cause proteinuria.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Track the light chain from its production, to a change in its shape, to a change in kidney structure."
           },
           {
             "id": "connect-evidence",
             "type": "matching",
-            "title": "Connect findings to meaning",
-            "prompt": "The tracing has a narrow spike and the biopsy shows amyloid. Match each clue or additional test with what it establishes.",
+            "title": "Build the case for AL without skipping a step",
+            "prompt": "The family asks whether the protein spike proves what is in the kidney. Match each result or test to the part of the answer it can support.",
             "objectives": [
-              "Distinguish evidence of monoclonal protein, tissue amyloid, and amyloid subtype."
+              "Separate evidence for a monoclonal protein, tissue amyloid, and the identity of the deposited protein."
             ],
             "items": [
               {
@@ -1124,15 +1144,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Supports amyloid"
+                "label": "Identifies amyloid in the biopsied tissue"
               },
               {
                 "id": "meaning-3",
-                "label": "Establishes which protein was deposited"
+                "label": "Determines the precursor protein in the deposit"
               },
               {
                 "id": "meaning-1",
-                "label": "Suggests a monoclonal protein"
+                "label": "Raises suspicion that a single immunoglobulin predominates"
               }
             ],
             "correct": {
@@ -1140,72 +1160,80 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "A narrow spike suggests a monoclonal protein, and the Congo red finding shows tissue amyloid. Typing the deposits establishes the amyloid protein type.",
+            "explanation": "The tracing tests circulating proteins. Congo red tests the tissue for amyloid. Tissue typing identifies the amyloid precursor and can tell you whether the deposited protein is a light chain.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "First distinguish a blood sample from tissue. Then distinguish finding a deposit from identifying the protein that formed it."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
-            "prompt": "The case text gives 4+ urine protein and an image-based copy gives 2+. What can you conclude about the trend?",
+            "title": "Is the proteinuria changing?",
+            "prompt": "The referral packet contains 4+ and 2+ dipstick protein entries without separate collection times. The team asks whether Ben’s proteinuria is improving. What is the most defensible chart note?",
             "objectives": [
-              "Distinguish a source discrepancy from a timed clinical trend."
+              "Recognize how a discrepancy between records limits conclusions about proteinuria over time."
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Record the discrepancy and clarify the source rather than treating it as a clinical trend"
+                "label": "Proteinuria is documented. Verify the original report and dates before interpreting a trend."
               },
               {
                 "id": "option-2",
-                "label": "Average the grades and report 3+"
+                "label": "The entries represent a range. Use 3+ to estimate his baseline proteinuria.",
+                "feedback": "Dipstick grades are semiquantitative categories, and averaging two conflicting records creates a result nobody measured.",
+                "distractorExplanation": "Dipstick grades are semiquantitative categories, and averaging two conflicting records creates a result nobody measured."
               },
               {
                 "id": "option-3",
-                "label": "Assume two different days and calculate improvement"
+                "label": "The scanned entry is probably newer. Use its 2+ result to document improvement.",
+                "feedback": "The file format tells you nothing about when the sample was collected. There is no basis for assuming that either result is newer.",
+                "distractorExplanation": "The file format tells you nothing about when the sample was collected. There is no basis for assuming that either result is newer."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source supplies two grades with no documentation of separate, timed specimens. Verify the discrepancy before inferring a trend.",
+            "explanation": "Both entries report protein, yet the documentation cannot establish whether these were two timed samples. Verify the original laboratory report before interpreting any change.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Check whether the packet gives enough information to put the two results in order."
           },
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
-            "prompt": "What is the source-supported general approach?",
+            "title": "Address the source and the injured kidney",
+            "prompt": "Ben asks whether treating his kidney dysfunction will also stop the abnormal light chains from being made. Which care plan addresses both problems?",
             "objectives": [
-              "What is the source-supported general approach?"
+              "Distinguish treatment of the plasma cell clone from support for impaired kidney function."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "Use dialysis alone to eliminate the plasma cell clone"
+                "label": "Treat the kidney dysfunction first and expect renal support alone to stop light-chain production.",
+                "feedback": "Renal support treats consequences of kidney injury. It does not suppress the cells that produce the abnormal protein.",
+                "distractorExplanation": "Renal support treats consequences of kidney injury. It does not suppress the cells that produce the abnormal protein."
               },
               {
                 "id": "option-1",
-                "label": "Coordinate hematology assessment of the clone and nephrology support"
+                "label": "Coordinate hematology evaluation of the clone and nephrology support for the kidney injury."
               },
               {
                 "id": "option-2",
-                "label": "Attribute all kidney disease to diabetes and stop evaluation"
+                "label": "Focus on diabetic kidney care while deferring evaluation of the monoclonal protein.",
+                "feedback": "Diabetes may contribute to kidney disease, but the biopsy and protein studies raise a separate, treatable process.",
+                "distractorExplanation": "Diabetes may contribute to kidney disease, but the biopsy and protein studies raise a separate, treatable process."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source calls for addressing multiple myeloma and providing renal support as needed. Staging and contemporary treatment choices require review.",
+            "explanation": "Hematology evaluates and treats the disease driving the abnormal protein. Nephrology manages the kidney manifestations and need for renal support in parallel.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Identify where the protein is produced and where it causes damage."
           }
         ],
         "codex": {
@@ -1230,7 +1258,7 @@
             "MD3 REN 2 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "Two copies of the urine report give different dipstick protein grades. Neither shows a distinct collection time. Keep both entries visible and verify the original report before calling a trend.",
         "teachingSequence": {
           "id": "ben-protein-evidence",
           "mentor": {
@@ -1246,7 +1274,7 @@
               "investigation:review-panel-2",
               "investigation:review-specimens"
             ],
-            "preparation": "Ask about Ben’s symptoms, review Kidney chemistry and urine and Parallel source records, and request the original specimens."
+            "preparation": "Ask Ben about his diabetes and how he has been feeling. Review both lab records and request the tracing and biopsy images."
           },
           "steps": [
             {
@@ -1258,7 +1286,7 @@
                 ],
                 "specimenId": "specimen-2"
               },
-              "text": "Look at the tracing and the urine immunofixation report. Then compare what those tests show with the next tissue field."
+              "text": "Ben’s diabetes belongs in the differential. Here’s a clue it doesn’t explain by itself. Notice how narrow that peak is. It suggests many molecules are migrating together, as you’d expect from a dominant clone. Now see what is actually in his kidney."
             },
             {
               "id": "classify-protein-evidence",
@@ -1269,34 +1297,34 @@
               "questions": [
                 {
                   "id": "place-evidence",
-                  "prompt": "Which evidence suggests a monoclonal protein, and which shows deposits in kidney tissue?",
-                  "hint": "The tracing and urine immunofixation describe proteins. The polarized image shows something in the tissue.",
+                  "prompt": "A colleague says the M spike proves that Ben’s kidney deposits are light chains. How would you describe what the two studies establish so far?",
+                  "hint": "The tracing measures proteins in serum. What can you see directly in the kidney tissue, and what still needs to be typed?",
                   "correct": "spike-and-polarization",
                   "choices": [
                     {
                       "id": "spike-and-polarization",
-                      "label": "The narrow spike and urine light chains suggest a monoclonal protein. The polarized field shows deposits.",
-                      "feedback": "The protein studies and tissue field answer different questions. We need both to link the findings."
+                      "label": "The narrow spike suggests a monoclonal protein. The polarized Congo red stain demonstrates tissue amyloid.",
+                      "feedback": "Those two findings make AL plausible. Typing the amyloid is the step that connects the deposit to a specific precursor."
                     },
                     {
                       "id": "reverse-evidence",
-                      "label": "The polarized field suggests a monoclonal protein. The narrow spike shows the tissue deposits.",
-                      "feedback": "Electrophoresis measures proteins in a sample. Microscopy shows the tissue directly."
+                      "label": "The bright deposit identifies a monoclonal light chain. The spike estimates the amount deposited in the kidney.",
+                      "feedback": "Birefringence tells you the deposit is amyloid. The tracing measures a serum protein pattern and cannot show how much of a protein is in one organ."
                     },
                     {
                       "id": "dipstick-evidence",
-                      "label": "The urine protein grades identify the clone and show its deposits.",
-                      "feedback": "Dipstick grades give an estimate of urinary protein. The protein studies and biopsy tell us what else is present."
+                      "label": "The dipstick protein grade establishes that the monoclonal protein crossed the filtration barrier and formed the deposit.",
+                      "feedback": "A dipstick estimates protein in urine and cannot distinguish the monoclonal protein from albumin or characterize the tissue deposit."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure yet.",
-                      "feedback": "Use the narrow spike or urine light chains for the monoclonal protein clue, and use the polarized tissue field to see the deposit."
+                      "label": "Help me separate the blood result from the biopsy result.",
+                      "feedback": "Think of the blood test as searching for a circulating protein and the biopsy stain as identifying amyloid where it accumulated. A typing test asks what the deposit is made of."
                     }
                   ]
                 }
               ],
-              "text": "The narrow spike suggests a monoclonal protein. The Congo red finding shows amyloid in the tissue. Typing the deposits tells us which protein is there."
+              "text": "If you see tissue amyloid and a monoclonal protein in the same patient, check that they’re related. The Congo red result establishes amyloid in the tissue. Typing the deposit tells you which protein formed it."
             },
             {
               "id": "verify-urine-grades",
@@ -1307,11 +1335,11 @@
                   "panel-2-result-1"
                 ]
               },
-              "text": "The source gives two protein grades with no separate collection times. We’d verify the discrepancy before calling it a change."
+              "text": "One entry says 4+ and the other says 2+. I can’t put them in sequence from what we have. Before I tell Ben he’s improving, I’d verify which sample each grade belongs to."
             }
           ],
           "synthesis": {
-            "text": "Separate the claims. The protein studies suggest a clone, the kidney finding establishes amyloid, and tissue typing can link the deposit to its protein source."
+            "text": "If you call the referring clinician, make three points. There’s a probable monoclonal protein, there is amyloid in the kidney, and there is a separate step to identify the amyloid protein. That last result matters for treatment."
           },
           "mastery": {
             "requires": [
@@ -1322,7 +1350,7 @@
               "investigation:review-panel-1",
               "investigation:review-panel-2"
             ],
-            "preparation": "Ask about the history, then review the vital signs, exam, lab panels, and specimens in any available order.",
+            "preparation": "Review the vital signs, exam, and outside records before the Mastery Check.",
             "order": [
               "interpret-specimen",
               "diagnosis",

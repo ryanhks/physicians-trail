@@ -43,9 +43,19 @@ export class GameRenderer {
           : kind.startsWith("ranked") ? "nav-ranked-account" : "nav-" + kind;
         const opener = kind.startsWith("ranked") ? null : this.dialogOpener;
         const target = opener && this.frame?.contains(opener) ? opener : this.findControl(opener?.dataset.focusKey);
-        (target ?? this.findControl(key) ?? this.findControl("nav-ranked-account"))?.focus({ preventScroll: true });
+        this.focusControl(target ?? this.findControl(key) ?? this.findControl("nav-ranked-account"));
         this.dialogOpener = null;
       }
+    });
+
+    this.root.addEventListener("pointerdown", (event) => {
+      if (this.navigation && !this.navigation.bar.contains(event.target)) this.navigation.show(false);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || event.defaultPrevented || this.navigation?.panel.hidden !== false ||
+          this.root.querySelector("dialog[open]")) return;
+      event.preventDefault();
+      this.navigation.show(false, { returnFocus: true });
     });
   }
 
@@ -74,6 +84,11 @@ export class GameRenderer {
     return Array.from(scope?.querySelectorAll("[data-focus-key]") ?? []).find(
       (control) => control.dataset.focusKey === key && !control.disabled,
     );
+  }
+
+  focusControl(control) {
+    if (this.navigation?.panel.contains(control)) this.navigation.show(true);
+    control?.focus({ preventScroll: true });
   }
 
   render(state, engine, action = { type: "INITIAL" }) {
@@ -136,8 +151,8 @@ export class GameRenderer {
       frame.querySelector("[data-screen-heading]")?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     } else {
-      (this.findControl(focusKey) ?? (action.type === "SELECT_WAYPOINT" ? this.findControl("stop-" + this.selectedWaypoint) : null))
-        ?.focus({ preventScroll: true });
+      this.focusControl(this.findControl(focusKey) ??
+        (action.type === "SELECT_WAYPOINT" ? this.findControl("stop-" + this.selectedWaypoint) : null));
     }
   }
 
@@ -211,7 +226,54 @@ export class GameRenderer {
       className: "nav-button", focusKey: "nav-ranked-account",
     }));
     if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio"));
-    return append(bar, append(header, home, nav));
+
+    append(header, home, nav);
+    this.navigation = null;
+    if (this.screen !== "encounter") return append(bar, header);
+    return this.renderNavigationDisclosure(bar, header);
+  }
+
+  renderNavigationDisclosure(bar, header) {
+    const panel = append(element("div", "masthead-panel"), header);
+    panel.id = "game-navigation";
+    let hovered = false;
+    let pinned = false;
+
+    const toggle = button("Menu", (event) => {
+      // A click can keep a mouse-opened menu in view after the pointer leaves.
+      pinned = panel.hidden || (hovered && !pinned && event.detail > 0);
+      show(pinned);
+    }, { className: "masthead-toggle", focusKey: "nav-menu" });
+    toggle.setAttribute("aria-controls", panel.id);
+
+    function show(open, { returnFocus = false } = {}) {
+      if (!open && returnFocus && panel.contains(document.activeElement)) toggle.focus({ preventScroll: true });
+      if (!open) pinned = false;
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+    }
+
+    bar.classList.add("masthead-collapsible");
+    bar.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovered = true;
+      show(true);
+    });
+    bar.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse") return;
+      hovered = false;
+      if (!pinned && !bar.contains(document.activeElement) && !this.dialog.open) show(false);
+    });
+    toggle.addEventListener("focus", () => {
+      if (toggle.matches(":focus-visible")) show(true);
+    });
+    bar.addEventListener("focusout", (event) => {
+      if (!hovered && !bar.contains(event.relatedTarget) && !this.dialog.open) show(false);
+    });
+
+    show(false);
+    this.navigation = { bar, panel, show };
+    return append(bar, append(element("div", "masthead-toggle-row"), toggle), panel);
   }
 
   audioToggle(className, focusKey) {

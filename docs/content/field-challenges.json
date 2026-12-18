@@ -2,183 +2,183 @@
   "week-01": {
     "week-01-patient-a": {
       "id": "assay-during-hemolysis",
-      "prompt": "Imagine that this patient's G6PD activity was measured during the acute episode. The result is in the reference range and the reticulocyte count is high. Which interpretation best fits those results?",
+      "prompt": "George’s G6PD activity is in the reference range on the day his hemoglobin falls and his reticulocyte count rises. Two months after recovery, the activity is low. He had no transfusion. What best explains the two results?",
       "choices": [
-        { "id": "deficiency-excluded", "label": "The normal result rules out G6PD deficiency even during active hemolysis." },
-        { "id": "younger-cells", "label": "The younger surviving red cells can make the measured enzyme activity look normal during recovery." },
-        { "id": "unrelated-retics", "label": "The reticulocyte count can affect the blood count but cannot affect the average enzyme activity measured in red cells." },
-        { "id": "retics-lower-activity", "label": "A high reticulocyte count would make enzyme activity appear artificially low." }
+        { "id": "deficiency-excluded", "label": "Primaquine temporarily increased enzyme production in mature red cells." },
+        { "id": "younger-cells", "label": "Hemolysis preferentially removed older, more deficient red cells from the first sample." },
+        { "id": "unrelated-retics", "label": "Healthy red cells lose most of their G6PD activity immediately after leaving the marrow." },
+        { "id": "retics-lower-activity", "label": "The new reticulocytes had less G6PD activity than the older cells they replaced." }
       ],
       "correct": "younger-cells",
-      "explanation": "Older, more enzyme-deficient cells can be preferentially lost during hemolysis. The younger cells left in circulation tend to have higher G6PD activity, so a normal value in the acute episode can be misleading."
+      "explanation": "The assay averages activity across the sampled red cells. During an attack, older, more deficient cells can be lost first and younger cells with higher activity can dominate the sample. A repeat after recovery can reveal the deficiency."
     },
     "week-01-patient-b": {
       "id": "no-scavenging",
-      "prompt": "During this attack she reports that food 'sticks' in her chest and she has crampy abdominal pain. Her plasma is pink, haptoglobin is undetectable, and LDH is 8x the upper limit of normal. Endoscopy is normal. Which mechanism best explains her dysphagia?",
+      "prompt": "During a hemolytic flare, Patricia says food sticks partway down. Her symptoms subside between flares and endoscopy shows no narrowing. Nitric oxide helps esophageal smooth muscle relax. What could link the swallowing symptoms to the flare?",
       "choices": [
-        { "id": "scavenge", "label": "Free hemoglobin scavenges nitric oxide, lowering smooth muscle cGMP." },
-        { "id": "mac", "label": "Membrane attack complex lysis of esophageal smooth muscle cells." },
-        { "id": "c5a", "label": "C5a-mediated eosinophilic infiltration of the esophagus." },
-        { "id": "anemia", "label": "Iron deficiency causing an esophageal web." }
+        { "id": "scavenge", "label": "Cell-free hemoglobin binds nitric oxide, leaving less available to relax esophageal muscle." },
+        { "id": "mac", "label": "Complement forms pores in esophageal smooth muscle, provoking a contraction." },
+        { "id": "c5a", "label": "Complement activation inflames the esophageal lining, causing painful swallowing." },
+        { "id": "anemia", "label": "Urinary iron loss produces an esophageal web that obstructs passage during a flare." }
       ],
       "correct": "scavenge",
-      "explanation": "Correct. Once haptoglobin is saturated, free hemoglobin binds NO avidly. Less NO means less guanylyl cyclase activity and less cGMP, so esophageal and GI smooth muscle stay contracteds.",
+      "explanation": "When red cells rupture in the circulation, hemoglobin escapes into plasma and can bind nitric oxide. Less nitric oxide is available to relax smooth muscle. That helps explain why swallowing can become difficult during a hemolytic flare despite normal endoscopy.",
       "bonusXp": 100
     }
   },
   "week-02": {
     "week-02-patient-a": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "A different child with ALL has a white cell count of 16,000/µL. The differential shows 80% lymphoblasts and 3% neutrophils. Why shouldn’t the high white count reassure you about his ability to fight bacteria?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "first-result", "label": "The neutrophil count is about 3,200/µL because every cell other than a blast is a neutrophil." },
+        { "id": "link-evidence", "label": "The neutrophil count is about 480/µL, even though blasts push the total white count up." },
+        { "id": "ignore-discrepancies", "label": "The neutrophil percentage is probably low only because blasts are abundant, so the absolute neutrophil count is likely normal." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "Multiply the total white count by the neutrophil fraction. Three percent of 16,000 is 480 neutrophils/µL. A high total can hide a shortage of functional neutrophils when most of the counted cells are blasts.",
       "bonusXp": 0
     },
     "week-02-patient-b": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "Another patient with newly diagnosed AML develops a rising creatinine before any leukemia treatment. Which additional trend points most strongly to rapid breakdown of leukemia cells?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "first-result", "label": "Urea rises and urine becomes more concentrated after two days of poor intake." },
+        { "id": "ignore-discrepancies", "label": "Hemoglobin falls as indirect bilirubin rises and haptoglobin falls." },
+        { "id": "link-evidence", "label": "Uric acid, phosphate, and potassium rise while calcium falls." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "Lysed cells release potassium, phosphate, and nucleic acids. Metabolism of the nucleic acids raises uric acid, and excess phosphate can lower calcium. Kidney injury alongside that cluster supports tumor lysis, which can begin before treatment.",
       "bonusXp": 0
     }
   },
   "week-03": {
     "week-03-patient-a": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "Another patient has schistocytes and severe thrombocytopenia. PT and aPTT are normal, and ADAMTS13 activity is 4%. ADAMTS13 normally trims long strands of von Willebrand factor that bind platelets. Which process best fits this pattern?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "link-evidence", "label": "Platelet-rich microthrombi form because the long strands persist." },
+        { "id": "ignore-discrepancies", "label": "Antibodies promote splenic clearance of platelets without making microthrombi." },
+        { "id": "first-result", "label": "Widespread clotting activation consumes platelets and coagulation factors." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "Severe ADAMTS13 deficiency allows unusually large von Willebrand factor strands to accumulate and recruit platelets into small-vessel clots. Red cells can fragment as they pass through. This pattern favors thrombotic thrombocytopenic purpura (TTP), whereas Alan’s prolonged clotting times supported consumption in DIC.",
       "bonusXp": 0
     },
     "week-03-patient-b": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "Another volunteer with sickle cell trait develops fever and chills after returning from a malaria-endemic area. The first thick and thin blood smears are negative, but the exposure and symptoms still raise concern. What would address the limitation of that first sample?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "ignore-discrepancies", "label": "Measure malaria antibodies to determine whether parasites are currently circulating." },
+        { "id": "link-evidence", "label": "Repeat the thick and thin smears because early parasite density can be below detection." },
+        { "id": "first-result", "label": "One negative smear and a history of sickle cell trait are enough to attribute the fever to another cause." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "One smear can miss malaria when few parasites are circulating. When suspicion remains high, serial smears improve detection and can help identify the species and parasite burden. Sickle cell trait offers incomplete protection, and antibodies cannot confirm current parasitemia.",
       "bonusXp": 0
     }
   },
   "week-04": {
     "week-04-patient-a": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "Ogden’s family asks about a newborn boy who is also at risk for X-linked agammaglobulinemia. His total IgG is within range, but flow cytometry shows very few B cells. How can both results be true?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "ignore-discrepancies", "label": "BTK deficiency affects antigen-specific responses but leaves the infant’s usual production of IgG intact." },
+        { "id": "first-result", "label": "Mature T cells can take over IgG production if the number of B cells is low." },
+        { "id": "link-evidence", "label": "IgG transferred across the placenta can still be circulating despite impaired antibody production in the infant." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "Maternal IgG crosses the placenta and can temporarily mask the infant’s inability to make enough antibody. Flow cytometry counts the infant’s B cells directly, so the low B-cell count remains an important clue even with a normal total IgG early in life.",
       "bonusXp": 0
     },
     "week-04-patient-b": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "A patient with biopsy-confirmed HIV-associated nephropathy returns after starting HIV treatment. HIV RNA is now undetectable, but creatinine remains elevated and urine protein remains high. How should you interpret the follow-up?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "link-evidence", "label": "HIV is suppressed in plasma. The kidney findings still need separate follow-up." },
+        { "id": "first-result", "label": "Persistent proteinuria establishes failure of HIV treatment despite the viral load." },
+        { "id": "ignore-discrepancies", "label": "Viral suppression tells you the kidney barrier has recovered, so you can stop measuring urine protein." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "HIV RNA tracks viral suppression. Creatinine and quantitative urine protein track different aspects of kidney disease and can remain abnormal despite virologic improvement. Follow those trends separately.",
       "bonusXp": 0
     }
   },
   "week-05": {
     "week-05-patient-a": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "The marathon runner and a patient with intravascular hemolysis both have dark urine, a strongly positive dipstick for blood, and no red cells on microscopy. Which paired results would help identify where each pigment came from?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "first-result", "label": "Concentrated urine in the runner and a larger creatinine rise in the other patient." },
+        { "id": "link-evidence", "label": "Markedly elevated creatine kinase in the runner and low haptoglobin with falling hemoglobin in the other patient." },
+        { "id": "ignore-discrepancies", "label": "A positive heme pad in both patients and a darker sample from the runner." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "The dipstick detects heme in both myoglobin and hemoglobin. A very high creatine kinase points to skeletal muscle injury. Falling hemoglobin with low haptoglobin points to red cell destruction and release of hemoglobin into plasma.",
       "bonusXp": 0
     },
     "week-05-patient-b": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "A different patient with a horseshoe kidney has a ureteral stone with hydronephrosis above it. He develops rigors and fever and his blood pressure falls. Which feature changes the priority compared with an incidental stone?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "first-result", "label": "The fused kidney changes the priority to correcting its anatomy before addressing the stone." },
+        { "id": "ignore-discrepancies", "label": "Because the obstruction is on one side, fluids and antibiotics can reliably control the infection without drainage." },
+        { "id": "link-evidence", "label": "Infection behind an obstruction makes urgent drainage part of source control." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "Infection in an obstructed collecting system is an emergency. The combination calls for urgent assessment for decompression along with antibiotics and stabilization. The fused anatomy can affect planning, but infection plus obstruction drives the urgency.",
       "bonusXp": 0
     }
   },
   "week-06": {
     "week-06-patient-a": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "Months after treatment for GPA, a patient’s creatinine and urine sediment had normalized. Which new change would make you most concerned that glomerular inflammation has returned?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "link-evidence", "label": "Creatinine rises and red cell casts reappear." },
+        { "id": "ignore-discrepancies", "label": "Creatinine rises briefly with poor intake, then returns to baseline with bland urine sediment." },
+        { "id": "first-result", "label": "The ANCA level rises while creatinine and urine sediment stay at baseline." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "A new rise in creatinine with red cell casts raises concern for renewed glomerular injury and warrants evaluation. An ANCA rise can signal higher relapse risk, but does not establish a flare on its own. The combination of changing kidney function and active sediment is more informative.",
       "bonusXp": 0
     },
     "week-06-patient-b": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "A second patient with a monoclonal protein has a spot urine protein-to-creatinine ratio of 3.5 g/g and an albumin-to-creatinine ratio of 0.20 g/g from the same sample. What does the difference suggest?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "ignore-discrepancies", "label": "The difference is explained by urine dilution because one measurement is corrected for creatinine." },
+        { "id": "link-evidence", "label": "Most of the urine protein is nonalbumin. Monoclonal light chains could contribute." },
+        { "id": "first-result", "label": "Albumin accounts for most of the measured protein, which strongly localizes the lesion to the glomerulus." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "Both ratios use the same creatinine denominator. Total protein includes albumin and other proteins, so the gap points to nonalbumin protein. In this context, test for monoclonal light chains. The gap alone cannot establish the kidney lesion or the type of any deposit.",
       "bonusXp": 0
     }
   },
   "week-07": {
     "week-07-patient-a": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "After cleaning a flooded building, a patient develops fever, severe calf pain, and jaundice. On day three of symptoms the first leptospirosis antibody test is negative. Which next sample best addresses the timing of that result?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "ignore-discrepancies", "label": "A second antibody sample today because a negative result this early is generally a collection error." },
+        { "id": "first-result", "label": "Urine for PCR now in preference to blood because leptospires reach the urine first." },
+        { "id": "link-evidence", "label": "Whole blood for PCR now, with repeat serology later to look for a developing antibody response." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "It can take several days for antibodies to reach detectable levels. Whole-blood PCR is helpful in the first week, and later serology can detect a developing response. Urine PCR tends to be more useful after the first week.",
       "bonusXp": 0
     },
     "week-07-patient-b": {
       "id": "placeholder-challenge",
-      "prompt": "Which approach best supports your final diagnosis in this case?",
+      "prompt": "A transplant recipient with stable creatinine has a small, solid enhancing mass near the outer edge of the graft. Which feature matters most when considering whether part of the kidney could be preserved?",
       "choices": [
-        { "id": "link-evidence", "label": "Connect the key findings to the disease mechanism and explain any findings that do not fit." },
-        { "id": "first-result", "label": "Base the diagnosis on the first abnormal result you found." },
-        { "id": "ignore-discrepancies", "label": "Set aside findings that conflict with your initial diagnosis." }
+        { "id": "link-evidence", "label": "Whether imaging shows a localized tumor that can be removed while preserving functioning graft tissue." },
+        { "id": "first-result", "label": "Whether graft function is stable enough to tolerate complete graft removal." },
+        { "id": "ignore-discrepancies", "label": "Whether hematuria can be traced to the graft rather than the patient’s native kidneys." }
       ],
       "correct": "link-evidence",
-      "explanation": "A strong explanation connects the clinical evidence to a mechanism and accounts for discrepancies.",
+      "explanation": "The size, location, and extent of the mass help determine whether a graft-sparing operation is feasible. Creatinine reflects kidney function, and hematuria can be intermittent. Neither can tell you whether the lesion is confined or safely removable.",
       "bonusXp": 0
     }
   }

@@ -429,20 +429,22 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "prompt": "Alan’s first CBC was in range. He now has falling blood counts, calcium of 15.5 mg/dL with low PTH, and marrow expanded by immature lymphoid cells. Which diagnosis best explains the full picture?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Integrate the changing blood counts with the marrow findings"
           ],
           "options": [
             {
               "id": "option-3",
-              "label": "Isolated traumatic injury",
-              "feedback": "An isolated injury could explain pain. It would leave the falling counts and lymphoblast expansion unexplained."
+              "label": "A spine injury causing pain and reduced mobility",
+              "feedback": "An injury could explain why he won’t walk. It would leave the expanding immature marrow population and falling counts unexplained.",
+              "distractorExplanation": "An isolated injury does not tie together the marrow and CBC findings."
             },
             {
               "id": "option-4",
-              "label": "Thiazide-associated hypercalcemia",
-              "feedback": "The source does not document thiazide exposure, and that explanation would not account for the marrow."
+              "label": "A drug effect causing hypercalcemia",
+              "feedback": "A drug effect could raise calcium. Given his marrow findings, you would still need another diagnosis to explain the falling counts.",
+              "distractorExplanation": "The change in circulating counts and the expanded population of immature lymphoid cells support a marrow disorder."
             },
             {
               "id": "option-1",
@@ -451,11 +453,12 @@
             {
               "id": "option-2",
               "label": "Primary hyperparathyroidism",
-              "feedback": "A low PTH alongside marked hypercalcemia argues against a PTH-driven process."
+              "feedback": "A calcium elevation driven by excess PTH would usually have an elevated or inappropriately normal PTH.",
+              "distractorExplanation": "Alan’s suppressed PTH makes a PTH-driven cause less likely and does not explain the marrow findings."
             }
           ],
           "correct": "option-1",
-          "explanation": "The source identifies ALL after an initially normal CBC, falling counts, and a marrow expanded by lymphoblasts.",
+          "explanation": "Acute lymphoblastic leukemia best accounts for the marrow findings and falling counts. Severe hypercalcemia can accompany malignancy. Confirm lineage with immunophenotyping.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -466,61 +469,65 @@
             "investigation:review-panel-3",
             "investigation:review-panel-4"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
+          "hint": "Which diagnosis explains both the cellular makeup of the marrow and the change in circulating counts?",
           "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "Which description best fits the conspicuous nucleated cells?",
+            "title": "Read the smear with the marrow report",
+            "prompt": "Compare the conspicuous cells in the image with the marrow report describing many immature lymphoid cells. Which feature on the image supports the same interpretation?",
             "objectives": [
-              "Which description best fits the conspicuous nucleated cells?"
+              "Relate the appearance of abnormal cells to the marrow findings"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Immature lymphoid-appearing cells"
+                "label": "Large nucleated immature cells with relatively little cytoplasm."
               },
               {
                 "id": "option-2",
-                "label": "Clusters of platelets"
+                "label": "Clusters of small, anucleate platelet fragments.",
+                "feedback": "Platelets are much smaller than the conspicuous nucleated cells visible here.",
+                "distractorExplanation": "Platelets are much smaller than the conspicuous nucleated cells visible here."
               },
               {
                 "id": "option-3",
-                "label": "Fragmented red cells"
+                "label": "Small irregular red cell fragments without nuclei.",
+                "feedback": "Red cell fragments lack nuclei. The conspicuous cells in this field have prominent nuclei.",
+                "distractorExplanation": "Red cell fragments lack nuclei. The conspicuous cells in this field have prominent nuclei."
               }
             ],
             "correct": "option-1",
-            "explanation": "The large nucleated cells are the source’s lymphoblasts. The marrow report adds support.",
+            "explanation": "The conspicuous cells are large and nucleated, with features consistent with lymphoblasts in this case. Appearance raises suspicion for an immature population. Immunophenotyping assigns lineage.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-1",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Start by locating a nucleus in the conspicuous cells. Then use the marrow report to interpret what you see."
           },
           {
             "id": "mechanism",
             "type": "sequence",
             "title": "Trace the mechanism",
-            "prompt": "Another child has marrow expanded by lymphoblasts. The first CBC is in range, then hemoglobin and the white count fall. Which sequence connects the marrow findings to those changes?",
+            "prompt": "Another child had a normal CBC early in the illness. Now the hemoglobin and white cell count have both fallen. Arrange the findings from the initiating marrow change to the latest blood count.",
             "objectives": [
               "Place the causal steps in order."
             ],
             "options": [
               {
                 "id": "step-2",
-                "label": "Disruption of normal marrow hematopoiesis"
+                "label": "Normal production of multiple blood-cell types is disrupted."
               },
               {
                 "id": "step-3",
-                "label": "Falling circulating counts"
+                "label": "Hemoglobin and total white cell count fall on repeat testing."
               },
               {
                 "id": "step-1",
-                "label": "Expansion of immature lymphoid cells"
+                "label": "An abnormal population of lymphoblasts expands in the marrow."
               }
             ],
             "correct": [
@@ -528,18 +535,18 @@
               "step-2",
               "step-3"
             ],
-            "explanation": "Expanding lymphoblasts can interfere with production of multiple cell lines. The counts can fall later even if the first CBC is in range. The total white count alone cannot establish neutropenia.",
+            "explanation": "As lymphoblasts expand in the marrow, normal hematopoiesis can be suppressed. More than one circulating count may fall as the disease evolves.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Locate the initiating change inside the marrow. What happens there before the change appears on the blood count?"
           },
           {
             "id": "connect-evidence",
             "type": "matching",
             "title": "Connect findings to meaning",
-            "prompt": "Match each finding to the question it answers.",
+            "prompt": "During sign-out, separate what each finding helps establish. Match each chart entry to the clinical inference it most directly supports.",
             "objectives": [
               "Distinguish what each piece of evidence can tell you."
             ],
@@ -560,15 +567,15 @@
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Are the counts changing over time?"
+                "label": "The abnormalities became apparent on repeat blood work."
               },
               {
                 "id": "meaning-3",
-                "label": "Which cell lineage is implicated?"
+                "label": "The cellular process involves an expanded population of immature lymphoid cells."
               },
               {
                 "id": "meaning-1",
-                "label": "Is calcium elevation PTH-driven?"
+                "label": "The calcium elevation is unlikely to be driven by excess PTH."
               }
             ],
             "correct": {
@@ -576,79 +583,87 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "The endocrine test, time trend, and marrow study answer different questions.",
+            "explanation": "Low PTH shifts the calcium workup away from a PTH-driven cause. Serial blood counts show an evolving problem. The abnormal marrow population focuses the hematology workup.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Match the endocrine result to the calcium question, the paired measurements to the time trend, and the marrow finding to the cells involved."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "Which lab pairing redirects the calcium differential?",
+            "prompt": "Alan’s calcium is 15.5 mg/dL. A teammate suggests primary hyperparathyroidism. Which part of the chart most directly argues against that explanation?",
             "objectives": [
-              "Which lab pairing redirects the calcium differential?"
+              "Interpret PTH in the setting of severe hypercalcemia"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "High calcium with a normal first platelet count"
+                "label": "The first platelet count was in range.",
+                "feedback": "Platelets help assess a different question. Their count does not tell you whether PTH is driving the calcium elevation.",
+                "distractorExplanation": "Platelets help assess a different question. Their count does not tell you whether PTH is driving the calcium elevation."
               },
               {
                 "id": "option-3",
-                "label": "Declining WBC with normal temperature"
+                "label": "The spine radiograph reports diffuse osteopenia.",
+                "feedback": "Osteopenia can occur with different underlying processes. The hormone result is a more direct discriminator.",
+                "distractorExplanation": "Osteopenia can occur with different underlying processes. The hormone result is a more direct discriminator."
               },
               {
                 "id": "option-1",
-                "label": "High calcium with low PTH"
+                "label": "PTH is suppressed while calcium is high."
               }
             ],
             "correct": "option-1",
-            "explanation": "PTH should be suppressed in PTH-independent hypercalcemia. The marrow information is needed to identify the cause.",
+            "explanation": "With this degree of hypercalcemia, a low PTH reflects suppression. The result supports a PTH-independent cause without identifying its exact mechanism.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Interpret the hormone level in the context of the calcium concentration."
           },
           {
             "id": "care-principle",
             "type": "management",
             "title": "Choose the next care principle",
-            "prompt": "What care principle best fits the new evidence?",
+            "prompt": "The lab calls with Alan’s calcium of 15.5 mg/dL while the team is reviewing the abnormal marrow. What should you prioritize in the handoff?",
             "objectives": [
-              "What care principle best fits the new evidence?"
+              "Recognize severe hypercalcemia and suspected leukemia as parallel priorities"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Escalate the marked calcium abnormality and arrange pediatric hematology assessment"
+                "label": "Escalate the calcium abnormality now and contact pediatric hematology about the marrow."
               },
               {
                 "id": "option-2",
-                "label": "Reassure based on the first CBC"
+                "label": "Wait for immunophenotyping before escalating the calcium abnormality.",
+                "feedback": "Lineage testing is important. Severe hypercalcemia needs urgent attention while that work proceeds.",
+                "distractorExplanation": "Lineage testing is important. Severe hypercalcemia needs urgent attention while that work proceeds."
               },
               {
                 "id": "option-3",
-                "label": "Treat the episode solely as a soft-tissue injury"
+                "label": "Treat the pain and repeat the CBC at a routine outpatient visit.",
+                "feedback": "The severe calcium elevation and abnormal marrow warrant more urgent evaluation than pain alone.",
+                "distractorExplanation": "The severe calcium elevation and abnormal marrow warrant more urgent evaluation than pain alone."
               }
             ],
             "correct": "option-1",
-            "explanation": "Marked hypercalcemia and an abnormal marrow require prompt evaluation. The slide provides no chemotherapy protocol.",
+            "explanation": "Marked hypercalcemia needs prompt assessment and treatment. The abnormal marrow and falling counts need urgent pediatric hematology evaluation in parallel.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Identify which problem poses an immediate metabolic risk and which team should evaluate the marrow findings."
           }
         ],
         "codex": {
           "title": "Acute lymphoblastic leukemia",
           "overview": "A malignancy of immature lymphoid cells, illustrated here by a child evaluated for pain and hypercalcemia.",
           "pathophysiology": "Clonal lymphoblast expansion replaces or suppresses normal marrow production. The case’s hypercalcemia is PTH independent, with no further mechanism specified.",
-          "presentation": "Back and buttock pain and refusal to walk followed a fall. The child was afebrile without hepatosplenomegaly.",
+          "presentation": "Progressive fatigue, bruising, and back or leg pain can accompany childhood ALL. In this encounter, Alan has fever and palpable liver and spleen edges.",
           "labs": "Calcium 15.5, low PTH, a decline in hemoglobin and WBC after an initially normal CBC, and marrow with lymphoblast expansion.",
           "criteria": "Marrow examination and lineage confirmation establish the diagnosis. No immunophenotype is supplied in the deck.",
           "treatment": "Prompt pediatric hematology assessment and treatment of important metabolic complications. Regimens are beyond this case.",
@@ -662,7 +677,9 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 2 faculty teaching material · slides 1–2."
+            "MD3 HEM 2 faculty teaching material · slides 1–2.",
+            "National Cancer Institute. Childhood Acute Lymphoblastic Leukemia (PDQ). https://www.cancer.gov/types/leukemia/patient/child-all-treatment-pdq",
+            "Endotext. Approach to Hypercalcemia. https://www.ncbi.nlm.nih.gov/books/NBK279129/"
           ]
         },
         "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
@@ -696,7 +713,7 @@
                   "panel-3-result-1"
                 ]
               },
-              "text": "His first hemoglobin was in range. On repeat it had fallen. That change helps explain why he’s pale and tires easily.",
+              "text": "Alan’s mom noticed how quickly he tires. His first hemoglobin was in range, then it fell. That trend makes anemia a plausible contributor to his fatigue, and it tells us something changed between visits.",
               "diagram": [
                 "Hemoglobin was initially normal",
                 "Hemoglobin declined on repeat",
@@ -718,34 +735,34 @@
               "questions": [
                 {
                   "id": "check-differential",
-                  "prompt": "His total white count also fell. Which report would help you assess whether his neutrophil count is low?",
-                  "hint": "The total count includes several types of white blood cells.",
+                  "prompt": "The repeat report shows fewer total white cells, and Alan has a fever. A teammate says that proves he’s neutropenic. Which information would let you test that claim?",
+                  "hint": "The total white count combines several types of cells. The first differential describes the first blood draw.",
                   "correct": "cbc-diff",
                   "choices": [
                     {
                       "id": "cbc-diff",
-                      "label": "Repeat CBC with differential",
-                      "feedback": "The differential shows the neutrophil proportion. Combine that with the total white count to assess the absolute neutrophil count."
+                      "label": "The repeat CBC with a differential from the same blood draw.",
+                      "feedback": "Use the total count and the proportion of neutrophils from the same sample to determine the absolute neutrophil count."
                     },
                     {
                       "id": "calcium-pth",
-                      "label": "Calcium and PTH",
-                      "feedback": "Those results help explain the high calcium. Look for a report that distinguishes the different white cell types."
+                      "label": "The trend in calcium and PTH as his white count fell.",
+                      "feedback": "These results help interpret the hypercalcemia. They don’t tell you which white cells account for the fall."
                     },
                     {
                       "id": "radiograph",
-                      "label": "Spine radiograph",
-                      "feedback": "The radiograph evaluates a different question. Look for a report that distinguishes the white cell types."
+                      "label": "The degree of osteopenia on the spine radiograph.",
+                      "feedback": "The image helps evaluate bone findings. It does not measure neutrophils."
                     },
                     {
                       "id": "unsure",
-                      "label": "I’m not sure.",
-                      "feedback": "A differential helps distinguish neutrophils from other white cells."
+                      "label": "I’m not sure yet.",
+                      "feedback": "Look for a report that breaks down the types of white cells in the current sample."
                     }
                   ]
                 }
               ],
-              "text": "Alan’s chart documents a fall in total white cells. The repeat differential is missing, so we can’t tell from this report if his neutrophil count is low."
+              "text": "A low total count raises concern, especially with fever. We don’t have the repeat differential, so we can’t calculate Alan’s current absolute neutrophil count from the chart."
             },
             {
               "id": "marrow-synthesis",
@@ -757,7 +774,7 @@
                 ],
                 "specimenId": "specimen-2"
               },
-              "text": "There are many immature lymphoid cells in this marrow. As they build up, normal blood cell production can be disrupted. That helps explain why more than one count fell.",
+              "text": "Now look at where those cells are made. The marrow is crowded with immature lymphoid cells. That gives us a way to connect the fall in hemoglobin and white cells without assuming that both counts fell for separate reasons.",
               "diagram": [
                 "Immature lymphoid cells expand in the marrow",
                 "Normal blood cell production is disrupted",
@@ -766,7 +783,7 @@
             }
           ],
           "synthesis": {
-            "text": "The first CBC was one moment in time. The repeat CBC showed us what changed. The marrow gave us a way to explain it."
+            "text": "Alan’s limp brought him in. His history, the changing counts, and the marrow now tell a bigger story. Keep the calcium in view, too. A suppressed PTH narrows its cause, and the severity makes it an immediate concern."
           },
           "mastery": {
             "requires": [
@@ -794,7 +811,7 @@
     {
       "id": "week-02-patient-b",
       "title": "Breathless at the harbor",
-      "vignette": "Amy Maeda, a 53-year-old woman, has had fatigue and shortness of breath for one month.",
+      "vignette": "Amy Maeda, 53, comes in after a month of fatigue and shortness of breath. She says she used to get through her errands without thinking about her breathing.",
       "patientCaption": "53-year-old woman",
       "scene": {
         "speaker": "Amy Maeda",
@@ -814,12 +831,12 @@
             {
               "id": "intake",
               "speaker": "Amy Maeda",
-              "text": "I’ve been tired and short of breath for about a month. It hasn’t let up.",
+              "text": "I thought I was just tired. Last week I stopped halfway through my errands to catch my breath. That’s when I figured I should get checked.",
               "portrait": "week-02-patient-2",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "How long has this been going on?",
+                  "label": "When did the tiredness and trouble breathing start?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -827,7 +844,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "Had cancer treatment started before these samples?",
+                  "label": "Had you received chemotherapy before the blood and urine samples?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -835,7 +852,7 @@
                 },
                 {
                   "id": "ask-pharmacist",
-                  "label": "Discuss the medication timeline with the Pharmacist",
+                  "label": "Ask the pharmacist to check the treatment timeline",
                   "to": "pharmacist",
                   "requires": [
                     "choice:ask-history-1"
@@ -847,7 +864,7 @@
               "id": "history-1",
               "speaker": "Amy Maeda",
               "portrait": "week-02-patient-2",
-              "text": "About a month. I’ve felt tired and short of breath through that time.",
+              "text": "About a month ago. I kept waiting for it to pass, but I’m still tired, and I notice my breathing more when I’m up and about.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -860,7 +877,7 @@
               "id": "history-2",
               "speaker": "Amy Maeda",
               "portrait": "week-02-patient-2",
-              "text": "The clinical team tells me these samples were from before treatment.",
+              "text": "No, I haven’t had chemotherapy. They drew blood and asked for a urine sample when I first came in.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -873,7 +890,7 @@
               "id": "pharmacist",
               "speaker": "Pharmacist",
               "portrait": "pharmacist",
-              "text": "First check whether the samples were collected before any disease-directed therapy. That distinction changes which explanations fit.",
+              "text": "I checked the medication record against the collection times. Both samples came before any chemotherapy. Use that timestamp when you’re deciding what could have caused the kidney injury.",
               "choices": [
                 {
                   "id": "return-pharmacist",
@@ -888,12 +905,12 @@
           {
             "id": "history-1",
             "title": "Symptom course",
-            "text": "Fatigue and dyspnea for one month."
+            "text": "Fatigue and exertional dyspnea for about one month, now noticeable during everyday errands."
           },
           {
             "id": "history-2",
-            "title": "Timing of kidney injury",
-            "text": "The kidney findings and urine sample were documented before chemotherapy."
+            "title": "Sample collection and treatment timeline",
+            "text": "The renal chemistry and urine sample were collected before chemotherapy."
           },
           {
             "id": "vitals",
@@ -909,7 +926,7 @@
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "How long has this been going on?",
+            "label": "When did the tiredness and trouble breathing start?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -918,7 +935,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "Had cancer treatment started before these samples?",
+            "label": "Had you received chemotherapy before the blood and urine samples?",
             "category": "medication",
             "dialogueOnly": true,
             "findingIds": [
@@ -1029,15 +1046,16 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "prompt": "Amy’s breathlessness fits her anemia. Which diagnosis also accounts for the blast morphology and the kidney findings already present on arrival?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Link the blood-cell lineage and the timing of the renal findings to a single diagnosis."
           ],
           "options": [
             {
               "id": "option-4",
-              "label": "Chemotherapy-induced tumor lysis syndrome",
-              "feedback": "The source describes tumor lysis before cytotoxic treatment."
+              "label": "Acute myeloid leukemia with chemotherapy-triggered tumor lysis",
+              "feedback": "You identified the myeloid process. The kidney injury and urine crystals were documented before chemotherapy, so treatment could not have triggered this episode.",
+              "distractorExplanation": "You identified the myeloid process. The kidney injury and urine crystals were documented before chemotherapy, so treatment could not have triggered this episode."
             },
             {
               "id": "option-1",
@@ -1045,17 +1063,19 @@
             },
             {
               "id": "option-2",
-              "label": "Acute lymphoblastic leukemia with dehydration",
-              "feedback": "Auer rod morphology supports myeloid lineage. Dehydration alone does not explain the crystal finding or blast."
+              "label": "Acute lymphoblastic leukemia with prerenal kidney injury",
+              "feedback": "Decreased perfusion could affect creatinine. The inclusion in the blast supports myeloid lineage, and the uric acid crystals support a second mechanism for renal injury.",
+              "distractorExplanation": "Decreased perfusion could affect creatinine. The inclusion in the blast supports myeloid lineage, and the uric acid crystals support a second mechanism for renal injury."
             },
             {
               "id": "option-3",
-              "label": "Iron-deficiency anemia with prerenal azotemia",
-              "feedback": "Anemia may contribute to dyspnea but does not explain a blast with an Auer rod."
+              "label": "Iron-deficiency anemia with coincidental kidney dysfunction",
+              "feedback": "Iron deficiency could cause exertional dyspnea, but it does not account for the blast or its Auer rod.",
+              "distractorExplanation": "Iron deficiency could cause exertional dyspnea, but it does not account for the blast or its Auer rod."
             }
           ],
           "correct": "option-1",
-          "explanation": "The deck identifies AML and attributes the renal injury before chemotherapy to spontaneous tumor lysis with urinary uric acid crystals.",
+          "explanation": "The Auer rod supports a myeloid blast process. Kidney impairment and uric acid crystals were present before chemotherapy, which supports the working diagnosis of AML with spontaneous tumor lysis. The full lysis chemistry is still needed.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1065,53 +1085,55 @@
             "investigation:review-panel-2",
             "pass:interpret-specimen"
           ],
-          "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
-          "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
+          "hint": "Read the blood and urine fields separately. What was already abnormal before Amy received cancer treatment?",
+          "retryFeedback": "Ask what the inclusion implies about lineage, then compare the sample timestamp with the treatment history."
         },
         "challenges": [
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Interpret the original field",
-            "prompt": "Which finding in the original blood field supports a myeloid lineage?",
+            "title": "What identifies the blast?",
+            "prompt": "A classmate uses Amy’s hemoglobin of 7 g/dL to argue for a specific type of leukemia. Which interpretation of the blood smear would better distinguish the blast’s lineage?",
             "objectives": [
-              "Which finding in the original blood field supports a myeloid lineage?"
+              "Separate an anemia finding from a lineage-specific morphology clue."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "A malarial ring within a red cell"
+                "label": "The inclusion is an intraerythrocytic ring, supporting a parasitic cause of anemia.",
+                "distractorExplanation": "This inclusion is in a large immature cell rather than in a mature red cell. The thin rod is consistent with an Auer rod."
               },
               {
                 "id": "option-3",
-                "label": "Central pallor in an erythrocyte"
+                "label": "The blast’s large size supports lymphoid differentiation.",
+                "distractorExplanation": "Blast size overlaps across lineages. The specific rod-shaped inclusion is more informative here."
               },
               {
                 "id": "option-1",
-                "label": "A needle-like Auer rod"
+                "label": "The needle-shaped inclusion is an Auer rod, supporting myeloid differentiation."
               }
             ],
             "correct": "option-1",
-            "explanation": "The source identifies a needle-like Auer rod in a blast. The low hemoglobin can help explain her breathlessness but gives little information about the lineage. The image is low resolution, so use the source identification with the field.",
+            "explanation": "An Auer rod is a needle-like inclusion in a myeloid blast. The hemoglobin tells you how anemic Amy is and helps explain her dyspnea. Amy’s field is low resolution, so the narrow inclusion can be checked against the specimen description.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
             ],
             "specimenId": "specimen-1",
-            "retryFeedback": "Compare the conspicuous structure with the other structures in the field. Use the companion reports for context."
+            "retryFeedback": "Compare the inclusion inside the immature cell with features of the nearby mature red cells."
           },
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
-            "prompt": "Trace how spontaneous lysis can injure the kidney.",
+            "title": "From cell breakdown to kidney injury",
+            "prompt": "Amy has no chemotherapy exposure, yet uric acid crystals are present in the setting of kidney injury. Order the events that could connect the leukemia to the urine finding and rising creatinine.",
             "objectives": [
-              "Place the causal steps in order."
+              "Trace purine release and uric acid precipitation from cell breakdown to kidney injury."
             ],
             "options": [
               {
                 "id": "step-2",
-                "label": "Release and metabolism of cellular purines"
+                "label": "Purines released from cells are converted to uric acid"
               },
               {
                 "id": "step-3",
@@ -1119,11 +1141,11 @@
               },
               {
                 "id": "step-4",
-                "label": "Impaired renal function"
+                "label": "Renal function declines as tubular injury develops"
               },
               {
                 "id": "step-1",
-                "label": "Breakdown of malignant cells"
+                "label": "Malignant cells break down before treatment"
               }
             ],
             "correct": [
@@ -1132,20 +1154,20 @@
               "step-3",
               "step-4"
             ],
-            "explanation": "The deck links tumor breakdown to uric acid crystal-associated kidney injury. Other electrolyte effects may occur, but they were not measured in this vignette.",
+            "explanation": "Rapid breakdown of malignant cells releases purines that are metabolized to uric acid. When uric acid precipitates in the renal tubules, it can contribute to acute kidney injury. Tumor-cell breakdown can precede therapy.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Start with the initiating event. Then place the tissue or cellular change before its downstream consequence."
+            "retryFeedback": "Start upstream of the uric acid crystals. Where did the extra purines come from?"
           },
           {
             "id": "connect-evidence",
             "type": "matching",
             "title": "Connect findings to meaning",
-            "prompt": "Match the specimen or result to its role.",
+            "prompt": "On rounds, your preceptor asks you to justify each part of your assessment. Match each result to the conclusion it most directly supports.",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
+              "Distinguish evidence of myeloid differentiation, renal dysfunction, and a proposed mechanism of injury."
             ],
             "items": [
               {
@@ -1154,11 +1176,11 @@
               },
               {
                 "id": "clue-2",
-                "label": "Crystals on urine sediment"
+                "label": "Uric acid crystals on urine sediment"
               },
               {
                 "id": "clue-3",
-                "label": "Creatinine 3"
+                "label": "Creatinine of 3 mg/dL"
               }
             ],
             "options": [
@@ -1180,74 +1202,76 @@
               "clue-2": "meaning-2",
               "clue-3": "meaning-3"
             },
-            "explanation": "A lineage clue does not identify the renal mechanism on its own. Combine blood morphology, urine results, and the timeline.",
+            "explanation": "The blood smear points to lineage. The creatinine shows impaired renal function, and the urine sediment helps identify a possible cause. Each finding contributes a different part of the explanation.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Match each observation to the question it directly addresses. Several observations support the same case in different ways."
+            "retryFeedback": "Use the creatinine to assess function and the sediment to ask what might be injuring the tubules."
           },
           {
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "What makes spontaneous tumor lysis plausible in this chart?",
+            "prompt": "A consultant wants to know whether tumor lysis is plausible and whether the available labs meet a formal definition. What can you conclude from the chart?",
             "objectives": [
-              "What makes spontaneous tumor lysis plausible in this chart?"
+              "Separate a supported working diagnosis from one that requires additional serum chemistry."
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "An Auer rod by itself",
-                "distractorExplanation": "An Auer rod helps classify the blast’s lineage. It does not establish lysis or its timing."
+                "label": "The Auer rod and pretreatment anemia establish that cell lysis is causing the kidney injury.",
+                "distractorExplanation": "Those findings help establish the hematologic diagnosis but do not show abnormal purine handling or explain the renal timeline."
               },
               {
                 "id": "option-1",
-                "label": "Renal impairment and urine crystals before therapy"
+                "label": "Pretreatment kidney injury and uric acid crystals support spontaneous lysis. The serum data are incomplete."
               },
               {
                 "id": "option-2",
-                "label": "A month of fatigue and low hemoglobin",
-                "distractorExplanation": "This helps explain the presenting symptoms. It provides little evidence about the cause of her kidney impairment."
+                "label": "Creatinine elevation and urine crystals are enough to fulfill formal laboratory tumor lysis criteria.",
+                "distractorExplanation": "Creatinine describes renal function. Crystals suggest one mechanism of injury. The laboratory definition depends on serum metabolic abnormalities."
               }
             ],
             "correct": "option-1",
-            "explanation": "Kidney impairment and source-identified uric acid crystals appeared before therapy, supporting the case interpretation. The record omits the full chemistry panel required to assign a formal tumor lysis classification.",
+            "explanation": "The pretreatment creatinine elevation and urine crystals support suspected spontaneous tumor lysis. The chart lacks serum uric acid, potassium, phosphate, and calcium values. Urine crystals cannot stand in for that chemistry panel.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Compare the actual measurements and their order. Distinguish what the source reported from what would need another test."
+            "retryFeedback": "Sort the results into serum measurements, urine microscopy, and timing. They answer different questions."
           },
           {
             "id": "care-principle",
             "type": "management",
             "title": "Choose the next care principle",
-            "prompt": "What is the best general management priority?",
+            "prompt": "Which handoff best addresses the risk that needs attention while Amy’s leukemia workup is still pending?",
             "objectives": [
-              "What is the best general management priority?"
+              "Recognize that possible tumor lysis and kidney injury require parallel evaluation before treatment."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Wait for cytotoxic therapy before evaluating the kidneys"
+                "label": "Obtain lineage confirmation first and add lysis monitoring once the chemotherapy plan is in place.",
+                "distractorExplanation": "The kidney findings appeared before chemotherapy and need assessment while the lineage workup proceeds."
               },
               {
                 "id": "option-3",
-                "label": "Treat the low hemoglobin as the entire diagnosis"
+                "label": "Prioritize the symptomatic anemia and repeat kidney testing after it has been corrected.",
+                "distractorExplanation": "The anemia explains some symptoms, but it does not explain the pretreatment urine crystals and may be only one part of the presentation."
               },
               {
                 "id": "option-1",
-                "label": "Escalate for urgent hematology and renal assessment with electrolyte monitoring"
+                "label": "Arrange urgent hematology and renal assessment and check uric acid, electrolytes, and renal function now."
               }
             ],
             "correct": "option-1",
-            "explanation": "Tumor lysis can occur before therapy. Its metabolic complications and kidney injury need prompt assessment.",
+            "explanation": "Possible tumor lysis with renal dysfunction calls for urgent assessment. Uric acid and electrolyte measurements help uncover complications while hematology evaluates the blast. Her anemia also needs attention.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Use the case’s immediate risks and available evidence. The draft asks for a general care principle."
+            "retryFeedback": "Think about what may already be changing in Amy’s blood chemistry and kidney function today."
           }
         ],
         "codex": {
@@ -1277,8 +1301,8 @@
         "teachingSequence": {
           "id": "amy-evidence-tracks",
           "activity": {
-            "title": "Sort the evidence",
-            "preparation": "Ask about treatment timing, review the renal chemistry, and request the original smear and urine images.",
+            "title": "A blood clue and a kidney clue",
+            "preparation": "Confirm when the samples were taken, review Amy’s kidney tests, and request the blood smear and urine sediment.",
             "requires": [
               "investigation:record-history-2",
               "investigation:review-panel-2",
@@ -1292,33 +1316,33 @@
           "steps": [
             {
               "id": "separate-lineage",
-              "text": "The source identifies a thin, rod-shaped inclusion in this blast. It is an Auer rod. That tells us something about the cell’s lineage.",
+              "text": "Look at the narrow rod inside that large immature cell. That’s an Auer rod, an inclusion found in myeloid blasts. Amy’s anemia tells us why she’s short of breath. The rod helps tell us what kind of blast we’re looking at.",
               "evidence": {
                 "title": "Peripheral blood",
-                "recap": "The original low-resolution field marks a narrow, rod-shaped inclusion in a large immature cell.",
+                "recap": "The annotated blood field points to a narrow, rod-shaped inclusion inside a large immature cell.",
                 "specimenId": "specimen-1"
               },
               "questions": [
                 {
                   "id": "smear-lane",
-                  "prompt": "Which question does the marked blood-smear finding help answer?",
+                  "prompt": "Two learners agree Amy is anemic but disagree about the type of abnormal cell. What can this field add to their discussion?",
                   "correct": "lineage",
-                  "hint": "This image shows a blood cell. Think about the information that a shape inside a cell can add.",
+                  "hint": "Look for a structure inside the large immature cell, then ask what it can tell you about the cell’s identity.",
                   "choices": [
                     {
                       "id": "renal-injury",
-                      "label": "What might explain the kidney injury?",
-                      "feedback": "The blood smear helps establish the kind of abnormal cell. Use kidney chemistry, urine sediment, and timing to explore renal injury."
+                      "label": "It can show whether uric acid is precipitating in the kidney.",
+                      "feedback": "This image is a blood smear. Look at the urine sediment for evidence of crystals."
                     },
                     {
                       "id": "lineage",
-                      "label": "What kind of cell is this?",
-                      "feedback": "The thin inclusion in the blast supports a myeloid lineage."
+                      "label": "It can provide a morphology clue to the lineage of the blast.",
+                      "feedback": "The needle-shaped inclusion is an Auer rod, which supports myeloid differentiation."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "Start by identifying what the image shows. It is a blood field with a blast containing a thin inclusion."
+                      "feedback": "First distinguish the large immature cell from the surrounding red cells. The question is what the inclusion inside that blast tells you."
                     }
                   ]
                 }
@@ -1326,9 +1350,9 @@
             },
             {
               "id": "separate-renal",
-              "text": "When cells break down, their nucleic acids supply material that can be converted to uric acid. The kidney findings appeared before chemotherapy. The chart does not give all the chemistry values needed for a formal tumor lysis classification.",
+              "text": "Break open enough cells and their purines become a source of uric acid. When uric acid precipitates in the tubules, it can contribute to kidney injury. Amy already had both clues before chemotherapy. I’d ask for the rest of the lysis chemistry before assigning a formal diagnosis.",
               "evidence": {
-                "title": "Kidney evidence",
+                "title": "Renal chemistry and urine sediment",
                 "findingIds": [
                   "history-2"
                 ],
@@ -1341,24 +1365,24 @@
               "questions": [
                 {
                   "id": "urine-lane",
-                  "prompt": "What does the urine field help us explain when paired with the timing and kidney tests?",
+                  "prompt": "Amy’s creatinine is elevated. What does the urine field help you decide when you pair it with the renal chemistry and sample timing?",
                   "correct": "renal-injury",
-                  "hint": "Look for the evidence from the urine, the chemistry, and the timing of the sample.",
+                  "hint": "Creatinine shows that filtration is impaired. Look for what the urine sediment adds about the possible cause.",
                   "choices": [
                     {
                       "id": "lineage",
-                      "label": "The lineage of the abnormal blood cell",
-                      "feedback": "The urine field contributes a kidney clue. The inclusion on the blood smear addresses lineage."
+                      "label": "Whether the blast is myeloid or lymphoid.",
+                      "feedback": "The blood smear addresses blast lineage. The urine sediment helps you look for an explanation for the kidney injury."
                     },
                     {
                       "id": "renal-injury",
-                      "label": "A possible cause of kidney injury",
-                      "feedback": "The crystals support the case’s lysis explanation when interpreted alongside kidney impairment that preceded treatment."
+                      "label": "Whether crystals might be contributing to kidney injury already present before treatment.",
+                      "feedback": "Yes. The sediment shows crystals identified as uric acid. Together with the creatinine and timeline, that supports crystal-associated injury."
                     },
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "This specimen is urine sediment. The teaching source identifies the angular structures as uric acid crystals."
+                      "feedback": "The angular structures on the urine slide are identified as uric acid crystals. Recheck when the urine was collected."
                     }
                   ]
                 }
@@ -1366,7 +1390,7 @@
             }
           ],
           "synthesis": {
-            "text": "Present the blood-smear and kidney findings separately. Then use the treatment timeline to explain why the source calls the lysis spontaneous."
+            "text": "Give me two sentences for the handoff. Start with what the Auer rod tells you about the blast, then use the urine sediment and timing to explain why the kidney injury could reflect lysis before treatment."
           },
           "mastery": {
             "order": [
@@ -1386,7 +1410,7 @@
               "investigation:review-exam",
               "investigation:review-panel-1"
             ],
-            "preparation": "Recheck the symptom history, treatment timing, vital signs, exam, CBC, renal chemistry, and specimens before the Mastery Check."
+            "preparation": "Complete Amy’s history and exam, then read the CBC, renal chemistry, blood smear, and urine sediment."
           }
         }
       }
