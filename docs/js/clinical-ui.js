@@ -54,7 +54,7 @@ function findingText(finding, category) {
   return block;
 }
 
-function investigationCard(ctx, item, index) {
+function investigationCard(ctx, item, index, latest) {
   const completed = ctx.progress.investigated.includes(item.id);
   const locked = !eligible(item, ctx.progress);
   const row = element("div", "investigation-card");
@@ -76,14 +76,22 @@ function investigationCard(ctx, item, index) {
     }
     if (item.testIds?.length) result.append(element("p", "", "See the readings in the Lab and field notebook."));
     if (item.specimenIds?.length) result.append(element("p", "", "See the released images in Specimens and the field notebook."));
-    row.append(result);
+    if (item.findingIds?.length) {
+      const details = append(element("details", "hint investigation-details"),
+        element("summary", "", "View findings"), result);
+      details.name = "investigation-results";
+      details.open = item.category !== "labs" && item.id === latest;
+      row.append(details);
+    }
   }
   return row;
 }
 
 function investigations(ctx, filter) {
   const group = element("div", "investigation-list");
-  ctx.config.investigations.filter(filter).forEach((item, index) => group.append(investigationCard(ctx, item, index)));
+  const items = ctx.config.investigations.filter(filter);
+  const latest = ctx.progress.investigated.findLast((id) => items.some((item) => item.id === id));
+  items.forEach((item, index) => group.append(investigationCard(ctx, item, index, latest)));
   return group;
 }
 
@@ -210,8 +218,12 @@ function specimenWorkspace(ctx) {
   }
   const guided = ctx.config.teachingSequence;
   if (guided) {
+    const observing = specimen.id === guided.observation?.specimenId;
+    if (observing) panel.replaceChildren();
     return append(panel, specimens.length > 1 && picker,
-      specimen.id === guided.observation?.specimenId ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
+      observing ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
+      actions.querySelector("button:not(:disabled)") &&
+        actions.querySelector("button:not(:disabled)") &&
       append(element("details", "hint"), element("summary", "", "Image requests"), actions));
   }
   const imageTasks = ctx.config.challenges.filter((task) => task.specimenId === specimen.id && availableTask(ctx.config, ctx.progress, task));
@@ -222,7 +234,7 @@ function specimenWorkspace(ctx) {
   const hotspots = imageTask?.interaction === "hotspot" && !ctx.progress.review[imageTask.id]?.correct
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, ctx.progress) && imageTask.options.some(({ id }) => id === marker.id))
     : [];
-  append(panel, picker, imageWorkstation(specimen, ctx.progress, hotspots, assessment?.choose));
+  if (specimens.length > 1) panel.append(picker);
   if (imageTasks.length > 1) {
     const questions = element("div", "specimen-picker");
     for (const task of imageTasks) {
@@ -234,8 +246,9 @@ function specimenWorkspace(ctx) {
     }
     panel.append(questions);
   }
-  return append(panel, assessment?.node, append(element("details", "hint"),
-    element("summary", "", "Image requests"), actions));
+  const image = imageWorkstation(specimen, ctx.progress, hotspots, assessment?.choose);
+  return append(panel, assessment ? append(element("div", "evidence-workspace"), image, assessment.node) : image,
+    append(element("details", "hint"), element("summary", "", "Image requests"), actions));
 }
 
 function challengeWorkspace(ctx) {
@@ -278,11 +291,19 @@ function workspace(ctx) {
           ? "History is recorded in Dialogue. Review other available findings here."
           : "Choose observations in any available order. Findings are logged once."),
         investigations(ctx, (item) => item.category !== "labs" && item.category !== "imaging" && !item.dialogueOnly));
-    case "laboratory":
+    case "laboratory": {
+      const requests = append(element("section", "lab-requests"), element("h3", "panel-title", "Lab requests"),
+        investigations(ctx, (item) => item.category === "labs"));
+      const results = labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations, {
+        compact: true,
+        latestRequest: ctx.progress.investigated.findLast((id) =>
+          ctx.config.investigations.some((item) => item.id === id && item.category === "labs")),
+      });
       return append(panel, panelHeading("Laboratory"),
-        investigations(ctx, (item) => item.category === "labs"),
-        ctx.config.labNote && multilineText("p", "muted-copy", ctx.config.labNote),
-        labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations));
+        append(element("div", "evidence-workspace lab-workspace"), requests, results),
+        ctx.config.labNote && append(element("details", "hint"), element("summary", "", "Lab note"),
+          multilineText("p", "", ctx.config.labNote)));
+    }
     case "specimens":
       return specimenWorkspace(ctx);
     case "diagnosis": {
@@ -332,23 +353,23 @@ export function clinicalEncounter(ctx) {
   const required = assessments(ctx.config).filter((task) => !task.optional || task.id === ctx.config.diagnosis.id);
   const cleared = required.filter((task) => ctx.progress.review[task.id]?.correct).length;
   const ready = canCompleteClinical(ctx.config, ctx.progress);
-  const progress = append(element("div", "paper progress-card"),
-    element("h2", "panel-title", "Encounter progress"),
-    element("p", "xp-total", summary.xp + " XP"),
-    element("p", "chart-count", cleared + " of " + required.length + " required assessments mastered"),
-    element("p", "chart-count", "First attempts: " + summary.firstCorrect + " correct of " + summary.attempted),
-    !guided && ctx.openRanked && button("Open ranked assessment", ctx.openRanked, {
-      className: "game-button amber-button", disabled: !ready, focusKey: "ranked-assessment",
+  const progress = append(element("details", "encounter-progress"), element("summary", "", summary.xp + " XP"),
+    append(element("div", "paper encounter-progress-panel"), element("h2", "panel-title", "Encounter progress"),
+      element("p", "chart-count", cleared + " of " + required.length + " required assessments mastered"),
+      element("p", "chart-count", "First attempts: " + summary.firstCorrect + " correct of " + summary.attempted)));
+  const tools = append(element("div", "encounter-tools"), progress,
+    button("Field notebook", ctx.openChart, { className: "nav-button", icon: "notebook", focusKey: "open-chart" }));
+  const actions = !guided && ready && append(element("div", "encounter-finish"),
+    ctx.openRanked && button("Open ranked assessment", ctx.openRanked, {
+      className: "game-button amber-button", focusKey: "ranked-assessment",
     }),
-    !guided && button(ctx.openRanked ? "Finish in practice mode" : "Finish encounter", () => ctx.action("complete"), {
-      className: ctx.openRanked ? "game-button" : "game-button amber-button", disabled: !ready, focusKey: "finish-encounter",
-    }),
-  );
-  const layout = append(element("div", "clinical-layout"), append(element("div", "clinical-primary"), nav, workspace(ctx)),
-    append(element("aside", "clinical-sidebar"), clinicalChart(ctx), progress));
+    button(ctx.openRanked ? "Finish in practice mode" : "Finish encounter", () => ctx.action("complete"), {
+      className: ctx.openRanked ? "game-button" : "game-button amber-button", focusKey: "finish-encounter",
+    }));
   const patient = ctx.episode.encounters.length === 2 ? " · Patient " + (ctx.encounterIndex === 0 ? "A" : "B") : "";
   return append(page, heading(training ? "Fictional training encounter · Nonclinical" : "Week " + ctx.episode.week + patient,
-    ctx.encounter.title, ctx.encounter.vignette), layout);
+    ctx.encounter.title, ctx.encounter.vignette),
+    append(element("div", "clinical-toolbar"), nav, tools), workspace(ctx), actions);
 }
 
 export function codexPanel(entries, close) {

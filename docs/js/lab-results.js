@@ -82,7 +82,7 @@ export function groupLabResults(rows, investigations = []) {
   return panels;
 }
 
-export function labTables(rows, investigations) {
+export function labTables(rows, investigations, { compact = false, latestRequest } = {}) {
   const section = element("div", "lab-tables");
   if (!rows.length) return append(section, element("p", "muted-copy", "Test readings will appear here as they become available."));
 
@@ -95,7 +95,16 @@ export function labTables(rows, investigations) {
     return cell;
   }));
   table.append(append(element("thead"), header));
+  const pages = [];
   for (const [panel, results] of groupLabResults(rows, investigations)) {
+    const pageSize = compact ? 5 : results.length;
+    for (let start = 0; start < results.length; start += pageSize) {
+      const label = results.length > pageSize ? panel + " (" + (start + 1) + "–" + Math.min(start + pageSize, results.length) + ")" : panel;
+      pages.push({ label, rows: results.slice(start, start + pageSize) });
+    }
+  }
+  for (const page of pages) {
+    const { label: panel, rows: results } = page;
     const title = element("th", "lab-panel-title", panel);
     title.scope = "rowgroup";
     title.colSpan = columns.length;
@@ -110,7 +119,22 @@ export function labTables(rows, investigations) {
         element("td", "", row.unit ?? "—"), multilineText("td", "", row.reference),
         append(element("td"), flag)));
     }
+    page.body = body;
     table.append(body);
+  }
+  if (compact && pages.length > 1) {
+    const select = element("select", "match-select");
+    const latestTests = investigations.find(({ id }) => id === latestRequest)?.testIds ?? [];
+    pages.forEach(({ label }, index) => {
+      const option = element("option", "", label);
+      option.value = String(index);
+      select.append(option);
+    });
+    select.selectedIndex = Math.max(0, pages.findIndex(({ rows }) => rows.some(({ id }) => latestTests.includes(id))));
+    const showPanel = () => pages.forEach(({ body }, index) => { body.hidden = index !== select.selectedIndex; });
+    select.addEventListener("change", showPanel);
+    showPanel();
+    section.append(append(element("label", "chart-field lab-panel-select"), element("span", "", "Result panel"), select));
   }
   const scroller = append(element("div", "lab-scroll"), table);
   scroller.tabIndex = 0;

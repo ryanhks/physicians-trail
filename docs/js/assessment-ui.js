@@ -104,16 +104,17 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   }
 
   if (order) {
-    append(area, append(element("div", "order-workspace"),
-      element("p", "", "Choose steps in order. Select a placed step again to remove it."),
+    const ordered = append(element("div", "order-workspace"),
       selection, order,
-      button("Clear order", () => { response = []; update(); }, { className: "game-button" }),
-    ));
-  } else if (task.type === "multi") {
-    area.append(element("p", "muted-copy", "Select all that apply."));
+      button("Clear order", () => { response = []; update(); }, { className: "game-button" }));
+    append(area, element("p", "muted-copy", "Choose steps in order. Select a placed step again to remove it."),
+      append(element("div", "sequence-workspace"), controls, ordered));
+  } else {
+    if (task.type === "multi") area.append(element("p", "muted-copy", "Select all that apply."));
+    area.append(controls);
   }
 
-  append(area, controls, append(element("div", "assessment-actions"), commit));
+  append(area, append(element("div", "assessment-actions"), commit));
   if (task.hint) area.append(mentorHint(task.hint));
   update();
   return { node: area, choose };

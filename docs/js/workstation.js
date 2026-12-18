@@ -87,7 +87,7 @@ function createViewport(specimen, progress, hotspots, choose, highlight) {
     toggle.type = "checkbox";
     toggle.checked = true;
     toggle.addEventListener("change", () => { marks.hidden = !toggle.checked; });
-    controls.append(append(element("label", "annotation-control"), toggle, document.createTextNode("Show released annotations")));
+    controls.append(append(element("label", "annotation-control"), toggle, document.createTextNode("Annotations")));
   }
 
   viewport.addEventListener("pointerdown", (event) => {
@@ -143,6 +143,5 @@ export function imageWorkstation(specimen, progress, hotspots = [], choose = () 
     if (dialog.requestFullscreen) void dialog.requestFullscreen().catch(() => {});
   }, { className: "game-button image-control" });
   controls.append(full);
-  return append(root, heading, viewport, controls,
-    element("p", "workstation-instructions", panInstructions));
+  return append(root, heading, viewport, controls);
 }

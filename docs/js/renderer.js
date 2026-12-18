@@ -41,7 +41,10 @@ export class GameRenderer {
         if (kind.startsWith("ranked")) this.refreshRankedView();
         const key = kind === "ranked-case" ? "ranked-assessment"
           : kind.startsWith("ranked") ? "nav-ranked-account" : "nav-" + kind;
-        (this.findControl(key) ?? this.findControl("nav-ranked-account"))?.focus({ preventScroll: true });
+        const opener = kind.startsWith("ranked") ? null : this.dialogOpener;
+        const target = opener && this.frame?.contains(opener) ? opener : this.findControl(opener?.dataset.focusKey);
+        (target ?? this.findControl(key) ?? this.findControl("nav-ranked-account"))?.focus({ preventScroll: true });
+        this.dialogOpener = null;
       }
     });
   }
@@ -575,6 +578,7 @@ export class GameRenderer {
   }
 
   openDialog(kind) {
+    if (!this.dialog.open) this.dialogOpener = document.activeElement;
     this.dialogKind = kind;
     this.dialog.classList.toggle("wide-dialog", kind === "codex" || kind.startsWith("ranked") || (kind === "notebook" && Boolean(this.clinicalContext())));
     this.renderDialog();
