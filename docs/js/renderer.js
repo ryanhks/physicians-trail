@@ -653,10 +653,11 @@ export class GameRenderer {
   }
 
   renderFooter() {
+    const saveLabel = this.playtest ? "Playtest progress stays on this device" : "Progress stays on this device";
     return append(element("footer", "game-footer"),
       element("span", "", "Number keys to choose · Enter to continue"),
       append(element("span", "save-status"), artImage("save", { className: "ui-icon", eager: true }),
-        element("span", "", this.storageWarning ? "Local save unavailable" : "Progress stays on this device")),
+        element("span", "", this.storageWarning ? "Local save unavailable" : saveLabel)),
     );
   }
 

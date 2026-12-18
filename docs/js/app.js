@@ -1,6 +1,6 @@
 import { GameEngine } from "./engine.js";
-import { GameRenderer } from "./renderer.js";
-import { createStorage } from "./storage.js";
+import { GameRenderer } from "./renderer.js?v=playtest";
+import { createStorage, STORAGE_KEY } from "./storage.js?v=playtest";
 import { attachFieldChallenges, loadGameContent } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
 import { GameAudio, loadAudioManifest } from "./audio.js";
@@ -49,6 +49,9 @@ function noticeFor(action, state, engine) {
 }
 
 async function start() {
+  const currentUrl = new URL(window.location.href);
+  const requestedPlaytest = currentUrl.searchParams.get("playtest");
+  const playtest = /^[a-z0-9-]{1,40}$/.test(requestedPlaytest ?? "") ? requestedPlaytest : null;
   const content = loadGameContent(async (file) => {
     const response = await fetch(new URL("../content/" + file, import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Couldn’t open " + file + " (" + response.status + ").");
@@ -63,10 +66,10 @@ async function start() {
     fetch(new URL("../content/field-challenges.json", import.meta.url), { cache: "no-store" }).then(
       (response) => response.ok ? response.json() : null,
     ).catch(() => null),
-    loadRankedConfig(new URL("../ranked-config.json", import.meta.url)),
+    playtest ? null : loadRankedConfig(new URL("../ranked-config.json", import.meta.url)),
   ]);
   attachFieldChallenges(bundle, pilots);
-  const storage = createStorage();
+  const storage = createStorage(undefined, playtest ? STORAGE_KEY + ":playtest:" + playtest : STORAGE_KEY);
   const loaded = storage.load();
   const engine = new GameEngine(bundle, loaded.value, chapterRelease);
   const recovered = loaded.value && !Array.isArray(loaded.value.achievements) && engine.state.achievements.length
@@ -100,7 +103,8 @@ async function start() {
   const handleAction = (action) => {
     if (action.type === "REQUEST_RESET") {
       const confirmed = globalThis.confirm(
-        "Clear all locally saved trail progress and return to the title screen?",
+        playtest ? "Clear saved progress for this playtest and return to the title screen?"
+          : "Clear saved progress for the regular game and return to the title screen?",
       );
       if (!confirmed) return;
       engine.dispatch({ type: "RESET" });
@@ -111,6 +115,7 @@ async function start() {
 
   renderer = new GameRenderer(root, handleAction, bundle, audio);
   renderer.profileEnabled = true;
+  renderer.playtest = Boolean(playtest);
   renderer.rank = new RankedDesk({ renderer, onNickname: (value) => handleAction({ type: "SET_NICKNAME", value }) });
   if (rankedProject) {
     const client = new RankedClient(rankedProject);
@@ -139,7 +144,6 @@ async function start() {
   renderer.setNotice(loaded.value ? "Saved local progress restored." : "The Physician’s Trail is ready.");
   renderer.render(engine.state, engine);
   if (renderer.rank.client?.savedSession()) void renderer.rank.perform(() => renderer.rank.refreshAccount());
-  const currentUrl = new URL(window.location.href);
   const chapter = requestedChapter(currentUrl);
   if (chapter) {
     currentUrl.searchParams.delete("chapter");
