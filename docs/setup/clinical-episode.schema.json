@@ -51,6 +51,7 @@
         "id": { "$ref": "#/$defs/id" },
         "title": { "$ref": "#/$defs/text" },
         "vignette": { "$ref": "#/$defs/text" },
+        "patientCaption": { "$ref": "#/$defs/text" },
         "scene": { "$ref": "#/$defs/scene" },
         "sourceRefs": { "type": "array" },
         "reviewStatus": { "$ref": "#/$defs/text" },

@@ -36,6 +36,7 @@
       "id": "week-05-patient-a",
       "title": "After the finish line",
       "vignette": "A 35-year-old woman fainted on a shuttle after finishing the Honolulu Marathon in under five hours.",
+      "patientCaption": "35-year-old woman",
       "scene": {
         "speaker": "Marathon runner",
         "portrait": "week-05-patient-1",
@@ -763,6 +764,7 @@
       "id": "week-05-patient-b",
       "title": "The fall from a horse",
       "vignette": "A 25-year-old man with no significant medical history reports lower back pain and vague abdominal pain after a fall from his horse.",
+      "patientCaption": "25-year-old man",
       "scene": {
         "speaker": "Patient after a riding injury",
         "portrait": "week-05-patient-2",

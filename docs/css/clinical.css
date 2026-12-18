@@ -1,28 +1,20 @@
-.clinical-toolbar {
-  display: flex;
-  flex-wrap: wrap;
+.clinical-encounter-header {
+  display: grid;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.35rem 0.75rem;
-  margin-bottom: 0.65rem;
+  gap: 0.45rem 1rem;
+  margin-bottom: 0.55rem;
 }
-.clinical-nav, .encounter-tools, .encounter-finish {
+.clinical-encounter-header .page-heading { margin: 0; }
+.clinical-encounter-header .page-title { font-size: clamp(1.7rem, 2.65vw, 2.6rem); line-height: 1.1; }
+.clinical-encounter-header .page-subtitle { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.35; }
+.game-main:has(> .clinical-encounter) { padding-top: 0.55rem; }
+.clinical-nav, .encounter-finish {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
 }
 .encounter-finish { margin-top: 0.65rem; }
-.encounter-progress { position: relative; color: var(--gold); }
-.encounter-progress summary { cursor: pointer; padding: 0.35rem 0.65rem; font-weight: 750; }
-.encounter-progress-panel {
-  position: absolute;
-  z-index: 2;
-  top: 100%;
-  right: 0;
-  width: min(17.5rem, 74vw);
-  padding: 0.75rem;
-}
 .clinical-nav .game-button {
   min-height: 2.45rem;
   padding: 0.42rem 0.7rem;
@@ -63,8 +55,6 @@
 .comparison-cards { display: grid; gap: 0.55rem; }
 .mastery-task > .game-button { margin-top: 0.55rem; }
 .evidence-workspace :is(.image-workstation, .assessment, .dialogue-panel) { margin-top: 0; }
-.clinical-encounter .page-subtitle { max-width: 65rem; }
-.clinical-encounter .page-title { font-size: clamp(2rem, 3.7vw, 3.6rem); }
 .clinical-encounter .speech:focus, [data-clinical-feedback]:focus,
 [data-investigation-result]:focus, [data-clinical-panel-heading]:focus { outline: none; }
 .reveal-line {
@@ -358,10 +348,6 @@
 }
 
 @media (min-width: 49.001rem) and (max-height: 54rem) {
-  .clinical-encounter .page-title { font-size: clamp(1.8rem, 3.2vw, 2.8rem); }
-  .clinical-encounter .page-heading, .clinical-toolbar { margin-bottom: 0.45rem; }
-  .clinical-encounter .eyebrow { margin-bottom: 0.18rem; }
-  .clinical-encounter .page-subtitle { line-height: 1.3; }
   .clinical-nav .game-button { min-height: 2.25rem; }
   .teaching-evidence { padding: 0.48rem 0.6rem; }
   .teaching-evidence dl { line-height: 1.28; }
@@ -373,26 +359,19 @@
   .teaching-script .trail-fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 0.55rem; }
 }
 
+@media (min-width: 64rem) {
+  .clinical-encounter-header { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .clinical-nav { justify-content: flex-end; }
+}
+
 @media (min-width: 64rem) and (max-height: 46rem) {
-  .clinical-encounter {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-    gap: 0.3rem 1.1rem;
-    align-items: center;
-  }
-  .clinical-encounter > :not(.page-heading, .clinical-toolbar) { grid-column: 1 / -1; }
-  .clinical-encounter .page-title { font-size: clamp(1.85rem, 2.8vw, 2.55rem); }
-  .clinical-encounter .page-subtitle { margin-top: 0.2rem; }
-  .clinical-toolbar { justify-content: end; }
   .game-frame:has(.clinical-encounter) .game-footer { display: none; }
   .exam-findings .exam-system { line-height: 1.3; }
-  .clinical-nav { justify-content: end; }
   .workstation-viewport { --workstation-height: clamp(8rem, 25svh, 16rem); }
   .investigation-list { gap: 0.35rem; }
 }
 
 @media (max-width: 49rem) {
-  .encounter-progress-panel { left: 0; right: auto; }
   .episode-review-overview, .episode-review-cases, .teaching-layout, .evidence-workspace, .sequence-workspace {
     grid-template-columns: minmax(0, 1fr);
   }

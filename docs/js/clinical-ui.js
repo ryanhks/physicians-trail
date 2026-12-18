@@ -1,8 +1,8 @@
 import { artImage } from "./art.js";
 import { assessmentForm } from "./assessment-ui.js";
 import {
-  assessments, availableSpecimens, availableTask, canCompleteClinical, chartFindings,
-  CHART_LIMIT, CLINICAL_TABS, eligible, labResults, scoreSummary, unlockedTopic,
+  availableSpecimens, availableTask, canCompleteClinical, chartFindings,
+  CHART_LIMIT, CLINICAL_TABS, eligible, labResults, unlockedTopic,
 } from "./clinical-engine.js";
 import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./clinical-schema.js";
 import { labTables } from "./lab-results.js";
@@ -113,6 +113,10 @@ export function clinicalChart(ctx, { full = false, titleTag = "h2", editable = t
   const specimens = availableSpecimens(ctx.config, ctx.progress);
   const key = ctx.episode.id + ":" + ctx.encounter.id + ":";
   const body = element("div", "clinical-chart-body");
+  if (full && ctx.encounter.patientCaption) {
+    body.append(collapsible("Case introduction", multilineText("p", "", ctx.encounter.vignette),
+      key + "vignette", ctx.chartSections, false));
+  }
   if (!findings.size && !tests.length && !specimens.length) append(body, element("p", "muted-copy", "Investigation results will appear here."));
 
   for (const [category, list] of findings) {
@@ -349,27 +353,17 @@ export function clinicalEncounter(ctx) {
     if (ctx.progress.tab === id) control.setAttribute("aria-current", "page");
     nav.append(control);
   }
-  const summary = scoreSummary(ctx.progress);
-  const required = assessments(ctx.config).filter((task) => !task.optional || task.id === ctx.config.diagnosis.id);
-  const cleared = required.filter((task) => ctx.progress.review[task.id]?.correct).length;
-  const ready = canCompleteClinical(ctx.config, ctx.progress);
-  const progress = append(element("details", "encounter-progress"), element("summary", "", summary.xp + " XP"),
-    append(element("div", "paper encounter-progress-panel"), element("h2", "panel-title", "Encounter progress"),
-      element("p", "chart-count", cleared + " of " + required.length + " required assessments mastered"),
-      element("p", "chart-count", "First attempts: " + summary.firstCorrect + " correct of " + summary.attempted)));
-  const tools = append(element("div", "encounter-tools"), progress,
-    button("Field notebook", ctx.openChart, { className: "nav-button", icon: "notebook", focusKey: "open-chart" }));
-  const actions = !guided && ready && append(element("div", "encounter-finish"),
+  const actions = !guided && canCompleteClinical(ctx.config, ctx.progress) && append(element("div", "encounter-finish"),
     ctx.openRanked && button("Open ranked assessment", ctx.openRanked, {
       className: "game-button amber-button", focusKey: "ranked-assessment",
     }),
     button(ctx.openRanked ? "Finish in practice mode" : "Finish encounter", () => ctx.action("complete"), {
       className: ctx.openRanked ? "game-button" : "game-button amber-button", focusKey: "finish-encounter",
     }));
-  const patient = ctx.episode.encounters.length === 2 ? " · Patient " + (ctx.encounterIndex === 0 ? "A" : "B") : "";
-  return append(page, heading(training ? "Fictional training encounter · Nonclinical" : "Week " + ctx.episode.week + patient,
-    ctx.encounter.title, ctx.encounter.vignette),
-    append(element("div", "clinical-toolbar"), nav, tools), workspace(ctx), actions);
+  const { title, patientCaption, vignette } = ctx.encounter;
+  const header = append(element("div", "clinical-encounter-header"),
+    heading(training ? "Fictional training encounter · Nonclinical" : null, title, patientCaption ?? vignette), nav);
+  return append(page, header, workspace(ctx), actions);
 }
 
 export function codexPanel(entries, close) {

@@ -36,6 +36,7 @@
       "id": "week-06-patient-a",
       "title": "When lungs and urine change together",
       "vignette": "Hans Schumann, a 40-year-old welder recently arrived from rural Illinois, develops acute fever, dyspnea, hemoptysis, and hematuria.",
+      "patientCaption": "40-year-old welder",
       "scene": {
         "speaker": "Hans Schumann",
         "portrait": "week-06-patient-1",
@@ -703,6 +704,7 @@
       "id": "week-06-patient-b",
       "title": "An unexpected protein trace",
       "vignette": "Ben Jones, a 55-year-old man with type 2 diabetes for ten years, presents after several months of unintended weight loss.",
+      "patientCaption": "55-year-old man",
       "scene": {
         "speaker": "Ben Jones",
         "portrait": "week-06-patient-2",

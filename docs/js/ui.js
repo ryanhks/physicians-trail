@@ -56,7 +56,7 @@ export function heading(kicker, title, subtitle) {
   const name = element("h1", "page-title", title);
   name.tabIndex = -1;
   name.dataset.screenHeading = "true";
-  return append(header, element("p", "eyebrow", kicker), name, subtitle && multilineText("p", "page-subtitle", subtitle));
+  return append(header, kicker && element("p", "eyebrow", kicker), name, subtitle && multilineText("p", "page-subtitle", subtitle));
 }
 
 function lineWithTypewriter(speech, text) {

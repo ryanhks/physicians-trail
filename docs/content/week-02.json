@@ -36,6 +36,7 @@
       "id": "week-02-patient-a",
       "title": "The boy who would not walk",
       "vignette": "Alan Lau is a 4-year-old boy brought in for back pain and refusal to walk.",
+      "patientCaption": "4-year-old boy",
       "scene": {
         "speaker": "Christina Lau",
         "portrait": "alan-mom",
@@ -794,6 +795,7 @@
       "id": "week-02-patient-b",
       "title": "Breathless at the harbor",
       "vignette": "Amy Maeda, a 53-year-old woman, has had fatigue and shortness of breath for one month.",
+      "patientCaption": "53-year-old woman",
       "scene": {
         "speaker": "Amy Maeda",
         "portrait": "week-02-patient-2",

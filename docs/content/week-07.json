@@ -36,6 +36,7 @@
       "id": "week-07-patient-a",
       "title": "The flooded laboratory",
       "vignette": "Dr. Jim Beam, a 55-year-old man, has acute headache, fever, photophobia, myalgias, dark urine, and possible diarrhea.",
+      "patientCaption": "55-year-old man",
       "scene": {
         "speaker": "Dr. Jim Beam",
         "portrait": "week-07-patient-1",
@@ -726,6 +727,7 @@
       "id": "week-07-patient-b",
       "title": "A quiet transplant follow-up",
       "vignette": "Fred Marcus, a 65-year-old man with a stable kidney transplant 15 years after transplantation for IgA nephropathy, has asymptomatic microscopic hematuria.",
+      "patientCaption": "65-year-old man",
       "scene": {
         "speaker": "Fred Marcus",
         "portrait": "week-07-patient-2",

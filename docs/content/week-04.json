@@ -36,6 +36,7 @@
       "id": "week-04-patient-a",
       "title": "A returning pneumonia",
       "vignette": "Ogden Carr, an 8-year-old boy, has Haemophilus influenzae pneumonia and a history of recurrent bacterial pneumonias.",
+      "patientCaption": "8-year-old boy",
       "scene": {
         "speaker": "Ogden Carr’s caregiver",
         "portrait": "week-04-patient-1",
@@ -645,6 +646,7 @@
       "id": "week-04-patient-b",
       "title": "Two fields from a biopsy review",
       "vignette": "Peter Schiff, a 24-year-old man, is referred after abnormal kidney tests and a biopsy.",
+      "patientCaption": "24-year-old man",
       "scene": {
         "speaker": "Peter Schiff",
         "portrait": "week-04-patient-2",

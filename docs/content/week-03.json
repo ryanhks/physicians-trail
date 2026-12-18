@@ -36,6 +36,7 @@
       "id": "week-03-patient-a",
       "title": "A cough followed by bruising",
       "vignette": "Alan Spelan, a 45-year-old man, is brought in with fever, dyspnea, bruising, and increasing confusion.",
+      "patientCaption": "45-year-old man",
       "scene": {
         "speaker": "Alan Spelan’s accompanying historian",
         "portrait": "week-03-patient-1",
@@ -778,6 +779,7 @@
       "id": "week-03-patient-b",
       "title": "The returning clinic volunteer",
       "vignette": "Grover Washington, a 24-year-old medical student, returns from summer clinical work in the Philippines with fever and dark urine.",
+      "patientCaption": "24-year-old medical student",
       "scene": {
         "speaker": "Grover Washington",
         "portrait": "week-03-patient-2",

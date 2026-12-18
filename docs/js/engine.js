@@ -113,6 +113,7 @@ export function validateEncounter(encounter, path = "encounter") {
   assert(validId(encounter.id), `${path}.id`, "is invalid");
   assert(isText(encounter.title), `${path}.title`, "is required");
   assert(isText(encounter.vignette), `${path}.vignette`, "is required");
+  assert(encounter.patientCaption === undefined || isText(encounter.patientCaption), `${path}.patientCaption`, "must be text");
   assert(Array.isArray(encounter.sourceRefs), path + ".sourceRefs", "must be an array");
   assert(isText(encounter.reviewStatus), path + ".reviewStatus", "is required");
   if (encounter.clinical !== undefined) {
