@@ -146,18 +146,18 @@
           },
           {
             "id": "vitals",
-            "title": "Vital signs",
-            "text": "Teaching additions at initial evaluation: temperature 37.2 °C, heart rate 108/min, respiratory rate 19/min, blood pressure 106/66 mm Hg."
+            "title": "Arrival vital signs",
+            "text": "Vitals: T 37.2 °C, BP 106/66 mmHg, HR 108 beats/min, RR 19 breaths/min, SpO₂ 99% on room air, weight 62 kg."
           },
           {
             "id": "exam-1",
-            "title": "General and mucosa",
-            "text": "Dry oral mucosa after the race (fictional teaching addition)."
+            "title": "Focused physical examination on arrival",
+            "text": "General: Awake and answering questions. Appears tired.\nHEENT: Atraumatic scalp. Dry oral mucosa.\nNeck: Supple. Jugular venous pressure is not elevated.\nCardiovascular: Tachycardic with a regular rhythm. Radial and pedal pulses are symmetric.\nPulmonary: Clear breath sounds bilaterally and no increased work of breathing.\nAbdomen: Soft and nontender.\nExtremities: Both thighs and calves are tender. Compartments are soft, and ankle motion does not cause disproportionate pain. No edema.\nSkin: Warm. No bruising or visible injury.\nNeurological: Alert and oriented. Symmetric lower-extremity strength and intact sensation."
           },
           {
             "id": "exam-2",
-            "title": "Renal course",
-            "text": "Urine output decreased the next morning despite adequate hydration, per the source. No measured volume was supplied."
+            "title": "Overnight urine output",
+            "text": "After initial IV saline, she made 150 mL of urine over the last 8 hours, about 0.30 mL/kg/hour at 62 kg."
           }
         ],
         "investigations": [
@@ -212,7 +212,11 @@
             "testIds": [
               "panel-1-result-1",
               "panel-1-result-2",
-              "panel-1-result-3"
+              "panel-1-result-3",
+              "arrival-ck",
+              "arrival-sodium",
+              "arrival-potassium",
+              "arrival-bicarbonate"
             ]
           },
           {
@@ -235,7 +239,11 @@
               "panel-3-result-1",
               "panel-3-result-2",
               "panel-3-result-3",
-              "panel-3-result-4"
+              "panel-3-result-4",
+              "morning-ck",
+              "morning-sodium",
+              "morning-potassium",
+              "morning-bicarbonate"
             ],
             "requires": [
               "investigation:review-panel-1"
@@ -270,7 +278,8 @@
             "value": 0.9,
             "unit": "mg/dL",
             "reference": {
-              "label": "0.6–1.2 (illustrative)"
+              "low": 0.59,
+              "high": 1.04
             },
             "flag": "normal"
           },
@@ -281,7 +290,51 @@
             "value": 95,
             "unit": "mg/dL",
             "reference": {
-              "label": "70–99 (illustrative fasting)"
+              "label": "Nonfasting sample"
+            }
+          },
+          {
+            "id": "arrival-ck",
+            "label": "Creatine kinase (CK)",
+            "panel": "Arrival chemistry",
+            "value": 7400,
+            "unit": "U/L",
+            "reference": {
+              "low": 26,
+              "high": 192
+            }
+          },
+          {
+            "id": "arrival-sodium",
+            "label": "Sodium",
+            "panel": "Arrival chemistry",
+            "value": 139,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 135,
+              "high": 145
+            }
+          },
+          {
+            "id": "arrival-potassium",
+            "label": "Potassium",
+            "panel": "Arrival chemistry",
+            "value": 4.2,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.5,
+              "high": 5.1
+            }
+          },
+          {
+            "id": "arrival-bicarbonate",
+            "label": "Total CO₂ (bicarbonate)",
+            "panel": "Arrival chemistry",
+            "value": 23,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
             }
           },
           {
@@ -299,10 +352,11 @@
             "id": "panel-2-result-2",
             "label": "Specific gravity",
             "panel": "Arrival urinalysis",
-            "value": 1.05,
+            "value": 1.032,
             "unit": null,
             "reference": {
-              "label": "1.005–1.030 (illustrative; verify reported value)"
+              "low": 1.005,
+              "high": 1.03
             },
             "flag": "high"
           },
@@ -331,10 +385,11 @@
             "id": "panel-2-result-5",
             "label": "Sediment red cells",
             "panel": "Arrival urinalysis",
-            "value": "None seen",
-            "unit": null,
+            "value": 0,
+            "unit": "cells/HPF",
             "reference": {
-              "label": "0–2 per high-power field (illustrative)"
+              "low": 0,
+              "high": 2
             }
           },
           {
@@ -355,9 +410,54 @@
             "value": 2.8,
             "unit": "mg/dL",
             "reference": {
-              "label": "0.6–1.2 (illustrative)"
+              "low": 0.59,
+              "high": 1.04
             },
             "flag": "high"
+          },
+          {
+            "id": "morning-ck",
+            "label": "Creatine kinase (CK)",
+            "panel": "Next-morning renal and urine studies",
+            "value": 21400,
+            "unit": "U/L",
+            "reference": {
+              "low": 26,
+              "high": 192
+            }
+          },
+          {
+            "id": "morning-sodium",
+            "label": "Sodium",
+            "panel": "Next-morning renal and urine studies",
+            "value": 138,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 135,
+              "high": 145
+            }
+          },
+          {
+            "id": "morning-potassium",
+            "label": "Potassium",
+            "panel": "Next-morning renal and urine studies",
+            "value": 5.3,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.5,
+              "high": 5.1
+            }
+          },
+          {
+            "id": "morning-bicarbonate",
+            "label": "Total CO₂ (bicarbonate)",
+            "panel": "Next-morning renal and urine studies",
+            "value": 19,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
+            }
           },
           {
             "id": "panel-3-result-3",
@@ -374,10 +474,11 @@
             "id": "panel-3-result-4",
             "label": "Sediment red cells",
             "panel": "Next-morning renal and urine studies",
-            "value": "None seen",
-            "unit": null,
+            "value": 0,
+            "unit": "cells/HPF",
             "reference": {
-              "label": "0–2 per high-power field (illustrative)"
+              "low": 0,
+              "high": 2
             }
           }
         ],
@@ -407,9 +508,9 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Explain the urine and overnight decline",
-          "prompt": "After her first marathon, the runner’s dipstick is strongly heme positive with no red cells seen. After fluids, creatinine rises and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?",
+          "prompt": "After her first marathon, the runner’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?",
           "objectives": [
-            "After her first marathon, the runner’s dipstick is strongly heme positive with no red cells seen. After fluids, creatinine rises and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?"
+            "After her first marathon, the runner’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?"
           ],
           "options": [
             {
@@ -436,7 +537,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The combination favors exertional rhabdomyolysis with pigment-associated acute tubular injury. Myoglobin from damaged muscle can react on the dipstick without intact urinary red cells. The sediment and creatinine trend suggest superimposed tubular injury. A serum CK would help confirm muscle breakdown.",
+          "explanation": "The clinical setting and CK of 21,400 U/L support exertional rhabdomyolysis. Myoglobin from damaged muscle can react on the dipstick even when urine microscopy shows 0 red cells per high-power field. The cast, rising creatinine, and low urine output support acute tubular injury.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -596,7 +697,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "Her serum creatinine rose from 0.9 to 2.8 mg/dL and her urine output declined. Those trends suggest worsening kidney function despite the weaker urinary heme signal.",
+            "explanation": "Creatinine rose from 0.9 to 2.8 mg/dL. Overnight urine output was 150 mL in 8 hours, about 0.30 mL/kg/hour. These are signs of worsening kidney function despite a weaker urinary heme signal.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -628,7 +729,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "Reassess her volume status and follow urine output, creatinine, and electrolytes, especially potassium. Muscle injury can release potassium and impaired renal clearance can compound the rise. Further fluids depend on reassessment, including the risk of overload.",
+            "explanation": "Reassess volume status and follow urine output, creatinine, and electrolytes. Potassium has risen to 5.3 mmol/L. Muscle injury can release potassium, and reduced kidney function can limit its excretion. Further fluids depend on reassessment, including the risk of overload.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -641,8 +742,8 @@
           "overview": "Exertional skeletal muscle breakdown can release pigment and cause acute tubular injury.",
           "pathophysiology": "Filtered myoglobin can contribute to tubular toxicity, pigment casts, and vasoconstriction. Hypovolemia can increase risk.",
           "presentation": "First long-distance race followed by syncope, dark urine, and later oliguria.",
-          "labs": "Dipstick positive for heme without urinary red cells. Creatinine rose from 0.9 to 2.8. A tubular epithelial cast is supplied.",
-          "criteria": "Interpret history, CK when available, renal trend, and urine sediment together. The original case has no CK measurement.",
+          "labs": "CK rose from 7,400 to 21,400 U/L and creatinine from 0.9 to 2.8 mg/dL. Urine was heme positive with 0 red cells per high-power field. The next-morning sediment includes a tubular epithelial cast.",
+          "criteria": "Marked CK elevation in the setting of exertion supports rhabdomyolysis. Use the creatinine trend, urine output, and sediment to assess the kidney injury.",
           "treatment": "Assess volume and provide appropriate fluids with serial renal and electrolyte monitoring. Manage complications and use renal replacement when clinically indicated.",
           "takeaways": "Dipstick heme detects pigment even when there are no intact RBCs in sediment.",
           "clinicalPearls": [
@@ -654,11 +755,10 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 REN 1 faculty teaching material · slides 1–2.",
-            "American Association for the Surgery of Trauma. Rhabdomyolysis clinical consensus document. https://tsaco.bmj.com/content/7/1/e000836"
+            "MD3 REN 1 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Follow the creatinine and urine output across the two time points, alongside the dipstick and sediment. The original record gives no creatine kinase result or measured overnight urine volume.",
+        "labNote": "The original case gives the creatinine, BUN, glucose, and urine dipstick pattern. The specific gravity, CK, electrolytes, and measured urine output presented here are simulated. Vitals, examination details, and reference intervals are teaching additions.",
         "teachingSequence": {
           "id": "marathon-renal-trend",
           "mentor": {
@@ -683,7 +783,8 @@
                 "testIds": [
                   "panel-1-result-2",
                   "panel-2-result-3",
-                  "panel-2-result-5"
+                  "panel-2-result-5",
+                  "arrival-ck"
                 ]
               },
               {
@@ -694,7 +795,8 @@
                 "testIds": [
                   "panel-3-result-2",
                   "panel-3-result-3",
-                  "panel-3-result-4"
+                  "panel-3-result-4",
+                  "morning-ck"
                 ]
               }
             ]
@@ -702,7 +804,7 @@
           "steps": [
             {
               "id": "compare-arrival-and-morning",
-              "text": "I’d put the two time points side by side. The heme pad got lighter, but her kidneys are making less urine and creatinine is climbing. Those are different stories. Follow the filtration marker and urine output when you’re deciding whether the kidneys are recovering.",
+              "text": "The heme pad went from 4+ to 1+, but creatinine rose and she made only 150 mL of urine in eight hours. When you’re deciding whether the kidneys are recovering, follow creatinine and output.",
               "questions": [
                 {
                   "id": "pin-renal-trend",
@@ -728,7 +830,7 @@
                     {
                       "id": "unsure",
                       "label": "I’m not sure.",
-                      "feedback": "Creatinine went from 0.9 to 2.8 mg/dL and the chart describes less urine. Those are adverse changes even if the dipstick is lighter."
+                      "feedback": "Creatinine went from 0.9 to 2.8 mg/dL and she made only 150 mL in eight hours. Those findings indicate worsening kidney function even as the heme pad lightens."
                     }
                   ]
                 }
@@ -741,11 +843,11 @@
                 "specimenId": "specimen-2",
                 "recap": "The microscopy field shows a dense, brown granular structure."
               },
-              "text": "A urine heme pad can react to myoglobin as well as hemoglobin. The race makes muscle the likely source here. Look at the cast now. The debris gives us evidence of injured tubular cells. I’d want a creatine kinase to back up the muscle injury because the chart leaves that unmeasured."
+              "text": "The heme pad can react with either myoglobin or hemoglobin. The exertion and marked CK rise point us toward muscle. The cast gives us evidence of injured tubular cells."
             }
           ],
           "synthesis": {
-            "text": "If you’re calling the next team, give them both trends. Suspected muscle pigment explains the heme-positive urine with no red cells. Later the creatinine, urine output, and cast point to worsening tubular injury."
+            "text": "When you call the next team, give them both trends. The rise in CK supports muscle injury and makes myoglobin a likely explanation for the heme signal. The rising creatinine, low urine output, and cast point to worsening tubular injury."
           },
           "mastery": {
             "requires": [
@@ -856,12 +958,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Teaching additions: temperature 36.8 °C, heart rate 82/min, respiratory rate 16/min, blood pressure 122/76 mm Hg."
+            "text": "Vitals: T 36.8 °C, BP 122/76 mmHg, HR 82 beats/min, RR 16 breaths/min, SpO₂ 99% on room air, weight 76 kg."
           },
           {
             "id": "exam-1",
             "title": "Focused trauma examination",
-            "text": "The original examination is described as unrevealing. No individual maneuvers or negative signs were supplied."
+            "text": "General: Alert and able to describe the fall. No acute distress.\nHEENT: Scalp without visible injury. Pupils equal and reactive to light. Oral mucosa moist.\nNeck: No midline cervical tenderness.\nCardiovascular: Regular rhythm. Distal pulses are symmetric.\nPulmonary: Breath sounds are clear and equal. No chest wall tenderness.\nAbdomen: Soft and nondistended. No focal tenderness, guarding, or costovertebral angle tenderness.\nExtremities: No deformity. No midline thoracic or lumbar tenderness.\nSkin: No flank bruising or abdominal wall abrasions.\nNeurological: Alert and oriented. Lower-extremity strength and sensation are symmetric."
           }
         ],
         "investigations": [
@@ -914,7 +1016,8 @@
             "testIds": [
               "panel-2-result-1",
               "panel-2-result-2",
-              "panel-2-result-3"
+              "panel-2-result-3",
+              "trauma-hemoglobin"
             ]
           },
           {
@@ -943,12 +1046,13 @@
             "id": "panel-1-result-1",
             "label": "Sediment red cells",
             "panel": "Urine microscopy",
-            "value": "Numerous",
-            "unit": null,
+            "value": 35,
+            "unit": "cells/HPF",
             "reference": {
-              "label": "0–2 per high-power field (illustrative)"
+              "low": 0,
+              "high": 2
             },
-            "flag": "abnormal"
+            "flag": "high"
           },
           {
             "id": "panel-2-result-1",
@@ -974,10 +1078,22 @@
             "id": "panel-2-result-3",
             "label": "Serum creatinine",
             "panel": "Trauma workup record",
-            "value": "Not reported in source",
-            "unit": null,
+            "value": 0.96,
+            "unit": "mg/dL",
             "reference": {
-              "label": "No baseline supplied"
+              "low": 0.74,
+              "high": 1.35
+            }
+          },
+          {
+            "id": "trauma-hemoglobin",
+            "label": "Hemoglobin",
+            "panel": "Trauma workup record",
+            "value": 14.8,
+            "unit": "g/dL",
+            "reference": {
+              "low": 13.2,
+              "high": 16.6
             }
           }
         ],
@@ -1020,9 +1136,9 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Name the findings and keep the cause open",
-          "prompt": "The trauma images show a calculus and continuous renal tissue crossing the midline. The urine contains many red cells. Which diagnosis captures what the imaging establishes?",
+          "prompt": "The trauma images show a calculus and continuous renal tissue crossing the midline. Urine microscopy shows 35 red cells per high-power field. Which diagnosis captures what the imaging establishes?",
           "objectives": [
-            "The trauma images show a calculus and continuous renal tissue crossing the midline. The urine contains many red cells. Which diagnosis captures what the imaging establishes?"
+            "The trauma images show a calculus and continuous renal tissue crossing the midline. Urine microscopy shows 35 red cells per high-power field. Which diagnosis captures what the imaging establishes?"
           ],
           "options": [
             {
@@ -1203,7 +1319,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The rider’s sediment has numerous intact red cells, which establishes hematuria. A heme pad reacts with heme in intact cells and in pigments. Microscopy identifies intact cells and helps separate those mechanisms.",
+            "explanation": "The rider’s urine contains 35 intact red cells per high-power field, which establishes hematuria. A heme pad reacts to intact red cells as well as dissolved pigments. Microscopy helps distinguish the two.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1248,7 +1364,7 @@
           "overview": "Congenital renal fusion with a calculus identified during evaluation after a fall.",
           "pathophysiology": "The kidney poles fuse during development. In the classic model, ascent is limited by the inferior mesenteric artery. Altered drainage can favor stones.",
           "presentation": "The anatomy may be incidental. In this case, lower back and vague abdominal pain follow trauma.",
-          "labs": "Numerous red cells in urine. The deck identifies a stone and fused kidneys on radiograph and CT.",
+          "labs": "Urine microscopy shows 35 red cells per high-power field, and serum creatinine is 0.96 mg/dL. Radiograph and CT show fused kidneys and a calculus.",
           "criteria": "Identify the fusion and calculus on imaging, then evaluate independently for injury and obstruction.",
           "treatment": "The source recommends no procedure in this vignette. Treatment targets complications when present.",
           "takeaways": "An incidental anatomic diagnosis does not prove the reason for hematuria after trauma.",
@@ -1262,12 +1378,10 @@
             "specimen-3"
           ],
           "references": [
-            "MD3 REN 1 faculty teaching material · slides 3–4.",
-            "American Urological Association. Urotrauma Guideline. https://www.auanet.org/documents/Guidelines/PDF/Urotrauma-JU.pdf",
-            "Shah and Ojili. Multimodality imaging spectrum of complications of horseshoe kidney. https://pmc.ncbi.nlm.nih.gov/articles/PMC5510309/"
+            "MD3 REN 1 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Red cell identification comes from microscopy. This chart includes selected images and omits the creatinine and a detailed trauma imaging interpretation.",
+        "labNote": "The urine red cell count, creatinine, and hemoglobin are simulated measurements. Vitals, examination details, and reference intervals are teaching additions. The original images are selected views from the case.",
         "teachingSequence": {
           "id": "riding-trauma-anatomy",
           "mentor": {
@@ -1328,7 +1442,7 @@
             }
           ],
           "synthesis": {
-            "text": "I'd tell him what we found and take his concern about the fall seriously. There’s a stone and his kidneys are joined, but the timing and the urine findings mean we still need to assess the injury. The separate gross specimen after the diagnosis can help you picture the anatomy."
+            "text": "I’d tell him what we found and take his concern about the fall seriously. There’s a stone and his kidneys are joined. The 35 red cells per high-power field and pain after the fall still need a trauma assessment, even with a creatinine of 0.96 mg/dL. The gross specimen after the diagnosis can help you picture the anatomy."
           },
           "mastery": {
             "requires": [

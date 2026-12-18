@@ -184,9 +184,14 @@
             "text": "I haven’t noticed either."
           },
           {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Vitals: T 36.9 °C, BP 112/66 mmHg, HR 108 beats/min, RR 20 breaths/min, SpO₂ 99% on room air, weight 74.3 kg."
+          },
+          {
             "id": "exam",
-            "title": "Review examination record",
-            "text": "General: Alert and oriented, fatigued appearing, in no acute distress.\nHEENT: Scleral icterus present, with yellowing noted on the sublingual surface.\nCardiovascular: Regular rate and rhythm. No murmurs, rubs, or gallops.\nPulmonary: Clear to auscultation bilaterally.\nAbdomen: Diffuse tenderness to palpation. Spleen palpable two fingerbreadths below the left costal margin.\nExtremities: No peripheral edema.\nSkin: Jaundice present.\nNeurological: No focal neurological deficits."
+            "title": "Focused physical examination",
+            "text": "General: Tired and pale, sitting upright and answering questions clearly.\nHEENT: Pale conjunctivae and icteric sclerae. Mild yellowing under the tongue. Oral mucosa moist.\nNeck: Supple. No palpable cervical lymph nodes.\nCardiovascular: Mild tachycardia with a regular rhythm. No murmur. Radial pulses 2+ and symmetric.\nPulmonary: Clear throughout. Breathing comfortably on room air.\nAbdomen: Soft with mild diffuse tenderness. Spleen palpable about two fingerbreadths below the left costal margin. No guarding or rebound.\nExtremities: Warm without edema. Capillary refill about 2 seconds.\nSkin: Mild jaundice. No petechiae or bruising on exposed skin.\nNeurological: Alert and oriented. Speech clear. Moves all four extremities symmetrically."
           }
         ],
         "investigations": [
@@ -236,6 +241,14 @@
             "dialogueOnly": true
           },
           {
+            "id": "review-vitals",
+            "category": "exam",
+            "label": "Review arrival vital signs",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
             "id": "record-exam",
             "category": "exam",
             "label": "Perform focused physical examination",
@@ -249,7 +262,18 @@
             "label": "Review CBC with differential",
             "testIds": [
               "hgb",
-              "mcv"
+              "mcv",
+              "hct",
+              "rbc",
+              "mch",
+              "mchc",
+              "wbc",
+              "anc",
+              "alc",
+              "monocytes",
+              "eosinophils",
+              "basophils",
+              "platelets"
             ]
           },
           {
@@ -259,7 +283,11 @@
             "testIds": [
               "total-bilirubin",
               "direct-bilirubin",
-              "indirect-bilirubin"
+              "indirect-bilirubin",
+              "ast",
+              "alt",
+              "alp",
+              "albumin"
             ]
           },
           {
@@ -275,7 +303,8 @@
               "ua-bilirubin",
               "ua-urobilinogen",
               "ua-nitrite",
-              "ua-leukocyte-esterase"
+              "ua-leukocyte-esterase",
+              "ua-rbc"
             ]
           },
           {
@@ -284,6 +313,29 @@
             "label": "Examine peripheral blood smear",
             "specimenIds": [
               "smear"
+            ]
+          },
+          {
+            "id": "review-hemolysis",
+            "category": "labs",
+            "label": "Review reticulocytes and hemolysis studies",
+            "testIds": [
+              "reticulocytes",
+              "reticulocytes-absolute",
+              "ldh",
+              "haptoglobin",
+              "dat"
+            ]
+          },
+          {
+            "id": "review-renal",
+            "category": "labs",
+            "label": "Review renal chemistry",
+            "testIds": [
+              "bun",
+              "cr",
+              "potassium",
+              "bicarbonate"
             ]
           }
         ],
@@ -307,6 +359,127 @@
               "label": "80–100"
             },
             "flag": "normal"
+          },
+          {
+            "id": "hct",
+            "label": "Hematocrit",
+            "panel": "cbc",
+            "value": 21.3,
+            "unit": "%",
+            "reference": {
+              "low": 40,
+              "high": 52
+            }
+          },
+          {
+            "id": "rbc",
+            "label": "Red blood cell count",
+            "panel": "cbc",
+            "value": 2.6,
+            "unit": "×10⁶/µL",
+            "reference": {
+              "low": 4.5,
+              "high": 6.2
+            }
+          },
+          {
+            "id": "mch",
+            "label": "Mean corpuscular hemoglobin",
+            "panel": "cbc",
+            "value": 27.3,
+            "unit": "pg",
+            "reference": {
+              "low": 27,
+              "high": 33
+            }
+          },
+          {
+            "id": "mchc",
+            "label": "Mean corpuscular hemoglobin concentration",
+            "panel": "cbc",
+            "value": 33.3,
+            "unit": "g/dL",
+            "reference": {
+              "low": 32,
+              "high": 36
+            }
+          },
+          {
+            "id": "wbc",
+            "label": "White blood cell count",
+            "panel": "cbc",
+            "value": 8.8,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 4,
+              "high": 11
+            }
+          },
+          {
+            "id": "anc",
+            "label": "Absolute neutrophil count",
+            "panel": "cbc",
+            "value": 5.8,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 1.5,
+              "high": 8
+            }
+          },
+          {
+            "id": "alc",
+            "label": "Absolute lymphocyte count",
+            "panel": "cbc",
+            "value": 2.2,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 1,
+              "high": 4.8
+            }
+          },
+          {
+            "id": "monocytes",
+            "label": "Absolute monocyte count",
+            "panel": "cbc",
+            "value": 0.6,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 0.2,
+              "high": 1
+            }
+          },
+          {
+            "id": "eosinophils",
+            "label": "Absolute eosinophil count",
+            "panel": "cbc",
+            "value": 0.15,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 0,
+              "high": 0.5
+            }
+          },
+          {
+            "id": "basophils",
+            "label": "Absolute basophil count",
+            "panel": "cbc",
+            "value": 0.05,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 0,
+              "high": 0.2
+            }
+          },
+          {
+            "id": "platelets",
+            "label": "Platelet count",
+            "panel": "cbc",
+            "value": 246,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 150,
+              "high": 450
+            }
           },
           {
             "id": "total-bilirubin",
@@ -337,6 +510,50 @@
               "label": "0.2–1.0"
             },
             "flag": "high"
+          },
+          {
+            "id": "ast",
+            "label": "AST",
+            "panel": "Liver Function Tests",
+            "value": 48,
+            "unit": "U/L",
+            "reference": {
+              "low": 10,
+              "high": 40
+            }
+          },
+          {
+            "id": "alt",
+            "label": "ALT",
+            "panel": "Liver Function Tests",
+            "value": 23,
+            "unit": "U/L",
+            "reference": {
+              "low": 7,
+              "high": 56
+            }
+          },
+          {
+            "id": "alp",
+            "label": "Alkaline phosphatase",
+            "panel": "Liver Function Tests",
+            "value": 84,
+            "unit": "U/L",
+            "reference": {
+              "low": 44,
+              "high": 147
+            }
+          },
+          {
+            "id": "albumin",
+            "label": "Albumin",
+            "panel": "Liver Function Tests",
+            "value": 4.3,
+            "unit": "g/dL",
+            "reference": {
+              "low": 3.5,
+              "high": 5
+            }
           },
           {
             "id": "ua-ph",
@@ -427,6 +644,117 @@
               "label": "Negative"
             },
             "flag": "normal"
+          },
+          {
+            "id": "ua-rbc",
+            "label": "Urine red blood cells",
+            "panel": "urinalysis",
+            "value": "0–2",
+            "unit": "/HPF",
+            "reference": {
+              "label": "0–2"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "reticulocytes",
+            "label": "Reticulocyte count",
+            "panel": "Reticulocyte Studies",
+            "value": 4.8,
+            "unit": "%",
+            "reference": {
+              "low": 0.5,
+              "high": 2.5
+            }
+          },
+          {
+            "id": "reticulocytes-absolute",
+            "label": "Absolute reticulocyte count",
+            "panel": "Reticulocyte Studies",
+            "value": 125,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 25,
+              "high": 100
+            }
+          },
+          {
+            "id": "ldh",
+            "label": "Lactate dehydrogenase",
+            "panel": "Hemolysis Studies",
+            "value": 1260,
+            "unit": "U/L",
+            "reference": {
+              "low": 120,
+              "high": 250
+            }
+          },
+          {
+            "id": "haptoglobin",
+            "label": "Haptoglobin",
+            "panel": "Hemolysis Studies",
+            "value": "<10",
+            "unit": "mg/dL",
+            "reference": {
+              "low": 30,
+              "high": 200
+            },
+            "flag": "low"
+          },
+          {
+            "id": "dat",
+            "label": "Direct antiglobulin test (DAT)",
+            "panel": "Hemolysis Studies",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "bun",
+            "label": "BUN",
+            "panel": "Renal Chemistry",
+            "value": 19,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 7,
+              "high": 20
+            }
+          },
+          {
+            "id": "cr",
+            "label": "Creatinine",
+            "panel": "Renal Chemistry",
+            "value": 1.04,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.6,
+              "high": 1.2
+            }
+          },
+          {
+            "id": "potassium",
+            "label": "Potassium",
+            "panel": "Renal Chemistry",
+            "value": 4.3,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.5,
+              "high": 5.1
+            }
+          },
+          {
+            "id": "bicarbonate",
+            "label": "Bicarbonate",
+            "panel": "Renal Chemistry",
+            "value": 23,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
+            }
           }
         ],
         "specimens": [
@@ -652,7 +980,7 @@
           "overview": "X-linked erythrocyte enzyme deficiency causing susceptibility to oxidant-induced hemolysis.",
           "pathophysiology": "Reduced NADPH impairs regeneration of reduced glutathione; oxidized hemoglobin forms Heinz bodies, and splenic removal produces bite cells.",
           "presentation": "Acute anemia, dark urine, possible jaundice, elevated unconjugated bilirubin, and transient splenomegaly after oxidant exposure.",
-          "labs": "Bite cells; Heinz bodies on staining. You may also see reticulocytes, microspherocytes, and nucleated RBCs.",
+          "labs": "George’s hemoglobin is 7.1 g/dL, with reticulocytosis, high LDH and indirect bilirubin, and low haptoglobin. The DAT is negative. Bite cells support oxidant injury. Heinz bodies require a special stain.",
           "criteria": "Quantitative G6PD activity testing; repeat after recovery if acute hemolysis yields a falsely normal result.",
           "treatment": "Avoid triggers; assess severity and provide supportive care.",
           "takeaways": "Mature erythrocytes depend on the pentose phosphate pathway for NADPH.",
@@ -663,12 +991,10 @@
             "smear"
           ],
           "references": [
-            "MD3 Hematology Week 1 teaching case, teaching slides 1–2.",
-            "CPIC. Expanded guideline for medication use in G6PD deficiency. https://doi.org/10.1002/cpt.2735",
-            "CDC Yellow Book. Malaria. Quantitative G6PD testing before primaquine. https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html"
+            "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
           ]
         },
-        "labNote": "Units and reference intervals are illustrative.",
+        "labNote": "Arrival vitals, exam details, and supplemental CBC, chemistry, hemolysis, and urine results were added for the simulation. The original hemoglobin, MCV, bilirubin, and urine dipstick findings are retained. Reference intervals are illustrative.",
         "teachingSequence": {
           "id": "g6pd-guided",
           "observation": {
@@ -976,9 +1302,14 @@
             "text": "No dysmorphic red cells or casts observed."
           },
           {
+            "id": "vitals",
+            "title": "Vital signs",
+            "text": "Vitals: T 37.2 °C, BP 128/76 mmHg, HR 104 beats/min, RR 20 breaths/min, SpO₂ 97% on room air, weight 64.8 kg."
+          },
+          {
             "id": "exam",
-            "title": "Physical examination",
-            "text": "General: Alert and oriented, fatigued appearing, in no acute distress.\nHEENT: Mild conjunctival pallor. No scleral icterus. Moist mucous membranes.\nNeck: Supple without cervical lymphadenopathy or jugular venous distension.\nCardiovascular: Regular rate and rhythm. No murmurs, rubs, or gallops.\nPulmonary: Mild bibasilar crackles with occasional nonproductive cough. No wheezing or increased work of breathing.\nAbdomen: Soft, nondistended, and nontender to palpation. No palpable hepatosplenomegaly.\nExtremities: Warm and well perfused. No peripheral edema or calf tenderness.\nSkin: Mild pallor without petechiae or ecchymoses.\nNeurological: Alert and oriented without focal neurological deficits."
+            "title": "Focused physical examination",
+            "text": "General: Fatigued but attentive and speaking in full sentences.\nHEENT: Mild conjunctival pallor. Sclerae anicteric. Oral mucosa moist.\nNeck: Supple, without cervical lymphadenopathy or jugular venous distension.\nCardiovascular: Mild tachycardia with a regular rhythm. No murmur. Distal pulses palpable.\nPulmonary: Fine bibasilar crackles and an occasional dry cough. No wheeze or increased work of breathing.\nAbdomen: Soft and nontender. No palpable liver or spleen enlargement. No costovertebral angle tenderness.\nExtremities: Warm without ankle edema or asymmetric calf swelling.\nSkin: Mild pallor. No petechiae or ecchymoses on exposed skin.\nNeurological: Alert and oriented. Speech fluent. No focal weakness."
           }
         ],
         "investigations": [
@@ -1036,6 +1367,14 @@
             ]
           },
           {
+            "id": "review-vitals",
+            "category": "exam",
+            "label": "Review arrival vital signs",
+            "findingIds": [
+              "vitals"
+            ]
+          },
+          {
             "id": "record-exam",
             "category": "exam",
             "label": "Perform focused physical examination",
@@ -1054,7 +1393,15 @@
               "wbc",
               "anc",
               "platelets",
-              "reticulocytes"
+              "reticulocytes",
+              "rbc",
+              "mch",
+              "mchc",
+              "alc",
+              "monocytes",
+              "eosinophils",
+              "basophils",
+              "reticulocytes-absolute"
             ]
           },
           {
@@ -1063,7 +1410,12 @@
             "label": "Review renal function",
             "testIds": [
               "bun",
-              "cr"
+              "cr",
+              "cr-baseline",
+              "sodium",
+              "potassium",
+              "chloride",
+              "bicarbonate"
             ]
           },
           {
@@ -1185,6 +1537,94 @@
             "flag": "high"
           },
           {
+            "id": "rbc",
+            "label": "Red blood cell count",
+            "panel": "cbc",
+            "value": 2.93,
+            "unit": "×10⁶/µL",
+            "reference": {
+              "low": 4,
+              "high": 5.2
+            }
+          },
+          {
+            "id": "mch",
+            "label": "Mean corpuscular hemoglobin",
+            "panel": "cbc",
+            "value": 30.7,
+            "unit": "pg",
+            "reference": {
+              "low": 27,
+              "high": 33
+            }
+          },
+          {
+            "id": "mchc",
+            "label": "Mean corpuscular hemoglobin concentration",
+            "panel": "cbc",
+            "value": 33.3,
+            "unit": "g/dL",
+            "reference": {
+              "low": 32,
+              "high": 36
+            }
+          },
+          {
+            "id": "alc",
+            "label": "Absolute lymphocyte count",
+            "panel": "cbc",
+            "value": 1.2,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 1,
+              "high": 4.8
+            }
+          },
+          {
+            "id": "monocytes",
+            "label": "Absolute monocyte count",
+            "panel": "cbc",
+            "value": 0.3,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 0.2,
+              "high": 1
+            }
+          },
+          {
+            "id": "eosinophils",
+            "label": "Absolute eosinophil count",
+            "panel": "cbc",
+            "value": 0.08,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 0,
+              "high": 0.5
+            }
+          },
+          {
+            "id": "basophils",
+            "label": "Absolute basophil count",
+            "panel": "cbc",
+            "value": 0.02,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 0,
+              "high": 0.2
+            }
+          },
+          {
+            "id": "reticulocytes-absolute",
+            "label": "Absolute reticulocyte count",
+            "panel": "Reticulocyte Studies",
+            "value": 170,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 25,
+              "high": 100
+            }
+          },
+          {
             "id": "bun",
             "label": "BUN",
             "value": 51,
@@ -1196,13 +1636,68 @@
           },
           {
             "id": "cr",
-            "label": "Creatinine",
+            "label": "Creatinine, arrival",
             "value": 4,
             "unit": "mg/dL",
             "reference": {
               "label": "0.6–1.2"
             },
             "flag": "high"
+          },
+          {
+            "id": "cr-baseline",
+            "label": "Creatinine, 5 months earlier",
+            "panel": "Renal Chemistry",
+            "value": 0.82,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.6,
+              "high": 1.2
+            }
+          },
+          {
+            "id": "sodium",
+            "label": "Sodium",
+            "panel": "Renal Chemistry",
+            "value": 137,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 135,
+              "high": 145
+            }
+          },
+          {
+            "id": "potassium",
+            "label": "Potassium",
+            "panel": "Renal Chemistry",
+            "value": 4.9,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.5,
+              "high": 5.1
+            }
+          },
+          {
+            "id": "chloride",
+            "label": "Chloride",
+            "panel": "Renal Chemistry",
+            "value": 106,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 98,
+              "high": 107
+            }
+          },
+          {
+            "id": "bicarbonate",
+            "label": "Bicarbonate",
+            "panel": "Renal Chemistry",
+            "value": 19,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
+            }
           },
           {
             "id": "ldh",
@@ -1600,7 +2095,7 @@
             "type": "single",
             "mechanism": true,
             "title": "Kidney injury",
-            "prompt": "Patricia is making less urine and her creatinine is 4.0 mg/dL. The dipstick strongly detects heme, but microscopy shows few intact red cells and no casts. What mechanism best connects the kidney injury to her hemolysis?",
+            "prompt": "Patricia is making less urine. Creatinine rose from 0.82 to 4.0 mg/dL since her last documented blood test. Her dipstick strongly detects heme, but microscopy shows few intact red cells and no casts. What mechanism best connects the kidney injury to her hemolysis?",
             "objectives": [
               "Connect intravascular hemolysis to pigment-associated tubular injury"
             ],
@@ -1722,7 +2217,7 @@
           "overview": "Acquired clonal hematopoietic stem-cell disorder with complement-mediated hemolysis.",
           "pathophysiology": "Somatic PIGA mutation impairs GPI anchor synthesis, reducing CD55 and CD59 protection.",
           "presentation": "Hemoglobinuria, anemia, thrombosis risk and possible marrow failure or kidney injury.",
-          "labs": "Elevated LDH, anemia, possible polychromasia; pigment-associated kidney injury.",
+          "labs": "Patricia’s LDH is 2,400 U/L, haptoglobin is below 10 mg/dL, and DAT is negative. Urine dipstick detects heme with 0–2 intact red cells per high-power field. Hemoglobin pigment can contribute to acute tubular injury.",
           "criteria": "High-sensitivity flow cytometry for GPI-deficient blood cells.",
           "treatment": "Specialist-directed complement inhibition and supportive care; assess thrombosis and infection risks.",
           "takeaways": "Morning urine is not required for diagnosis; morphology alone is not diagnostic.",
@@ -1733,11 +2228,10 @@
             "smear"
           ],
           "references": [
-            "MD3 Hematology Week 1 teaching case, teaching slides 3–4.",
-            "Brodsky RA. How I treat paroxysmal nocturnal hemoglobinuria. Blood. 2021. https://doi.org/10.1182/blood.2019003812"
+            "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
           ]
         },
-        "labNote": "Units and reference intervals are illustrative.",
+        "labNote": "Arrival vitals, exam details, supplemental blood counts and electrolytes, and the comparison creatinine were added for the simulation. The original arrival creatinine and hemolysis and urine results are retained. The laboratory reports haptoglobin below the assay’s limit as <10 mg/dL.",
         "teachingSequence": {
           "id": "pnh-chart-comparison",
           "mentor": {

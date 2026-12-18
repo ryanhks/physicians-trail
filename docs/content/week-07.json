@@ -144,17 +144,17 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Fever reported in source. Teaching additions: temperature 38.6 °C, heart rate 106/min, respiratory rate 20/min, blood pressure 111/69 mm Hg."
+            "text": "Vitals: T 38.6 °C, BP 111/69 mmHg, HR 106 beats/min, RR 20 breaths/min, SpO₂ 97% on room air, weight 81 kg."
           },
           {
             "id": "exam-1",
-            "title": "Eyes and skin",
-            "text": "Mild scleral icterus and jaundice."
+            "title": "Focused examination",
+            "text": "General: Appears ill and uncomfortable in bright light.\nHEENT: Mild scleral icterus and bilateral conjunctival injection without purulent drainage. Oral mucosa mildly dry.\nNeck: Supple with full flexion.\nCardiovascular: Tachycardic with a regular rhythm and no murmur.\nPulmonary: Unlabored breathing. Lungs clear bilaterally.\nAbdomen: Soft without guarding. No costovertebral angle tenderness.\nExtremities: Both calves tender to palpation. No edema.\nSkin: Mild jaundice. No rash or petechiae.\nNeurological: Alert and oriented. Answers appropriately with no focal weakness."
           },
           {
             "id": "exam-2",
-            "title": "Abdomen",
-            "text": "Liver and spleen enlarged on examination."
+            "title": "Abdominal palpation",
+            "text": "Abdomen: Mild right upper quadrant tenderness. Liver and spleen palpable below their costal margins."
           }
         ],
         "investigations": [
@@ -204,11 +204,23 @@
           },
           {
             "id": "review-panel-1",
-            "label": "Review Renal chemistry",
+            "label": "Review blood results",
             "category": "labs",
             "testIds": [
               "panel-1-result-1",
-              "panel-1-result-2"
+              "panel-1-result-2",
+              "sodium",
+              "potassium",
+              "chloride",
+              "bicarbonate",
+              "total-bilirubin",
+              "direct-bilirubin",
+              "ast",
+              "alt",
+              "alkaline-phosphatase",
+              "wbc",
+              "hemoglobin",
+              "platelets"
             ]
           },
           {
@@ -221,7 +233,9 @@
               "panel-2-result-3",
               "panel-2-result-4",
               "panel-2-result-5",
-              "panel-2-result-6"
+              "panel-2-result-6",
+              "urine-rbc",
+              "urine-bilirubin"
             ]
           },
           {
@@ -249,23 +263,155 @@
             "id": "panel-1-result-1",
             "label": "BUN",
             "panel": "Renal chemistry",
-            "value": "Markedly elevated",
-            "unit": null,
+            "value": 54,
+            "unit": "mg/dL",
             "reference": {
-              "label": "Exact value not supplied"
-            },
-            "flag": "high"
+              "low": 7,
+              "high": 20
+            }
           },
           {
             "id": "panel-1-result-2",
             "label": "Creatinine",
             "panel": "Renal chemistry",
-            "value": "Markedly elevated",
-            "unit": null,
+            "value": 3.4,
+            "unit": "mg/dL",
             "reference": {
-              "label": "Exact value not supplied"
-            },
-            "flag": "high"
+              "low": 0.7,
+              "high": 1.3
+            }
+          },
+          {
+            "id": "sodium",
+            "label": "Sodium",
+            "panel": "Renal chemistry",
+            "value": 132,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 135,
+              "high": 145
+            }
+          },
+          {
+            "id": "potassium",
+            "label": "Potassium",
+            "panel": "Renal chemistry",
+            "value": 3.1,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.5,
+              "high": 5.1
+            }
+          },
+          {
+            "id": "chloride",
+            "label": "Chloride",
+            "panel": "Renal chemistry",
+            "value": 101,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 98,
+              "high": 107
+            }
+          },
+          {
+            "id": "bicarbonate",
+            "label": "Bicarbonate",
+            "panel": "Renal chemistry",
+            "value": 19,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
+            }
+          },
+          {
+            "id": "total-bilirubin",
+            "label": "Total bilirubin",
+            "panel": "Liver Chemistry",
+            "value": 5.6,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.1,
+              "high": 1.3
+            }
+          },
+          {
+            "id": "direct-bilirubin",
+            "label": "Direct bilirubin",
+            "panel": "Liver Chemistry",
+            "value": 4.7,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.0,
+              "high": 0.3
+            }
+          },
+          {
+            "id": "ast",
+            "label": "AST",
+            "panel": "Liver Chemistry",
+            "value": 94,
+            "unit": "U/L",
+            "reference": {
+              "low": 10,
+              "high": 40
+            }
+          },
+          {
+            "id": "alt",
+            "label": "ALT",
+            "panel": "Liver Chemistry",
+            "value": 77,
+            "unit": "U/L",
+            "reference": {
+              "low": 7,
+              "high": 45
+            }
+          },
+          {
+            "id": "alkaline-phosphatase",
+            "label": "Alkaline phosphatase",
+            "panel": "Liver Chemistry",
+            "value": 128,
+            "unit": "U/L",
+            "reference": {
+              "low": 40,
+              "high": 129
+            }
+          },
+          {
+            "id": "wbc",
+            "label": "White blood cell count",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 13.2,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 4,
+              "high": 11
+            }
+          },
+          {
+            "id": "hemoglobin",
+            "label": "Hemoglobin",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 14.1,
+            "unit": "g/dL",
+            "reference": {
+              "low": 13.5,
+              "high": 17.5
+            }
+          },
+          {
+            "id": "platelets",
+            "label": "Platelet count",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 162,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 150,
+              "high": 450
+            }
           },
           {
             "id": "panel-2-result-1",
@@ -314,12 +460,12 @@
             "id": "panel-2-result-5",
             "label": "Sediment white cells",
             "panel": "Urinalysis and sediment",
-            "value": "Many",
-            "unit": null,
+            "value": 35,
+            "unit": "/HPF",
             "reference": {
-              "label": "Few by routine reference"
-            },
-            "flag": "abnormal"
+              "low": 0,
+              "high": 5
+            }
           },
           {
             "id": "panel-2-result-6",
@@ -329,6 +475,28 @@
             "unit": null,
             "reference": {
               "label": "Absent"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "urine-rbc",
+            "label": "Sediment red cells",
+            "panel": "Urinalysis and sediment",
+            "value": 4,
+            "unit": "/HPF",
+            "reference": {
+              "low": 0,
+              "high": 2
+            }
+          },
+          {
+            "id": "urine-bilirubin",
+            "label": "Dipstick bilirubin",
+            "panel": "Urinalysis and sediment",
+            "value": "2+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
             },
             "flag": "abnormal"
           }
@@ -386,8 +554,8 @@
             {
               "id": "option-3",
               "label": "Shiga toxin-associated hemolytic uremic syndrome",
-              "feedback": "The food exposure makes HUS worth considering. The diarrhea history is uncertain, and no microangiopathic hemolysis or thrombocytopenia is documented.",
-              "distractorExplanation": "The food exposure makes HUS worth considering. The diarrhea history is uncertain, and no microangiopathic hemolysis or thrombocytopenia is documented."
+              "feedback": "The food exposure makes HUS worth considering. The diarrhea history is uncertain, and hemoglobin and platelets are within the reference intervals.",
+              "distractorExplanation": "The food exposure makes HUS worth considering. The diarrhea history is uncertain, and hemoglobin and platelets are within the reference intervals."
             }
           ],
           "correct": "option-1",
@@ -531,7 +699,7 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "What would confirm the suspected infection?",
-            "prompt": "Jim’s chart has a renal panel and urinalysis. The teaching note mentions a fourfold rise in antibody titer between acute and convalescent samples. How should you represent that information in your assessment?",
+            "prompt": "Jim’s chart has blood chemistry and urine results. The teaching note mentions a fourfold rise in antibody titer between acute and convalescent samples. How should you represent that information in your assessment?",
             "objectives": [
               "Distinguish a confirmatory criterion from results actually documented for a patient."
             ],
@@ -565,7 +733,7 @@
             "id": "care-principle",
             "type": "management",
             "title": "Act while confirmatory testing is pending",
-            "prompt": "Jim has jaundice and marked kidney dysfunction. With a strong suspicion for leptospirosis, what is the best next care principle while the diagnostic workup continues?",
+            "prompt": "Jim has jaundice and a creatinine of 3.4 mg/dL. With a strong suspicion for leptospirosis, what is the best next care principle while the diagnostic workup continues?",
             "objectives": [
               "Recognize that severe, suspected leptospirosis requires timely antibiotics and management of organ dysfunction."
             ],
@@ -600,8 +768,8 @@
           "title": "Leptospirosis with acute kidney injury",
           "overview": "A zoonotic infection associated with contaminated water exposure. Severe disease can affect the kidneys and liver.",
           "pathophysiology": "The source connects infection to interstitial nephritis, sometimes with later immune-complex injury. Tubulointerstitial inflammation can contribute to acute kidney injury.",
-          "presentation": "Fever, headache, myalgias, photophobia, dark urine, mild scleral icterus, jaundice, and hepatosplenomegaly after flood cleanup.",
-          "labs": "Markedly elevated BUN and creatinine, white cells and white cell casts, 1+ heme and protein, positive leukocyte esterase, and negative nitrite.",
+          "presentation": "Fever, headache, myalgias, photophobia, dark urine, conjunctival injection, jaundice, and hepatosplenomegaly after flood cleanup.",
+          "labs": "Elevated creatinine with low potassium, predominantly direct hyperbilirubinemia with modest aminotransferase elevations, and pyuria with white cell casts.",
           "criteria": "Use exposure history and compatible illness with timing-appropriate laboratory confirmation. The source describes a fourfold rise in paired antibody titers.",
           "treatment": "Prompt severity-based antibiotic treatment and supportive care. The source mentions doxycycline or IV penicillin without supplying a regimen.",
           "takeaways": "Water exposure and multisystem findings unify the case better than the urine dipstick alone.",
@@ -617,7 +785,7 @@
             "MD3 REN 3 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "The referral describes markedly elevated BUN and creatinine but gives no exact values. The urinalysis and sediment are shown as reported.",
+        "labNote": "Numeric blood results, added urinalysis details, and reference intervals are simulated. The source describes marked BUN and creatinine elevations, 1+ urine heme and protein, positive leukocyte esterase, negative nitrite, and white cells and white cell casts in the sediment. Vital signs and additional exam details are simulated.",
         "teachingSequence": {
           "id": "jim-follow-the-exposure",
           "mentor": {
@@ -633,7 +801,7 @@
               "investigation:review-panel-2",
               "investigation:review-specimens"
             ],
-            "preparation": "Ask about Jim’s exposure. Review his exam, renal chemistry, and urine sediment. Request the reference kidney image."
+            "preparation": "Ask about Jim’s exposure. Review his exam, blood results, and urine sediment. Request the reference kidney image."
           },
           "steps": [
             {
@@ -646,6 +814,8 @@
                 ],
                 "testIds": [
                   "panel-1-result-2",
+                  "total-bilirubin",
+                  "direct-bilirubin",
                   "panel-2-result-6"
                 ]
               },
@@ -707,7 +877,7 @@
                   ]
                 }
               ],
-              "text": "Jim tells us about two possible exposures. Flood cleanup about a week before fever and muscle aches gives us a reason to think about leptospirosis. Now use his jaundice and urine microscopy to ask what that infection would have to explain."
+              "text": "The flood cleanup came about a week before Jim’s fever and muscle aches. His creatinine is 3.4 mg/dL and 4.7 of his 5.6 mg/dL total bilirubin is direct. Leptospirosis can explain that combination of kidney injury and jaundice after a floodwater exposure."
             },
             {
               "id": "localize-the-inflammation",
@@ -856,7 +1026,7 @@
           {
             "id": "history-1",
             "title": "Renal history",
-            "text": "Kidney transplant fifteen years ago for IgA nephropathy. Graft function described as stable. No baseline creatinine value supplied."
+            "text": "Kidney transplant fifteen years ago for IgA nephropathy. Graft function has been stable at transplant follow-up."
           },
           {
             "id": "history-2",
@@ -871,12 +1041,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Teaching additions: temperature 36.8 °C, heart rate 76/min, respiratory rate 15/min, blood pressure 130/78 mm Hg."
+            "text": "Vitals: T 36.8 °C, BP 130/78 mmHg, HR 76 beats/min, RR 15 breaths/min, SpO₂ 98% on room air, weight 79 kg."
           },
           {
             "id": "exam-1",
-            "title": "Graft-area examination",
-            "text": "No tenderness over the graft (fictional teaching addition; not a diagnostic discriminator)."
+            "title": "Focused examination",
+            "text": "General: Well-appearing and comfortable.\nHEENT: Conjunctivae pink. Sclerae anicteric.\nCardiovascular: Regular rate and rhythm. No murmur.\nPulmonary: Clear bilaterally.\nAbdomen: Soft and nontender. Healed transplant incision with no tenderness over the graft. No costovertebral angle tenderness.\nExtremities: No edema.\nSkin: Healed scars from prior skin excisions.\nNeurological: Alert with fluent speech and a steady gait."
           }
         ],
         "investigations": [
@@ -930,7 +1100,9 @@
             "testIds": [
               "panel-1-result-1",
               "panel-1-result-2",
-              "panel-1-result-3"
+              "panel-1-result-3",
+              "urine-wbc",
+              "urine-acr"
             ]
           },
           {
@@ -939,7 +1111,14 @@
             "category": "labs",
             "testIds": [
               "panel-2-result-1",
-              "panel-2-result-2"
+              "panel-2-result-2",
+              "creatinine-prior",
+              "egfr-today",
+              "egfr-prior",
+              "bun",
+              "sodium",
+              "potassium",
+              "bicarbonate"
             ]
           },
           {
@@ -965,14 +1144,14 @@
         "tests": [
           {
             "id": "panel-1-result-1",
-            "label": "Hematuria",
+            "label": "Sediment red cells",
             "panel": "Urinalysis and sediment",
-            "value": "Microscopic",
-            "unit": null,
+            "value": 12,
+            "unit": "/HPF",
             "reference": {
-              "label": "Absent"
-            },
-            "flag": "abnormal"
+              "low": 0,
+              "high": 2
+            }
           },
           {
             "id": "panel-1-result-2",
@@ -995,13 +1174,36 @@
             }
           },
           {
-            "id": "panel-2-result-1",
-            "label": "Graft function",
-            "panel": "Transplant follow-up record",
-            "value": "Described as stable",
-            "unit": null,
+            "id": "urine-wbc",
+            "label": "Sediment white cells",
+            "panel": "Urinalysis and sediment",
+            "value": 2,
+            "unit": "/HPF",
             "reference": {
-              "label": "Serial values not supplied"
+              "low": 0,
+              "high": 5
+            }
+          },
+          {
+            "id": "urine-acr",
+            "label": "Urine albumin-to-creatinine ratio",
+            "panel": "Urine Chemistry",
+            "value": 14,
+            "unit": "mg/g",
+            "reference": {
+              "low": 0,
+              "high": 29
+            }
+          },
+          {
+            "id": "panel-2-result-1",
+            "label": "Creatinine · today",
+            "panel": "Transplant Kidney Function",
+            "value": 1.39,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.7,
+              "high": 1.3
             }
           },
           {
@@ -1012,6 +1214,81 @@
             "unit": null,
             "reference": {
               "label": "Interpret original imaging and correlate clinically"
+            }
+          },
+          {
+            "id": "creatinine-prior",
+            "label": "Creatinine · 3 months earlier",
+            "panel": "Transplant Kidney Function",
+            "value": 1.36,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.7,
+              "high": 1.3
+            }
+          },
+          {
+            "id": "egfr-today",
+            "label": "Estimated GFR · today",
+            "panel": "Transplant Kidney Function",
+            "value": 56,
+            "unit": "mL/min/1.73 m²",
+            "reference": {
+              "low": 60
+            }
+          },
+          {
+            "id": "egfr-prior",
+            "label": "Estimated GFR · 3 months earlier",
+            "panel": "Transplant Kidney Function",
+            "value": 58,
+            "unit": "mL/min/1.73 m²",
+            "reference": {
+              "low": 60
+            }
+          },
+          {
+            "id": "bun",
+            "label": "BUN · today",
+            "panel": "Transplant Kidney Function",
+            "value": 25,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 7,
+              "high": 20
+            }
+          },
+          {
+            "id": "sodium",
+            "label": "Sodium · today",
+            "panel": "Transplant Kidney Function",
+            "value": 139,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 135,
+              "high": 145
+            }
+          },
+          {
+            "id": "potassium",
+            "label": "Potassium · today",
+            "panel": "Transplant Kidney Function",
+            "value": 4.4,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.5,
+              "high": 5.1
+            }
+          },
+          {
+            "id": "bicarbonate",
+            "label": "Bicarbonate · today",
+            "panel": "Transplant Kidney Function",
+            "value": 24,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
             }
           }
         ],
@@ -1062,8 +1339,8 @@
             {
               "id": "option-3",
               "label": "Acute graft rejection",
-              "feedback": "Rejection can compromise function. This case concerns a focal graft mass in a kidney with reportedly stable function, with no biopsy evidence of rejection supplied.",
-              "distractorExplanation": "Rejection can compromise function. This case concerns a focal graft mass in a kidney with reportedly stable function, with no biopsy evidence of rejection supplied."
+              "feedback": "Rejection can cause new graft dysfunction. Fred’s creatinine is similar to his prior level and the MRI shows a focal lesion that requires separate evaluation.",
+              "distractorExplanation": "Rejection can cause new graft dysfunction. Fred’s creatinine is similar to his prior level and the MRI shows a focal lesion that requires separate evaluation."
             },
             {
               "id": "option-4",
@@ -1091,7 +1368,7 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Decide what the focal finding changes",
-            "prompt": "The MRI review points to a focal lesion in the transplanted kidney. Fred feels well and his graft function has been stable. How should the focal finding change your working explanation?",
+            "prompt": "The MRI review points to a focal lesion in the transplanted kidney. Fred feels well, and his creatinine is 1.39 mg/dL compared with 1.36 mg/dL three months earlier. How should the focal finding change your working explanation?",
             "objectives": [
               "Explain why a lesion in the graft warrants characterization even when graft function is stable."
             ],
@@ -1283,7 +1560,7 @@
           "overview": "A renal malignancy arising in the transplanted kidney, identified in the source after asymptomatic microscopic hematuria.",
           "pathophysiology": "The answer links chronic immunosuppression to increased malignancy risk. It discusses reduced symptoms in a denervated graft as a possible contributor.",
           "presentation": "Asymptomatic microscopic hematuria fifteen years after transplantation for IgA nephropathy. Several prior cutaneous squamous cell cancers were removed.",
-          "labs": "The original sediment has no dysmorphic red cells or red cell casts. The answer localizes the lesion to the graft.",
+          "labs": "Microscopy shows 12 red cells per high-power field with no dysmorphic red cells or red cell casts. Creatinine is 1.39 mg/dL today and 1.36 mg/dL three months earlier.",
           "criteria": "Characterize the lesion with imaging and specialist assessment. The supplied case does not specify tumor stage, size, or subtype.",
           "treatment": "The source proposes graft-sparing partial nephrectomy. Treatment and changes to immunosuppression require individualized transplant and oncology decisions.",
           "takeaways": "A stable graft and absent symptoms do not rule out a structural cause of hematuria.",
@@ -1299,7 +1576,7 @@
             "MD3 REN 3 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The referral describes stable graft function without serial values. Review the urine microscopy and original transplant-region MRI alongside the history.",
+        "labNote": "Creatinine, estimated GFR, urine counts, albumin-to-creatinine ratio, and the remaining numeric results and reference intervals are simulated. The source reports stable graft function and microscopic hematuria without dysmorphic cells or red cell casts. Vital signs and additional exam details are simulated.",
         "teachingSequence": {
           "id": "fred-compare-urine-and-imaging",
           "mentor": {
@@ -1355,13 +1632,13 @@
                   ]
                 }
               ],
-              "text": "Fred’s old diagnosis belongs on the list. What does his urine say about where the blood could come from today? The lab saw red cells and didn’t find casts or dysmorphism. That gives us room to look beyond the glomerulus."
+              "text": "Fred’s history of IgA nephropathy matters. His urine has 12 red cells per high-power field with no red cell casts or dysmorphic red cells. That leaves a structural source on the differential."
             },
             {
               "id": "locate-the-graft-finding",
               "evidence": {
                 "title": "Imaging after urine microscopy",
-                "recap": "The urine report describes microscopic blood without dysmorphic red cells or red cell casts.",
+                "recap": "Microscopy found 12 red cells per high-power field and no dysmorphic red cells or red cell casts.",
                 "specimenId": "specimen-1"
               },
               "questions": [
@@ -1394,7 +1671,7 @@
                   ]
                 }
               ],
-              "text": "The radiology review puts a lesion in the graft. You can tell Fred there’s a specific area we need to evaluate. The graft can keep filtering even when one part of it has a structural problem."
+              "text": "The radiology review puts a lesion in the graft. The transplant follow-up record has a pair of creatinine results you can compare. A graft may keep filtering at its usual level while one part of it has a structural lesion."
             }
           ],
           "synthesis": {
