@@ -28,6 +28,7 @@
       "id": "week-01-patient-a",
       "title": "The Traveler",
       "vignette": "A 22-year-old medical student presents with abdominal pain, yellowing eyes, and dark urine.",
+      "patientCaption": "22-year-old medical student",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
@@ -808,6 +809,7 @@
       "id": "week-01-patient-b",
       "title": "The Morning Mystery",
       "vignette": "A 30-year-old woman reports recurrent tea-colored urine and fatigue.",
+      "patientCaption": "30-year-old woman",
       "scene": {
         "art": "examination-room",
         "location": "Coastal clinic",
