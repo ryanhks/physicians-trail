@@ -15,6 +15,7 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account) 
   }), { xp: 0, cap: 0, first: 0, attempts: 0 });
   const ranked = account?.units.find(({ unitId }) => unitId === episode.id);
   const bonus = cases.reduce((total, item) => total + (item.challenge?.xp ?? 0), 0);
+  const badges = episodeAchievements(engine.state.achievements, episode.id);
   const controls = append(element("div", "paper interlude-controls"),
     element("h2", "panel-title", "Episode progress"),
     engine.state.nickname && element("p", "", engine.state.nickname),
@@ -23,9 +24,9 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account) 
     cases.some(({ challenge }) => challenge) && element("p", "", "Practice Challenge XP: " + bonus),
     element("p", "chart-count", "First attempts: " + totals.first + " correct of " + totals.attempts),
     ranked && element("p", "", "Ranked unit score: " + ranked.baseXp + " base XP + " + ranked.challengeXp + " Challenge XP = " + ranked.totalXp + " XP"),
-    episodeAchievements(engine.state.achievements, episode.id),
     button("Return to island map", returnToMap, { className: "game-button amber-button", shortcut: 1, primary: true }),
     button("Open medical codex", openCodex, { className: "game-button", icon: "codex", shortcut: 2 }),
+    badges && append(element("details", "hint"), element("summary", "", "Review achievements"), badges),
   );
   const comparison = element("div", "episode-review-cases");
   for (const [index, { encounter, cap, score }] of cases.entries()) {
@@ -41,7 +42,8 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account) 
       if (task) {
         const specimen = config.specimens.find(({ id }) => id === task.specimenId);
         const label = /smear/i.test(specimen?.title ?? "") ? "Smear teaching point" : title;
-        append(card, element("h3", "", label), multilineText("p", "", task.explanation));
+        card.append(append(element("details", "hint"),
+          element("summary", "", label), multilineText("p", "", task.explanation)));
       }
     }
     comparison.append(card);
