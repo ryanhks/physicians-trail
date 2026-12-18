@@ -1,4 +1,5 @@
 import { append, button, distractorDetails, element, heading, multilineText, scene, sceneArt } from "./ui.js";
+import { artImage, STAFF_NAMES } from "./art.js";
 import { finalChallengeCap, nickname, NICKNAME_LIMIT } from "./profile.js";
 import { ACHIEVEMENT_ART, achievementTitle } from "./achievements.js";
 
@@ -47,6 +48,32 @@ export function welcomeScreen(step, name, advance, confirm, animate) {
   }
   return append(page, append(element("div", "interlude-layout welcome-layout"), illustration,
     append(element("div", "welcome-conversation"), panel, history, controls)));
+}
+
+export function finaleScreen(step, name, advance, returnToMap) {
+  const controls = { className: "game-button amber-button", shortcut: 1, primary: true, focusKey: "finale-continue" };
+  if (step >= 2) {
+    return append(element("section", "title-stage credits-stage"),
+      artImage("title-screen", { className: "title-art", eager: true }),
+      append(element("div", "title-plaque"),
+        heading("Credits", "The Physician’s Trail", "A JABSOM MD3 Case and Diagnostic of the Week Activity"),
+        element("p", "credits-creator", "Created by Ryan Shon"),
+        button("Return to Island Map", returnToMap, controls),
+      ));
+  }
+
+  const horio = step === 0;
+  const address = name ? ", " + name : "";
+  const farewell = horio
+    ? "Thank you for helping me care for our patients" + address + ". I’ve enjoyed seeing how you work through a case, from the patient’s first words to the clues in the lab."
+    : "Thank you for helping me with the kidney cases" + address + ". I hope you’ll take one question into your next clinic: How does this result fit with the patient’s story?";
+  const mentor = scene(horio
+    ? { portrait: "attending", speaker: STAFF_NAMES.attending }
+    : { portrait: "nephrologist", speaker: STAFF_NAMES.nephrologist }, farewell, { focusable: true });
+  return append(element("section", "interlude"), heading(null, "A Farewell from the Clinic"),
+    append(element("div", "interlude-layout welcome-layout"), sceneArt({ art: "clinic-exterior", location: "Coastal clinic" }),
+      append(element("div", "welcome-conversation"), mentor,
+        append(element("div", "paper interlude-controls"), button(horio ? "Continue" : "See Credits", advance, controls)))));
 }
 
 export function prepareForm(input, label, submit, action) {

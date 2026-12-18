@@ -2,7 +2,7 @@ import { isChoiceAssessment, normalizeResponse, remainingPracticeXp, taskFeedbac
 import { CHALLENGE_TYPES } from "./clinical-schema.js";
 import { append, button, distractorDetails, element, mentorHint, multilineText } from "./ui.js";
 
-export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9 } = {}) {
+export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9, mentor } = {}) {
   const review = progress.review[task.id];
   const area = element("section", "assessment");
   append(area,
@@ -114,7 +114,7 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   }
 
   append(area, controls, append(element("div", "assessment-actions"), commit));
-  if (task.hint) area.append(mentorHint(task.hint));
+  if (task.hint) area.append(mentorHint(task.hint, mentor));
   update();
   return { node: area, choose };
 }

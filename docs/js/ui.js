@@ -115,8 +115,6 @@ export function scene(presentation, dialogue, { animate = false, focusable = fal
   return append(section, append(panel, portrait, speech));
 }
 
-export function mentorHint(text) {
-  return append(element("details", "hint"),
-    element("summary", "", "Hint"),
-    scene({ speaker: STAFF_NAMES.attending, portrait: "attending" }, text));
+export function mentorHint(text, mentor = { speaker: STAFF_NAMES.attending, portrait: "attending" }) {
+  return append(element("details", "hint"), element("summary", "", "Hint"), scene(mentor, text));
 }

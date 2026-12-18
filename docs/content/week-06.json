@@ -18,8 +18,8 @@
     "art": "coastal-road"
   },
   "debriefScene": {
-    "speaker": "Dr. Horio",
-    "portrait": "attending",
+    "speaker": "Dr. Limm-Chan",
+    "portrait": "nephrologist",
     "location": "Coastal clinic · Debrief",
     "art": "examination-room"
   },
@@ -850,8 +850,8 @@
         "teachingSequence": {
           "id": "hans-lung-kidney",
           "mentor": {
-            "speaker": "Dr. Horio",
-            "portrait": "attending"
+            "speaker": "Dr. Limm-Chan",
+            "portrait": "nephrologist"
           },
           "activity": {
             "title": "Connect Lung and Kidney Clues",
@@ -1801,8 +1801,8 @@
         "teachingSequence": {
           "id": "ben-protein-evidence",
           "mentor": {
-            "speaker": "Dr. Horio",
-            "portrait": "attending"
+            "speaker": "Dr. Limm-Chan",
+            "portrait": "nephrologist"
           },
           "activity": {
             "title": "Sort the Protein Findings",

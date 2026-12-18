@@ -7,6 +7,7 @@ export const ART = {
   harbor: { path: "assets/art/backgrounds/harbor.webp", width: 640, height: 360 },
   "examination-room": { path: "assets/art/backgrounds/examination-room.webp", width: 640, height: 360 },
   attending: { path: "assets/art/portraits/staff/dr-horio.png", width: 128, height: 128 },
+  nephrologist: { path: "assets/art/portraits/staff/dr-limm-chan.png", width: 128, height: 128 },
   nurse: { path: "assets/art/portraits/staff/nurse.png", width: 128, height: 128 },
   scientist: { path: "assets/art/portraits/staff/scientist.png", width: 128, height: 128 },
   pharmacist: { path: "assets/art/portraits/staff/pharmacist.png", width: 128, height: 128 },
@@ -41,6 +42,7 @@ export const ART = {
 
 export const STAFF_NAMES = Object.freeze({
   attending: "Dr. Horio",
+  nephrologist: "Dr. Limm-Chan",
   nurse: "Nurse Hina",
   scientist: "Laboratory Technician",
   pharmacist: "Pharmacist",
