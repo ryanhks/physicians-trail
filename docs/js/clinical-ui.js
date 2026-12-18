@@ -7,7 +7,7 @@ import {
 import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./clinical-schema.js";
 import { labTables } from "./lab-results.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
-import { guidedSpecimen, masteryWorkspace } from "./teaching-ui.js";
+import { chartTeaching, guidedSpecimen, masteryWorkspace } from "./teaching-ui.js";
 import { imageWorkstation, specimenImage } from "./workstation.js";
 
 function panelHeading(title) {
@@ -211,7 +211,7 @@ function specimenWorkspace(ctx) {
   const guided = ctx.config.teachingSequence;
   if (guided) {
     return append(panel, specimens.length > 1 && picker,
-      specimen.id === guided.observation.specimenId ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
+      specimen.id === guided.observation?.specimenId ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
       append(element("details", "hint"), element("summary", "", "Image requests"), actions));
   }
   const imageTasks = ctx.config.challenges.filter((task) => task.specimenId === specimen.id && availableTask(ctx.config, ctx.progress, task));
@@ -268,6 +268,8 @@ function challengeWorkspace(ctx) {
 function workspace(ctx) {
   const panel = element("div", "paper clinical-workspace");
   switch (ctx.progress.tab) {
+    case "teaching":
+      return chartTeaching(ctx);
     case "mastery":
       return masteryWorkspace(ctx);
     case "investigation":
@@ -319,6 +321,7 @@ export function clinicalEncounter(ctx) {
   nav.setAttribute("aria-label", "Encounter workspaces");
   const guided = Boolean(ctx.config.teachingSequence);
   const tabs = Object.entries(CLINICAL_TABS).filter(([id]) => !guided || !["diagnosis", "challenges"].includes(id));
+  if (ctx.config.teachingSequence?.activity) tabs.push(["teaching", ctx.config.teachingSequence.activity.title]);
   if (guided && ctx.progress.teaching.masteryStarted) tabs.push(["mastery", "Mastery Check"]);
   for (const [id, label] of tabs) {
     const control = button(label, () => ctx.action("tab", { id }), { className: "game-button", focusKey: "workspace-" + id });

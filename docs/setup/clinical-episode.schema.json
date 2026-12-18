@@ -201,9 +201,22 @@
     },
     "teachingSequence": {
       "type": "object",
-      "required": ["id", "observation", "mentor", "steps", "synthesis", "mastery"],
+      "required": ["id", "mentor", "steps", "synthesis", "mastery"],
+      "oneOf": [
+        { "required": ["observation"], "not": { "required": ["activity"] }, "properties": { "synthesis": { "required": ["timeline"] } } },
+        { "required": ["activity"], "not": { "required": ["observation"] } }
+      ],
       "properties": {
         "id": { "$ref": "#/$defs/id" },
+        "activity": {
+          "type": "object", "required": ["title", "preparation"],
+          "properties": {
+            "title": { "$ref": "#/$defs/text" },
+            "preparation": { "$ref": "#/$defs/text" },
+            "requires": { "$ref": "#/$defs/conditions" },
+            "cards": { "type": "array", "items": { "$ref": "#/$defs/teachingCard" } }
+          }
+        },
         "observation": {
           "type": "object",
           "required": ["specimenId", "prompt", "visualDescription", "choices", "correct", "highlight"],
@@ -235,16 +248,18 @@
         "steps": {
           "type": "array", "minItems": 1,
           "items": {
-            "type": "object", "required": ["id", "text", "diagram"],
+            "type": "object", "required": ["id", "text"],
             "properties": {
               "id": { "$ref": "#/$defs/id" },
               "text": { "$ref": "#/$defs/text" },
-              "diagram": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } }
+              "diagram": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+              "evidence": { "$ref": "#/$defs/teachingCard" },
+              "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/teachingQuestion" } }
             }
           }
         },
         "synthesis": {
-          "type": "object", "required": ["text", "timeline"],
+          "type": "object", "required": ["text"],
           "properties": {
             "text": { "$ref": "#/$defs/text" },
             "timeline": {
@@ -267,6 +282,29 @@
             "requires": { "$ref": "#/$defs/conditions" },
             "preparation": { "$ref": "#/$defs/text" }
           }
+        }
+      }
+    },
+    "teachingCard": {
+      "type": "object", "required": ["title"],
+      "properties": {
+        "title": { "$ref": "#/$defs/text" },
+        "recap": { "$ref": "#/$defs/text" },
+        "findingIds": { "$ref": "#/$defs/ids" },
+        "testIds": { "$ref": "#/$defs/ids" },
+        "specimenId": { "$ref": "#/$defs/id" }
+      }
+    },
+    "teachingQuestion": {
+      "type": "object", "required": ["id", "prompt", "choices", "correct"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "prompt": { "$ref": "#/$defs/text" },
+        "hint": { "$ref": "#/$defs/text" },
+        "correct": { "$ref": "#/$defs/id" },
+        "choices": {
+          "type": "array", "minItems": 2, "maxItems": 8,
+          "items": { "allOf": [{ "$ref": "#/$defs/option" }, { "required": ["feedback"] }] }
         }
       }
     },

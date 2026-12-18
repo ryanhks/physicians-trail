@@ -113,7 +113,7 @@ export class GameRenderer {
     } else if (action.type === "CLINICAL" && action.kind === "submit") {
       frame.querySelector("[data-clinical-feedback]")?.focus();
     } else if (action.type === "CLINICAL" &&
-      ["observe-smear", "teaching-next", "teaching-review", "start-mastery", "mastery-next"].includes(action.kind)) {
+      ["observe-smear", "start-teaching", "teaching-answer", "teaching-next", "teaching-review", "start-mastery", "mastery-next"].includes(action.kind)) {
       frame.querySelector("[data-teaching-focus]")?.focus();
     } else if (action.type === "CLINICAL" && action.kind.startsWith("dialogue-")) {
       frame.querySelector("[data-dialogue-focus]")?.focus({ preventScroll: true });

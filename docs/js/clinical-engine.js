@@ -12,6 +12,8 @@ export const CLINICAL_TABS = Object.freeze({
 
 export const CHART_LIMIT = 2000;
 const CHART_FIELDS = new Set(["differential", "notes"]);
+const teachingAnswered = (step, teaching) =>
+  (step.questions ?? []).every(({ id }) => Object.hasOwn(teaching.responses ?? {}, id));
 
 export function encounterKey(episodeId, encounterId) {
   return episodeId + ":" + encounterId;
@@ -126,12 +128,22 @@ export function restoreClinicalProgress(config, saved) {
   const sequence = config.teachingSequence;
   if (sequence) {
     const teaching = saved.teaching;
-    if (teaching?.id === sequence.id &&
-      sequence.observation.choices.some(({ id }) => id === teaching.answer)) {
+    const chart = sequence.activity;
+    if (saved.tab === "teaching" && chart) progress.tab = saved.tab;
+    if (teaching?.id === sequence.id && (chart ? teaching.activityStarted === true :
+      sequence.observation.choices.some(({ id }) => id === teaching.answer))) {
       const step = sequence.steps.find(({ id }) => id === teaching.stepId);
-      progress.teaching.answer = teaching.answer;
-      progress.teaching.walkthroughComplete = teaching.walkthroughComplete === true;
-      progress.teaching.stepId = step?.id ?? (progress.teaching.walkthroughComplete ? null : sequence.steps[0].id);
+      if (chart) progress.teaching.activityStarted = true;
+      else progress.teaching.answer = teaching.answer;
+      progress.teaching.responses = Object.fromEntries(sequence.steps.flatMap(({ questions = [] }) =>
+        questions.filter((question) => question.choices.some(({ id }) => id === teaching.responses?.[question.id]))
+          .map(({ id }) => [id, teaching.responses[id]])));
+      const missing = sequence.steps.find((item) => !teachingAnswered(item, progress.teaching));
+      // A pre-pilot save can have finished the earlier walkthrough before new teaching prompts existed.
+      progress.teaching.walkthroughComplete = teaching.walkthroughComplete === true && (!missing || teaching.masteryStarted === true);
+      const currentIndex = step ? sequence.steps.indexOf(step) : sequence.steps.length;
+      const resume = missing && sequence.steps.indexOf(missing) < currentIndex && !progress.teaching.walkthroughComplete ? missing : step;
+      progress.teaching.stepId = resume?.id ?? (progress.teaching.walkthroughComplete ? null : sequence.steps[0].id);
       if (progress.teaching.walkthroughComplete && teaching.masteryStarted === true) {
         progress.teaching.masteryStarted = true;
         if (saved.tab === "mastery") progress.tab = "mastery";
@@ -232,27 +244,42 @@ function applyTeachingAction(config, progress, action) {
   const sequence = config.teachingSequence;
   const teaching = progress.teaching;
   if (!sequence || !teaching) return false;
+  const activeTab = sequence.activity ? "teaching" : "specimens";
+  const step = sequence.steps.find(({ id }) => id === teaching.stepId);
   switch (action.kind) {
+    case "start-teaching":
+      if (!sequence.activity || progress.tab !== activeTab || teaching.activityStarted ||
+        !eligible(sequence.activity, progress)) return false;
+      teaching.activityStarted = true;
+      teaching.stepId = sequence.steps[0].id;
+      return true;
     case "observe-smear":
-      if (teaching.answer || progress.tab !== "specimens" ||
+      if (!sequence.observation || teaching.answer || progress.tab !== "specimens" ||
         !availableSpecimens(config, progress).some(({ id }) => id === sequence.observation.specimenId) ||
         !sequence.observation.choices.some(({ id }) => id === action.id)) return false;
       teaching.answer = action.id;
       teaching.stepId = sequence.steps[0].id;
       return true;
+    case "teaching-answer": {
+      const question = step?.questions?.find(({ id }) => id === action.id);
+      if (progress.tab !== activeTab || !question || Object.hasOwn(teaching.responses ?? {}, action.id) ||
+        !question.choices.some(({ id }) => id === action.response)) return false;
+      (teaching.responses ??= {})[action.id] = action.response;
+      return true;
+    }
     case "teaching-next": {
-      const current = sequence.steps.findIndex(({ id }) => id === teaching.stepId);
-      if (!teaching.answer || current < 0 || action.id !== teaching.stepId) return false;
+      if (progress.tab !== activeTab || !step || action.id !== step.id || !teachingAnswered(step, teaching)) return false;
+      const current = sequence.steps.indexOf(step);
       teaching.stepId = sequence.steps[current + 1]?.id ?? null;
       if (teaching.stepId === null) teaching.walkthroughComplete = true;
       return true;
     }
     case "teaching-review":
-      if (!teaching.walkthroughComplete || teaching.stepId !== null) return false;
+      if (progress.tab !== activeTab || !teaching.walkthroughComplete || teaching.stepId !== null) return false;
       teaching.stepId = sequence.steps[0].id;
       return true;
     case "start-mastery":
-      if (teaching.masteryStarted || teaching.stepId !== null || !canStartMastery(config, progress)) return false;
+      if (progress.tab !== activeTab || teaching.masteryStarted || teaching.stepId !== null || !canStartMastery(config, progress)) return false;
       teaching.masteryStarted = true;
       progress.challengeId = null;
       progress.challengeId = masteryTask(config, progress).id;
@@ -326,6 +353,8 @@ export function applyClinicalAction(config, progress, action) {
       if (progress.tab === action.id) return false;
       if (action.id === "mastery") {
         if (!config.teachingSequence || !progress.teaching?.masteryStarted) return false;
+      } else if (action.id === "teaching") {
+        if (!config.teachingSequence?.activity) return false;
       } else if (!Object.hasOwn(CLINICAL_TABS, action.id) ||
         (config.teachingSequence && ["diagnosis", "challenges"].includes(action.id))) return false;
       progress.tab = action.id;

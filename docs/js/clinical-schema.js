@@ -127,52 +127,98 @@ export function validateClinical(config, path, assert) {
       check(match && sources[match[1]].has(match[2]), field, "unknown condition " + value);
     }
   }
+  function evidenceConditions(values, field) {
+    conditions(values, field);
+    check(!(values ?? []).some((condition) => /^(pass|attempt):/.test(condition)),
+      field, "must use evidence available before grading");
+  }
+  function teachingCard(card, field) {
+    object(card, field);
+    text(card.title, field + ".title");
+    optionalText(card.recap, field + ".recap");
+    references(card.findingIds, findings, field + ".findingIds");
+    references(card.testIds, tests, field + ".testIds");
+    check(card.specimenId === undefined || specimens.has(card.specimenId), field + ".specimenId", "must reference a specimen");
+  }
+  function teachingChoices(question, field) {
+    text(question.prompt, field + ".prompt");
+    const responses = index(question.choices, field + ".choices");
+    check(responses.size >= 2 && responses.size <= 8, field + ".choices", "requires two to eight choices");
+    for (const [key, choice] of responses) {
+      text(choice.label, field + ".choices." + key + ".label");
+      text(choice.feedback, field + ".choices." + key + ".feedback");
+    }
+    check(responses.has(question.correct), field + ".correct", "must reference a choice");
+  }
 
   if (config.teachingSequence !== undefined) {
     const teaching = config.teachingSequence;
     object(teaching, "teachingSequence");
     id(teaching.id, "teachingSequence.id");
-    const observation = teaching.observation;
-    object(observation, "teachingSequence.observation");
-    check(specimens.has(observation.specimenId), "teachingSequence.observation.specimenId", "must reference a specimen");
-    text(observation.prompt, "teachingSequence.observation.prompt");
-    text(observation.visualDescription, "teachingSequence.observation.visualDescription");
-    const responses = index(observation.choices, "teachingSequence.observation.choices");
-    check(responses.size >= 2 && responses.size <= 8, "teachingSequence.observation.choices", "requires two to eight choices");
-    for (const [key, choice] of responses) {
-      text(choice.label, "teachingSequence.observation.choices." + key + ".label");
-      text(choice.feedback, "teachingSequence.observation.choices." + key + ".feedback");
+    check((teaching.observation === undefined) !== (teaching.activity === undefined),
+      "teachingSequence", "requires either an observation or a chart activity");
+    if (teaching.activity !== undefined) {
+      const field = "teachingSequence.activity";
+      const activity = teaching.activity;
+      object(activity, field);
+      text(activity.title, field + ".title");
+      text(activity.preparation, field + ".preparation");
+      evidenceConditions(activity.requires, field + ".requires");
+      if (activity.cards !== undefined) {
+        list(activity.cards, field + ".cards");
+        activity.cards.forEach((card, i) => teachingCard(card, field + ".cards[" + i + "]"));
+      }
+    } else {
+      const field = "teachingSequence.observation";
+      const observation = teaching.observation;
+      object(observation, field);
+      check(specimens.has(observation.specimenId), field + ".specimenId", "must reference a specimen");
+      teachingChoices(observation, field);
+      text(observation.visualDescription, field + ".visualDescription");
+      object(observation.highlight, field + ".highlight");
+      for (const axis of ["x", "y"]) {
+        const value = observation.highlight[axis];
+        check(Number.isFinite(value) && value >= 0 && value <= 1, field + ".highlight." + axis, "must be a normalized coordinate from 0 to 1");
+      }
+      text(observation.highlight.label, field + ".highlight.label");
+      text(observation.highlight.description, field + ".highlight.description");
     }
-    check(responses.has(observation.correct), "teachingSequence.observation.correct", "must reference a choice");
-    object(observation.highlight, "teachingSequence.observation.highlight");
-    for (const axis of ["x", "y"]) {
-      const value = observation.highlight[axis];
-      check(Number.isFinite(value) && value >= 0 && value <= 1, "teachingSequence.observation.highlight." + axis, "must be a normalized coordinate from 0 to 1");
-    }
-    text(observation.highlight.label, "teachingSequence.observation.highlight.label");
-    text(observation.highlight.description, "teachingSequence.observation.highlight.description");
     object(teaching.mentor, "teachingSequence.mentor");
     text(teaching.mentor.speaker, "teachingSequence.mentor.speaker");
     id(teaching.mentor.portrait, "teachingSequence.mentor.portrait");
     const steps = index(teaching.steps, "teachingSequence.steps");
     check(steps.size > 0, "teachingSequence.steps", "requires a teaching step");
+    const questionIds = new Set();
     for (const [key, step] of steps) {
-      text(step.text, "teachingSequence.steps." + key + ".text");
-      strings(step.diagram, "teachingSequence.steps." + key + ".diagram", true);
+      const field = "teachingSequence.steps." + key;
+      text(step.text, field + ".text");
+      if (step.diagram !== undefined) strings(step.diagram, field + ".diagram", true);
+      if (step.evidence !== undefined) teachingCard(step.evidence, field + ".evidence");
+      if (step.questions !== undefined) {
+        const questions = index(step.questions, field + ".questions");
+        check(questions.size > 0, field + ".questions", "requires at least one question");
+        for (const [questionId, question] of questions) {
+          const questionField = field + ".questions." + questionId;
+          check(!questionIds.has(questionId), questionField, "duplicate teaching question ID");
+          questionIds.add(questionId);
+          teachingChoices(question, questionField);
+          optionalText(question.hint, questionField + ".hint");
+        }
+      }
     }
     object(teaching.synthesis, "teachingSequence.synthesis");
     text(teaching.synthesis.text, "teachingSequence.synthesis.text");
-    const timeline = index(teaching.synthesis.timeline, "teachingSequence.synthesis.timeline");
-    check(timeline.size > 0, "teachingSequence.synthesis.timeline", "requires a timeline entry");
-    for (const [key, entry] of timeline) {
-      text(entry.label, "teachingSequence.synthesis.timeline." + key + ".label");
-      check(findings.has(entry.findingId), "teachingSequence.synthesis.timeline." + key + ".findingId", "must reference a finding");
+    if (teaching.observation || teaching.synthesis.timeline !== undefined) {
+      const timeline = index(teaching.synthesis.timeline, "teachingSequence.synthesis.timeline");
+      check(timeline.size > 0, "teachingSequence.synthesis.timeline", "requires a timeline entry");
+      for (const [key, entry] of timeline) {
+        text(entry.label, "teachingSequence.synthesis.timeline." + key + ".label");
+        check(findings.has(entry.findingId), "teachingSequence.synthesis.timeline." + key + ".findingId", "must reference a finding");
+      }
     }
     object(teaching.mastery, "teachingSequence.mastery");
     optionalText(teaching.mastery.preparation, "teachingSequence.mastery.preparation");
-    conditions(teaching.mastery.requires, "teachingSequence.mastery.requires");
-    check(!(teaching.mastery.requires ?? []).some((condition) => /^(pass|attempt):/.test(condition)),
-      "teachingSequence.mastery.requires", "must use evidence available before grading");
+    evidenceConditions(teaching.mastery.requires, "teachingSequence.mastery.requires");
     const order = teaching.mastery.order;
     references(order, assessments, "teachingSequence.mastery.order");
     check(order?.length === assessments.size, "teachingSequence.mastery.order", "must list every core question exactly once");

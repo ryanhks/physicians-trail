@@ -1,5 +1,5 @@
 import { assessmentForm } from "./assessment-ui.js";
-import { availableSpecimens, availableTask, canCompleteClinical, canStartMastery, eligible, masteryTask } from "./clinical-engine.js";
+import { availableSpecimens, availableTask, canCompleteClinical, canStartMastery, chartFindings, eligible, labResults, masteryTask } from "./clinical-engine.js";
 import { singleChoiceForm } from "./milestone-ui.js";
 import { append, button, element, multilineText, scene } from "./ui.js";
 import { imageWorkstation } from "./workstation.js";
@@ -36,10 +36,84 @@ function timeLine(ctx, entries) {
   return append(element("section", "paper teaching-evidence"), element("h3", "panel-title", "Medication timeline"), list);
 }
 
+function evidenceCard(ctx, card, level = "h3") {
+  const findings = new Map([...chartFindings(ctx.config, ctx.progress).values()].flat().map((item) => [item.id, item]));
+  const labs = new Map(labResults(ctx.config, ctx.progress).map((row) => [row.id, row]));
+  const cardNode = append(element("section", "paper teaching-evidence"), element(level, "panel-title", card.title),
+    card.recap && multilineText("p", "", card.recap));
+  const evidence = element("dl");
+  for (const id of card.findingIds ?? []) {
+    const finding = findings.get(id);
+    if (finding) append(evidence, element("dt", "", finding.title), multilineText("dd", "", finding.text));
+  }
+  for (const id of card.testIds ?? []) {
+    const row = labs.get(id);
+    if (row?.result != null) append(evidence, element("dt", "", row.label), element("dd", "", [row.result, row.unit].filter(Boolean).join(" ")));
+  }
+  const specimen = availableSpecimens(ctx.config, ctx.progress).find(({ id }) => id === card.specimenId);
+  return append(cardNode, evidence.childElementCount && evidence, specimen && imageWorkstation(specimen, ctx.progress));
+}
+
+function teachingStep(ctx, step, feedback) {
+  const { mentor, steps } = ctx.config.teachingSequence;
+  const answers = ctx.progress.teaching.responses ?? {};
+  const nextQuestion = step.questions?.find(({ id }) => !Object.hasOwn(answers, id));
+  const index = steps.indexOf(step);
+  const panel = append(element("div", "teaching-script"),
+    feedback && multilineText("p", "paper teaching-evidence", feedback),
+    element("p", "assessment-type", "Step " + (index + 1) + " of " + steps.length),
+    step.evidence && evidenceCard(ctx, step.evidence));
+  for (const question of step.questions ?? []) {
+    const choice = question.choices.find(({ id }) => id === answers[question.id]);
+    if (choice) append(panel, element("p", "assessment-type", "Your response · " + choice.label),
+      !nextQuestion && multilineText("p", "paper teaching-evidence", choice.feedback));
+  }
+  if (nextQuestion) {
+    return append(panel, singleChoiceForm(nextQuestion.choices, nextQuestion.prompt, "Submit response",
+      (response) => ctx.action("teaching-answer", { id: nextQuestion.id, response })),
+    nextQuestion.hint && append(element("details", "hint"), element("summary", "", "Show hint"), multilineText("p", "", nextQuestion.hint)));
+  }
+  return append(panel, scene(mentor, step.text), step.diagram && mechanismDiagram(step),
+    teachingButton(index === steps.length - 1 ? "Review the evidence" : "Next step",
+      () => ctx.action("teaching-next", { id: step.id }), { className: "game-button amber-button", primary: true }));
+}
+
+function teachingFinish(ctx, evidence) {
+  const sequence = ctx.config.teachingSequence;
+  const { masteryStarted } = ctx.progress.teaching;
+  const ready = canStartMastery(ctx.config, ctx.progress);
+  return append(element("section"), focusHeading("Put the clues together"),
+    scene(sequence.mentor, sequence.synthesis.text), evidence,
+    append(element("div", "teaching-controls"),
+      teachingButton("Review the walkthrough", () => ctx.action("teaching-review")),
+      teachingButton("Open field notebook", ctx.openChart, { icon: "notebook", focusKey: "open-chart" }),
+      !ready && teachingButton("Return to dialogue", () => ctx.action("tab", { id: "dialogue" })),
+      !ready && teachingButton("Review lab evidence", () => ctx.action("tab", { id: "laboratory" })),
+      teachingButton(masteryStarted ? "Return to Mastery Check" : "Start Mastery Check",
+        () => ctx.action(masteryStarted ? "tab" : "start-mastery", masteryStarted ? { id: "mastery" } : {}),
+        { disabled: !ready, className: "game-button amber-button", primary: true })),
+    !ready && multilineText("p", "muted-copy", sequence.mastery.preparation ?? "Record the prerequisite clues before starting the Mastery Check."));
+}
+
+export function chartTeaching(ctx) {
+  const { activity, steps } = ctx.config.teachingSequence;
+  const { activityStarted, stepId } = ctx.progress.teaching;
+  const panel = append(element("div", "paper clinical-workspace"), focusHeading(activity.title));
+  if (!activityStarted) {
+    const ready = eligible(activity, ctx.progress);
+    return append(panel, element("p", "muted-copy", ready ? "Your evidence is ready. This activity carries no XP." : activity.preparation),
+      teachingButton("Start teaching activity", () => ctx.action("start-teaching"),
+        { disabled: !ready, className: "game-button amber-button", primary: true }));
+  }
+  const cards = activity.cards && append(element("div", "teaching-layout"), ...activity.cards.map((card) => evidenceCard(ctx, card)));
+  const step = steps.find(({ id }) => id === stepId);
+  return append(panel, step ? cards : null, step ? teachingStep(ctx, step) : teachingFinish(ctx, cards));
+}
+
 export function guidedSpecimen(ctx, specimen) {
   const sequence = ctx.config.teachingSequence;
   const { observation } = sequence;
-  const { answer, stepId, masteryStarted } = ctx.progress.teaching;
+  const { answer, stepId } = ctx.progress.teaching;
   const released = answer ? observation.highlight : undefined;
   const cleanSpecimen = answer ? specimen : { ...specimen, annotations: [] };
   const image = append(element("div"),
@@ -50,6 +124,7 @@ export function guidedSpecimen(ctx, specimen) {
 
   if (!answer) {
     return append(element("section", "guided-specimen"), focusHeading("Observe the smear"), image,
+      element("p", "muted-copy", "This observation carries no XP."),
       singleChoiceForm(observation.choices, observation.prompt, "Submit observation",
         (id) => ctx.action("observe-smear", { id })));
   }
@@ -59,30 +134,10 @@ export function guidedSpecimen(ctx, specimen) {
   if (step) {
     const choice = observation.choices.find(({ id }) => id === answer);
     return append(element("section", "guided-specimen"), focusHeading("Dr. Horio’s walkthrough"),
-      append(element("div", "teaching-layout"), image,
-        append(element("div", "teaching-script"),
-          stepIndex === 0 && multilineText("p", "paper teaching-evidence", choice.feedback),
-          element("p", "assessment-type", "Step " + (stepIndex + 1) + " of " + sequence.steps.length),
-          scene(sequence.mentor, step.text),
-          mechanismDiagram(step),
-          teachingButton(stepIndex === sequence.steps.length - 1 ? "Compare the clues" : "Next step",
-            () => ctx.action("teaching-next", { id: step.id }),
-            { className: "game-button amber-button", primary: true }))));
+      append(element("div", "teaching-layout"), image, teachingStep(ctx, step, stepIndex === 0 && choice.feedback)));
   }
 
-  const ready = canStartMastery(ctx.config, ctx.progress);
-  return append(element("section", "guided-specimen"), focusHeading("Put the clues together"),
-    scene(sequence.mentor, sequence.synthesis.text),
-    append(element("div", "teaching-layout"), timeLine(ctx, sequence.synthesis.timeline), image),
-    append(element("div", "teaching-controls"),
-      teachingButton("Review the mechanism", () => ctx.action("teaching-review")),
-      teachingButton("Open field notebook", ctx.openChart, { icon: "notebook", focusKey: "open-chart" }),
-      !ready && teachingButton("Return to dialogue", () => ctx.action("tab", { id: "dialogue" })),
-      !ready && teachingButton("Review lab evidence", () => ctx.action("tab", { id: "laboratory" })),
-      teachingButton(masteryStarted ? "Return to Mastery Check" : "Start Mastery Check",
-        () => ctx.action(masteryStarted ? "tab" : "start-mastery", masteryStarted ? { id: "mastery" } : {}),
-        { disabled: !ready, className: "game-button amber-button", primary: true })),
-    !ready && multilineText("p", "muted-copy", sequence.mastery.preparation ?? "Record the prerequisite clues before starting the Mastery Check."));
+  return teachingFinish(ctx, append(element("div", "teaching-layout"), timeLine(ctx, sequence.synthesis.timeline), image));
 }
 
 export function masteryWorkspace(ctx) {
