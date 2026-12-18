@@ -579,7 +579,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Explain the pulmonary–renal presentation",
+          "title": "Explain the Pulmonary–Renal Presentation",
           "prompt": "Hans has hemoptysis with a granuloma on lung biopsy and red cell casts with crescents on kidney biopsy. How do you integrate these findings with c-ANCA positivity and negative anti-GBM serology?",
           "objectives": [
             "Differentiate causes of pulmonary–renal injury using histology and supporting serology."
@@ -627,7 +627,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Use the lung biopsy to narrow the differential",
+            "title": "Use the Lung Biopsy to Narrow the Differential",
             "prompt": "Hemoptysis alone leaves several diagnoses open. What does this lung biopsy add?",
             "objectives": [
               "Use a biopsy finding to distinguish granulomatous disease from other explanations for pulmonary bleeding."
@@ -668,7 +668,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "How does capillary injury produce a crescent?",
+            "title": "How Does Capillary Injury Produce a Crescent?",
             "prompt": "Starting in the glomerular capillaries, order the changes that can lead to a drop in filtration.",
             "objectives": [
               "Explain how capillary wall injury produces crescent formation and impairs filtration."
@@ -707,7 +707,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Interpret the evidence while serology is pending",
+            "title": "Interpret the Evidence While Serology Is Pending",
             "prompt": "Suppose the ANCA report has been delayed. What can you tell the team from the hemoptysis, lung biopsy, and urine microscopy while you wait?",
             "objectives": [
               "Identify a pulmonary–renal presentation from symptoms, biopsy, and urine sediment before naming its cause."
@@ -747,7 +747,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Localize a positive urine heme result",
+            "title": "Localize a Positive Urine Heme Result",
             "prompt": "A second patient has the same positive urine heme dipstick and elevated creatinine as Hans. Which additional finding would make a glomerular source of bleeding more likely?",
             "objectives": [
               "Recognize the microscopic findings that localize hematuria despite a nonspecific heme dipstick result."
@@ -787,7 +787,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Prioritize the lung and kidney risk",
+            "title": "Prioritize the Lung and Kidney Risk",
             "prompt": "The vasculitis workup is incomplete, but Hans has ongoing hemoptysis and evidence of severe glomerular injury. What is the most appropriate immediate priority?",
             "objectives": [
               "Recognize organ-threatening pulmonary–renal disease before confirmatory testing is complete."
@@ -846,7 +846,7 @@
             "MD3 REN 2 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "BUN, creatinine, dipstick grades, red cell morphology, and serology categories follow the original case. The chemistry and blood count additions, microscopy counts, protein-to-creatinine ratio, numerical complement levels, and added exam and vital sign details are simulated. The positive c-ANCA result describes a staining pattern. A PR3 or MPO result is unavailable.",
+        "labNote": "The c-ANCA result reports a staining pattern. Antigen-specific PR3 and MPO results are unavailable.",
         "teachingSequence": {
           "id": "hans-lung-kidney",
           "mentor": {
@@ -1529,7 +1529,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Identify the process injuring the glomerulus",
+          "title": "Identify the Process Injuring the Glomerulus",
           "prompt": "Ben has longstanding diabetes, a narrow M spike, and Congo red-positive birefringent glomerular deposits. Which diagnosis best fits the faculty case when you integrate the tracing and the tissue finding?",
           "objectives": [
             "Use characteristic biopsy staining to discriminate renal AL amyloidosis from other causes of kidney disease in a patient with a monoclonal protein."
@@ -1576,7 +1576,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Read the shape of the protein tracing",
+            "title": "Read the Shape of the Protein Tracing",
             "prompt": "Ben’s tracing has an abnormality in the gamma region. Which feature would support a single dominant immunoglobulin rather than an increase in many different immunoglobulins?",
             "objectives": [
               "Use the contour of an electrophoresis peak to distinguish a possible monoclonal protein from a polyclonal response."
@@ -1617,7 +1617,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "From an abnormal plasma cell to proteinuria",
+            "title": "From an Abnormal Plasma Cell to Proteinuria",
             "prompt": "Order the steps connecting the plasma cell abnormality to protein loss through the glomerulus.",
             "objectives": [
               "Connect a circulating monoclonal light chain to fibril deposition and altered glomerular barrier function."
@@ -1656,7 +1656,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Determine what formed the renal deposit",
+            "title": "Determine What Formed the Renal Deposit",
             "prompt": "Ben asks if the kappa light chain found in his urine is the same protein seen in his kidney biopsy. What result would best settle that question?",
             "objectives": [
               "Choose the test that determines which protein formed a Congo red-positive tissue deposit."
@@ -1696,7 +1696,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Is the proteinuria changing?",
+            "title": "Is the Proteinuria Changing?",
             "prompt": "Two undated referral copies show 4+ and 2+ dipstick protein. A repeat spot sample gives a protein-to-creatinine ratio of 5.2 g/g. Can you tell Ben whether his proteinuria is improving?",
             "objectives": [
               "Recognize how a discrepancy between records limits conclusions about proteinuria over time."
@@ -1736,7 +1736,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Address the source and the injured kidney",
+            "title": "Address the Source and the Injured Kidney",
             "prompt": "Ben asks whether treating his kidney dysfunction will also stop the abnormal light chains from being made. Which care plan addresses both problems?",
             "objectives": [
               "Distinguish treatment of the plasma cell clone from support for impaired kidney function."
@@ -1797,7 +1797,7 @@
             "MD3 REN 2 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The original case supplies the creatinine, two undated dipstick grades, urine kappa finding, and tracing. The remaining numerical labs, repeat paired urine ratios, and added exam and vital sign details are simulated. The eGFR is estimated from the recorded creatinine. Interpret the free light-chain concentrations and ratio in the setting of reduced filtration.",
+        "labNote": "The referral dipsticks are undated. Interpret the serum free light-chain ratio using the kidney-adjusted reference interval.",
         "teachingSequence": {
           "id": "ben-protein-evidence",
           "mentor": {

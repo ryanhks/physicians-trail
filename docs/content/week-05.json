@@ -3,7 +3,7 @@
   "title": "What the Urine Leaves Behind",
   "block": "REN 1",
   "week": 5,
-  "intro": "The first referral came from Queen’s. She finished the Honolulu Marathon, then passed out on the shuttle. I have the emergency department notes and the follow-up labs for when you’re ready.",
+  "intro": "Malia Reyes was referred from Queen’s. She finished the Honolulu Marathon, then passed out on the shuttle. I have the emergency department notes and the follow-up labs for when you’re ready.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Start with what’s actually in the urine. The runner had a positive heme pad with no intact red cells, then developed evidence of tubular injury. The rider had intact red cells and two findings on imaging. His scan tells us what anatomy is there. His history still matters when deciding what caused the bleeding.",
+    "summary": "Start with what’s actually in the urine. Malia had a positive heme pad with no intact red cells, then developed evidence of tubular injury. The rider had intact red cells and two findings on imaging. His scan tells us what anatomy is there. His history still matters when deciding what caused the bleeding.",
     "sources": [
       "MD3 REN 1 faculty teaching material · slides 1–4."
     ],
@@ -35,10 +35,10 @@
     {
       "id": "week-05-patient-a",
       "title": "After the Finish Line",
-      "vignette": "A 35-year-old woman was taken to Queen’s after fainting on the shuttle from the Honolulu Marathon. You’re reviewing the emergency evaluation and how she did overnight.",
-      "patientCaption": "35-year-old woman",
+      "vignette": "Malia Reyes, 35, was taken to Queen’s after fainting on the shuttle from the Honolulu Marathon. You’re reviewing the emergency evaluation and how she did overnight.",
+      "patientCaption": "Malia Reyes · 35-year-old woman",
       "scene": {
-        "speaker": "Marathon runner",
+        "speaker": "Malia Reyes",
         "portrait": "week-05-patient-1",
         "location": "Coastal clinic · Examination room",
         "art": "examination-room"
@@ -54,7 +54,7 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "text": "I’d crossed the finish line and made it onto the shuttle. Then I passed out. I thought I’d be telling everyone how the race went, not trying to piece together what happened afterward.",
               "portrait": "week-05-patient-1",
               "choices": [
@@ -113,7 +113,7 @@
             },
             {
               "id": "history-1",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "portrait": "week-05-patient-1",
               "text": "About ten kilometers. That’s a distance I run pretty regularly. I’d never gone farther than that before this race.",
               "choices": [
@@ -126,7 +126,7 @@
             },
             {
               "id": "history-2",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "portrait": "week-05-patient-1",
               "text": "I finished in just under five hours. I got on the shuttle back to the staging area and fainted. They took me to Queen’s and gave me fluids through an IV.",
               "choices": [
@@ -139,7 +139,7 @@
             },
             {
               "id": "history-3",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "portrait": "week-05-patient-1",
               "text": "No, I haven’t had any medical problems before this.",
               "choices": [
@@ -152,7 +152,7 @@
             },
             {
               "id": "history-4",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "portrait": "week-05-patient-1",
               "text": "My thighs and calves were aching the last few miles. They were still sore enough that getting up the shuttle steps was hard.",
               "choices": [
@@ -165,7 +165,7 @@
             },
             {
               "id": "history-5",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "portrait": "week-05-patient-1",
               "text": "The first time I went at the hospital, my pee looked like dark tea. It’s lighter this morning, but I’ve barely gone.",
               "choices": [
@@ -178,7 +178,7 @@
             },
             {
               "id": "history-6",
-              "speaker": "Marathon runner",
+              "speaker": "Malia Reyes",
               "portrait": "week-05-patient-1",
               "text": "A few little cups of water at the aid stations. I missed a couple near the end. My mouth was pretty dry by the finish.",
               "choices": [
@@ -612,10 +612,10 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Explain the urine and overnight decline",
-          "prompt": "After her first marathon, the runner’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?",
+          "title": "Explain the Urine and Overnight Decline",
+          "prompt": "After her first marathon, Malia’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?",
           "objectives": [
-            "After her first marathon, the runner’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?"
+            "After her first marathon, Malia’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?"
           ],
           "options": [
             {
@@ -660,7 +660,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Localize the injury with urine sediment",
+            "title": "Localize the Injury with Urine Sediment",
             "prompt": "The overnight creatinine rises even after initial fluids. Which interpretation of the structure in this urine field favors tubular injury over reduced perfusion alone?",
             "objectives": [
               "The overnight creatinine rises even after initial fluids. Which interpretation of the structure in this urine field favors tubular injury over reduced perfusion alone?"
@@ -699,7 +699,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Follow muscle pigment into the nephron",
+            "title": "Follow Muscle Pigment into the Nephron",
             "prompt": "Arrange the causal path from a skeletal muscle cell injured during the race to an injured renal tubule.",
             "objectives": [
               "Place the causal steps in order."
@@ -738,7 +738,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Identify the likely source of urinary heme",
+            "title": "Identify the Likely Source of Urinary Heme",
             "prompt": "The overnight team asks what supports a muscle source for the urine heme signal. Which finding best connects that signal to her race?",
             "objectives": [
               "Use the history, urine microscopy, and a muscle injury marker to distinguish pigmenturia from bleeding into the urine."
@@ -778,7 +778,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Decide whether renal function is recovering",
+            "title": "Decide Whether Renal Function Is Recovering",
             "prompt": "The urine looks lighter the next morning, and the heme pad falls from 4+ to 1+. A colleague calls that renal recovery. Which two trends most directly challenge that conclusion?",
             "objectives": [
               "The urine looks lighter the next morning, and the heme pad falls from 4+ to 1+. A colleague calls that renal recovery. Which two trends most directly challenge that conclusion?"
@@ -816,7 +816,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Reassess after the first fluids",
+            "title": "Reassess after the First Fluids",
             "prompt": "She received saline overnight, yet she is now making less urine and creatinine has climbed. Which next step best addresses the risks of muscle breakdown and acute kidney injury?",
             "objectives": [
               "She received saline overnight, yet she is now making less urine and creatinine has climbed. Which next step best addresses the risks of muscle breakdown and acute kidney injury?"
@@ -873,7 +873,6 @@
             "MD3 REN 1 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "The original case gives the creatinine, BUN, glucose, and urine dipstick pattern. The specific gravity, CK, electrolytes, and measured urine output presented here are simulated. Vitals, examination details, and reference intervals are teaching additions.",
         "teachingSequence": {
           "id": "marathon-renal-trend",
           "mentor": {
@@ -1355,7 +1354,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Name the findings and keep the cause open",
+          "title": "Name the Findings and Keep the Cause Open",
           "prompt": "The trauma images show a calculus and continuous renal tissue crossing the midline. Urine microscopy shows 35 red cells per high-power field. Which diagnosis captures what the imaging establishes?",
           "objectives": [
             "The trauma images show a calculus and continuous renal tissue crossing the midline. Urine microscopy shows 35 red cells per high-power field. Which diagnosis captures what the imaging establishes?"
@@ -1402,7 +1401,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Recognize a congenital fusion on CT",
+            "title": "Recognize a Congenital Fusion on CT",
             "prompt": "Which feature on this axial image distinguishes renal fusion from two separate kidneys that lie close to the midline?",
             "objectives": [
               "Which feature on this axial image distinguishes renal fusion from two separate kidneys that lie close to the midline?"
@@ -1441,7 +1440,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Explain the low position from development",
+            "title": "Explain the Low Position from Development",
             "prompt": "If a patient with the same anatomy had never fallen, these kidneys would still sit low. Arrange the developmental events that explain their position in the classic model.",
             "objectives": [
               "Place the causal steps in order."
@@ -1480,7 +1479,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Explain the findings after the fall",
+            "title": "Explain the Findings after the Fall",
             "prompt": "The rider asks whether the joined kidneys explain the blood in his urine. Which explanation best fits what is known so far?",
             "objectives": [
               "Separate a congenital imaging finding from the possible causes of hematuria after a new injury."
@@ -1520,15 +1519,15 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Use microscopy to test the meaning of heme",
-            "prompt": "Imagine that the rider’s dipstick is heme positive, just as the runner’s was. What result would distinguish hematuria in the rider from the runner’s likely pigmenturia?",
+            "title": "Use Microscopy to Test the Meaning of Heme",
+            "prompt": "Imagine that the rider’s dipstick is heme positive, just as Malia’s was. What result would distinguish hematuria in the rider from Malia’s likely pigmenturia?",
             "objectives": [
-              "Imagine that the rider’s dipstick is heme positive, just as the runner’s was. What result would distinguish hematuria in the rider from the runner’s likely pigmenturia?"
+              "Imagine that the rider’s dipstick is heme positive, just as Malia’s was. What result would distinguish hematuria in the rider from Malia’s likely pigmenturia?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "The rider’s urine is visibly darker than the runner’s.",
+                "label": "The rider’s urine is visibly darker than Malia’s.",
                 "distractorExplanation": "Different pigments and intact red cells can darken the urine. Appearance alone does not identify what is present."
               },
               {
@@ -1558,7 +1557,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Avoid stopping at an incidental diagnosis",
+            "title": "Avoid Stopping at an Incidental Diagnosis",
             "prompt": "The team finds a stone and a horseshoe kidney. He has stable vital signs, hematuria, and pain that began after the fall. What should guide the next assessment?",
             "objectives": [
               "The team finds a stone and a horseshoe kidney. He has stable vital signs, hematuria, and pain that began after the fall. What should guide the next assessment?"
@@ -1616,7 +1615,6 @@
             "MD3 REN 1 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The urine red cell count, creatinine, and hemoglobin are simulated measurements. Vitals, examination details, and reference intervals are teaching additions. The original images are selected views from the case.",
         "teachingSequence": {
           "id": "riding-trauma-anatomy",
           "mentor": {

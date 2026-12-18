@@ -1,6 +1,6 @@
 import { append, button, distractorDetails, element, heading, multilineText, scene, sceneArt } from "./ui.js";
 import { finalChallengeCap, nickname, NICKNAME_LIMIT } from "./profile.js";
-import { achievementTitle } from "./achievements.js";
+import { ACHIEVEMENT_ART, achievementTitle } from "./achievements.js";
 
 const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
@@ -122,7 +122,7 @@ export function achievementList(achievements) {
     const label = achievementTitle(id);
     if (!label) continue;
     const image = element("img");
-    image.src = new URL("../assets/art/ui/achievement-placeholder.svg", import.meta.url).href;
+    image.src = new URL("../" + ACHIEVEMENT_ART[id], import.meta.url).href;
     image.alt = "";
     image.width = 32;
     image.height = 32;

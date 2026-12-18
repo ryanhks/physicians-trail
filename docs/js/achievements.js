@@ -8,6 +8,10 @@ const titles = {
   ...Object.fromEntries(CHAPTER_IDS.map((id, index) => ["chapter:" + id, "Chapter " + (index + 1) + " Complete"])),
 };
 
+export const ACHIEVEMENT_ART = Object.freeze(Object.fromEntries(Object.keys(titles).map((id) => [
+  id, "assets/art/achievements/" + id.replace("chapter:", "") + ".png",
+])));
+
 export function achievementTitle(id) {
   return typeof id === "string" && Object.hasOwn(titles, id) ? titles[id] : null;
 }
