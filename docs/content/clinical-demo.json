@@ -124,7 +124,7 @@
         "diagnosis": {
           "id": "diagnose",
           "type": "single",
-          "title": "Commit to an equipment diagnosis",
+          "title": "Commit to an Equipment Diagnosis",
           "prompt": "Which fault best accounts for the lantern’s behavior?",
           "objectives": ["Choose one explanation that accounts for the history and the observed equipment findings."],
           "requires": ["choice:ask-volunteer"],
@@ -142,7 +142,7 @@
         "challenges": [
           {
             "id": "locate-ring", "type": "image", "interaction": "hotspot", "specimenId": "front-view",
-            "title": "Locate the shifted fitting", "prompt": "Which region shows an offset ring?",
+            "title": "Locate the Shifted Fitting", "prompt": "Which region shows an offset ring?",
             "objectives": ["Use the visual difference between the three fittings to localize the fault."],
             "options": [{ "id": "left", "label": "Left fitting" }, { "id": "center", "label": "Center fitting" }, { "id": "right", "label": "Right fitting" }, { "id": "housing", "label": "Lower housing edge" }],
             "correct": "center", "hint": "Zoom in and compare the ring edges.",
@@ -150,14 +150,14 @@
           },
           {
             "id": "interpret-panel", "type": "laboratory",
-            "title": "Read the indicator panel", "prompt": "Which released reading is below its training reference range?",
+            "title": "Read the Indicator Panel", "prompt": "Which released reading is below its training reference range?",
             "objectives": ["Read the result, unit, reference interval, and flag together."],
             "requires": ["investigation:indicator-panel"],
             "options": [{ "id": "charge", "label": "Charge reading only" }, { "id": "return", "label": "Return signal only" }, { "id": "neither", "label": "Neither numeric reading" }, { "id": "both", "label": "Both numeric readings" }],
             "correct": "return", "explanation": "The return signal is 2 bench ticks, below its training interval of 4–6. Charge is within its interval.", "xp": 25
           },
           {
-            "id": "trace-chain", "type": "sequence", "title": "Trace the fault sequence",
+            "id": "trace-chain", "type": "sequence", "title": "Trace the Fault Sequence",
             "prompt": "Put the events in order, from the mechanical shift to the observed symptom.",
             "objectives": ["Build a causal chain from a structural change to the observable effect."],
             "requires": ["pass:diagnose"],
@@ -175,7 +175,7 @@
             "explanation": "The interview supplies the timeline, the panel measures the signal, and the diagram localizes the visible fault.", "xp": 15
           },
           {
-            "id": "choose-next", "type": "management", "title": "Choose the next step",
+            "id": "choose-next", "type": "management", "title": "Choose the Next Step",
             "prompt": "What next step would best verify that the training fault has been addressed?",
             "objectives": ["Choose a follow-up check that tests the explanation directly."],
             "requires": ["pass:diagnose"],
@@ -183,7 +183,7 @@
             "correct": "recheck", "explanation": "Repeating the same panel after reseating the prop ring checks whether the return signal recovers.", "xp": 20
           },
           {
-            "id": "choose-clues", "type": "multi", "title": "Identify supporting clues",
+            "id": "choose-clues", "type": "multi", "title": "Identify Supporting Clues",
             "prompt": "Select every finding that directly supports an intermittent fitting fault.",
             "objectives": ["Separate findings that support the explanation from reassuring but nonspecific findings."],
             "requires": ["pass:diagnose"],
@@ -191,7 +191,7 @@
             "correct": ["rattle", "return"], "explanation": "The rattle and low return signal support a fitting fault. A clear lens helps rule out an alternative.", "xp": 20
           },
           {
-            "id": "weigh-clue", "type": "single", "title": "Weigh the alternatives", "optional": true,
+            "id": "weigh-clue", "type": "single", "title": "Weigh the Alternatives", "optional": true,
             "prompt": "Which finding argues most directly against a weak training cell?",
             "objectives": ["Identify evidence that discriminates between two explanations."],
             "requires": ["investigation:indicator-panel"],

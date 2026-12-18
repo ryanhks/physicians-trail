@@ -807,7 +807,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Diagnostic commitment",
+          "title": "Diagnostic Commitment",
           "prompt": "George’s hemoglobin is low, most of his excess bilirubin is indirect, and the smear shows notched red cells. Symptoms began soon after he started a new drug. Which diagnosis brings those findings together?",
           "objectives": [
             "Diagnostic commitment"
@@ -851,7 +851,7 @@
           {
             "id": "morphology",
             "type": "image",
-            "title": "Where the notch comes from",
+            "title": "Where the Notch Comes From",
             "prompt": "A second patient develops acute anemia after an oxidant exposure. A special stain reveals Heinz bodies, and cells on the routine smear resemble those shown here. What links the two findings?",
             "objectives": [
               "Morphology"
@@ -892,7 +892,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Reconstruct oxidative injury",
+            "title": "Reconstruct Oxidative Injury",
             "prompt": "Start with the inherited enzyme deficiency. Arrange the steps that explain how an oxidant exposure leaves a notch in a mature red cell.",
             "objectives": [
               "Reconstruct oxidative injury"
@@ -932,7 +932,7 @@
           {
             "id": "triggers",
             "type": "multi",
-            "title": "Oxidant exposures",
+            "title": "Oxidant Exposures",
             "prompt": "A patient with known G6PD deficiency calls about yellow eyes and dark urine. Which recent exposures would you flag as possible oxidative triggers while reviewing the history?",
             "objectives": [
               "Oxidant exposures"
@@ -972,7 +972,7 @@
           {
             "id": "management",
             "type": "management",
-            "title": "Treatment principle",
+            "title": "Treatment Principle",
             "prompt": "George’s hemoglobin is 7.1 g/dL three days after starting the reported malaria drug. You suspect ongoing oxidative hemolysis. What should happen now while the team assesses how severe it is?",
             "objectives": [
               "Treatment principle"
@@ -1920,7 +1920,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Diagnostic commitment",
+          "title": "Diagnostic Commitment",
           "prompt": "Patricia has recurrent episodes of dark urine, low haptoglobin, high LDH, and a negative direct antiglobulin test. Her platelet and white cell counts are also low. Which diagnosis could tie together hemolysis in the circulation and abnormalities in other blood-cell lines?",
           "objectives": [
             "Diagnostic commitment"
@@ -1964,7 +1964,7 @@
           {
             "id": "morphology",
             "type": "image",
-            "title": "What the marrow is doing",
+            "title": "What the Marrow Is Doing",
             "prompt": "Look at the smear alongside Patricia’s elevated reticulocyte count. Which feature supports the idea that the marrow is releasing young red cells in response to anemia?",
             "objectives": [
               "Morphology"
@@ -2005,7 +2005,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Complement protection",
+            "title": "Complement Protection",
             "prompt": "The laboratory finds that Patricia’s abnormal blood-cell population lacks GPI-linked proteins. Work back to the first event, then order the steps that account for hemolysis in the circulation.",
             "objectives": [
               "Complement protection"
@@ -2047,7 +2047,7 @@
           {
             "id": "confirm",
             "type": "laboratory",
-            "title": "Confirmatory testing",
+            "title": "Confirmatory Testing",
             "prompt": "A patient with suspected PNH has just received a red cell transfusion. The sample now contains a mixture of donor and patient red cells. Which result would most directly identify the patient’s abnormal blood-cell clone?",
             "objectives": [
               "Confirmatory testing"
@@ -2088,7 +2088,7 @@
             "id": "mechanism-why-cells-lyse",
             "type": "single",
             "mechanism": true,
-            "title": "Locate the defect",
+            "title": "Locate the Defect",
             "prompt": "In a lab demonstration, Patricia’s red cells and healthy donor red cells are exposed to the same active complement. Patricia’s cells are much more likely to lyse. Which difference best explains the result?",
             "objectives": [
               "Link the somatic PIGA mutation to loss of CD55 and CD59"
@@ -2129,7 +2129,7 @@
             "id": "aki",
             "type": "single",
             "mechanism": true,
-            "title": "Kidney injury",
+            "title": "Kidney Injury",
             "prompt": "Patricia is making less urine. Creatinine rose from 0.82 to 4.0 mg/dL since her last documented blood test. Her dipstick strongly detects heme, but microscopy shows few intact red cells and no casts. What mechanism best connects the kidney injury to her hemolysis?",
             "objectives": [
               "Connect intravascular hemolysis to pigment-associated tubular injury"
@@ -2169,7 +2169,7 @@
           {
             "id": "thrombosis",
             "type": "management",
-            "title": "A dangerous complication",
+            "title": "A Dangerous Complication",
             "prompt": "The next day, Patricia has new right upper abdominal pain, a tender enlarged liver, and ascites. Which action best addresses the most concerning explanation for this change?",
             "objectives": [
               "Recognize hepatic venous thrombosis as an urgent complication of PNH"
@@ -2209,7 +2209,7 @@
           {
             "id": "management",
             "type": "management",
-            "title": "Treatment mechanism",
+            "title": "Treatment Mechanism",
             "prompt": "Dr. Horio explains that eculizumab blocks a late step in the complement cascade. The goal is to prevent assembly of the membrane attack complex on red cells. Which target best fits that mechanism?",
             "objectives": [
               "Treatment mechanism"

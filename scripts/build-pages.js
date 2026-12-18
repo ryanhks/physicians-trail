@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { copyFile, lstat, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { ACHIEVEMENT_ART } from "../public/js/achievements.js";
 import { ART } from "../public/js/art.js";
 import { AUDIO_FILENAME, DEFAULT_AUDIO_MANIFEST } from "../public/js/audio.js";
 import { DEFAULT_CHAPTER_RELEASE } from "../public/js/chapter-release.js";
@@ -17,7 +18,7 @@ const runtimeFiles = [
   "index.html",
   "content/demo.json",
   "content/field-challenges.json",
-  "assets/art/ui/achievement-placeholder.svg",
+  ...Object.values(ACHIEVEMENT_ART),
   "css/game.css",
   "css/clinical.css",
   "js/app.js",
@@ -25,6 +26,7 @@ const runtimeFiles = [
   "js/audio.js",
   "js/audio-cues.js",
   "js/chapter-release.js",
+  "js/achievements.js",
   "js/assessment-ui.js",
   "js/clinical-engine.js",
   "js/clinical-review.js",

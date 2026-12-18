@@ -513,7 +513,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Explain the bleeding and fragmentation",
+          "title": "Explain the Bleeding and Fragmentation",
           "prompt": "Alan is confused and has severe thrombocytopenia and schistocytes. Which diagnosis best explains those findings together with his coagulation studies and blood culture?",
           "objectives": [
             "Use coagulation testing and infection evidence to distinguish consumptive coagulopathy from other causes of hemolysis and thrombocytopenia."
@@ -561,7 +561,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Read the two blood fields",
+            "title": "Read the Two Blood Fields",
             "prompt": "Alan has evidence of hemolysis and had his spleen removed years ago. Which interpretation of Field A best explains the active hemolysis?",
             "objectives": [
               "Distinguish mechanical red-cell fragmentation from retention of nuclear remnants after splenectomy."
@@ -600,7 +600,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Why clotting and bleeding coexist",
+            "title": "Why Clotting and Bleeding Coexist",
             "prompt": "How can a bloodstream infection lead to both red-cell fragments and bruising? Put the events in order.",
             "objectives": [
               "Connect infection-driven coagulation activation to fibrin deposition, consumption, and mechanical hemolysis."
@@ -639,7 +639,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "What Could Persist After Recovery?",
+            "title": "What Could Persist after Recovery?",
             "prompt": "Suppose Alan’s infection resolves and his platelet count and clotting tests normalize. Which smear finding could still be present weeks later, and why?",
             "objectives": [
               "Distinguish a persistent clue to absent splenic filtration from a new change caused by mechanical injury."
@@ -679,7 +679,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "What tips the differential?",
+            "title": "What Tips the Differential?",
             "prompt": "A teammate suspects TTP because of the confusion, schistocytes, and low platelets. Which additional finding most strongly shifts your working diagnosis toward DIC while the ADAMTS13 result is pending?",
             "objectives": [
               "Compare a hemolysis pattern shared by both disorders with coagulation findings that favor consumption."
@@ -717,7 +717,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "What needs attention now?",
+            "title": "What Needs Attention Now?",
             "prompt": "You are giving the initial handoff. Alan has a suspected serious infection, but the specialized results have yet to return. Which plan fits the first hours of care?",
             "objectives": [
               "Identify immediate infection treatment while evaluation for a competing emergency continues."
@@ -774,7 +774,6 @@
             "MD3 HEM 3 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "The faculty case supplies the anemia, platelet count, haptoglobin reporting limit, LDH, kidney values, cultures, and qualitative clotting findings. The measured clotting times, D-dimer, fibrinogen, white count, and exact later ADAMTS13 activity are simulation values. Units and reference intervals are illustrative. The vitals and examination include simulated details.",
         "teachingSequence": {
           "id": "sepsis-smear-comparison",
           "activity": {
@@ -1507,7 +1506,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Reconcile the travel, medication, and smear",
+          "title": "Reconcile the Travel, Medication, and Smear",
           "prompt": "Grover’s fever returned after cefotetan. His smear shows a ring inside a red cell, and prior testing shows 57.9% HbA and 38.8% HbS. Which working diagnosis best integrates the smear, travel, and fractionation?",
           "objectives": [
             "Weigh a drug exposure against evidence of a parasitic infection and distinguish an associated hemoglobin trait."
@@ -1554,7 +1553,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Which finding changes the workup?",
+            "title": "Which Finding Changes the Workup?",
             "prompt": "The antibiotic is a possible clue to hemolysis. Select the site on the blood film that provides direct evidence for a different explanation of Grover’s fever after travel.",
             "objectives": [
               "Identify a structure within a red cell that shifts the differential toward infection."
@@ -1594,7 +1593,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "How free hemoglobin can reach urine",
+            "title": "How Free Hemoglobin Can Reach Urine",
             "prompt": "Grover’s urine is 3+ for heme with only 1 red cell per high-power field, and his haptoglobin is low. Order the steps by which malaria-associated hemolysis can produce this pattern.",
             "objectives": [
               "Connect erythrocyte infection to intravascular hemolysis and urinary hemoglobin."
@@ -1673,7 +1672,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "What information guides treatment?",
+            "title": "What Information Guides Treatment?",
             "prompt": "The lab’s preliminary read is concerning for malaria. Beyond detecting infection, which information from urgent microscopy will best guide assessment and treatment?",
             "objectives": [
               "Explain how species and the proportion of infected red cells add information to a preliminary positive result."
@@ -1711,7 +1710,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the urgency",
+            "title": "Choose the Urgency",
             "prompt": "At your initial visit, Grover is alert and walked into clinic. A preliminary smear shows a ring form, but local expert interpretation and parasite counts are unavailable. What plan fits the risk suggested by his travel history and the smear?",
             "objectives": [
               "Recognize suspected falciparum malaria as urgent despite a reassuring appearance at the initial exam."
@@ -1767,7 +1766,6 @@
             "MD3 HEM 3 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The faculty case supplies the image, dark urine, and diagnoses. The blood counts, urinalysis, hemolysis markers, prior hemoglobin fractions, and vitals and examination details are simulation data. The receiving laboratory’s simulated species and parasitemia results are an addendum from after the urgent referral. Hemoglobin fraction reference limits describe adults without a hemoglobin variant.",
         "teachingSequence": {
           "id": "travel-fever-smear",
           "activity": {

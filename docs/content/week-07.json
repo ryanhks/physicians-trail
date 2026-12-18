@@ -634,7 +634,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Explain the illness after flood cleanup",
+          "title": "Explain the Illness after Flood Cleanup",
           "prompt": "Jim recalls eating hamburgers and cleaning a flooded lab before falling ill. Which diagnosis best explains the timing, fever and myalgias, jaundice, and kidney injury with white cell casts?",
           "objectives": [
             "Compare plausible exposures using the timing and organ pattern of the illness."
@@ -681,7 +681,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Find the anatomic source of the casts",
+            "title": "Find the Anatomic Source of the Casts",
             "prompt": "In this reference kidney field, which distribution of inflammation best explains how white cells could enter renal tubules and become part of casts like those in Jim’s urine?",
             "objectives": [
               "Relate the tubulointerstitial location of inflammation to white cell casts without attributing a reference specimen to the patient."
@@ -722,7 +722,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Follow the exposure into the nephron",
+            "title": "Follow the Exposure into the Nephron",
             "prompt": "Trace the case from the potential source of infection to the formation of casts in the kidney.",
             "objectives": [
               "Connect a potential environmental infection to its renal tissue and urine findings."
@@ -761,7 +761,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Distinguish a Systemic Infection From an Isolated Urinary Source",
+            "title": "Distinguish a Systemic Infection from an Isolated Urinary Source",
             "prompt": "Jim’s white cell casts could accompany pyelonephritis. Which additional pair of findings most strongly supports a systemic infection linked to his cleanup work?",
             "objectives": [
               "Combine exposure timing and evidence of a second involved organ to weigh the likely cause of kidney inflammation."
@@ -801,7 +801,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "What would confirm the suspected infection?",
+            "title": "What Would Confirm the Suspected Infection?",
             "prompt": "Jim’s chart has blood chemistry and urine results. The teaching note mentions a fourfold rise in antibody titer between acute and convalescent samples. How should you represent that information in your assessment?",
             "objectives": [
               "Distinguish a confirmatory criterion from results actually documented for a patient."
@@ -841,7 +841,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Act while confirmatory testing is pending",
+            "title": "Act While Confirmatory Testing Is Pending",
             "prompt": "Jim has jaundice and a creatinine of 3.4 mg/dL. With a strong suspicion for leptospirosis, what is the best next care principle while the diagnostic workup continues?",
             "objectives": [
               "Recognize that severe, suspected leptospirosis requires timely antibiotics and management of organ dysfunction."
@@ -900,7 +900,6 @@
             "MD3 REN 3 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Numeric blood results, added urinalysis details, and reference intervals are simulated. The source describes marked BUN and creatinine elevations, 1+ urine heme and protein, positive leukocyte esterase, negative nitrite, and white cells and white cell casts in the sediment. Vital signs and additional exam details are simulated.",
         "teachingSequence": {
           "id": "jim-follow-the-exposure",
           "mentor": {
@@ -1505,7 +1504,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Integrate the urine and graft imaging",
+          "title": "Integrate the Urine and Graft Imaging",
           "prompt": "Fred’s urine contains microscopic blood without dysmorphic red cells or red cell casts. Imaging points to a focal graft lesion. Which diagnosis best fits the result of the faculty case’s structural evaluation?",
           "objectives": [
             "Integrate urine microscopy and graft imaging to distinguish a tumor from recurrent glomerular disease and other transplant problems."
@@ -1552,7 +1551,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Decide what the focal finding changes",
+            "title": "Decide What the Focal Finding Changes",
             "prompt": "The MRI review points to a focal lesion in the transplanted kidney. Fred feels well, and his creatinine is 1.39 mg/dL compared with 1.36 mg/dL three months earlier. How should the focal finding change your working explanation?",
             "objectives": [
               "Explain why a lesion in the graft warrants characterization even when graft function is stable."
@@ -1593,7 +1592,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Follow the workup from urine to imaging",
+            "title": "Follow the Workup from Urine to Imaging",
             "prompt": "Put the team’s reasoning in order, starting with the screening finding that brought Fred back to clinic.",
             "objectives": [
               "Sequence the clinical reasoning from an incidental urine finding to characterization of a focal graft lesion."
@@ -1672,7 +1671,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Use sediment to calibrate your confidence",
+            "title": "Use Sediment to Calibrate Your Confidence",
             "prompt": "Suppose Fred’s imaging had not yet been reported. Based only on his urine microscopy, what can you tell the transplant team?",
             "objectives": [
               "Interpret nondiagnostic sediment without prematurely ruling out glomerular or structural disease."
@@ -1712,7 +1711,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Balance tumor control and graft function",
+            "title": "Balance Tumor Control and Graft Function",
             "prompt": "Fred wants to know whether finding a tumor means he will lose the transplanted kidney. What should guide the conversation with the transplant and oncology teams?",
             "objectives": [
               "Recognize that tumor control and preserving functioning renal tissue can both inform the treatment plan."
@@ -1771,7 +1770,6 @@
             "MD3 REN 3 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Creatinine, estimated GFR, urine counts, albumin-to-creatinine ratio, and the remaining numeric results and reference intervals are simulated. The source reports stable graft function and microscopic hematuria without dysmorphic cells or red cell casts. Vital signs and additional exam details are simulated.",
         "teachingSequence": {
           "id": "fred-compare-urine-and-imaging",
           "mentor": {

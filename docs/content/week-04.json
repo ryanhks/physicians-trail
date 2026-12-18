@@ -3,7 +3,7 @@
   "title": "The Missing Signal",
   "block": "HEM 4",
   "week": 4,
-  "intro": "Ogden’s caregiver is here with another pneumonia referral. When you’ve heard what happened, I’ll bring the lab tracing in. There’s a young man waiting after him who wants help making sense of a kidney biopsy.",
+  "intro": "Carrie Carr brought her son Ogden in with another bout of pneumonia. I have his lab tracing for when you’re ready. Peter is next. He’s waiting to hear what a kidney biopsy showed.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
@@ -35,11 +35,11 @@
     {
       "id": "week-04-patient-a",
       "title": "A Returning Pneumonia",
-      "vignette": "Ogden Carr is 8. He’s being seen for another bacterial pneumonia, this time attributed to Haemophilus influenzae. His caregiver wants to know why it keeps happening.",
+      "vignette": "Ogden Carr, 8, is here with his mother, Carrie Carr, after another bacterial pneumonia. This episode was attributed to Haemophilus influenzae. Carrie wants to understand why it keeps happening.",
       "patientCaption": "8-year-old boy",
       "scene": {
-        "speaker": "Ogden Carr’s caregiver",
-        "portrait": "week-04-patient-1",
+        "speaker": "Carrie Carr",
+        "portrait": "carrie-carr",
         "location": "Coastal clinic · Examination room",
         "art": "examination-room"
       },
@@ -54,9 +54,9 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Ogden Carr’s caregiver",
-              "text": "The doctor said it’s pneumonia again. I know a kid can get sick more than once, but this keeps getting into his lungs. Is there a reason for that?",
-              "portrait": "week-04-patient-1",
+              "speaker": "Carrie Carr",
+              "text": "I’m Carrie, Ogden’s mom. They told me it’s pneumonia again. He gets better for a while and then we’re right back here. Is there a reason this keeps happening?",
+              "portrait": "carrie-carr",
               "choices": [
                 {
                   "id": "ask-history-1",
@@ -92,7 +92,7 @@
                 },
                 {
                   "id": "ask-history-5",
-                  "label": "Has anyone in the family had infections like these?",
+                  "label": "Has anyone in your family had infections like Ogden’s?",
                   "to": "history-5",
                   "recordInvestigationIds": [
                     "record-history-5"
@@ -102,9 +102,9 @@
             },
             {
               "id": "history-1",
-              "speaker": "Ogden Carr’s caregiver",
-              "portrait": "week-04-patient-1",
-              "text": "Yes, more than once. They told us those were bacterial pneumonias, too. That’s what has me worried.",
+              "speaker": "Carrie Carr",
+              "portrait": "carrie-carr",
+              "text": "Yes, more than once. They told us those were bacterial pneumonias, too. I don’t remember exactly how old he was each time.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -115,9 +115,9 @@
             },
             {
               "id": "history-2",
-              "speaker": "Ogden Carr’s caregiver",
-              "portrait": "week-04-patient-1",
-              "text": "I remember him getting the Hib shot. When the doctor said \"Haemophilus,\" I thought that was the same thing. I can ask his pediatrician for the shot record.",
+              "speaker": "Carrie Carr",
+              "portrait": "carrie-carr",
+              "text": "I remember taking him in for the Hib shot. When the doctor said \"Haemophilus,\" I thought that was what the shot was for. I can ask his pediatrician for the record.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -128,9 +128,9 @@
             },
             {
               "id": "history-3",
-              "speaker": "Ogden Carr’s caregiver",
-              "portrait": "week-04-patient-1",
-              "text": "He did fine for those first few months. By his first birthday we’d already been in several times for ear infections.",
+              "speaker": "Carrie Carr",
+              "portrait": "carrie-carr",
+              "text": "He was fine those first few months. Before his first birthday, though, I’d already taken him in several times for ear infections.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -141,9 +141,9 @@
             },
             {
               "id": "history-4",
-              "speaker": "Ogden Carr’s caregiver",
-              "portrait": "week-04-patient-1",
-              "text": "He’s been treated for sinus infections too. He’d get better with antibiotics, then a few months later we’d be back for his ears or his sinuses.",
+              "speaker": "Carrie Carr",
+              "portrait": "carrie-carr",
+              "text": "Sinus infections, too. The antibiotics would clear things up, but a few months later we’d be back for his ears or his sinuses again.",
               "choices": [
                 {
                   "id": "return-history-4",
@@ -154,9 +154,9 @@
             },
             {
               "id": "history-5",
-              "speaker": "Ogden Carr’s caregiver",
-              "portrait": "week-04-patient-1",
-              "text": "His mom told me her brother was in the hospital for lung infections more than once as a kid. I don’t know what they called it.",
+              "speaker": "Carrie Carr",
+              "portrait": "carrie-carr",
+              "text": "My brother used to get bad lung infections when he was little. I remember him being admitted to the hospital for them more than once. I don’t know if they ever figured out why.",
               "choices": [
                 {
                   "id": "return-history-5",
@@ -171,27 +171,27 @@
           {
             "id": "history-1",
             "title": "Infection pattern",
-            "text": "Caregiver reports multiple prior bacterial pneumonias. The ages and organisms from those episodes are unknown."
+            "text": "Mother reports multiple prior bacterial pneumonias. The ages and organisms from those episodes are unknown."
           },
           {
             "id": "history-2",
             "title": "Vaccine history",
-            "text": "The caregiver recalls Hib vaccination. Vaccine dates and the serotype of the current infection are unknown."
+            "text": "Mother recalls Hib vaccination. Vaccine dates and the serotype of the current infection are unknown."
           },
           {
             "id": "history-3",
             "title": "Early infection onset",
-            "text": "Caregiver recalls recurrent ear infections beginning in the first year of life, after an initially healthy infancy."
+            "text": "Mother recalls recurrent ear infections beginning in the first year of life, after an initially healthy infancy."
           },
           {
             "id": "history-4",
             "title": "Infections at other sites",
-            "text": "Caregiver reports treated sinus and ear infections between episodes of pneumonia, with improvement during treatment."
+            "text": "Mother reports treated sinus and ear infections between episodes of pneumonia, with improvement during treatment."
           },
           {
             "id": "history-5",
             "title": "Family history of childhood infections",
-            "text": "A maternal uncle reportedly had recurrent lung infections requiring hospitalization in childhood. His diagnosis is unknown."
+            "text": "Carrie recalls her brother being hospitalized more than once for lung infections in childhood. His diagnosis is unknown."
           },
           {
             "id": "vitals",
@@ -243,7 +243,7 @@
           },
           {
             "id": "record-history-5",
-            "label": "Has anyone in the family had infections like these?",
+            "label": "Has anyone in your family had infections like Ogden’s?",
             "category": "family",
             "dialogueOnly": true,
             "findingIds": [
@@ -477,7 +477,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Explain the recurrent pneumonias",
+          "title": "Explain the Recurrent Pneumonias",
           "prompt": "An 8-year-old boy has recurrent bacterial pneumonias, an almost absent gamma region, and only 0.4% circulating CD19-positive B cells. His urine protein-to-creatinine ratio is 0.10 mg/mg. Which diagnosis fits this pattern?",
           "objectives": [
             "Distinguish impaired antibody production from urinary protein loss and other immune defects."
@@ -525,7 +525,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Connect the tracing to antibody levels",
+            "title": "Connect the Tracing to Antibody Levels",
             "prompt": "Use the shape of Ogden’s tracing to predict his quantitative immunoglobulin results. Which pattern best fits?",
             "objectives": [
               "Use the shape of Ogden’s tracing to predict his quantitative immunoglobulin results. Which pattern best fits?"
@@ -563,7 +563,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the defect from BTK to infection",
+            "title": "Trace the Defect from BTK to Infection",
             "prompt": "Start with the altered signal inside the B cell. Arrange the steps that explain why Ogden keeps getting bacterial pneumonias.",
             "objectives": [
               "Place the causal steps in order."
@@ -602,7 +602,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Distinguish Antibody Loss From Low Production",
+            "title": "Distinguish Antibody Loss from Low Production",
             "prompt": "A teammate sees Ogden’s flat gamma region and wonders whether he is losing antibodies in his urine. Which pair of findings best supports poor antibody production instead?",
             "objectives": [
               "Separate evidence of antibody shortage from evidence about its cause."
@@ -639,7 +639,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Test a specific prediction",
+            "title": "Test a Specific Prediction",
             "prompt": "Which pair of findings most directly supports both a shortage of antibodies and a marked reduction in circulating B cells?",
             "objectives": [
               "Link the antibody concentrations and B-cell count to a shared immune defect."
@@ -676,7 +676,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Consider how to prevent the next infection",
+            "title": "Consider How to Prevent the Next Infection",
             "prompt": "Ogden’s current infection is being treated. Immunology confirms a profound B-cell maturation defect. Which long-term approach addresses the underlying gap in protection?",
             "objectives": [
               "Ogden’s current infection is being treated. Immunology confirms a profound B-cell maturation defect. Which long-term approach addresses the underlying gap in protection?"
@@ -731,7 +731,6 @@
             "MD3 HEM 4 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Simulation data include the vital signs and examination, the quantitative CBC differential, renal screening, immunoglobulins, and B-cell count. The original tracing and reported WBC of 20 ×10³/µL are retained. The gamma fraction is reported as 0.0 g/dL at the displayed precision.",
         "teachingSequence": {
           "id": "absent-gamma-signal",
           "activity": {
@@ -808,7 +807,7 @@
               "questions": [
                 {
                   "id": "test-humoral-defect",
-                  "prompt": "Ogden’s caregiver asks whether the vaccine failed. Which follow-up can tell us whether he has a broader problem making antibodies?",
+                  "prompt": "Carrie asks whether Ogden’s vaccine failed. Which follow-up can tell us whether he has a broader problem making antibodies?",
                   "correct": "ig-and-b-cells",
                   "hint": "Think about what you would measure even if the lab later reports an H. influenzae serotype other than type b.",
                   "choices": [
@@ -1273,7 +1272,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Put the renal and fungal clues together",
+          "title": "Put the Renal and Fungal Clues Together",
           "prompt": "Peter has HIV, substantial proteinuria, and a biopsy with glomerular and tubulointerstitial changes. Another field shows encapsulated yeast. Which working assessment accounts for both lines of evidence?",
           "objectives": [
             "Peter has HIV, substantial proteinuria, and a biopsy with glomerular and tubulointerstitial changes. Another field shows encapsulated yeast. Which working assessment accounts for both lines of evidence?"
@@ -1320,7 +1319,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Decide what the two images support",
+            "title": "Decide What the Two Images Support",
             "prompt": "The renal field helps explain the 24-hour urine protein. The second image has an arrow at a round structure and no tissue site listed. What can you responsibly put in your assessment?",
             "objectives": [
               "The renal field helps explain the 24-hour urine protein. The second image has an arrow at a round structure and no tissue site listed. What can you responsibly put in your assessment?"
@@ -1358,7 +1357,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Follow the protein across the filtration barrier",
+            "title": "Follow the Protein across the Filtration Barrier",
             "prompt": "Begin with the injured cell. Order the steps that lead to Peter losing more protein into his urine.",
             "objectives": [
               "Place the causal steps in order."
@@ -1434,7 +1433,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the timed urine",
+            "title": "Interpret the Timed Urine",
             "prompt": "Peter’s creatinine is 5.4 mg/dL and his serum albumin is 3.2 g/dL. What can you conclude from the timed urine measurement itself?",
             "objectives": [
               "Distinguish total urinary protein, albumin, and the amount that defines nephrotic-range proteinuria."
@@ -1471,7 +1470,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Plan two parallel evaluations",
+            "title": "Plan Two Parallel Evaluations",
             "prompt": "The renal findings support HIV-associated nephropathy. You also have a possible cryptococcal infection with no established site. Which plan deals with both issues?",
             "objectives": [
               "The renal findings support HIV-associated nephropathy. You also have a possible cryptococcal infection with no established site. Which plan deals with both issues?"
@@ -1527,7 +1526,6 @@
             "MD3 HEM 4 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The original teaching material prints a discordant creatinine unit. The verified repeat creatinine of 5.4 mg/dL, additional chemistry and HIV results, vitals, and physical exam details are simulation data. The 2.5 g/24 h urine protein and positive HIV status are from the teaching record.",
         "teachingSequence": {
           "id": "renal-and-fungal-tracks",
           "activity": {

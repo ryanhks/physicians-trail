@@ -18,6 +18,7 @@ export const ART = {
   "week-03-patient-1": { path: "assets/art/portraits/patients/week-03-patient-1.png", width: 128, height: 128 },
   "week-03-patient-2": { path: "assets/art/portraits/patients/week-03-patient-2.png", width: 128, height: 128 },
   "week-04-patient-1": { path: "assets/art/portraits/patients/week-04-patient-1.png", width: 128, height: 128 },
+  "carrie-carr": { path: "assets/art/portraits/patients/carrie-carr.png", width: 128, height: 128 },
   "week-04-patient-2": { path: "assets/art/portraits/patients/week-04-patient-2.png", width: 128, height: 128 },
   "week-05-patient-1": { path: "assets/art/portraits/patients/week-05-patient-1.png", width: 128, height: 128 },
   "week-05-patient-2": { path: "assets/art/portraits/patients/week-05-patient-2.png", width: 128, height: 128 },

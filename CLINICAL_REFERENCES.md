@@ -1,6 +1,6 @@
 # Physician’s Trail clinical references
 
-This guide accompanies the revised labs, vital signs, and physical exams for the 14 patient encounters. The numerical additions are fictional teaching measurements. The references support the clinical patterns, available tests, and representative reference intervals. The case lab notes identify simulated additions where the faculty cases supplied a qualitative result, an incomplete panel, or a result with an ambiguous unit. Reference intervals can vary with age, assay, and laboratory.
+This guide accompanies the revised labs, vital signs, and physical exams for the 14 patient encounters. The numerical additions are fictional teaching measurements. The references support the clinical patterns, available tests, and representative reference intervals. See the [measurement notes](#measurement-notes-for-weeks-3-to-7) for details about the later cases. Reference intervals can vary with age, assay, and laboratory.
 
 ## General reference intervals
 
@@ -58,7 +58,7 @@ This guide accompanies the revised labs, vital signs, and physical exams for the
 
 ## Week 5 · Pigment-associated AKI and traumatic hematuria
 
-### Marathon runner · Exertional rhabdomyolysis
+### Malia Reyes · Exertional rhabdomyolysis
 
 - Kodadek L et al. *Rhabdomyolysis: an American Association for the Surgery of Trauma Critical Care Committee Clinical Consensus Document*. Trauma Surgery & Acute Care Open. 2022;7:e000836. Supports serial CK and electrolyte testing and the relationship between muscle injury and pigment-associated kidney injury. The simulated CK rises from 7,400 to 21,400 U/L as creatinine rises from 0.9 to 2.8 mg/dL. [AAST consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/)
 - KDIGO, *Clinical Practice Guideline for Acute Kidney Injury*, chapter 2. Supports examining both creatinine and weight-indexed urine output. The simulated 150 mL over eight hours at 62 kg is about 0.30 mL/kg/h. The scenario uses a simulated urine specific gravity of 1.032 in place of the source’s unusually high 1.050. MedlinePlus gives context for the usual urine concentration range. [KDIGO](https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf) · [Urine concentration test](https://medlineplus.gov/ency/article/003608.htm)
@@ -90,3 +90,20 @@ This guide accompanies the revised labs, vital signs, and physical exams for the
 
 - Warren H, Olsburgh J. *Management of Renal Cell Carcinoma and Other Renal Masses in the Kidney Graft*. Current Urology Reports. 2020;21:8. Supports evaluating the mass and its relation to graft tissue even when creatinine is stable. The simulated comparison values are 1.36 and 1.39 mg/dL. [Review](https://doi.org/10.1007/s11934-020-0959-4)
 - National Kidney Foundation, *CKD-EPI Creatinine Equation (2021)*. The adult creatinine equation gives estimated GFRs of 58 and 56 mL/min/1.73 m² for Fred’s comparison and current measurements. [Equation and reference](https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021)
+
+## Measurement notes for Weeks 3 to 7
+
+Vital signs, exam details, and reference intervals include illustrative additions. Use the chart notes for the Week 1 and 2 measurements.
+
+| Encounter | Faculty case findings | Simulated measurements |
+| --- | --- | --- |
+| Alan Spelan | Anemia, platelet count, haptoglobin reporting limit, LDH, kidney results, cultures, and qualitative clotting findings | Clotting times, D-dimer, fibrinogen, white count, and the later ADAMTS13 activity |
+| Grover Washington | Image, dark urine, and final diagnoses | Blood counts, urinalysis, hemolysis markers, prior hemoglobin fractions, and the receiving laboratory’s post-referral species and parasitemia results |
+| Ogden Carr | Original tracing and WBC of 20 ×10³/µL | Quantitative differential, renal screening, immunoglobulins, and B-cell count |
+| Peter Schiff | Positive HIV status, a timed urine protein of 2.5 g/24 h, and a creatinine result with a discordant unit | Repeat creatinine of 5.4 mg/dL, additional chemistry, and HIV labs |
+| Malia Reyes | Creatinine, BUN, glucose, and urine dipstick pattern | Urine specific gravity, CK, electrolytes, and measured urine output |
+| Fall from a horse | Selected images | Urine red cell count, creatinine, and hemoglobin |
+| Hans Schumann | BUN, creatinine, dipstick grades, red cell morphology, and serology categories | Additional chemistry and blood counts, microscopy counts, urine protein-to-creatinine ratio, and numerical complement levels |
+| Ben Jones | Creatinine, two undated dipstick grades, urine kappa finding, and tracing | Other numerical labs and paired repeat urine protein and albumin ratios. Estimated GFR comes from the chart creatinine. |
+| Jim Beam | Marked BUN and creatinine elevations, 1+ heme and protein, positive leukocyte esterase, negative nitrite, and urine white cells and casts | Numerical blood measurements and additional urinalysis details |
+| Fred Marcus | Stable graft function and microscopic hematuria without dysmorphic cells or red cell casts | Creatinine, estimated GFR, urine counts, albumin-to-creatinine ratio, and additional numerical labs |

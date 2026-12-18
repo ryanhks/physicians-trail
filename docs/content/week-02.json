@@ -589,7 +589,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
+          "title": "Commit to a Diagnosis",
           "prompt": "Alan’s hemoglobin fell from 12.1 to 8.6 g/dL and his white count and platelets also fell. Calcium is 15.5 mg/dL, intact PTH is 5 pg/mL, and the marrow is expanded by immature lymphoid cells. Which diagnosis best explains the full picture?",
           "objectives": [
             "Integrate the changing blood counts with the marrow findings"
@@ -637,7 +637,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "Read the smear with the marrow report",
+            "title": "Read the Smear with the Marrow Report",
             "prompt": "Compare the conspicuous cells in the image with the marrow report describing many immature lymphoid cells. Which feature on the image supports the same interpretation?",
             "objectives": [
               "Relate the appearance of abnormal cells to the marrow findings"
@@ -678,7 +678,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "Trace the mechanism",
+            "title": "Trace the Mechanism",
             "prompt": "Another child had a normal CBC early in the illness. Now the hemoglobin and white cell count have both fallen. Arrange the findings from the initiating marrow change to the latest blood count.",
             "objectives": [
               "Place the causal steps in order."
@@ -757,7 +757,7 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Interpret the laboratory pattern",
+            "title": "Interpret the Laboratory Pattern",
             "prompt": "Alan’s calcium is 15.5 mg/dL. A teammate suggests primary hyperparathyroidism. Which part of the chart most directly argues against that explanation?",
             "objectives": [
               "Interpret PTH in the setting of severe hypercalcemia"
@@ -797,7 +797,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
+            "title": "Choose the Next Care Principle",
             "prompt": "The lab calls with Alan’s calcium of 15.5 mg/dL while the team is reviewing the abnormal marrow. What should you prioritize in the handoff?",
             "objectives": [
               "Recognize severe hypercalcemia and suspected leukemia as parallel priorities"
@@ -1447,7 +1447,7 @@
         "diagnosis": {
           "id": "diagnosis",
           "type": "single",
-          "title": "Commit to a diagnosis",
+          "title": "Commit to a Diagnosis",
           "prompt": "Amy’s breathlessness fits her anemia. Which diagnosis also accounts for the blast morphology and the kidney findings already present on arrival?",
           "objectives": [
             "Link the blood-cell lineage and the timing of the renal findings to a single diagnosis."
@@ -1494,7 +1494,7 @@
           {
             "id": "interpret-specimen",
             "type": "image",
-            "title": "What identifies the blast?",
+            "title": "What Identifies the Blast?",
             "prompt": "A classmate uses Amy’s hemoglobin of 7 g/dL to argue for a specific type of leukemia. Which interpretation of the blood smear would better distinguish the blast’s lineage?",
             "objectives": [
               "Separate an anemia finding from a lineage-specific morphology clue."
@@ -1533,7 +1533,7 @@
           {
             "id": "mechanism",
             "type": "sequence",
-            "title": "From cell breakdown to kidney injury",
+            "title": "From Cell Breakdown to Kidney Injury",
             "prompt": "Amy has no chemotherapy exposure, yet uric acid crystals are present in the setting of kidney injury. Order the events that could connect the leukemia to the urine finding and rising creatinine.",
             "objectives": [
               "Trace purine release and uric acid precipitation from cell breakdown to kidney injury."
@@ -1572,7 +1572,7 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "Separate Lineage From Kidney Function",
+            "title": "Separate Lineage from Kidney Function",
             "prompt": "On rounds, a colleague says Amy’s blood smear explains both the leukemia and the creatinine rise. Which statement best separates what the smear can show from what the kidney studies add?",
             "objectives": [
               "Use each test to support the appropriate clinical inference."
@@ -1652,7 +1652,7 @@
           {
             "id": "care-principle",
             "type": "management",
-            "title": "Choose the next care principle",
+            "title": "Choose the Next Care Principle",
             "prompt": "Which handoff best addresses the risk that needs attention while Amy’s leukemia workup is still pending?",
             "objectives": [
               "Recognize that possible tumor lysis and kidney injury require parallel evaluation before treatment."
