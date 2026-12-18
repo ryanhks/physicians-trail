@@ -83,7 +83,7 @@ export function practiceChallenge(config, progress, name, action) {
   const challenge = config.finalChallenge;
   const result = progress.finalChallenge;
   const panel = append(element("div", "paper interlude-controls"),
-    element("p", "assessment-type", "Practice · One attempt per replay"),
+    element("p", "assessment-type", "Practice · One attempt per case"),
     element("p", "xp-total", "Up to " + finalChallengeCap(config) + " Challenge XP"),
   );
   if (result) {

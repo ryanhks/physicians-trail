@@ -346,6 +346,7 @@ export class GameEngine {
         this.state.clinical[key] = {
           ...createClinicalProgress(encounter.clinical),
           scores: prior.scores, completedEver: prior.completedEver, differential: prior.differential, notes: prior.notes,
+          finalChallenge: prior.finalChallenge,
         };
       }
     }

@@ -25,7 +25,7 @@ insert into trail_private.members (student_id, cohort_id, role) values
 node scripts/prepare-ranked-seed.js dev-pilot week-01 | Set-Content -Encoding utf8 ranked-week-01-private.sql
 ```
 
-5. Enable the seeded cases in that dev cohort. The site also honors `docs/chapter-release.json` for map access. Week 1 has the pilot 60 XP Challenge on Patient A. Patient B and the remaining weekly cases have editable, zero-XP placeholders.
+5. Enable the seeded cases in that dev cohort. The site also honors `docs/chapter-release.json` for map access. Week 1 awards 60 Challenge XP for Patient A and 100 for Patient B. Weeks 2–7 award 60 Challenge XP per patient.
 
 ```sql
 update trail_private.cases set enabled = true
@@ -51,15 +51,15 @@ Supabase documentation covers [passwordless sign-in](https://supabase.com/docs/g
 
 Add an optional `clinical.finalChallenge` with an independent lowercase `id`, `prompt`, two to eight `choices` (each with an `id` and `label`), `correct` set to a choice ID, and an `explanation`. Set `bonusXp` to an integer from 0 to 1,000 to override the default of 20% of that encounter’s base XP cap, rounded to the nearest integer. Mark core questions with `mechanism: true` to include them in Mechanism Mastery. Existing sequence tasks count by default. Use `mechanism: false` for sequences that do not test mechanism. See the [episode schema](clinical-episode.schema.json).
 
-The Week 1 pilot is in `content/field-challenges.json`. The site loads it alongside the unchanged faculty-approved Week 1 file. It is a hypothetical question about interpreting the G6PD activity assay during hemolysis. Review the new question before using it for scored coursework. [Clinical source](https://ashpublications.org/blood/article-pdf/35/1/90/754438/90.pdf#page=1). When you edit an approved source case itself, follow the existing faculty release process. Regenerate the development scoring definitions after edits to scored questions.
+The site loads `docs/content/field-challenges.json` alongside the cases. Week 1, Patient A asks students to interpret a G6PD activity assay during hemolysis. [Clinical source](https://ashpublications.org/blood/article-pdf/35/1/90/754438/90.pdf#page=1). When you edit an approved source case itself, follow the existing faculty release process. Regenerate the development scoring definitions after edits to scored questions.
 
-To replace a placeholder, find the week and patient ID in `docs/content/field-challenges.json` and edit its `prompt`, `choices`, `correct`, and `explanation`. Keep `correct` equal to one of the choice IDs. Placeholders award zero XP. Remove `"bonusXp": 0` to use the default bonus or set a new value. GitHub Pages picks up edits after deployment. Keep the same edits in `public/content/field-challenges.json` before rebuilding locally so they carry forward.
+To edit a Challenge, find its week and patient ID and update the `prompt`, `choices`, `correct`, and `explanation`. Keep `correct` equal to one of the choice IDs. Omit `bonusXp` to use the default bonus. GitHub Pages picks up edits after deployment. Keep the same edits in `public/content/field-challenges.json` before rebuilding locally so they carry forward.
 
 The student-facing achievements use the browser's save. Ranked submissions are independent of the badge list.
 
 ## Development playtest
 
-1. Open the practice Pages build in a fresh browser profile. Use **New Game**, advance Dr. Horio’s lines, and confirm a name with spaces using Enter. Reload and choose **Continue**. Complete and replay Week 1, including a wrong answer on Patient A’s Challenge and the zero-XP placeholder after Patient B.
+1. Open the practice Pages build in a fresh browser profile. Use **New Game**, advance Dr. Horio’s lines, and confirm a name with spaces using Enter. Reload and choose **Continue**. Complete a week with one correct and one incorrect Challenge answer and check the bonus total at the debrief. Replay the week from the map and verify that each Challenge shows the original locked answer.
 2. In the configured development copy, sign in as two test students from separate browser profiles. Give them the same nickname. Finish the required core questions as each. For Patient A, choose **Open ranked assessment** and **Lock in case answers**. Correct and incorrect Challenge attempts should differ only in Challenge XP when the same core answers are submitted.
 3. Reload before a Challenge is locked and resume through **Player record**. After locking, reload and open the case again. The stored choice and award should be shown. Trying it in another tab with the same account should show the same locked result.
 4. In two same-account tabs, open the same pending Challenge, choose different answers, and submit nearly simultaneously. Both responses should show the same accepted choice and XP. Repeat with a throwaway test account while dropping or ignoring the first response after the server receives it. Retry or reopen the case to recover the original result.
