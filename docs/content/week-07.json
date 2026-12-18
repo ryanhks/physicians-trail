@@ -1394,10 +1394,10 @@
             "id": "panel-2-result-2",
             "label": "MRI",
             "panel": "Transplant follow-up record",
-            "value": "Faculty image supplied",
+            "value": "Available in Specimens",
             "unit": null,
             "reference": {
-              "label": "Interpret original imaging and correlate clinically"
+              "label": "—"
             }
           },
           {

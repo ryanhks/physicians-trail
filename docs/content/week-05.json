@@ -372,7 +372,7 @@
             "value": 40,
             "unit": "mg/dL",
             "reference": {
-              "label": "7–20 (illustrative)"
+              "label": "7–20"
             },
             "flag": "high"
           },
@@ -504,7 +504,7 @@
             "value": 40,
             "unit": "mg/dL",
             "reference": {
-              "label": "7–20 (illustrative)"
+              "label": "7–20"
             },
             "flag": "high"
           },
@@ -1277,20 +1277,20 @@
             "id": "panel-2-result-1",
             "label": "Abdominal radiograph",
             "panel": "Trauma workup record",
-            "value": "Supplied",
+            "value": "Available in Specimens",
             "unit": null,
             "reference": {
-              "label": "Interpret the faculty image"
+              "label": "—"
             }
           },
           {
             "id": "panel-2-result-2",
             "label": "Abdominal CT",
             "panel": "Trauma workup record",
-            "value": "Supplied",
+            "value": "Available in Specimens",
             "unit": null,
             "reference": {
-              "label": "Interpret the faculty image"
+              "label": "—"
             }
           },
           {

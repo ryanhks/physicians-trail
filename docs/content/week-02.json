@@ -856,7 +856,7 @@
             "MD3 HEM 2 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "The source reported calcium of 15.5 mg/dL and described the CBC trend, low PTH, and marrow findings. Exact CBC, PTH, and marrow values were added for the simulation. The initial CBC is from the earlier visit. The repeat CBC and calcium panel are from the current evaluation. The repeat differential is unavailable. The reference intervals are examples for Alan’s age.",
+        "labNote": "The initial CBC is from the earlier visit. The repeat CBC and calcium panel are from today. A repeat differential is unavailable.",
         "teachingSequence": {
           "id": "alan-cbc-walkthrough",
           "mentor": {
@@ -1709,7 +1709,7 @@
             "MD3 HEM 2 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The source reported hemoglobin 7 g/dL, BUN 30 mg/dL, creatinine 3 mg/dL, and the smear and urine images. The other CBC results, earlier creatinine, pretreatment lysis studies, and expanded examination were added for the simulation. The lysis studies and creatinine of 3 mg/dL are from the same draw before therapy.",
+        "labNote": "The lysis studies and current creatinine are from the same blood draw before leukemia treatment.",
         "teachingSequence": {
           "id": "amy-evidence-tracks",
           "activity": {

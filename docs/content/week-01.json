@@ -1029,7 +1029,6 @@
             "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
           ]
         },
-        "labNote": "Arrival vitals, exam details, and supplemental CBC, chemistry, hemolysis, and urine results were added for the simulation. The original hemoglobin, MCV, bilirubin, and urine dipstick findings are retained. Reference intervals are illustrative.",
         "teachingSequence": {
           "id": "g6pd-guided",
           "observation": {
@@ -2266,7 +2265,6 @@
             "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
           ]
         },
-        "labNote": "Arrival vitals, exam details, supplemental blood counts and electrolytes, and the comparison creatinine were added for the simulation. The original arrival creatinine and hemolysis and urine results are retained. The laboratory reports haptoglobin below the assay’s limit as <10 mg/dL.",
         "teachingSequence": {
           "id": "pnh-chart-comparison",
           "mentor": {
