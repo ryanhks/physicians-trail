@@ -7,20 +7,20 @@
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "location": "Garden Lodge",
+    "art": "week-03-area"
   },
   "transition": "Nurse Hina is on the phone arranging Alan’s transfer. She sets a new chart beside you. “Grover’s back from working overseas. His fever came back, and the lab sent over his blood smear.”",
   "transitionScene": {
     "speaker": "Laboratory Technician",
     "portrait": "scientist",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "Garden Lodge",
+    "art": "week-03-area"
   },
   "debriefScene": {
     "speaker": "Dr. Horio",
     "portrait": "attending",
-    "location": "Coastal clinic · Debrief",
+    "location": "Garden Lodge · Debrief",
     "art": "examination-room"
   },
   "debrief": {
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Alan’s Neighbor",
         "portrait": "week-03-patient-1",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "Garden Lodge · Examination room",
+        "art": "week-03-exam"
       },
       "sourceRefs": [
         "MD3 HEM 3 faculty teaching material · slides 1–2."
@@ -913,8 +913,8 @@
       "scene": {
         "speaker": "Grover Washington",
         "portrait": "week-03-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "Garden Lodge · Examination room",
+        "art": "week-03-exam"
       },
       "sourceRefs": [
         "MD3 HEM 3 faculty teaching material · slides 3–4."

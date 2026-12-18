@@ -70,8 +70,9 @@ export function finaleScreen(step, name, advance, returnToMap) {
   const mentor = scene(horio
     ? { portrait: "attending", speaker: STAFF_NAMES.attending }
     : { portrait: "nephrologist", speaker: STAFF_NAMES.nephrologist }, farewell, { focusable: true });
-  return append(element("section", "interlude"), heading(null, "A Farewell from the Clinic"),
-    append(element("div", "interlude-layout welcome-layout"), sceneArt({ art: "clinic-exterior", location: "Coastal clinic" }),
+  return append(element("section", "interlude"), heading(null, "A Farewell at JABSOM"),
+    append(element("div", "interlude-layout welcome-layout"),
+      sceneArt({ art: "jabsom-entrance", location: "John A. Burns School of Medicine" }),
       append(element("div", "welcome-conversation"), mentor,
         append(element("div", "paper interlude-controls"), button(horio ? "Continue" : "See Credits", advance, controls)))));
 }

@@ -7,20 +7,20 @@
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "location": "Lighthouse Harbor",
+    "art": "week-07-area"
   },
   "transition": "Fred is next. He came in for a routine transplant check and feels fine. Can you find out why the team asked him to come back after his urinalysis?",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "Lighthouse Harbor",
+    "art": "week-07-area"
   },
   "debriefScene": {
     "speaker": "Dr. Limm-Chan",
     "portrait": "nephrologist",
-    "location": "Coastal clinic · Debrief",
+    "location": "Lighthouse Harbor · Debrief",
     "art": "examination-room"
   },
   "debrief": {
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Dr. Jim Beam",
         "portrait": "week-07-patient-1",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "Lighthouse Harbor · Examination room",
+        "art": "week-07-exam"
       },
       "sourceRefs": [
         "MD3 REN 3 faculty teaching material · slides 1–2."
@@ -1030,8 +1030,8 @@
       "scene": {
         "speaker": "Fred Marcus",
         "portrait": "week-07-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "Lighthouse Harbor · Examination room",
+        "art": "week-07-exam"
       },
       "sourceRefs": [
         "MD3 REN 3 faculty teaching material · slides 3–4."

@@ -7,20 +7,20 @@
   "introScene": {
     "speaker": "Dr. Limm-Chan",
     "portrait": "nephrologist",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "location": "East Shore Hospital",
+    "art": "week-05-area"
   },
   "transition": "Eli Navarro is next. He came off his horse and is worried about his back. The team sent over the urine microscopy and abdominal images from his trauma workup.",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "East Shore Hospital",
+    "art": "week-05-area"
   },
   "debriefScene": {
     "speaker": "Dr. Limm-Chan",
     "portrait": "nephrologist",
-    "location": "Coastal clinic · Debrief",
+    "location": "East Shore Hospital · Debrief",
     "art": "examination-room"
   },
   "debrief": {
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Malia Reyes",
         "portrait": "week-05-patient-1",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "East Shore Hospital · Examination room",
+        "art": "week-05-exam"
       },
       "sourceRefs": [
         "MD3 REN 1 faculty teaching material · slides 1–2."
@@ -994,8 +994,8 @@
       "scene": {
         "speaker": "Eli Navarro",
         "portrait": "week-05-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "East Shore Hospital · Examination room",
+        "art": "week-05-exam"
       },
       "sourceRefs": [
         "MD3 REN 1 faculty teaching material · slides 3–4."

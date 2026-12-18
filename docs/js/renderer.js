@@ -223,15 +223,15 @@ export class GameRenderer {
     }
     if (this.profileEnabled) {
       const badges = button("Achievements", () => this.openDialog("achievements"), {
-        className: "nav-button", focusKey: "nav-achievements",
+        className: "nav-button", icon: "achievements", focusKey: "nav-achievements",
       });
       badges.setAttribute("aria-haspopup", "dialog");
       nav.append(badges);
     }
     if (this.rank) nav.append(button("Player Record", () => this.rank.open(), {
-      className: "nav-button", focusKey: "nav-ranked-account",
+      className: "nav-button", icon: "player-record", focusKey: "nav-ranked-account",
     }));
-    if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio"));
+    if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio", "audio"));
 
     append(header, home, nav);
     this.navigation = null;
@@ -282,8 +282,8 @@ export class GameRenderer {
     return append(bar, append(element("div", "masthead-toggle-row"), toggle), panel);
   }
 
-  audioToggle(className, focusKey) {
-    const control = button("Audio", () => this.audio.toggleMute(), { className, focusKey });
+  audioToggle(className, focusKey, icon) {
+    const control = button("Audio", () => this.audio.toggleMute(), { className, focusKey, icon });
     control.dataset.audioToggle = "";
     const status = element("span", "audio-status");
     status.setAttribute("aria-hidden", "true");

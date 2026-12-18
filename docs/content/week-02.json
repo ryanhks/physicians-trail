@@ -7,20 +7,20 @@
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "location": "Chapel Bluff",
+    "art": "week-02-area"
   },
   "transition": "Nurse Hina closes Alan’s chart. “Amy is ready to talk. Her blood work and urine results are in, too.”",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "Chapel Bluff",
+    "art": "week-02-area"
   },
   "debriefScene": {
     "speaker": "Dr. Horio",
     "portrait": "attending",
-    "location": "Coastal clinic · Debrief",
+    "location": "Chapel Bluff · Debrief",
     "art": "examination-room"
   },
   "debrief": {
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Christina Lau",
         "portrait": "alan-mom",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "Chapel Bluff · Examination room",
+        "art": "week-02-exam"
       },
       "sourceRefs": [
         "MD3 HEM 2 faculty teaching material · slides 1–2."
@@ -991,8 +991,8 @@
       "scene": {
         "speaker": "Amy Maeda",
         "portrait": "week-02-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "Chapel Bluff · Examination room",
+        "art": "week-02-exam"
       },
       "sourceRefs": [
         "MD3 HEM 2 faculty teaching material · slides 3–4."
