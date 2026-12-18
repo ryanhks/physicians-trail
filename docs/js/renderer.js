@@ -5,7 +5,8 @@ import { append, button, distractorDetails, element, heading, mentorHint, multil
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
 import { episodeReview } from "./clinical-review.js";
-import { achievementList, episodeAchievements, practiceChallenge, welcomeScreen } from "./milestone-ui.js";
+import { achievementList, episodeAchievements, finaleScreen, practiceChallenge, welcomeScreen } from "./milestone-ui.js";
+import { CHAPTER_IDS } from "./chapter-release.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
@@ -79,6 +80,10 @@ export class GameRenderer {
     return ACTIVE_SCREENS.has(this.state.screen) && this.engine.canResumeEpisode(this.state.currentEpisodeId);
   }
 
+  get campaignComplete() {
+    return CHAPTER_IDS.every((id) => this.clinicalEpisodeIds.has(id) && this.state.completedEpisodes.includes(id));
+  }
+
   findControl(key, scope = this.frame) {
     if (!key) return null;
     return Array.from(scope?.querySelectorAll("[data-focus-key]") ?? []).find(
@@ -112,7 +117,7 @@ export class GameRenderer {
     else this.root.replaceChildren(frame, this.live, this.dialog);
     this.frame = frame;
     this.root.dataset.screen = this.screen;
-    this.audio?.setScreen(this.screen);
+    this.audio?.setScreen(this.screen === "finale" ? "end" : this.screen);
     this.syncAudioControls();
     this.root.setAttribute("aria-busy", "false");
     if (this.live.textContent !== this.notice) this.live.textContent = this.notice;
@@ -148,7 +153,8 @@ export class GameRenderer {
     } else if (action.type === "RETRY") {
       frame.querySelector("button[data-shortcut]:not(:disabled)")?.focus();
     } else if ((priorScreen && priorScreen !== this.screen) || action.type === "NAVIGATE") {
-      frame.querySelector("[data-screen-heading]")?.focus({ preventScroll: true });
+      const dialogue = this.screen === "finale" && frame.querySelector("[data-dialogue-focus]");
+      (dialogue || frame.querySelector("[data-screen-heading]"))?.focus({ preventScroll: true });
       window.scrollTo(0, 0);
     } else {
       this.focusControl(this.findControl(focusKey) ??
@@ -217,15 +223,15 @@ export class GameRenderer {
     }
     if (this.profileEnabled) {
       const badges = button("Achievements", () => this.openDialog("achievements"), {
-        className: "nav-button", focusKey: "nav-achievements",
+        className: "nav-button", icon: "achievements", focusKey: "nav-achievements",
       });
       badges.setAttribute("aria-haspopup", "dialog");
       nav.append(badges);
     }
     if (this.rank) nav.append(button("Player Record", () => this.rank.open(), {
-      className: "nav-button", focusKey: "nav-ranked-account",
+      className: "nav-button", icon: "player-record", focusKey: "nav-ranked-account",
     }));
-    if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio"));
+    if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio", "audio"));
 
     append(header, home, nav);
     this.navigation = null;
@@ -276,8 +282,8 @@ export class GameRenderer {
     return append(bar, append(element("div", "masthead-toggle-row"), toggle), panel);
   }
 
-  audioToggle(className, focusKey) {
-    const control = button("Audio", () => this.audio.toggleMute(), { className, focusKey });
+  audioToggle(className, focusKey, icon) {
+    const control = button("Audio", () => this.audio.toggleMute(), { className, focusKey, icon });
     control.dataset.audioToggle = "";
     const status = element("span", "audio-status");
     status.setAttribute("aria-hidden", "true");
@@ -333,6 +339,11 @@ export class GameRenderer {
       case "final-challenge":
         return append(main, practiceChallenge(this.engine.currentEncounter().clinical, this.engine.clinicalProgress(),
           this.state.nickname, (kind, answer) => this.onAction({ type: "PRACTICE_CHALLENGE", kind, answer })));
+      case "finale":
+        return append(main, finaleScreen(this.finaleStep, this.state.nickname, () => {
+          this.finaleStep++;
+          this.show("finale");
+        }, () => this.openMap()));
       case "intro":
         return append(main, this.renderIntro());
       case "campaign":
@@ -405,6 +416,12 @@ export class GameRenderer {
     }
   }
 
+  showFinale() {
+    if (!this.campaignComplete) return;
+    this.finaleStep = 0;
+    this.show("finale");
+  }
+
   renderCampaign() {
     const page = element("section", "map-screen");
     const description = this.clinicalEpisodeIds.size ? "Choose an available waypoint to start or resume an episode."
@@ -457,7 +474,10 @@ export class GameRenderer {
     }
 
     const selection = this.campaign.find((slot) => slot.slot === this.selectedWaypoint);
-    append(waypoints, title, list, selection && element("p", "map-note", selection.title + " will open in a future episode."));
+    append(waypoints, title, list, selection && element("p", "map-note", selection.title + " will open in a future episode."),
+      this.campaignComplete && button("View Credits", () => this.showFinale(), {
+        className: "game-button amber-button map-credits", focusKey: "map-credits",
+      }));
     return append(page, append(layout, board, waypoints));
   }
 
@@ -600,7 +620,8 @@ export class GameRenderer {
   renderEnd() {
     const episode = this.engine.currentEpisode();
     if (this.clinicalEpisodeIds.has(episode.id) && episode.encounters.length === 2) {
-      return episodeReview(episode, this.engine, () => this.openMap(), () => this.openDialog("codex"), this.rank?.account);
+      return episodeReview(episode, this.engine, () => this.openMap(), () => this.openDialog("codex"), this.rank?.account,
+        this.campaignComplete ? () => this.showFinale() : undefined);
     }
     const encounter = this.engine.currentEncounter();
     const config = encounter?.clinical;
@@ -632,10 +653,11 @@ export class GameRenderer {
   }
 
   renderFooter() {
+    const saveLabel = this.playtest ? "Playtest progress stays on this device" : "Progress stays on this device";
     return append(element("footer", "game-footer"),
       element("span", "", "Number keys to choose · Enter to continue"),
       append(element("span", "save-status"), artImage("save", { className: "ui-icon", eager: true }),
-        element("span", "", this.storageWarning ? "Local save unavailable" : "Progress stays on this device")),
+        element("span", "", this.storageWarning ? "Local save unavailable" : saveLabel)),
     );
   }
 

@@ -6,14 +6,14 @@
   "intro": "George noticed dark urine this morning. He had belly pain last night, and his mother noticed that his eyes looked yellow. He’s ready to talk.",
   "transition": "Patricia arrived with another episode of dark urine and severe fatigue. Ask what happened around each episode.",
   "transitionScene": {
-    "art": "coastal-road",
-    "location": "Coastal clinic grounds",
+    "art": "week-01-area",
+    "location": "Valley Clinic",
     "speaker": "Nurse Hina",
     "portrait": "nurse"
   },
   "debriefScene": {
     "art": "examination-room",
-    "location": "Coastal clinic · Debrief",
+    "location": "Valley Clinic · Debrief",
     "speaker": "Dr. Horio",
     "portrait": "attending"
   },
@@ -30,8 +30,8 @@
       "vignette": "A 22-year-old medical student presents with abdominal pain, yellowing eyes, and dark urine.",
       "patientCaption": "22-year-old medical student",
       "scene": {
-        "art": "examination-room",
-        "location": "Coastal clinic",
+        "art": "week-01-exam",
+        "location": "Valley Clinic · Examination room",
         "speaker": "George Stavos",
         "portrait": "patient-01"
       },
@@ -1029,7 +1029,6 @@
             "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
           ]
         },
-        "labNote": "Arrival vitals, exam details, and supplemental CBC, chemistry, hemolysis, and urine results were added for the simulation. The original hemoglobin, MCV, bilirubin, and urine dipstick findings are retained. Reference intervals are illustrative.",
         "teachingSequence": {
           "id": "g6pd-guided",
           "observation": {
@@ -1178,8 +1177,8 @@
       "vignette": "A 30-year-old woman reports recurrent tea-colored urine and fatigue.",
       "patientCaption": "30-year-old woman",
       "scene": {
-        "art": "examination-room",
-        "location": "Coastal clinic",
+        "art": "week-01-exam",
+        "location": "Valley Clinic · Examination room",
         "speaker": "Patricia Night",
         "portrait": "patient-02"
       },
@@ -2266,7 +2265,6 @@
             "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
           ]
         },
-        "labNote": "Arrival vitals, exam details, supplemental blood counts and electrolytes, and the comparison creatinine were added for the simulation. The original arrival creatinine and hemolysis and urine results are retained. The laboratory reports haptoglobin below the assay’s limit as <10 mg/dL.",
         "teachingSequence": {
           "id": "pnh-chart-comparison",
           "mentor": {
@@ -2431,8 +2429,8 @@
     }
   ],
   "introScene": {
-    "art": "clinic-exterior",
-    "location": "Coastal clinic",
+    "art": "week-01-area",
+    "location": "Valley Clinic",
     "speaker": "Nurse Hina",
     "portrait": "nurse"
   }

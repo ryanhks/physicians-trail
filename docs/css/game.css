@@ -131,7 +131,7 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
 }
 
 .brand-button { padding-inline: 0; color: var(--cream); font: bold 1.28rem/1.15 var(--display); }
-.nav-button { color: var(--muted); font-size: 0.93rem; }
+.nav-button { padding-inline: 0.55rem; color: var(--muted); font-size: 0.93rem; }
 .nav-button:hover, .nav-button[aria-current] { border-color: #687958; background: var(--fern); color: var(--cream); }
 .brand-button:hover { color: var(--glow); }
 .nav-buttons { display: flex; flex-wrap: wrap; gap: 0.3rem; }
@@ -248,6 +248,9 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
 .title-plaque .page-subtitle { max-width: 24rem; color: #e0e4cc; font-size: 1.13rem; }
 .demo-label { margin: 1.4rem 0 1rem; color: #ead4aa; font-size: 0.88rem; font-weight: 650; }
 .title-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+.credits-stage { justify-items: center; text-align: center; }
+.credits-stage .page-subtitle { margin-inline: auto; }
+.credits-creator { margin-block: 1.1rem 1.4rem; color: var(--glow); }
 
 .paper {
   min-width: 0;
@@ -341,6 +344,7 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
 .waypoint-status { grid-column: 2; color: var(--soft-ink); font-size: 0.82rem; font-weight: 600; }
 .waypoint-button.is-available .waypoint-status { color: #305836; }
 .map-note { margin: 0.65rem 0 0; color: var(--soft-ink); font-size: 0.9rem; }
+.map-credits { width: 100%; margin-top: 0.65rem; justify-content: center; }
 
 .encounter-layout {
   display: grid;

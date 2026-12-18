@@ -3,28 +3,28 @@
   "title": "What the Urine Leaves Behind",
   "block": "REN 1",
   "week": 5,
-  "intro": "Malia Reyes was referred from Queen’s. She finished the Honolulu Marathon, then passed out on the shuttle. I have the emergency department notes and the follow-up labs for when you’re ready.",
+  "intro": "I’m Dr. Limm-Chan, the nephrologist. Dr. Horio asked me to help with a few kidney cases. Let’s start with Malia Reyes. She passed out on the shuttle after the Honolulu Marathon. I have her emergency notes from Queen’s and her follow-up labs.",
   "introScene": {
-    "speaker": "Nurse Hina",
-    "portrait": "nurse",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "speaker": "Dr. Limm-Chan",
+    "portrait": "nephrologist",
+    "location": "East Shore Hospital",
+    "art": "week-05-area"
   },
-  "transition": "Our next patient came off his horse. He’s worried about his back, and the team sent over the urine microscopy and the abdominal images from his trauma workup.",
+  "transition": "Eli Navarro is next. He came off his horse and is worried about his back. The team sent over the urine microscopy and abdominal images from his trauma workup.",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "East Shore Hospital",
+    "art": "week-05-area"
   },
   "debriefScene": {
-    "speaker": "Dr. Horio",
-    "portrait": "attending",
-    "location": "Coastal clinic · Debrief",
+    "speaker": "Dr. Limm-Chan",
+    "portrait": "nephrologist",
+    "location": "East Shore Hospital · Debrief",
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Start with what’s actually in the urine. Malia had a positive heme pad with no intact red cells, then developed evidence of tubular injury. The rider had intact red cells and two findings on imaging. His scan tells us what anatomy is there. His history still matters when deciding what caused the bleeding.",
+    "summary": "Start with what’s actually in the urine. Malia had a positive heme pad with no intact red cells, then developed evidence of tubular injury. Eli had intact red cells and two findings on imaging. His scan tells us what anatomy is there. His history still matters when deciding what caused the bleeding.",
     "sources": [
       "MD3 REN 1 faculty teaching material · slides 1–4."
     ],
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Malia Reyes",
         "portrait": "week-05-patient-1",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "East Shore Hospital · Examination room",
+        "art": "week-05-exam"
       },
       "sourceRefs": [
         "MD3 REN 1 faculty teaching material · slides 1–2."
@@ -372,7 +372,7 @@
             "value": 40,
             "unit": "mg/dL",
             "reference": {
-              "label": "7–20 (illustrative)"
+              "label": "7–20"
             },
             "flag": "high"
           },
@@ -504,7 +504,7 @@
             "value": 40,
             "unit": "mg/dL",
             "reference": {
-              "label": "7–20 (illustrative)"
+              "label": "7–20"
             },
             "flag": "high"
           },
@@ -876,8 +876,8 @@
         "teachingSequence": {
           "id": "marathon-renal-trend",
           "mentor": {
-            "speaker": "Dr. Horio",
-            "portrait": "attending"
+            "speaker": "Dr. Limm-Chan",
+            "portrait": "nephrologist"
           },
           "activity": {
             "title": "Compare the Urine and Renal Trends",
@@ -989,13 +989,13 @@
     {
       "id": "week-05-patient-b",
       "title": "The Fall from a Horse",
-      "vignette": "A 25-year-old man was evaluated for lower back pain and an abdominal ache after coming off his horse.",
-      "patientCaption": "25-year-old man",
+      "vignette": "Eli Navarro, 25, was evaluated for lower back pain and an abdominal ache after coming off his horse.",
+      "patientCaption": "Eli Navarro · 25-year-old man",
       "scene": {
-        "speaker": "Patient after a riding injury",
+        "speaker": "Eli Navarro",
         "portrait": "week-05-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "East Shore Hospital · Examination room",
+        "art": "week-05-exam"
       },
       "sourceRefs": [
         "MD3 REN 1 faculty teaching material · slides 3–4."
@@ -1008,7 +1008,7 @@
           "nodes": [
             {
               "id": "intake",
-              "speaker": "Patient after a riding injury",
+              "speaker": "Eli Navarro",
               "text": "My back started hurting after I came off the horse. I figured I’d be sore, but there’s this dull ache in my belly too. That’s what made me get checked.",
               "portrait": "week-05-patient-2",
               "choices": [
@@ -1056,7 +1056,7 @@
             },
             {
               "id": "history-1",
-              "speaker": "Patient after a riding injury",
+              "speaker": "Eli Navarro",
               "portrait": "week-05-patient-2",
               "text": "It’s strongest across my lower back. The ache in my belly is harder to point to. Both started after the fall.",
               "choices": [
@@ -1069,7 +1069,7 @@
             },
             {
               "id": "history-2",
-              "speaker": "Patient after a riding injury",
+              "speaker": "Eli Navarro",
               "portrait": "week-05-patient-2",
               "text": "No, nothing I’ve been getting treated for. This started after the fall.",
               "choices": [
@@ -1082,7 +1082,7 @@
             },
             {
               "id": "history-3",
-              "speaker": "Patient after a riding injury",
+              "speaker": "Eli Navarro",
               "portrait": "week-05-patient-2",
               "text": "The horse turned and I came off sideways. I hit the ground hard across my side and back. I was able to get up on my own.",
               "choices": [
@@ -1095,7 +1095,7 @@
             },
             {
               "id": "history-4",
-              "speaker": "Patient after a riding injury",
+              "speaker": "Eli Navarro",
               "portrait": "week-05-patient-2",
               "text": "It hasn’t looked red to me. I’ve been able to go, and it hasn’t burned.",
               "choices": [
@@ -1108,7 +1108,7 @@
             },
             {
               "id": "history-5",
-              "speaker": "Patient after a riding injury",
+              "speaker": "Eli Navarro",
               "portrait": "week-05-patient-2",
               "text": "No. I’ve never had a kidney stone that I know of. This is the first time I’ve had that back pain and the ache in my belly together.",
               "choices": [
@@ -1277,20 +1277,20 @@
             "id": "panel-2-result-1",
             "label": "Abdominal radiograph",
             "panel": "Trauma workup record",
-            "value": "Supplied",
+            "value": "Available in Specimens",
             "unit": null,
             "reference": {
-              "label": "Interpret the faculty image"
+              "label": "—"
             }
           },
           {
             "id": "panel-2-result-2",
             "label": "Abdominal CT",
             "panel": "Trauma workup record",
-            "value": "Supplied",
+            "value": "Available in Specimens",
             "unit": null,
             "reference": {
-              "label": "Interpret the faculty image"
+              "label": "—"
             }
           },
           {
@@ -1480,7 +1480,7 @@
             "id": "connect-evidence",
             "type": "single",
             "title": "Explain the Findings after the Fall",
-            "prompt": "The rider asks whether the joined kidneys explain the blood in his urine. Which explanation best fits what is known so far?",
+            "prompt": "Eli asks whether the joined kidneys explain the blood in his urine. Which explanation best fits what is known so far?",
             "objectives": [
               "Separate a congenital imaging finding from the possible causes of hematuria after a new injury."
             ],
@@ -1520,34 +1520,34 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Use Microscopy to Test the Meaning of Heme",
-            "prompt": "Imagine that the rider’s dipstick is heme positive, just as Malia’s was. What result would distinguish hematuria in the rider from Malia’s likely pigmenturia?",
+            "prompt": "Imagine that Eli’s dipstick is heme positive, just as Malia’s was. What result would distinguish Eli’s hematuria from Malia’s likely pigmenturia?",
             "objectives": [
-              "Imagine that the rider’s dipstick is heme positive, just as Malia’s was. What result would distinguish hematuria in the rider from Malia’s likely pigmenturia?"
+              "Imagine that Eli’s dipstick is heme positive, just as Malia’s was. What result would distinguish Eli’s hematuria from Malia’s likely pigmenturia?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "The rider’s urine is visibly darker than Malia’s.",
+                "label": "Eli’s urine is visibly darker than Malia’s.",
                 "distractorExplanation": "Different pigments and intact red cells can darken the urine. Appearance alone does not identify what is present."
               },
               {
                 "id": "option-1",
-                "label": "The rider has many intact red cells on urine microscopy."
+                "label": "Eli has many intact red cells on urine microscopy."
               },
               {
                 "id": "option-2",
-                "label": "The rider’s dipstick shows a strongly positive heme reaction.",
+                "label": "Eli’s dipstick shows a strongly positive heme reaction.",
                 "distractorExplanation": "Either red cells or dissolved pigment can give a strong heme reaction. The grade alone does not distinguish them."
               },
               {
                 "id": "option-4",
-                "label": "The rider’s urine has a higher specific gravity.",
+                "label": "Eli’s urine has a higher specific gravity.",
                 "feedback": "Specific gravity measures concentration. The presence of intact red cells on microscopy supports bleeding into the urinary tract.",
                 "distractorExplanation": "Specific gravity measures concentration. The presence of intact red cells on microscopy supports bleeding into the urinary tract."
               }
             ],
             "correct": "option-1",
-            "explanation": "The rider’s urine contains 35 intact red cells per high-power field, which establishes hematuria. A heme pad reacts to intact red cells as well as dissolved pigments. Microscopy helps distinguish the two.",
+            "explanation": "Eli’s urine contains 35 intact red cells per high-power field, which establishes hematuria. A heme pad reacts to intact red cells as well as dissolved pigments. Microscopy helps distinguish the two.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1618,8 +1618,8 @@
         "teachingSequence": {
           "id": "riding-trauma-anatomy",
           "mentor": {
-            "speaker": "Dr. Horio",
-            "portrait": "attending"
+            "speaker": "Dr. Limm-Chan",
+            "portrait": "nephrologist"
           },
           "activity": {
             "title": "Trace the Kidney Anatomy",

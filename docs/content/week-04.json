@@ -7,20 +7,20 @@
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "location": "River Crossing",
+    "art": "week-04-area"
   },
   "transition": "Peter’s brought the lab report and two images. He’s had a few appointments already, but he’s still waiting to hear what the biopsy found.",
   "transitionScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "River Crossing",
+    "art": "week-04-area"
   },
   "debriefScene": {
     "speaker": "Dr. Horio",
     "portrait": "attending",
-    "location": "Coastal clinic · Debrief",
+    "location": "River Crossing · Debrief",
     "art": "examination-room"
   },
   "debrief": {
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Carrie Carr",
         "portrait": "carrie-carr",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "River Crossing · Examination room",
+        "art": "week-04-exam"
       },
       "sourceRefs": [
         "MD3 HEM 4 faculty teaching material · slides 1–2."
@@ -870,8 +870,8 @@
       "scene": {
         "speaker": "Peter Schiff",
         "portrait": "week-04-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "River Crossing · Examination room",
+        "art": "week-04-exam"
       },
       "sourceRefs": [
         "MD3 HEM 4 faculty teaching material · slides 3–4."

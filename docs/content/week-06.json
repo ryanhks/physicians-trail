@@ -7,20 +7,20 @@
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
-    "location": "Coastal clinic · Intake",
-    "art": "clinic-exterior"
+    "location": "South Cove",
+    "art": "week-06-area"
   },
   "transition": "I’ve pulled up Ben’s protein tracing and the kidney biopsy from his outside workup. He’s waiting to talk. You can ask him what led to the referral before you open the reports.",
   "transitionScene": {
     "speaker": "Laboratory Technician",
     "portrait": "scientist",
-    "location": "Coastal clinic · Between referrals",
-    "art": "coastal-road"
+    "location": "South Cove",
+    "art": "week-06-area"
   },
   "debriefScene": {
-    "speaker": "Dr. Horio",
-    "portrait": "attending",
-    "location": "Coastal clinic · Debrief",
+    "speaker": "Dr. Limm-Chan",
+    "portrait": "nephrologist",
+    "location": "South Cove · Debrief",
     "art": "examination-room"
   },
   "debrief": {
@@ -40,8 +40,8 @@
       "scene": {
         "speaker": "Hans Schumann",
         "portrait": "week-06-patient-1",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "South Cove · Examination room",
+        "art": "week-06-exam"
       },
       "sourceRefs": [
         "MD3 REN 2 faculty teaching material · slides 1–2."
@@ -850,8 +850,8 @@
         "teachingSequence": {
           "id": "hans-lung-kidney",
           "mentor": {
-            "speaker": "Dr. Horio",
-            "portrait": "attending"
+            "speaker": "Dr. Limm-Chan",
+            "portrait": "nephrologist"
           },
           "activity": {
             "title": "Connect Lung and Kidney Clues",
@@ -963,8 +963,8 @@
       "scene": {
         "speaker": "Ben Jones",
         "portrait": "week-06-patient-2",
-        "location": "Coastal clinic · Examination room",
-        "art": "examination-room"
+        "location": "South Cove · Examination room",
+        "art": "week-06-exam"
       },
       "sourceRefs": [
         "MD3 REN 2 faculty teaching material · slides 3–4."
@@ -1801,8 +1801,8 @@
         "teachingSequence": {
           "id": "ben-protein-evidence",
           "mentor": {
-            "speaker": "Dr. Horio",
-            "portrait": "attending"
+            "speaker": "Dr. Limm-Chan",
+            "portrait": "nephrologist"
           },
           "activity": {
             "title": "Sort the Protein Findings",

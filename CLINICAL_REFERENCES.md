@@ -1,6 +1,6 @@
 # Physician’s Trail clinical references
 
-This guide accompanies the revised labs, vital signs, and physical exams for the 14 patient encounters. The numerical additions are fictional teaching measurements. The references support the clinical patterns, available tests, and representative reference intervals. See the [measurement notes](#measurement-notes-for-weeks-3-to-7) for details about the later cases. Reference intervals can vary with age, assay, and laboratory.
+This guide accompanies the revised labs, vital signs, and physical exams for the 14 patient encounters. The numerical additions are fictional teaching measurements. The references support the clinical patterns, available tests, and representative reference intervals. The [measurement notes](#measurement-notes) identify source findings and simulated additions for each case. Reference intervals can vary with age, assay, and laboratory.
 
 ## General reference intervals
 
@@ -91,12 +91,16 @@ This guide accompanies the revised labs, vital signs, and physical exams for the
 - Warren H, Olsburgh J. *Management of Renal Cell Carcinoma and Other Renal Masses in the Kidney Graft*. Current Urology Reports. 2020;21:8. Supports evaluating the mass and its relation to graft tissue even when creatinine is stable. The simulated comparison values are 1.36 and 1.39 mg/dL. [Review](https://doi.org/10.1007/s11934-020-0959-4)
 - National Kidney Foundation, *CKD-EPI Creatinine Equation (2021)*. The adult creatinine equation gives estimated GFRs of 58 and 56 mL/min/1.73 m² for Fred’s comparison and current measurements. [Equation and reference](https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021)
 
-## Measurement notes for Weeks 3 to 7
+## Measurement notes
 
-Vital signs, exam details, and reference intervals include illustrative additions. Use the chart notes for the Week 1 and 2 measurements.
+Vital signs, exam details, and reference intervals include illustrative additions.
 
 | Encounter | Faculty case findings | Simulated measurements |
 | --- | --- | --- |
+| George Stavos | Hemoglobin, MCV, bilirubin, and urine dipstick results | Supplemental CBC and chemistry, hemolysis studies, and urine microscopy |
+| Patricia Night | Arrival creatinine and the original hemolysis and urine results | Supplemental blood counts and electrolytes, and the earlier creatinine used for comparison |
+| Alan Lau | Calcium of 15.5 mg/dL, declining blood counts, low PTH, and qualitative marrow findings | Exact initial and repeat CBC, PTH, and marrow measurements |
+| Amy Maeda | Hemoglobin of 7 g/dL, BUN of 30 mg/dL, creatinine of 3 mg/dL, and the smear and urine images | Additional CBC measurements, earlier creatinine, and pretreatment lysis studies |
 | Alan Spelan | Anemia, platelet count, haptoglobin reporting limit, LDH, kidney results, cultures, and qualitative clotting findings | Clotting times, D-dimer, fibrinogen, white count, and the later ADAMTS13 activity |
 | Grover Washington | Image, dark urine, and final diagnoses | Blood counts, urinalysis, hemolysis markers, prior hemoglobin fractions, and the receiving laboratory’s post-referral species and parasitemia results |
 | Ogden Carr | Original tracing and WBC of 20 ×10³/µL | Quantitative differential, renal screening, immunoglobulins, and B-cell count |

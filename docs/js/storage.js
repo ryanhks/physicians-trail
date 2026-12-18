@@ -13,7 +13,7 @@ export function getBrowserStorage() {
   }
 }
 
-export function createStorage(adapter = getBrowserStorage()) {
+export function createStorage(adapter = getBrowserStorage(), key = STORAGE_KEY) {
   return {
     load() {
       if (!adapter) {
@@ -21,7 +21,7 @@ export function createStorage(adapter = getBrowserStorage()) {
       }
 
       try {
-        const raw = adapter.getItem(STORAGE_KEY);
+        const raw = adapter.getItem(key);
         if (raw === null) {
           return { ok: true, value: null, error: null };
         }
@@ -44,7 +44,7 @@ export function createStorage(adapter = getBrowserStorage()) {
 
       try {
         adapter.setItem(
-          STORAGE_KEY,
+          key,
           JSON.stringify({ storageVersion: STORAGE_VERSION, state }),
         );
         return { ok: true, value: state, error: null };
@@ -59,7 +59,7 @@ export function createStorage(adapter = getBrowserStorage()) {
       }
 
       try {
-        adapter.removeItem(STORAGE_KEY);
+        adapter.removeItem(key);
         return { ok: true, value: null, error: null };
       } catch {
         return unavailable("Saved progress could not be cleared.");

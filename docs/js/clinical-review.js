@@ -2,7 +2,7 @@ import { assessments, scoreSummary } from "./clinical-engine.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
 import { episodeAchievements } from "./milestone-ui.js";
 
-export function episodeReview(episode, engine, returnToMap, openCodex, account) {
+export function episodeReview(episode, engine, returnToMap, openCodex, account, openFinale) {
   const cases = episode.encounters.map((encounter) => ({
     encounter,
     cap: assessments(encounter.clinical).reduce((xp, task) => xp + task.xp, 0),
@@ -24,8 +24,14 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account) 
     element("p", "chart-count", "First attempts: " + totals.first + " correct of " + totals.attempts),
     ranked && element("p", "", "Ranked unit score: " + ranked.baseXp + " base XP + " + ranked.challengeXp + " Challenge XP = " + ranked.totalXp + " XP"),
     episodeAchievements(engine.state.achievements, episode.id),
-    button("Return to island map", returnToMap, { className: "game-button amber-button", shortcut: 1, primary: true }),
-    button("Open medical codex", openCodex, { className: "game-button", icon: "codex", shortcut: 2 }),
+    openFinale && button("Continue to the Credits", openFinale, {
+      className: "game-button amber-button", shortcut: 1, primary: true,
+    }),
+    button("Return to island map", returnToMap, {
+      className: openFinale ? "game-button" : "game-button amber-button",
+      shortcut: openFinale ? 2 : 1, primary: !openFinale,
+    }),
+    button("Open medical codex", openCodex, { className: "game-button", icon: "codex", shortcut: openFinale ? 3 : 2 }),
   );
   const comparison = element("div", "episode-review-cases");
   for (const [index, { encounter, cap, score }] of cases.entries()) {

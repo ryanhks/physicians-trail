@@ -179,7 +179,8 @@
         {"id": "alternative", "label": "Whether there is hydronephrosis from obstruction of the graft collecting system.", "distractorExplanation": "Hydronephrosis can prompt its own workup. Feasibility of graft preservation depends more directly on where the mass is and how far it extends."}
       ],
       "correct": "link-evidence",
-      "explanation": "The size, location, and extent of the mass help determine whether a graft-sparing operation is feasible. Creatinine reflects kidney function, and hematuria can be intermittent. Neither can tell you whether the lesion is confined or safely removable."
+      "explanation": "The size, location, and extent of the mass help determine whether a graft-sparing operation is feasible. Creatinine reflects kidney function, and hematuria can be intermittent. Neither can tell you whether the lesion is confined or safely removable.",
+      "bonusXp": 60
     }
   }
 }

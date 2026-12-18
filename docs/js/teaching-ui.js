@@ -1,4 +1,5 @@
 import { assessmentForm } from "./assessment-ui.js";
+import { displaySpeaker } from "./art.js";
 import { availableSpecimens, availableTask, canCompleteClinical, canStartMastery, chartFindings, eligible, labResults, masteryTask } from "./clinical-engine.js";
 import { singleChoiceForm } from "./milestone-ui.js";
 import { append, button, element, multilineText, scene } from "./ui.js";
@@ -150,7 +151,7 @@ export function guidedSpecimen(ctx, specimen) {
   const step = sequence.steps[stepIndex];
   if (step) {
     const choice = observation.choices.find(({ id }) => id === answer);
-    return append(element("section", "guided-specimen"), focusHeading("Dr. Horio’s walkthrough"),
+    return append(element("section", "guided-specimen"), focusHeading(displaySpeaker(sequence.mentor.speaker) + "’s walkthrough"),
       append(element("div", "teaching-layout"), image, teachingStep(ctx, step, stepIndex === 0 && choice.feedback)));
   }
 
@@ -159,7 +160,7 @@ export function guidedSpecimen(ctx, specimen) {
 
 export function masteryWorkspace(ctx) {
   const { config, progress } = ctx;
-  const order = config.teachingSequence.mastery.order;
+  const { mastery: { order }, mentor } = config.teachingSequence;
   const task = masteryTask(config, progress);
   const panel = append(element("div", "paper clinical-workspace"), focusHeading("Mastery Check"));
   if (!task || !availableTask(config, progress, task)) {
@@ -168,7 +169,7 @@ export function masteryWorkspace(ctx) {
   const index = order.indexOf(task.id);
   const feedback = progress.review[task.id];
   const assessment = assessmentForm(task, progress, (response) => ctx.action("submit", { id: task.id, response }),
-    { diagnosis: task.id === config.diagnosis.id });
+    { diagnosis: task.id === config.diagnosis.id, mentor });
   const specimen = task.type === "image" && availableSpecimens(config, progress).find(({ id }) => id === task.specimenId);
   const hotspots = specimen && task.interaction === "hotspot" && !feedback?.correct
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, progress) && task.options.some(({ id }) => id === marker.id)) : [];

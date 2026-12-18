@@ -171,6 +171,9 @@ export function restoreClinicalProgress(config, saved) {
       progress.teaching.stepId = resume?.id ?? (progress.teaching.walkthroughComplete ? null : sequence.steps[0].id);
       if (progress.teaching.walkthroughComplete && teaching.masteryStarted === true) {
         progress.teaching.masteryStarted = true;
+        if (!sequence.mastery.order.includes(progress.challengeId)) {
+          progress.challengeId = masteryTask(config, progress).id;
+        }
         if (saved.tab === "mastery") progress.tab = "mastery";
       }
     }
