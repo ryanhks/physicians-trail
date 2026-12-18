@@ -54,7 +54,7 @@ function findingText(finding, category) {
   return block;
 }
 
-function investigationCard(ctx, item, index, latest) {
+function investigationCard(ctx, item, index) {
   const completed = ctx.progress.investigated.includes(item.id);
   const locked = !eligible(item, ctx.progress);
   const row = element("div", "investigation-card");
@@ -76,22 +76,14 @@ function investigationCard(ctx, item, index, latest) {
     }
     if (item.testIds?.length) result.append(element("p", "", "See the readings in the Lab and field notebook."));
     if (item.specimenIds?.length) result.append(element("p", "", "See the released images in Specimens and the field notebook."));
-    if (item.findingIds?.length) {
-      const details = append(element("details", "hint investigation-details"),
-        element("summary", "", "View findings"), result);
-      details.name = "investigation-results";
-      details.open = item.category !== "labs" && item.id === latest;
-      row.append(details);
-    }
+    row.append(result);
   }
   return row;
 }
 
 function investigations(ctx, filter) {
   const group = element("div", "investigation-list");
-  const items = ctx.config.investigations.filter(filter);
-  const latest = ctx.progress.investigated.findLast((id) => items.some((item) => item.id === id));
-  items.forEach((item, index) => group.append(investigationCard(ctx, item, index, latest)));
+  ctx.config.investigations.filter(filter).forEach((item, index) => group.append(investigationCard(ctx, item, index)));
   return group;
 }
 
@@ -155,7 +147,6 @@ export function clinicalChart(ctx, { full = false, titleTag = "h2", editable = t
     body.append(collapsible("Your notes", learner, key + "notes", ctx.chartSections));
   }
   chart.append(body);
-  if (!full) chart.append(button("Open full notebook", ctx.openChart, { className: "game-button", icon: "notebook", focusKey: "open-chart" }));
   return chart;
 }
 
@@ -222,12 +213,8 @@ function specimenWorkspace(ctx) {
   }
   const guided = ctx.config.teachingSequence;
   if (guided) {
-    const observing = specimen.id === guided.observation?.specimenId;
-    if (observing) panel.replaceChildren();
     return append(panel, specimens.length > 1 && picker,
-      observing ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
-      actions.querySelector("button:not(:disabled)") &&
-        actions.querySelector("button:not(:disabled)") &&
+      specimen.id === guided.observation?.specimenId ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
       append(element("details", "hint"), element("summary", "", "Image requests"), actions));
   }
   const imageTasks = ctx.config.challenges.filter((task) => task.specimenId === specimen.id && availableTask(ctx.config, ctx.progress, task));
@@ -238,7 +225,7 @@ function specimenWorkspace(ctx) {
   const hotspots = imageTask?.interaction === "hotspot" && !ctx.progress.review[imageTask.id]?.correct
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, ctx.progress) && imageTask.options.some(({ id }) => id === marker.id))
     : [];
-  if (specimens.length > 1) panel.append(picker);
+  append(panel, picker, imageWorkstation(specimen, ctx.progress, hotspots, assessment?.choose));
   if (imageTasks.length > 1) {
     const questions = element("div", "specimen-picker");
     for (const task of imageTasks) {
@@ -250,9 +237,8 @@ function specimenWorkspace(ctx) {
     }
     panel.append(questions);
   }
-  const image = imageWorkstation(specimen, ctx.progress, hotspots, assessment?.choose);
-  return append(panel, assessment ? append(element("div", "evidence-workspace"), image, assessment.node) : image,
-    append(element("details", "hint"), element("summary", "", "Image requests"), actions));
+  return append(panel, assessment?.node, append(element("details", "hint"),
+    element("summary", "", "Image requests"), actions));
 }
 
 function challengeWorkspace(ctx) {
@@ -295,19 +281,11 @@ function workspace(ctx) {
           ? "History is recorded in Dialogue. Review other available findings here."
           : "Choose observations in any available order. Findings are logged once."),
         investigations(ctx, (item) => item.category !== "labs" && item.category !== "imaging" && !item.dialogueOnly));
-    case "laboratory": {
-      const requests = append(element("section", "lab-requests"), element("h3", "panel-title", "Lab requests"),
-        investigations(ctx, (item) => item.category === "labs"));
-      const results = labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations, {
-        compact: true,
-        latestRequest: ctx.progress.investigated.findLast((id) =>
-          ctx.config.investigations.some((item) => item.id === id && item.category === "labs")),
-      });
+    case "laboratory":
       return append(panel, panelHeading("Laboratory"),
-        append(element("div", "evidence-workspace lab-workspace"), requests, results),
-        ctx.config.labNote && append(element("details", "hint"), element("summary", "", "Lab note"),
-          multilineText("p", "", ctx.config.labNote)));
-    }
+        investigations(ctx, (item) => item.category === "labs"),
+        ctx.config.labNote && multilineText("p", "muted-copy", ctx.config.labNote),
+        labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations));
     case "specimens":
       return specimenWorkspace(ctx);
     case "diagnosis": {
@@ -363,7 +341,9 @@ export function clinicalEncounter(ctx) {
   const { title, patientCaption, vignette } = ctx.encounter;
   const header = append(element("div", "clinical-encounter-header"),
     heading(training ? "Fictional training encounter · Nonclinical" : null, title, patientCaption ?? vignette), nav);
-  return append(page, header, workspace(ctx), actions);
+  const primary = append(element("div", "clinical-primary"), workspace(ctx), actions);
+  const notebook = append(element("aside", "clinical-sidebar"), clinicalChart(ctx));
+  return append(page, header, append(element("div", "clinical-layout"), primary, notebook));
 }
 
 export function codexPanel(entries, close) {

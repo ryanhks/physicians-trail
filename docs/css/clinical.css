@@ -1,3 +1,12 @@
+.clinical-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(15.5rem, 24%);
+  gap: 1rem;
+  align-items: start;
+}
+.clinical-primary, .clinical-sidebar, .clinical-workspace { min-width: 0; }
+.clinical-sidebar { display: grid; gap: 0.8rem; }
+
 .clinical-encounter-header {
   display: grid;
   align-items: center;
@@ -36,25 +45,7 @@
   align-items: start;
   gap: 0.75rem;
 }
-.clinical-dialogue-layout .scene-frame { max-height: 38svh; }
-.clinical-workspace, .dialogue-choices { padding: 0.75rem 0.9rem; }
-.evidence-workspace {
-  display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  align-items: start;
-  gap: 0.85rem;
-  margin-top: 0.55rem;
-}
-.evidence-workspace > * { min-width: 0; }
-.lab-workspace { grid-template-columns: minmax(13rem, 0.68fr) minmax(0, 1.32fr); }
-.lab-requests .investigation-list { grid-template-columns: minmax(0, 1fr); }
-.lab-requests .investigation-card { padding: 0; border: 0; background: transparent; }
-.lab-requests .investigation-category { display: none; }
-.lab-requests .investigation-result { padding: 0.2rem 0.45rem; }
-.lab-panel-select { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.55rem; margin-bottom: 0.55rem; }
-.comparison-cards { display: grid; gap: 0.55rem; }
-.mastery-task > .game-button { margin-top: 0.55rem; }
-.evidence-workspace :is(.image-workstation, .assessment, .dialogue-panel) { margin-top: 0; }
+.clinical-workspace, .dialogue-choices, .clinical-sidebar .clinical-chart { padding: 0.85rem 1rem; }
 .clinical-encounter .speech:focus, [data-clinical-feedback]:focus,
 [data-investigation-result]:focus, [data-clinical-panel-heading]:focus { outline: none; }
 .reveal-line {
@@ -72,13 +63,13 @@
   font-size: 0.82rem;
   font-weight: 800;
 }
-.investigation-list:has(.investigation-details[open]) { align-items: start; }
 .investigation-result { padding-inline: 0.15rem; }
 .investigation-result p { margin: 0.35rem 0 0; color: var(--soft-ink); }
 .exam-findings { display: grid; gap: 0.32rem; margin-top: 0.25rem; }
 .exam-findings .exam-system { margin: 0; line-height: 1.45; }
 .exam-system strong { color: var(--ink); }
 .clinical-chart-body { display: grid; gap: 0.45rem; margin: 0.5rem 0; }
+.clinical-sidebar .clinical-chart-body { max-height: min(48vh, 24rem); overflow-y: auto; }
 .chart-section { border-bottom: 1px dotted #b39563; padding: 0.32rem 0; }
 .chart-section > summary { cursor: pointer; color: #304f36; font-weight: 750; }
 .chart-link {
@@ -142,13 +133,6 @@
 .response-order { margin: 0.3rem 0 0.35rem; padding-left: 1.4rem; }
 .order-workspace { margin-top: 0.55rem; padding: 0.5rem; border-radius: 0.32rem; background: #f5e8c5; }
 .order-workspace p { margin: 0.1rem 0; }
-.sequence-workspace {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 0.65rem;
-}
-.sequence-workspace > * { margin-top: 0; }
 .response-status { color: var(--soft-ink); font-size: 0.9rem; }
 .match-row { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 1.5fr); align-items: center; gap: 0.5rem; }
 .challenge-menu, .specimen-picker, .workstation-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.38rem; margin: 0.6rem 0; }
@@ -169,7 +153,7 @@
 .image-workstation { margin-top: 0.75rem; }
 .image-workstation .panel-title { margin-bottom: 0.35rem; }
 .workstation-viewport {
-  --workstation-height: clamp(9rem, 30svh, 22rem);
+  --workstation-height: clamp(16rem, 45vh, 29rem);
   position: relative;
   display: grid;
   place-items: center;
@@ -236,10 +220,8 @@
   gap: 0.9rem;
   margin-top: 0.6rem;
 }
-.teaching-script .assessment-type { margin-block: 0 0.3rem; }
-.teaching-feedback { margin: 0.35rem 0 0.5rem; padding: 0.45rem 0.6rem; }
-.teaching-script .scene { margin-block: 0.4rem 0; }
-.teaching-script .game-button { margin-top: 0.35rem; }
+.teaching-script .assessment-type { margin-block: 0.55rem 0; }
+.teaching-feedback { margin: 0.45rem 0; padding: 0.6rem 0.75rem; }
 .teaching-diagram { display: grid; gap: 0.6rem; list-style: none; }
 .teaching-diagram li {
   position: relative;
@@ -258,16 +240,9 @@
 }
 .teaching-diagram li:last-child { color: #284939; background: #e5edcd; font-weight: 750; }
 .teaching-evidence { padding: 0.75rem; }
-.teaching-evidence dl {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  gap: 0.25rem 0.55rem;
-  margin-block: 0.35rem 0;
-}
+.teaching-evidence dl { margin-block: 0.45rem 0; }
 .teaching-evidence dt { font-weight: 750; }
-.teaching-evidence dd { margin: 0; }
-.teaching-evidence > p { margin-block: 0.3rem 0; }
-.teaching-evidence .image-workstation > .workstation-viewport { --workstation-height: clamp(8rem, 27svh, 20rem); }
+.teaching-evidence dd { margin: 0.1rem 0 0.55rem; }
 .teaching-timeline { padding-inline-start: 1.3rem; }
 .teaching-timeline li + li { margin-top: 0.65rem; }
 .teaching-timeline p { margin: 0.2rem 0; }
@@ -331,52 +306,24 @@
 .episode-review-case p { margin-bottom: 0; }
 .episode-review-case p:not([class]) { margin-top: 0.16rem; }
 
-@media (min-width: 49.001rem) {
-  .assessment-options:has(.assessment-choice) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .comparison-cards .teaching-evidence > dl { grid-template-columns: repeat(2, minmax(0, 1fr) minmax(0, 0.85fr)); }
-  .teaching-diagram {
-    grid-auto-flow: column;
-    grid-auto-columns: minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .teaching-diagram li + li::before {
-    top: calc(50% - 0.2rem);
-    left: -0.48rem;
-    border: 0.2rem solid transparent;
-    border-left-color: #826846;
-  }
+@media (max-width: 49rem) {
+  .episode-review-overview, .episode-review-cases, .teaching-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 64rem) {
+  .clinical-layout { grid-template-columns: minmax(0, 1fr); }
+  .clinical-sidebar .clinical-chart-body { max-height: none; }
+}
+@media (max-width: 41rem) {
+  .clinical-dialogue-layout, .investigation-list { grid-template-columns: minmax(0, 1fr); }
+  .match-row { grid-template-columns: minmax(0, 1fr); gap: 0.12rem; }
 }
 
 @media (min-width: 49.001rem) and (max-height: 54rem) {
   .clinical-nav .game-button { min-height: 2.25rem; }
-  .teaching-evidence { padding: 0.48rem 0.6rem; }
-  .teaching-evidence dl { line-height: 1.28; }
-  .teaching-script .dialogue-panel { margin-top: 0; }
-  .teaching-script .portrait { width: min(22%, 3.25rem); }
-  .teaching-script :is(.dialogue-text, .teaching-feedback, .teaching-diagram, .teaching-evidence) { line-height: 1.3; }
-  .lab-requests .investigation-list { gap: 0.35rem; }
-  .lab-scroll .lab-table :is(th, td) { padding-block: 0.3rem; }
-  .teaching-script .trail-fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.15rem 0.55rem; }
 }
 
 @media (min-width: 64rem) {
   .clinical-encounter-header { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .clinical-nav { justify-content: flex-end; }
-}
-
-@media (min-width: 64rem) and (max-height: 46rem) {
-  .game-frame:has(.clinical-encounter) .game-footer { display: none; }
-  .exam-findings .exam-system { line-height: 1.3; }
-  .workstation-viewport { --workstation-height: clamp(8rem, 25svh, 16rem); }
-  .investigation-list { gap: 0.35rem; }
-}
-
-@media (max-width: 49rem) {
-  .episode-review-overview, .episode-review-cases, .teaching-layout, .evidence-workspace, .sequence-workspace {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-@media (max-width: 41rem) {
-  .clinical-dialogue-layout, .investigation-list { grid-template-columns: minmax(0, 1fr); }
-  .match-row { grid-template-columns: minmax(0, 1fr); gap: 0.12rem; }
 }
