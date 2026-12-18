@@ -234,201 +234,200 @@
             ],
             "dialogueOnly": true
           },
-          
-        {
-          "id": "record-exam",
-          "category": "exam",
-          "label": "Perform focused physical examination",
-          "findingIds": [
-            "exam"
-          ]
-        },
-        {
-          "id": "review-labs",
-          "category": "labs",
-          "label": "Review CBC with differential",
-          "testIds": [
-            "hgb",
-            "mcv"
-          ]
-        },
-        {
-          "id": "review-lft",
-          "category": "labs",
-          "label": "Review liver function tests",
-          "testIds": [
-            "total-bilirubin",
-            "direct-bilirubin",
-            "indirect-bilirubin"
-          ]
-        },
-        {
-          "id": "review-ua",
-          "category": "labs",
-          "label": "Review urinalysis",
-          "testIds": [
-            "ua-ph",
-            "ua-blood",
-            "ua-protein",
-            "ua-glucose",
-            "ua-ketones",
-            "ua-bilirubin",
-            "ua-urobilinogen",
-            "ua-nitrite",
-            "ua-leukocyte-esterase"
-          ]
-        },
-        {
-          "id": "review-smear",
-          "category": "imaging",
-          "label": "Examine peripheral blood smear",
-          "specimenIds": [
-            "smear"
-          ]
-        }
-      ],
-      "tests": [
-        {
-          "id": "hgb",
-          "label": "Hemoglobin",
-          "value": 7.1,
-          "unit": "g/dL",
-          "reference": {
-            "label": "13.5–17.5"
+          {
+            "id": "record-exam",
+            "category": "exam",
+            "label": "Perform focused physical examination",
+            "findingIds": [
+              "exam"
+            ]
           },
-          "flag": "low"
-        },
-        {
-          "id": "mcv",
-          "label": "Mean corpuscular volume",
-          "value": 82,
-          "unit": "fL",
-          "reference": {
-            "label": "80–100"
+          {
+            "id": "review-labs",
+            "category": "labs",
+            "label": "Review CBC with differential",
+            "testIds": [
+              "hgb",
+              "mcv"
+            ]
           },
-          "flag": "normal"
-        },
-        {
-          "id": "total-bilirubin",
-          "label": "Total bilirubin",
-          "value": 7.2,
-          "unit": "mg/dL",
-          "reference": {
-            "label": "0.1–1.3"
+          {
+            "id": "review-lft",
+            "category": "labs",
+            "label": "Review liver function tests",
+            "testIds": [
+              "total-bilirubin",
+              "direct-bilirubin",
+              "indirect-bilirubin"
+            ]
           },
-          "flag": "high"
-        },
-        {
-          "id": "direct-bilirubin",
-          "label": "Direct bilirubin",
-          "value": 0.3,
-          "unit": "mg/dL",
-          "reference": {
-            "label": "0.0–0.3"
+          {
+            "id": "review-ua",
+            "category": "labs",
+            "label": "Review urinalysis",
+            "testIds": [
+              "ua-ph",
+              "ua-blood",
+              "ua-protein",
+              "ua-glucose",
+              "ua-ketones",
+              "ua-bilirubin",
+              "ua-urobilinogen",
+              "ua-nitrite",
+              "ua-leukocyte-esterase"
+            ]
           },
-          "flag": "normal"
-        },
-        {
-          "id": "indirect-bilirubin",
-          "label": "Indirect bilirubin",
-          "value": 6.9,
-          "unit": "mg/dL",
-          "reference": {
-            "label": "0.2–1.0"
+          {
+            "id": "review-smear",
+            "category": "imaging",
+            "label": "Examine peripheral blood smear",
+            "specimenIds": [
+              "smear"
+            ]
+          }
+        ],
+        "tests": [
+          {
+            "id": "hgb",
+            "label": "Hemoglobin",
+            "value": 7.1,
+            "unit": "g/dL",
+            "reference": {
+              "label": "13.5–17.5"
+            },
+            "flag": "low"
           },
-          "flag": "high"
-        },
-        {
-          "id": "ua-ph",
-          "label": "Urine pH",
-          "value": 5.5,
-          "unit": null,
-          "reference": {
-            "label": "4.5–8.0"
+          {
+            "id": "mcv",
+            "label": "Mean corpuscular volume",
+            "value": 82,
+            "unit": "fL",
+            "reference": {
+              "label": "80–100"
+            },
+            "flag": "normal"
           },
-          "flag": "normal"
-        },
-        {
-          "id": "ua-blood",
-          "label": "Blood (heme)",
-          "value": "3+ (large)",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "total-bilirubin",
+            "label": "Total bilirubin",
+            "value": 7.2,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.1–1.3"
+            },
+            "flag": "high"
           },
-          "flag": "high"
-        },
-        {
-          "id": "ua-protein",
-          "label": "Protein",
-          "value": "1+ (30 mg/dL)",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "direct-bilirubin",
+            "label": "Direct bilirubin",
+            "value": 0.3,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.0–0.3"
+            },
+            "flag": "normal"
           },
-          "flag": "high"
-        },
-        {
-          "id": "ua-glucose",
-          "label": "Glucose",
-          "value": "Negative",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "indirect-bilirubin",
+            "label": "Indirect bilirubin",
+            "value": 6.9,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.2–1.0"
+            },
+            "flag": "high"
           },
-          "flag": "normal"
-        },
-        {
-          "id": "ua-ketones",
-          "label": "Ketones",
-          "value": "Negative",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "ua-ph",
+            "label": "Urine pH",
+            "value": 5.5,
+            "unit": null,
+            "reference": {
+              "label": "4.5–8.0"
+            },
+            "flag": "normal"
           },
-          "flag": "normal"
-        },
-        {
-          "id": "ua-bilirubin",
-          "label": "Urine bilirubin",
-          "value": "Negative",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "ua-blood",
+            "label": "Blood (heme)",
+            "value": "3+ (large)",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "high"
           },
-          "flag": "normal"
-        },
-        {
-          "id": "ua-urobilinogen",
-          "label": "Urobilinogen",
-          "value": 4.0,
-          "unit": "mg/dL",
-          "reference": {
-            "label": "0.2–1.0"
+          {
+            "id": "ua-protein",
+            "label": "Protein",
+            "value": "1+ (30 mg/dL)",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "high"
           },
-          "flag": "high"
-        },
-        {
-          "id": "ua-nitrite",
-          "label": "Nitrite",
-          "value": "Negative",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "ua-glucose",
+            "label": "Glucose",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
           },
-          "flag": "normal"
-        },
-        {
-          "id": "ua-leukocyte-esterase",
-          "label": "Leukocyte esterase",
-          "value": "Negative",
-          "unit": null,
-          "reference": {
-            "label": "Negative"
+          {
+            "id": "ua-ketones",
+            "label": "Ketones",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
           },
-          "flag": "normal"
-        }
-      ],
+          {
+            "id": "ua-bilirubin",
+            "label": "Urine bilirubin",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-urobilinogen",
+            "label": "Urobilinogen",
+            "value": 4,
+            "unit": "mg/dL",
+            "reference": {
+              "label": "0.2–1.0"
+            },
+            "flag": "high"
+          },
+          {
+            "id": "ua-nitrite",
+            "label": "Nitrite",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          },
+          {
+            "id": "ua-leukocyte-esterase",
+            "label": "Leukocyte esterase",
+            "value": "Negative",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "normal"
+          }
+        ],
         "specimens": [
           {
             "id": "smear",
@@ -489,7 +488,7 @@
             "id": "morphology",
             "type": "image",
             "title": "Morphology",
-            "prompt": "Which erythrocyte abnormality is most characteristic here?",
+            "prompt": "A new patient has red cells containing Heinz bodies after an oxidant exposure. If splenic macrophages remove the clumps along with part of the membrane, what shape would you predict?",
             "objectives": [
               "Morphology"
             ],
@@ -561,9 +560,7 @@
             ],
             "explanation": "G6PD supplies NADPH through the pentose phosphate pathway, supporting reduced glutathione and protection from oxidants.",
             "xp": 75,
-            "requires": [
-              "pass:diagnosis"
-            ]
+            "requires": []
           },
           {
             "id": "triggers",
@@ -602,9 +599,7 @@
             ],
             "explanation": "Oxidant exposures can precipitate hemolysis in susceptible patients.",
             "xp": 50,
-            "requires": [
-              "pass:diagnosis"
-            ]
+            "requires": []
           },
           {
             "id": "management",
@@ -635,7 +630,6 @@
                 "label": "Transfuse two units of red cells now",
                 "feedback": "Not yet. Stop the drug first. Transfusion is for hemoglobin of 7 g/dL or less, or below 9 g/dL with persistent hemoglobinuria."
               }
-			  
             ],
             "correct": "stop",
             "explanation": "Correct. Removing the oxidant ends the hemolytic stimulus. Severity then guides hydration, monitoring, and transfusion.",
@@ -664,7 +658,147 @@
             "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
           ]
         },
-        "labNote": "Units and reference intervals are illustrative."
+        "labNote": "Units and reference intervals are illustrative.",
+        "teachingSequence": {
+          "id": "g6pd-guided",
+          "observation": {
+            "specimenId": "smear",
+            "prompt": "Look at the shape of the red cells. Which description best matches the abnormal cells?",
+            "visualDescription": "Most cells in this field have a round outline. A few near the center have a smooth inward curve interrupting one edge, as if a small round section of the outline were missing.",
+            "correct": "rounded-gap",
+            "choices": [
+              {
+                "id": "long-curved",
+                "label": "Some cells are long and curved.",
+                "feedback": "Compare the edges near the center. The highlighted cell keeps its rounded shape, with a rounded piece missing from one edge."
+              },
+              {
+                "id": "rounded-gap",
+                "label": "Some cells have a rounded piece missing from the edge.",
+                "feedback": "Yes. You noticed the rounded gap at the edge of a red cell. We call this a bite cell."
+              },
+              {
+                "id": "stacked",
+                "label": "Some cells are stacked in long rows.",
+                "feedback": "Look at a single cell near the center. Its edge curves inward where a rounded piece is missing."
+              },
+              {
+                "id": "unsure",
+                "label": "I’m not sure.",
+                "feedback": "Start with the highlighted cell near the center. Follow its outline until you see the rounded gap along one edge."
+              }
+            ],
+            "highlight": {
+              "x": 0.478,
+              "y": 0.616,
+              "label": "Bite cell",
+              "description": "The ring marks a bite cell near the center of the field. Look for the indentation along the cell’s edge."
+            }
+          },
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "steps": [
+            {
+              "id": "protection",
+              "text": "G6PD helps red cells make NADPH. They use NADPH to keep glutathione in its reduced form, ready to protect the cell from oxidants.",
+              "diagram": [
+                "G6PD helps make NADPH",
+                "NADPH helps restore reduced glutathione",
+                "Reduced glutathione helps protect the cell from oxidants"
+              ]
+            },
+            {
+              "id": "hemoglobin",
+              "text": "When that protection is limited, an oxidant exposure can damage hemoglobin. The damaged hemoglobin clumps into Heinz bodies.",
+              "diagram": [
+                "Oxidant exposure with limited protection",
+                "Hemoglobin is damaged",
+                "Heinz bodies form inside the red cell"
+              ]
+            },
+            {
+              "id": "spleen",
+              "text": "The spleen removes those clumps along with part of the red cell membrane. That leaves the bite you saw on the smear.",
+              "diagram": [
+                "The spleen encounters a red cell with a Heinz body",
+                "A clump and part of the membrane are removed",
+                "A bite cell remains"
+              ]
+            },
+            {
+              "id": "predict-protection",
+              "questions": [
+                {
+                  "id": "predict-oxidant-damage",
+                  "prompt": "Two red cells face the same oxidant exposure. One can keep more glutathione in its reduced form. What would you expect in that cell?",
+                  "hint": "Think about what reduced glutathione protects before the red cell reaches the spleen.",
+                  "correct": "less-damage",
+                  "choices": [
+                    {
+                      "id": "less-damage",
+                      "label": "Less hemoglobin damage and less Heinz body formation.",
+                      "feedback": "Yes. Greater antioxidant protection limits damage to hemoglobin."
+                    },
+                    {
+                      "id": "more-damage",
+                      "label": "More hemoglobin damage and more Heinz body formation.",
+                      "feedback": "Think about the direction of the change. Stronger antioxidant protection limits hemoglobin damage."
+                    },
+                    {
+                      "id": "same-damage",
+                      "label": "The same amount of hemoglobin damage.",
+                      "feedback": "The exposure is the same, but the cells differ in how well they can protect their hemoglobin."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start with protection. The cell with more reduced glutathione can better withstand the oxidant exposure."
+                    }
+                  ]
+                }
+              ],
+              "text": "Reduced glutathione helps protect hemoglobin. With better protection, fewer damaged hemoglobin clumps form for the spleen to remove."
+            }
+          ],
+          "synthesis": {
+            "text": "Compare when the new medication started with what you saw on the smear. Think about how those two clues support a mechanism for the anemia.",
+            "timeline": [
+              {
+                "id": "before-symptoms",
+                "label": "Three days before the visit",
+                "findingId": "history-3"
+              },
+              {
+                "id": "medication",
+                "label": "Medication the patient recalls",
+                "findingId": "history-4"
+              },
+              {
+                "id": "symptoms",
+                "label": "Last night and this morning",
+                "findingId": "history-1"
+              }
+            ]
+          },
+          "mastery": {
+            "order": [
+              "morphology",
+              "mechanism",
+              "triggers",
+              "diagnosis",
+              "management"
+            ],
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:record-history-3",
+              "investigation:record-history-4",
+              "investigation:review-labs"
+            ],
+            "preparation": "Record when symptoms began, when the medication was started, which medication the patient recalls, and the CBC."
+          }
+        }
       }
     },
     {
@@ -810,17 +944,17 @@
             "title": "Can you think of anything that triggered the episodes?",
             "text": "Last year it happened right around when I caught a cold. I've been sniffly and congested for the last few days."
           },
-		            {
+          {
             "id": "history-other-symptoms",
             "title": "Any other symptoms with the dark urine?",
             "text": "My lower back and stomache have been sore, and food kind of sticks when I swallow. I'm wiped out even after sleeping all night."
           },
-		            {
+          {
             "id": "history-4",
             "title": "Have you noticed changes in how much you have been urinating?",
             "text": "You know thats the weird thing. I've been drinking tons of water because I thought that would help, but I haven't really been peeing."
           },
-		            {
+          {
             "id": "history-5",
             "title": "Any new medications or new foods?",
             "text": "Just some cold medicine, but I've taken it before and not had this issue. Nothing else has really changed at all."
@@ -830,7 +964,6 @@
             "title": "Review urine microscopy",
             "text": "No dysmorphic red cells or casts observed."
           },
-
           {
             "id": "exam",
             "title": "Physical examination",
@@ -856,7 +989,7 @@
             ],
             "dialogueOnly": true
           },
-		            {
+          {
             "id": "record-history-other-symptoms",
             "category": "present",
             "label": "Any other symptoms with the dark urine?",
@@ -865,7 +998,7 @@
             ],
             "dialogueOnly": true
           },
-		            {
+          {
             "id": "record-history-4",
             "category": "present",
             "label": "Have you noticed changes in how much you have been urinating?",
@@ -874,7 +1007,7 @@
             ],
             "dialogueOnly": true
           },
-		            {
+          {
             "id": "record-history-5",
             "category": "present",
             "label": "Any new medications or new foods?",
@@ -899,8 +1032,6 @@
               "exam"
             ]
           },
-
-
           {
             "id": "review-labs",
             "category": "labs",
@@ -1370,7 +1501,7 @@
             "id": "confirm",
             "type": "laboratory",
             "title": "Confirmatory testing",
-            "prompt": "She has DAT-negative intravascular hemolysis with morning hemoglobinuria. Which test confirms PNH?",
+            "prompt": "A patient with similar episodes also has positive urine hemosiderin. Which test would still be needed to identify a PNH clone?",
             "objectives": [
               "Confirmatory testing"
             ],
@@ -1403,115 +1534,121 @@
               "pass:diagnosis"
             ]
           },
-{
-  "id": "mechanism-why-cells-lyse",
-  "type": "single",
-  "mechanism": true,
-  "title": "Why the cells lyse",
-  "prompt": "Why are her red cells destroyed by complement?",
-  "objectives": [
-    "Link the somatic PIGA mutation to loss of CD55 and CD59"
-  ],
-  "options": [
-    {
-      "id": "gpi",
-      "label": "Loss of GPI-anchored CD55 and CD59",
-      "feedback": "Correct. An acquired PIGA mutation removes the GPI anchor, so these complement regulators are missing from the cell surface."
-    },
-    {
-      "id": "igg",
-      "label": "IgG autoantibody coating red cells",
-      "feedback": "That is warm autoimmune hemolysis. Her DAT is negative."
-    },
-    {
-      "id": "oxidant",
-      "label": "Enzyme deficiency with oxidant injury",
-      "feedback": "That is G6PD deficiency. She has no oxidant exposure and no bite cells."
-    },
-    {
-      "id": "shear",
-      "label": "Mechanical shearing in small vessels",
-      "feedback": "That is microangiopathic hemolysis. Her smear has no schistocytes."
-    }
-  ],
-  "correct": "gpi",
-  "explanation": "PNH is an acquired clonal stem cell disorder. A somatic mutation in the X-linked PIGA gene blocks GPI anchor synthesis, so CD55 and CD59 are absent and the cells cannot stop complement on their surface. Infection amplifies complement activation, which explains the attack during her cold.",
-  "xp": 25,
-  "requires": ["pass:diagnosis"]
-},
-{
-  "id": "aki",
-  "type": "single",
-  "mechanism": true,
-  "title": "Kidney injury",
-  "prompt": "What is the most likely cause of her AKI?",
-  "objectives": [
-    "Recognize pigment nephropathy from hemoglobinuria",
-    "State the supportive management of AKI in PNH"
-  ],
-  "options": [
-    {
-      "id": "pigment",
-      "label": "Tubular injury from filtered free hemoglobin",
-      "feedback": "Correct. Hemoglobin is directly toxic to the tubules, and nitric oxide depletion reduces renal blood flow."
-    },
-    {
-      "id": "gn",
-      "label": "Post-infectious glomerulonephritis",
-      "feedback": "The urine is dipstick-positive for blood without red cells or casts, and the timing after the cold is too short."
-    },
-    {
-      "id": "prerenal",
-      "label": "Volume depletion from poor oral intake",
-      "feedback": "It may contribute, but it does not explain the hemoglobinuria."
-    },
-    {
-      "id": "obstruction",
-      "label": "Urinary tract obstruction",
-      "feedback": "Nothing in the history or exam suggests obstruction."
-    }
-  ],
-  "correct": "pigment",
-  "explanation": "Massive hemoglobinuria injures the tubules. Treatment is hydration and supportive care, with dialysis occasionally needed; recovery is usual. Order a renal Doppler ultrasound, because renal vein thrombosis must be excluded in PNH.",
-  "xp": 25,
-  "requires": ["pass:confirm"]
-},
-{
-  "id": "thrombosis",
-  "type": "management",
-  "title": "A dangerous complication",
-  "prompt": "On hospital day 2 she develops right upper quadrant pain, tender hepatomegaly, and new ascites. What is the best next step?",
-  "objectives": [
-    "Recognize thrombosis as the leading cause of death in PNH",
-    "Name the hepatic veins as a typical site"
-  ],
-  "options": [
-    {
-      "id": "doppler",
-      "label": "Hepatic vein Doppler ultrasound and start heparin",
-      "feedback": "Correct. Budd-Chiari syndrome is the concern, and a new clot needs anticoagulation and urgent complement inhibition."
-    },
-    {
-      "id": "dystonia",
-      "label": "Attribute it to smooth-muscle spasm and observe",
-      "feedback": "Dystonia causes abdominal pain, but not ascites or hepatomegaly. Thrombosis must be excluded."
-    },
-    {
-      "id": "fluids",
-      "label": "Stop IV fluids for presumed volume overload",
-      "feedback": "Fluid overload does not cause a tender, enlarged liver within a day. Image the hepatic veins."
-    },
-    {
-      "id": "wait-flow",
-      "label": "Wait for flow cytometry before imaging",
-      "feedback": "Do not wait. Thrombosis is an emergency whatever the flow result shows."
-    }
-  ],
-  "correct": "doppler",
-  "explanation": "Thrombosis accounts for 40-67% of deaths in PNH and favors unusual venous sites: hepatic, mesenteric, and cerebral veins. Treat a new clot with heparin and start complement inhibition within 24 hours where possible.",
-  "xp": 50,
-  "requires": ["pass:confirm"]
-},
+          {
+            "id": "mechanism-why-cells-lyse",
+            "type": "single",
+            "mechanism": true,
+            "title": "Why the cells lyse",
+            "prompt": "Why are her red cells destroyed by complement?",
+            "objectives": [
+              "Link the somatic PIGA mutation to loss of CD55 and CD59"
+            ],
+            "options": [
+              {
+                "id": "gpi",
+                "label": "Loss of GPI-anchored CD55 and CD59",
+                "feedback": "Correct. An acquired PIGA mutation removes the GPI anchor, so these complement regulators are missing from the cell surface."
+              },
+              {
+                "id": "igg",
+                "label": "IgG autoantibody coating red cells",
+                "feedback": "That is warm autoimmune hemolysis. Her DAT is negative."
+              },
+              {
+                "id": "oxidant",
+                "label": "Enzyme deficiency with oxidant injury",
+                "feedback": "That is G6PD deficiency. She has no oxidant exposure and no bite cells."
+              },
+              {
+                "id": "shear",
+                "label": "Mechanical shearing in small vessels",
+                "feedback": "That is microangiopathic hemolysis. Her smear has no schistocytes."
+              }
+            ],
+            "correct": "gpi",
+            "explanation": "PNH is an acquired clonal stem cell disorder. A somatic mutation in the X-linked PIGA gene blocks GPI anchor synthesis, so CD55 and CD59 are absent and the cells cannot stop complement on their surface. Infection amplifies complement activation, which explains the attack during her cold.",
+            "xp": 25,
+            "requires": [
+              "pass:diagnosis"
+            ]
+          },
+          {
+            "id": "aki",
+            "type": "single",
+            "mechanism": true,
+            "title": "Kidney injury",
+            "prompt": "What is the most likely cause of her AKI?",
+            "objectives": [
+              "Recognize pigment nephropathy from hemoglobinuria",
+              "State the supportive management of AKI in PNH"
+            ],
+            "options": [
+              {
+                "id": "pigment",
+                "label": "Tubular injury from filtered free hemoglobin",
+                "feedback": "Correct. Hemoglobin is directly toxic to the tubules, and nitric oxide depletion reduces renal blood flow."
+              },
+              {
+                "id": "gn",
+                "label": "Post-infectious glomerulonephritis",
+                "feedback": "The urine is dipstick-positive for blood without red cells or casts, and the timing after the cold is too short."
+              },
+              {
+                "id": "prerenal",
+                "label": "Volume depletion from poor oral intake",
+                "feedback": "It may contribute, but it does not explain the hemoglobinuria."
+              },
+              {
+                "id": "obstruction",
+                "label": "Urinary tract obstruction",
+                "feedback": "Nothing in the history or exam suggests obstruction."
+              }
+            ],
+            "correct": "pigment",
+            "explanation": "Massive hemoglobinuria injures the tubules. Treatment is hydration and supportive care, with dialysis occasionally needed; recovery is usual. Order a renal Doppler ultrasound, because renal vein thrombosis must be excluded in PNH.",
+            "xp": 25,
+            "requires": [
+              "pass:confirm"
+            ]
+          },
+          {
+            "id": "thrombosis",
+            "type": "management",
+            "title": "A dangerous complication",
+            "prompt": "On hospital day 2 she develops right upper quadrant pain, tender hepatomegaly, and new ascites. What is the best next step?",
+            "objectives": [
+              "Recognize thrombosis as the leading cause of death in PNH",
+              "Name the hepatic veins as a typical site"
+            ],
+            "options": [
+              {
+                "id": "doppler",
+                "label": "Hepatic vein Doppler ultrasound and start heparin",
+                "feedback": "Correct. Budd-Chiari syndrome is the concern, and a new clot needs anticoagulation and urgent complement inhibition."
+              },
+              {
+                "id": "dystonia",
+                "label": "Attribute it to smooth-muscle spasm and observe",
+                "feedback": "Dystonia causes abdominal pain, but not ascites or hepatomegaly. Thrombosis must be excluded."
+              },
+              {
+                "id": "fluids",
+                "label": "Stop IV fluids for presumed volume overload",
+                "feedback": "Fluid overload does not cause a tender, enlarged liver within a day. Image the hepatic veins."
+              },
+              {
+                "id": "wait-flow",
+                "label": "Wait for flow cytometry before imaging",
+                "feedback": "Do not wait. Thrombosis is an emergency whatever the flow result shows."
+              }
+            ],
+            "correct": "doppler",
+            "explanation": "Thrombosis accounts for 40-67% of deaths in PNH and favors unusual venous sites: hepatic, mesenteric, and cerebral veins. Treat a new clot with heparin and start complement inhibition within 24 hours where possible.",
+            "xp": 50,
+            "requires": [
+              "pass:confirm"
+            ]
+          },
           {
             "id": "management",
             "type": "management",
@@ -1569,7 +1706,139 @@
             "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
           ]
         },
-        "labNote": "Units and reference intervals are illustrative."
+        "labNote": "Units and reference intervals are illustrative.",
+        "teachingSequence": {
+          "id": "pnh-chart-comparison",
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "activity": {
+            "title": "Compare charts",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:record-history-3",
+              "investigation:review-labs",
+              "investigation:review-hemolysis",
+              "investigation:review-ua",
+              "investigation:review-smear"
+            ],
+            "preparation": "Ask about earlier episodes and triggers. Review the CBC, hemolysis workup, urinalysis, and smear in any available order.",
+            "cards": [
+              {
+                "title": "George · Previous chart",
+                "recap": "Dark urine and low hemoglobin followed a new course of malaria prophylaxis. George recalled primaquine, and his smear showed bite cells."
+              },
+              {
+                "title": "Patricia · Current chart",
+                "findingIds": [
+                  "history-1",
+                  "history-3"
+                ],
+                "testIds": [
+                  "hgb",
+                  "ldh",
+                  "haptoglobin",
+                  "dat",
+                  "ua",
+                  "ua-rbc"
+                ]
+              }
+            ]
+          },
+          "steps": [
+            {
+              "id": "compare-evidence",
+              "questions": [
+                {
+                  "id": "shared-presentation",
+                  "prompt": "What finding do the two charts share?",
+                  "hint": "Compare how the urine looked and what the CBC tells you about hemoglobin.",
+                  "correct": "dark-urine-anemia",
+                  "choices": [
+                    {
+                      "id": "dark-urine-anemia",
+                      "label": "Dark urine with low hemoglobin.",
+                      "feedback": "Exactly. Both cases present with dark urine and anemia."
+                    },
+                    {
+                      "id": "new-primaquine",
+                      "label": "Symptoms after starting primaquine.",
+                      "feedback": "Primaquine appears in George’s chart. Patricia reports episodes around an illness."
+                    },
+                    {
+                      "id": "same-smear",
+                      "label": "Bite cells on both smears.",
+                      "feedback": "Bite cells are the clue from George’s smear. The two patients can share symptoms without sharing the same morphology."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Both patients describe dark urine, and their charts show low hemoglobin."
+                    }
+                  ]
+                },
+                {
+                  "id": "distinguish-evidence",
+                  "prompt": "Patricia’s urine dipstick is strongly positive for blood, but microscopy shows few red cells. Which next test could identify a cause specific to her case?",
+                  "hint": "The urine pattern can support hemoglobin in the urine. Think of a test that looks directly at the surface of blood cells.",
+                  "correct": "flow",
+                  "choices": [
+                    {
+                      "id": "flow",
+                      "label": "Flow cytometry looking for a population missing protective surface proteins.",
+                      "feedback": "Yes. This can identify a PNH clone. The urine pattern provides a clue to hemolysis."
+                    },
+                    {
+                      "id": "repeat-ua",
+                      "label": "Repeat the dipstick to see if it stays positive.",
+                      "feedback": "A repeat dipstick can show persistent heme signal. It cannot identify the underlying blood cell clone."
+                    },
+                    {
+                      "id": "repeat-cbc",
+                      "label": "Repeat the CBC to see if hemoglobin falls.",
+                      "feedback": "A repeat CBC can track anemia. It cannot identify why the red cells are being destroyed."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Look for a test of the cells themselves. Flow cytometry can look for a population missing specific surface proteins."
+                    }
+                  ]
+                }
+              ],
+              "text": "Both patients are losing red cells. George’s cells were vulnerable to oxidant injury. Patricia’s cells may lack surface protections against complement, allowing red cells to rupture in the circulation. Her urine pattern supports hemoglobinuria. Flow cytometry can confirm PNH by identifying the affected clone.",
+              "diagram": [
+                "Shared presentation · dark urine and anemia",
+                "George · oxidant damage",
+                "Patricia · suspected complement-mediated hemolysis"
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Keep the evidence in two groups. Hemolysis findings tell us what is happening to red cells. A test for the clone can tell us why."
+          },
+          "mastery": {
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:record-history-3",
+              "investigation:review-labs",
+              "investigation:review-hemolysis",
+              "investigation:review-ua",
+              "investigation:review-smear"
+            ],
+            "order": [
+              "morphology",
+              "diagnosis",
+              "mechanism",
+              "mechanism-why-cells-lyse",
+              "confirm",
+              "aki",
+              "thrombosis",
+              "management"
+            ]
+          }
+        }
       }
     }
   ],

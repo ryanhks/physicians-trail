@@ -3,7 +3,7 @@
   "title": "Beneath the Surface",
   "block": "HEM 2",
   "week": 2,
-  "intro": "Two charts arrive at the coastal clinic. One begins with a fall, the other with a month of breathlessness. Work through the evidence before either story hardens into a diagnosis.",
+  "intro": "Good morning! We have two patients waiting, the first is a little boy brought in by his parents who has been refusing to walk and the other has been having shortness of breath.",
   "introScene": {
     "speaker": "Nurse Hina",
     "portrait": "nurse",
@@ -54,12 +54,12 @@
             {
               "id": "intake",
               "speaker": "Alan Lau’s caregiver",
-              "text": "Alan hasn’t wanted to walk. At first we thought it was from slipping on the step.",
+              "text": "A tired appearing boy looks up at you smiling weakly, his mother is sitting next to him.",
               "portrait": "week-02-patient-1",
               "choices": [
                 {
                   "id": "ask-history-1",
-                  "label": "When did he slip?",
+                  "label": "When did you first notice he wasn't himself?",
                   "to": "history-1",
                   "recordInvestigationIds": [
                     "record-history-1"
@@ -67,19 +67,35 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What limits him now?",
+                  "label": "Tell me about these spots?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
+                  ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "Any unusual bleeding?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "Any family history of blood problems or cancer?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
                   ]
                 }
               ]
             },
             {
               "id": "history-1",
-              "speaker": "Alan Lau’s caregiver",
-              "portrait": "week-02-patient-1",
-              "text": "About a week ago, on a step. The back and buttock pain came afterward.",
+              "speaker": "Christina Lau",
+              "portrait": "alan-mom",
+              "text": "About 3 or 4 weeks ago. He just kept catching colds, and he's been so tired. He fell asleep at his cousin's birthday party, which he never does. This week he just started getting these little spots all over",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -90,12 +106,38 @@
             },
             {
               "id": "history-2",
-              "speaker": "Alan Lau’s caregiver",
-              "portrait": "week-02-patient-1",
-              "text": "He has back and bottom pain, and he doesn’t want to walk.",
+              "speaker": "Christina Lau",
+              "portrait": "alan-mom",
+              "text": "They're little red dots on his legs and he's been getting these bruises, but says he hasn't been falling or anything.",
               "choices": [
                 {
                   "id": "return-history-2",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Christina Lau",
+              "portrait": "alan-mom",
+              "text": "His gums started to bleed when we brushed his teeth last night.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Alan Lau’s caregiver",
+              "portrait": "week-02-patient-1",
+              "text": "No bleeding problems that I can think of, my sister had breast cancer.",
+              "choices": [
+                {
+                  "id": "return-history-4",
                   "label": "Return to questions",
                   "to": "intake"
                 }
@@ -107,33 +149,38 @@
           {
             "id": "history-1",
             "title": "Timeline",
-            "text": "Slipped on a step one week before assessment, followed by back and buttock pain."
+            "text": "Approximately 1 month history of recurrent colds followed by limping."
           },
           {
             "id": "history-2",
             "title": "Mobility",
-            "text": "Back and buttock pain with refusal to walk."
+            "text": "Mother noticed red dots and bruising on extremities."
+          },
+          {
+            "id": "history-3",
+            "title": "Mobility",
+            "text": "Gums bleeding when brushing teeth."
+          },
+          {
+            "id": "history-4",
+            "title": "Mobility",
+            "text": "No family history of bleeding disorders."
           },
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Temperature documented as normal. Teaching additions: heart rate 104/min, respiratory rate 22/min, blood pressure 102/64 mm Hg."
+            "text": "Vitals: T 38.4 °C, HR 132, RR 24, BP 98/58, SpO2 99% on room air. Weight 15.8 kg (40th percentile; was 50th percentile at 4-year well visit). Cap refill 2 seconds."
           },
           {
             "id": "exam-1",
-            "title": "General and musculoskeletal",
-            "text": "Refuses to walk during assessment. Source spine radiograph is reviewed under Lab and imaging reports."
-          },
-          {
-            "id": "exam-2",
-            "title": "Abdomen",
-            "text": "No hepatosplenomegaly on source examination."
+            "title": "Focused physical examination",
+            "text": "General: Pale, tired-appearing 4-year-old clinging to mom. Consolable, interactive, no acute distress.\nHEENT: Pale conjunctivae. No scleral icterus. Petechiae on the soft palate. Mild oozing at the gumline. No tonsillar enlargement. Fundi: no papilledema.\nNeck: Supple, no meningismus.\nLymph nodes: Bilateral anterior and posterior cervical nodes, 1.5–2 cm, firm, rubbery, non-tender, mobile. One 1.5 cm left axillary node. No supraclavicular nodes.\nCardiovascular: Tachycardic, regular rhythm. Soft 2/6 systolic flow murmur at the left sternal border. Pulses 2+ and symmetric.\nPulmonary: Clear bilaterally. No stridor, wheeze, or increased work of breathing. Comfortable lying flat.\nAbdomen: Mildly distended, soft, non-tender. Liver edge 3 cm below the right costal margin. Spleen tip 4 cm below the left costal margin.\nGenitourinary: Testes descended bilaterally, normal size, no masses.\nMusculoskeletal: Point tenderness over the distal femurs and proximal tibias bilaterally. No joint swelling, warmth, or effusion. Full passive range of motion of hips and knees. Antalgic gait; asks to be picked up after a few steps.\nSkin: Scattered non-blanching petechiae on both lower legs. Several ecchymoses of different ages on the shins and lower back. No rash elsewhere.\nNeurological: Alert and age-appropriate. Cranial nerves intact. Normal strength and reflexes. No focal deficits."
           }
         ],
         "investigations": [
           {
             "id": "record-history-1",
-            "label": "When did he slip?",
+            "label": "When did you first notice he wasn't himself?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -142,7 +189,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What limits him now?",
+            "label": "Tell me about these spots?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -150,8 +197,26 @@
             ]
           },
           {
+            "id": "record-history-3",
+            "label": "Any unusual bleeding?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "Any family history of blood problems or cancer?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
             "id": "review-vitals",
-            "label": "Review Nurse Hina’s vital signs",
+            "label": "Review vital signs",
             "category": "exam",
             "findingIds": [
               "vitals"
@@ -162,8 +227,7 @@
             "label": "Review the focused examination",
             "category": "exam",
             "findingIds": [
-              "exam-1",
-              "exam-2"
+              "exam-1"
             ]
           },
           {
@@ -399,8 +463,7 @@
             "investigation:review-panel-1",
             "investigation:review-panel-2",
             "investigation:review-panel-3",
-            "investigation:review-panel-4",
-            "pass:interpret-specimen"
+            "investigation:review-panel-4"
           ],
           "hint": "Use the timeline, the laboratory pattern, and the original images together. Ask which option leaves the fewest findings unexplained.",
           "retryFeedback": "Recheck the finding your selection does not explain. You can reopen the chart and try another diagnosis."
@@ -441,7 +504,7 @@
             "id": "mechanism",
             "type": "sequence",
             "title": "Trace the mechanism",
-            "prompt": "Trace the marrow process to the evolving CBC.",
+            "prompt": "In a child with the same marrow findings, the first CBC is still normal. Which sequence explains why several counts could fall later?",
             "objectives": [
               "Place the causal steps in order."
             ],
@@ -601,7 +664,130 @@
             "MD3 HEM 2 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "alan-cbc-walkthrough",
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "activity": {
+            "title": "Explain the CBC",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-panel-3",
+              "investigation:review-panel-4",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Ask about the symptom timeline, review the vital signs and exam, then collect the lab reports and original specimens. The repeat CBC follows the initial CBC, and the marrow report follows the repeat."
+          },
+          "steps": [
+            {
+              "id": "model-hemoglobin",
+              "evidence": {
+                "title": "One count, two time points",
+                "testIds": [
+                  "panel-1-result-1",
+                  "panel-3-result-1"
+                ]
+              },
+              "text": "Alan’s first hemoglobin was reported as normal. It fell on the repeat CBC. A falling hemoglobin can help explain why he looks pale and tires easily. Use the change alongside what you saw on his exam.",
+              "diagram": [
+                "Hemoglobin was initially normal",
+                "Hemoglobin declined on repeat",
+                "Less oxygen-carrying capacity can contribute to fatigue"
+              ]
+            },
+            {
+              "id": "interpret-white-cells",
+              "evidence": {
+                "title": "Now follow the white cells",
+                "findingIds": [
+                  "history-1"
+                ],
+                "testIds": [
+                  "panel-1-result-2",
+                  "panel-3-result-2"
+                ]
+              },
+              "questions": [
+                {
+                  "id": "connect-white-cells",
+                  "prompt": "Alan’s white count also fell. Which part of his history would make you look more closely at the types and numbers of white cells?",
+                  "hint": "Which blood cells help the body fight infection?",
+                  "correct": "repeated-colds",
+                  "choices": [
+                    {
+                      "id": "repeated-colds",
+                      "label": "He had repeated colds.",
+                      "feedback": "Yes. The history raises a question about infection defenses. The reported change in total white cells alone does not establish a low neutrophil count."
+                    },
+                    {
+                      "id": "pallor",
+                      "label": "He looks pale.",
+                      "feedback": "Pallor is better connected to the hemoglobin trend. White cells help defend against infection."
+                    },
+                    {
+                      "id": "bruising",
+                      "label": "His mother noticed bruising.",
+                      "feedback": "Bruising prompts a look at platelets and other causes of bleeding. The white cell differential helps assess infection defenses."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "The repeated illnesses make the white cell differential worth a closer look."
+                    }
+                  ]
+                }
+              ],
+              "text": "Check which white cells are changing before inferring how well Alan can fight infection. The case documents a fall in total white cells without giving a repeat differential."
+            },
+            {
+              "id": "marrow-synthesis",
+              "evidence": {
+                "title": "Look inside the marrow",
+                "testIds": [
+                  "panel-4-result-1",
+                  "panel-4-result-2"
+                ],
+                "specimenId": "specimen-2"
+              },
+              "text": "The marrow is crowded with immature lymphoid cells. Their expansion can interfere with normal blood cell production. This gives us one way to connect the falling hemoglobin and white count.",
+              "diagram": [
+                "Immature lymphoid cells expand in the marrow",
+                "Normal blood cell production is disrupted",
+                "More than one count can fall"
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Use the symptoms, the change across the two CBCs, and the marrow report together. Each tells you something different about Alan’s chart."
+          },
+          "mastery": {
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-panel-3",
+              "investigation:review-panel-4",
+              "investigation:review-specimens"
+            ],
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ]
+          }
+        }
       }
     },
     {
