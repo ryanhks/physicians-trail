@@ -34,7 +34,7 @@
   "encounters": [
     {
       "id": "week-06-patient-a",
-      "title": "When lungs and urine change together",
+      "title": "When Lungs and Urine Change Together",
       "vignette": "Hans Schumann is a 40-year-old welder who recently arrived from rural Illinois. He comes in after suddenly feeling feverish and short of breath. He is worried about blood that he has noticed when coughing and when urinating.",
       "patientCaption": "40-year-old welder",
       "scene": {
@@ -73,6 +73,30 @@
                   "recordInvestigationIds": [
                     "record-history-2"
                   ]
+                },
+                {
+                  "id": "ask-history-3",
+                  "label": "Before the cough started, did you notice any trouble with your nose or sinuses?",
+                  "to": "history-3",
+                  "recordInvestigationIds": [
+                    "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "When you noticed the bloody urine, was there burning or a need to go more often?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "What did the blood look like when you coughed it up?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
+                  ]
                 }
               ]
             },
@@ -101,6 +125,45 @@
                   "to": "intake"
                 }
               ]
+            },
+            {
+              "id": "history-3",
+              "speaker": "Hans Schumann",
+              "portrait": "week-06-patient-1",
+              "text": "My nose has felt blocked for a few weeks. When I blow it in the morning, there’s sometimes a little dried blood.",
+              "choices": [
+                {
+                  "id": "return-history-3",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Hans Schumann",
+              "portrait": "week-06-patient-1",
+              "text": "No burning or running to the bathroom. The color was what caught my eye.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Hans Schumann",
+              "portrait": "week-06-patient-1",
+              "text": "It was streaked through the stuff I coughed up from my chest. It happened more than once. I wasn’t having a nosebleed at the time.",
+              "choices": [
+                {
+                  "id": "return-history-5",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
             }
           ]
         },
@@ -114,6 +177,21 @@
             "id": "history-2",
             "title": "Occupational and residence history",
             "text": "Works as a welder and recently arrived from rural Illinois. No specific workplace exposure was documented."
+          },
+          {
+            "id": "history-3",
+            "title": "Upper-airway symptoms",
+            "text": "Several weeks of congestion and intermittent blood-streaked nasal crusting before the acute illness."
+          },
+          {
+            "id": "history-4",
+            "title": "Urinary symptoms",
+            "text": "Visible urinary discoloration without dysuria or frequency."
+          },
+          {
+            "id": "history-5",
+            "title": "Source of the coughed-up blood",
+            "text": "Repeated blood-streaked sputum with a deep cough and no simultaneous nosebleed."
           },
           {
             "id": "vitals",
@@ -143,6 +221,33 @@
             "dialogueOnly": true,
             "findingIds": [
               "history-2"
+            ]
+          },
+          {
+            "id": "record-history-3",
+            "label": "Before the cough started, did you notice any trouble with your nose or sinuses?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "When you noticed the bloody urine, was there burning or a need to go more often?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
+            "id": "record-history-5",
+            "label": "What did the blood look like when you coughed it up?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-5"
             ]
           },
           {
@@ -543,6 +648,12 @@
               {
                 "id": "option-1",
                 "label": "An organized collection of inflammatory cells consistent with a granuloma."
+              },
+              {
+                "id": "option-4",
+                "label": "Interstitial edema without a discrete inflammatory lesion.",
+                "feedback": "Edema can accompany several injuries. The organized clustering of inflammatory cells is the feature that supports granulomatous inflammation here.",
+                "distractorExplanation": "Edema can accompany several injuries. The organized clustering of inflammatory cells is the feature that supports granulomatous inflammation here."
               }
             ],
             "correct": "option-1",
@@ -595,51 +706,43 @@
           },
           {
             "id": "connect-evidence",
-            "type": "matching",
-            "title": "What does each finding add?",
-            "prompt": "You have three clues. Match each one to the question it helps answer.",
+            "type": "single",
+            "title": "Interpret the evidence while serology is pending",
+            "prompt": "Suppose the ANCA report has been delayed. What can you tell the team from the hemoptysis, lung biopsy, and urine microscopy while you wait?",
             "objectives": [
-              "Distinguish localization, tissue pattern, and supportive serology."
-            ],
-            "items": [
-              {
-                "id": "clue-1",
-                "label": "Red cell casts"
-              },
-              {
-                "id": "clue-2",
-                "label": "Lung granuloma"
-              },
-              {
-                "id": "clue-3",
-                "label": "Positive c-ANCA"
-              }
+              "Identify a pulmonary–renal presentation from symptoms, biopsy, and urine sediment before naming its cause."
             ],
             "options": [
               {
-                "id": "meaning-2",
-                "label": "Identifies the lung inflammation as granulomatous"
-              },
-              {
                 "id": "meaning-3",
-                "label": "Supports an ANCA-associated cause in the context of the tissue findings"
+                "label": "The red cell casts explain the visible urine discoloration but do not indicate which part of the urinary tract is bleeding.",
+                "feedback": "Red cells embedded in casts support glomerular bleeding. They're an important reason to consider pulmonary and renal involvement together.",
+                "distractorExplanation": "Red cells embedded in casts support glomerular bleeding. They're an important reason to consider pulmonary and renal involvement together."
               },
               {
                 "id": "meaning-1",
-                "label": "Localizes the urinary bleeding to a likely glomerular source"
+                "label": "The lung shows granulomatous inflammation and the urine sediment supports glomerular bleeding. The cause of that combination still needs assessment."
+              },
+              {
+                "id": "meaning-2",
+                "label": "The granuloma proves pulmonary infection, so the kidney findings can be considered separately.",
+                "feedback": "Granulomas have more than one cause. The lung finding and active glomerular sediment need to be interpreted together.",
+                "distractorExplanation": "Granulomas have more than one cause. The lung finding and active glomerular sediment need to be interpreted together."
+              },
+              {
+                "id": "meaning-4",
+                "label": "Lung and kidney disease cannot be recognized before the ANCA report identifies the cause.",
+                "feedback": "The clinical and tissue findings already demonstrate involvement in both organs. Serology helps refine the cause.",
+                "distractorExplanation": "The clinical and tissue findings already demonstrate involvement in both organs. Serology helps refine the cause."
               }
             ],
-            "correct": {
-              "clue-1": "meaning-1",
-              "clue-2": "meaning-2",
-              "clue-3": "meaning-3"
-            },
-            "explanation": "The sediment localizes the kidney injury, the granuloma characterizes the lung lesion, and the serology helps connect them. Each clue advances a different part of the argument.",
+            "correct": "meaning-1",
+            "explanation": "The existing findings identify the sites of injury even if serology is pending. Granulomatous lung inflammation and glomerular bleeding together prompt evaluation for pulmonary–renal syndromes, including ANCA-associated vasculitis.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Ask whether each clue comes from sediment, tissue, or blood testing."
+            "retryFeedback": "Separate what the tissue and sediment directly show from the question of which disease produced both findings."
           },
           {
             "id": "interpret-results",
@@ -665,6 +768,12 @@
                 "label": "Numerous normally shaped red cells without casts",
                 "feedback": "That confirms hematuria but does less to localize its source. Casts form within tubules, and dysmorphism supports a glomerular origin.",
                 "distractorExplanation": "That confirms hematuria but does less to localize its source. Casts form within tubules, and dysmorphism supports a glomerular origin."
+              },
+              {
+                "id": "option-4",
+                "label": "A repeat dipstick with 1+ protein and no urine microscopy.",
+                "feedback": "A dipstick protein grade can support further kidney evaluation. It does not localize where the red cells entered the urine.",
+                "distractorExplanation": "A dipstick protein grade can support further kidney evaluation. It does not localize where the red cells entered the urine."
               }
             ],
             "correct": "option-1",
@@ -699,6 +808,12 @@
               {
                 "id": "option-1",
                 "label": "Arrange urgent hospital and specialist assessment while confirmatory evaluation proceeds."
+              },
+              {
+                "id": "option-4",
+                "label": "Treat a presumed respiratory infection as an outpatient and repeat the urine testing after the cough settles.",
+                "feedback": "A respiratory infection can cause cough and fever, but ongoing hemoptysis and severe glomerular findings together call for urgent assessment.",
+                "distractorExplanation": "A respiratory infection can cause cough and fever, but ongoing hemoptysis and severe glomerular findings together call for urgent assessment."
               }
             ],
             "correct": "option-1",
@@ -739,7 +854,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Connect lung and kidney clues",
+            "title": "Connect Lung and Kidney Clues",
             "requires": [
               "investigation:record-history-1",
               "investigation:review-panel-1",
@@ -786,8 +901,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "Help me put the symptom and microscopy together.",
-                      "feedback": "Start with the blood Hans coughed up. In the urine, red cells embedded in a cast point to bleeding that entered the nephron."
+                      "label": "Hemoptysis paired with negative urine nitrites.",
+                      "feedback": "The respiratory symptom matters, but negative nitrites cannot identify where the urinary bleeding began. Use the sediment to localize it."
                     }
                   ]
                 }
@@ -842,7 +957,7 @@
     },
     {
       "id": "week-06-patient-b",
-      "title": "An unexpected protein trace",
+      "title": "An Unexpected Protein Trace",
       "vignette": "Ben Jones is 55 and has had type 2 diabetes for ten years. Over the past several months he has lost weight without trying. His referring clinic found reduced kidney function and protein in his urine and sent the results of its workup.",
       "patientCaption": "55-year-old man",
       "scene": {
@@ -892,6 +1007,22 @@
                   "requires": [
                     "choice:ask-history-1"
                   ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "Have you noticed any new swelling or changes in how your shoes fit?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "What else has changed in your usual routine?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
+                  ]
                 }
               ]
             },
@@ -933,6 +1064,32 @@
                   "to": "intake"
                 }
               ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Ben Jones",
+              "portrait": "week-06-patient-2",
+              "text": "My socks have been leaving deeper marks by evening lately. A couple of times my shoes felt tight, even though I’m losing weight.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Ben Jones",
+              "portrait": "week-06-patient-2",
+              "text": "Even errands wear me out now. I used to come home and work in the yard, but lately I sit down as soon as I get back.",
+              "choices": [
+                {
+                  "id": "return-history-5",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
             }
           ]
         },
@@ -951,6 +1108,16 @@
             "id": "history-3",
             "title": "Test chronology",
             "text": "Elevated creatinine and proteinuria prompted further blood and urine testing and a kidney biopsy."
+          },
+          {
+            "id": "history-4",
+            "title": "Leg swelling",
+            "text": "Recent evening ankle swelling despite ongoing unintentional weight loss."
+          },
+          {
+            "id": "history-5",
+            "title": "Change in energy",
+            "text": "Reports several months of reduced energy with routine activity."
           },
           {
             "id": "vitals",
@@ -989,6 +1156,24 @@
             "dialogueOnly": true,
             "findingIds": [
               "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "Have you noticed any new swelling or changes in how your shoes fit?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
+            "id": "record-history-5",
+            "label": "What else has changed in your usual routine?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-5"
             ]
           },
           {
@@ -1412,6 +1597,12 @@
                 "label": "A broad increase spanning much of the gamma region.",
                 "feedback": "A wide increase is more consistent with many immunoglobulins migrating across the gamma region. Look for a discrete peak.",
                 "distractorExplanation": "A wide increase is more consistent with many immunoglobulins migrating across the gamma region. Look for a discrete peak."
+              },
+              {
+                "id": "option-4",
+                "label": "A lower, flattened gamma region without a distinct peak.",
+                "feedback": "A flatter region can reflect reduced or broadly distributed immunoglobulins. A discrete narrow peak supports a single predominant protein.",
+                "distractorExplanation": "A flatter region can reflect reduced or broadly distributed immunoglobulins. A discrete narrow peak supports a single predominant protein."
               }
             ],
             "correct": "option-1",
@@ -1464,51 +1655,43 @@
           },
           {
             "id": "connect-evidence",
-            "type": "matching",
-            "title": "Build the case for AL without skipping a step",
-            "prompt": "The family asks whether the protein spike proves what is in the kidney. Match each result or test to the part of the answer it can support.",
+            "type": "single",
+            "title": "Determine what formed the renal deposit",
+            "prompt": "Ben asks if the kappa light chain found in his urine is the same protein seen in his kidney biopsy. What result would best settle that question?",
             "objectives": [
-              "Separate evidence for a monoclonal protein, tissue amyloid, and the identity of the deposited protein."
-            ],
-            "items": [
-              {
-                "id": "clue-1",
-                "label": "Narrow M spike"
-              },
-              {
-                "id": "clue-2",
-                "label": "Birefringent Congo red-positive deposit"
-              },
-              {
-                "id": "clue-3",
-                "label": "Typing the tissue deposits"
-              }
+              "Choose the test that determines which protein formed a Congo red-positive tissue deposit."
             ],
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Identifies amyloid in the biopsied tissue"
+                "label": "Measuring whether the M spike increases on repeat serum electrophoresis.",
+                "feedback": "The tracing measures protein circulating in the blood. It cannot identify which protein is in the renal deposits.",
+                "distractorExplanation": "The tracing measures protein circulating in the blood. It cannot identify which protein is in the renal deposits."
               },
               {
-                "id": "meaning-3",
-                "label": "Determines the precursor protein in the deposit"
+                "id": "meaning-4",
+                "label": "Confirming that a second biopsy section has the same Congo red birefringence.",
+                "feedback": "The stain confirms amyloid. It cannot identify the protein precursor.",
+                "distractorExplanation": "The stain confirms amyloid. It cannot identify the protein precursor."
               },
               {
                 "id": "meaning-1",
-                "label": "Raises suspicion that a single immunoglobulin predominates"
+                "label": "Typing the amyloid in the kidney biopsy and identifying kappa light chain in the deposits."
+              },
+              {
+                "id": "meaning-3",
+                "label": "Repeating urine immunofixation and finding the same kappa light chain again.",
+                "feedback": "That would demonstrate the light chain in another urine sample. It would not identify the protein deposited in tissue.",
+                "distractorExplanation": "That would demonstrate the light chain in another urine sample. It would not identify the protein deposited in tissue."
               }
             ],
-            "correct": {
-              "clue-1": "meaning-1",
-              "clue-2": "meaning-2",
-              "clue-3": "meaning-3"
-            },
-            "explanation": "The tracing tests circulating proteins. Congo red tests the tissue for amyloid. Tissue typing identifies the amyloid precursor and can tell you whether the deposited protein is a light chain.",
+            "correct": "meaning-1",
+            "explanation": "The combination of amyloid in kidney tissue and a monoclonal light chain is concerning for light-chain amyloidosis. Typing the amyloid in the biopsy, for example with mass spectrometry, directly establishes which protein formed the deposits.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "First distinguish a blood sample from tissue. Then distinguish finding a deposit from identifying the protein that formed it."
+            "retryFeedback": "Pick the study that examines the identity of the material in the tissue itself."
           },
           {
             "id": "interpret-results",
@@ -1534,6 +1717,12 @@
                 "label": "The scanned entry is probably newer. Use its 2+ result to document improvement.",
                 "feedback": "The file format tells you nothing about when the sample was collected. There is no basis for assuming that either result is newer.",
                 "distractorExplanation": "The file format tells you nothing about when the sample was collected. There is no basis for assuming that either result is newer."
+              },
+              {
+                "id": "option-4",
+                "label": "Convert each dipstick grade to a protein-to-creatinine ratio, then compare those estimates with today’s result.",
+                "feedback": "Dipstick grades estimate urine concentration. They cannot be converted to a comparable protein-to-creatinine ratio without additional measurements and verified dates.",
+                "distractorExplanation": "Dipstick grades estimate urine concentration. They cannot be converted to a comparable protein-to-creatinine ratio without additional measurements and verified dates."
               }
             ],
             "correct": "option-1",
@@ -1568,6 +1757,12 @@
                 "label": "Focus on diabetic kidney care while deferring evaluation of the monoclonal protein.",
                 "feedback": "Diabetes may contribute to kidney disease, but the biopsy and protein studies raise a separate, treatable process.",
                 "distractorExplanation": "Diabetes may contribute to kidney disease, but the biopsy and protein studies raise a separate, treatable process."
+              },
+              {
+                "id": "option-4",
+                "label": "Evaluate the plasma cell clone and assume kidney function will recover without separate renal follow-up.",
+                "feedback": "Treating the underlying clone can help limit future injury. Kidney function, protein loss, and consequences of the existing injury still need follow-up.",
+                "distractorExplanation": "Treating the underlying clone can help limit future injury. Kidney function, protein loss, and consequences of the existing injury still need follow-up."
               }
             ],
             "correct": "option-1",
@@ -1610,7 +1805,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Sort the protein findings",
+            "title": "Sort the Protein Findings",
             "requires": [
               "investigation:record-history-1",
               "investigation:record-history-2",
@@ -1664,8 +1859,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "Help me separate the blood result from the biopsy result.",
-                      "feedback": "Think of the blood test as searching for a circulating protein and the biopsy stain as identifying amyloid where it accumulated. A typing test asks what the deposit is made of."
+                      "label": "The high serum kappa-to-lambda ratio establishes that the kidney deposits are made of kappa light chains.",
+                      "feedback": "The ratio describes light chains in the blood. The kidney deposit has to be typed separately to learn what protein formed it."
                     }
                   ]
                 }

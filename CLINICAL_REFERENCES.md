@@ -29,7 +29,7 @@ This guide accompanies the revised labs, vital signs, and physical exams for the
 
 ### Amy Maeda · Acute myeloid leukemia and tumor lysis
 
-- Merck Manual Professional Edition, *Acute Myeloid Leukemia (AML)*. Supports the blast-rich CBC, anemia, thrombocytopenia, and smear findings. [Merck Manual](https://www.merckmanuals.com/professional/oncology/leukemias/acute-myeloid-leukemia-aml)
+- Merck Manual Professional Edition, *Acute Myeloid Leukemia (AML)*. Supports the blast-rich CBC, anemia, thrombocytopenia, and smear findings. The NCI review describes the new fatigue, bruising, and petechiae used in Amy’s history. [NCI Adult AML PDQ](https://www.cancer.gov/types/leukemia/patient/adult-aml-treatment-pdq) · [Merck Manual](https://www.merckmanuals.com/professional/oncology/leukemias/acute-myeloid-leukemia-aml)
 - Howard SC, Jones DP, Pui CH. *The tumor lysis syndrome*. New England Journal of Medicine. 2011;364:1844–1854. The simultaneous pretreatment uric acid of 13.2 mg/dL, phosphate of 5.7 mg/dL, potassium of 6.1 mmol/L, and calcium of 7.4 mg/dL illustrate the lysis pattern. The source creatinine is 3.0 mg/dL. [Article](https://doi.org/10.1056/NEJMra0904569) · [eviQ clinical guidance](https://www.eviq.org.au/clinical-resources/side-effect-and-toxicity-management/prophylaxis-and-treatment/108-prevention-of-tumour-lysis-syndrome)
 
 ## Week 3 · Consumptive coagulopathy and malaria

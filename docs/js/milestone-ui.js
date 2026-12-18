@@ -1,4 +1,4 @@
-import { append, button, distractorDetails, element, heading, multilineText, scene } from "./ui.js";
+import { append, button, distractorDetails, element, heading, multilineText, scene, sceneArt } from "./ui.js";
 import { finalChallengeCap, nickname, NICKNAME_LIMIT } from "./profile.js";
 import { achievementTitle } from "./achievements.js";
 
@@ -22,9 +22,12 @@ export function nicknameInput(value = "") {
 
 export function welcomeScreen(step, name, advance, confirm, animate) {
   const page = append(element("section", "interlude"), heading("First day on the trail", "Meet Dr. Horio"));
-  const panel = scene({ art: "clinic-exterior", location: "Coastal clinic", portrait: "attending", speaker: "Dr. Horio" },
+  const illustration = sceneArt({ art: "clinic-exterior", location: "Coastal clinic" });
+  const panel = scene({ portrait: "attending", speaker: "Dr. Horio" },
     welcomeLines[step] ?? ("Good to meet you, " + name + ". Let’s take a look at the island map."),
     { animate, focusable: true });
+  const history = step > 0 && append(element("details", "paper welcome-history"), element("summary", "", "Earlier dialogue"),
+    append(element("ol"), ...welcomeLines.slice(0, step).map((line) => multilineText("li", "", line))));
   const controls = element("div", "paper interlude-controls");
   if (step === 3) {
     const input = nicknameInput(name);
@@ -42,7 +45,8 @@ export function welcomeScreen(step, name, advance, confirm, animate) {
       className: "game-button amber-button", shortcut: 1, primary: true, focusKey: "welcome-continue",
     }));
   }
-  return append(page, append(element("div", "interlude-layout"), panel, controls));
+  return append(page, append(element("div", "interlude-layout welcome-layout"), illustration,
+    append(element("div", "welcome-conversation"), panel, history, controls)));
 }
 
 export function prepareForm(input, label, submit, action) {

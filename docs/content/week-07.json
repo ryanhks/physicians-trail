@@ -34,7 +34,7 @@
   "encounters": [
     {
       "id": "week-07-patient-a",
-      "title": "The flooded laboratory",
+      "title": "The Flooded Laboratory",
       "vignette": "Dr. Jim Beam, 55, comes in with fever, headache and muscle aches. Bright light bothers him, his urine has darkened, and he is unsure whether he has had diarrhea.",
       "patientCaption": "55-year-old man",
       "scene": {
@@ -81,6 +81,30 @@
                   "recordInvestigationIds": [
                     "record-history-3"
                   ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "How much contact did you have with the water during cleanup?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "Where are the muscle aches worst?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
+                  ]
+                },
+                {
+                  "id": "ask-history-6",
+                  "label": "Apart from the dark urine, have you or anyone else noticed a change in how you look?",
+                  "to": "history-6",
+                  "recordInvestigationIds": [
+                    "record-history-6"
+                  ]
                 }
               ]
             },
@@ -122,6 +146,45 @@
                   "to": "intake"
                 }
               ]
+            },
+            {
+              "id": "history-4",
+              "speaker": "Dr. Jim Beam",
+              "portrait": "week-07-patient-1",
+              "text": "It soaked through my shoes a couple of times. I had a scrape just above my ankle from earlier that week.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Dr. Jim Beam",
+              "portrait": "week-07-patient-1",
+              "text": "Mostly in both calves. Even getting up to walk to the bathroom made them hurt.",
+              "choices": [
+                {
+                  "id": "return-history-5",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-6",
+              "speaker": "Dr. Jim Beam",
+              "portrait": "week-07-patient-1",
+              "text": "Someone at work asked whether my eyes looked yellow this morning. I hadn't really noticed until they said something.",
+              "choices": [
+                {
+                  "id": "return-history-6",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
             }
           ]
         },
@@ -140,6 +203,21 @@
             "id": "history-3",
             "title": "Symptom cluster",
             "text": "Acute fever, headache, photophobia, myalgias and dark urine. Possible diarrhea by history."
+          },
+          {
+            "id": "history-4",
+            "title": "Skin contact with floodwater",
+            "text": "Floodwater soaked through his shoes during cleanup. He had a preexisting abrasion above his ankle."
+          },
+          {
+            "id": "history-5",
+            "title": "Calf myalgias",
+            "text": "Diffuse myalgias are worst in both calves and become more noticeable when walking."
+          },
+          {
+            "id": "history-6",
+            "title": "Reported yellow eyes",
+            "text": "A coworker noticed yellowing of the eyes the same morning Jim noticed dark urine."
           },
           {
             "id": "vitals",
@@ -183,6 +261,33 @@
             "dialogueOnly": true,
             "findingIds": [
               "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "How much contact did you have with the water during cleanup?",
+            "category": "social",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
+            "id": "record-history-5",
+            "label": "Where are the muscle aches worst?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-5"
+            ]
+          },
+          {
+            "id": "record-history-6",
+            "label": "Apart from the dark urine, have you or anyone else noticed a change in how you look?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-6"
             ]
           },
           {
@@ -597,6 +702,12 @@
                 "label": "Inflammatory cells confined to glomerular capillary tufts.",
                 "feedback": "Glomerular inflammation can alter sediment, but the pattern identified in this field centers on the tissue between tubules.",
                 "distractorExplanation": "Glomerular inflammation can alter sediment, but the pattern identified in this field centers on the tissue between tubules."
+              },
+              {
+                "id": "option-4",
+                "label": "Inflammatory cells surrounding larger vessels with the nearby tubules spared.",
+                "feedback": "The reference field shows inflammation around the tubular profiles. A pattern limited to larger vessels would be a weaker explanation for white cells entering tubular fluid.",
+                "distractorExplanation": "The reference field shows inflammation around the tubular profiles. A pattern limited to larger vessels would be a weaker explanation for white cells entering tubular fluid."
               }
             ],
             "correct": "option-1",
@@ -649,51 +760,43 @@
           },
           {
             "id": "connect-evidence",
-            "type": "matching",
-            "title": "Separate cause, site, and extent",
-            "prompt": "Match each clue to what you would include in a handoff about the possible cause, the location of inflammation, or the extent of illness.",
+            "type": "single",
+            "title": "Distinguish a Systemic Infection From an Isolated Urinary Source",
+            "prompt": "Jim’s white cell casts could accompany pyelonephritis. Which additional pair of findings most strongly supports a systemic infection linked to his cleanup work?",
             "objectives": [
-              "Separate epidemiologic evidence, renal localization, and multisystem involvement."
-            ],
-            "items": [
-              {
-                "id": "clue-1",
-                "label": "Flood cleanup"
-              },
-              {
-                "id": "clue-2",
-                "label": "White cell casts"
-              },
-              {
-                "id": "clue-3",
-                "label": "Jaundice with kidney dysfunction"
-              }
+              "Combine exposure timing and evidence of a second involved organ to weigh the likely cause of kidney inflammation."
             ],
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Locates at least some inflammation within the kidney"
+                "label": "An elevated creatinine and white cells on urine microscopy.",
+                "feedback": "Both findings support renal involvement. They do not explain why another organ is affected or identify an environmental source.",
+                "distractorExplanation": "Both findings support renal involvement. They do not explain why another organ is affected or identify an environmental source."
               },
               {
                 "id": "meaning-3",
-                "label": "Shows dysfunction involving more than the urinary system"
+                "label": "Several meals of hamburgers and an uncertain history of diarrhea.",
+                "feedback": "That history can raise an enteric possibility. It does less to connect his cleanup work to the combined kidney and liver findings.",
+                "distractorExplanation": "That history can raise an enteric possibility. It does less to connect his cleanup work to the combined kidney and liver findings."
               },
               {
                 "id": "meaning-1",
-                "label": "Suggests a route for environmental infection"
+                "label": "Floodwater contact before illness and jaundice with predominantly direct hyperbilirubinemia."
+              },
+              {
+                "id": "meaning-4",
+                "label": "A headache worsened by bright light and a supple neck.",
+                "feedback": "Those details characterize the headache. They do less to connect the cleanup to the renal and liver findings.",
+                "distractorExplanation": "Those details characterize the headache. They do less to connect the cleanup to the renal and liver findings."
               }
             ],
-            "correct": {
-              "clue-1": "meaning-1",
-              "clue-2": "meaning-2",
-              "clue-3": "meaning-3"
-            },
-            "explanation": "Exposure changes which infection you consider. Casts localize inflammation to the kidney. Jaundice alongside kidney dysfunction is a clue to the extent of the illness.",
+            "correct": "meaning-1",
+            "explanation": "The exposure timing raises concern for a floodwater-associated infection. Jaundice and predominantly direct hyperbilirubinemia add evidence of liver involvement alongside his kidney injury. Together these favor a systemic explanation. White cell casts alone cannot identify the cause.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Identify what happened before the illness, what comes from the urine, and what involves multiple organs."
+            "retryFeedback": "Look for one finding that links the illness to the cleanup and another that shows involvement outside the urinary tract."
           },
           {
             "id": "interpret-results",
@@ -719,6 +822,12 @@
                 "label": "The negative nitrite result provides equivalent evidence for leptospirosis.",
                 "feedback": "Nitrite reflects the activity of certain bacteria in urine. Negative nitrite neither verifies nor replaces a Leptospira-specific test.",
                 "distractorExplanation": "Nitrite reflects the activity of certain bacteria in urine. Negative nitrite neither verifies nor replaces a Leptospira-specific test."
+              },
+              {
+                "id": "option-4",
+                "label": "An antibody titer measured only at follow-up would demonstrate the fourfold rise.",
+                "feedback": "A fourfold rise compares two titers. A single follow-up sample cannot establish how much the titer changed.",
+                "distractorExplanation": "A fourfold rise compares two titers. A single follow-up sample cannot establish how much the titer changed."
               }
             ],
             "correct": "option-1",
@@ -753,6 +862,12 @@
                 "label": "Arrange convalescent antibody testing and wait for the paired result to select therapy.",
                 "feedback": "Convalescent testing can help confirm the diagnosis later. It is too slow to guide initial care in a patient with organ dysfunction.",
                 "distractorExplanation": "Convalescent testing can help confirm the diagnosis later. It is too slow to guide initial care in a patient with organ dysfunction."
+              },
+              {
+                "id": "option-4",
+                "label": "Give supportive fluids and reassess his creatinine before deciding whether to treat infection.",
+                "feedback": "Supportive care is important. The combination of suspected leptospirosis and organ dysfunction calls for timely antibiotic treatment while the workup proceeds.",
+                "distractorExplanation": "Supportive care is important. The combination of suspected leptospirosis and organ dysfunction calls for timely antibiotic treatment while the workup proceeds."
               }
             ],
             "correct": "option-1",
@@ -793,7 +908,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Follow the exposure",
+            "title": "Follow the Exposure",
             "requires": [
               "investigation:record-history-1",
               "investigation:review-exam",
@@ -843,8 +958,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "Help me put his exposures and symptoms in order.",
-                      "feedback": "Begin with the flood cleanup and the time before he became sick. Put fever, jaundice, and the kidney findings together next."
+                      "label": "Possible foodborne illness followed by kidney injury from fluid loss.",
+                      "feedback": "A food exposure and possible diarrhea warrant consideration. Fluid loss alone would leave the jaundice and inflammatory urine sediment unexplained."
                     }
                   ]
                 },
@@ -871,8 +986,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "Help me distinguish clues about the cause from clues about location.",
-                      "feedback": "Think of the casts as localization and the flood cleanup as a possible route of exposure."
+                      "label": "Several meals of hamburgers during the cleanup.",
+                      "feedback": "Food exposure matters if the symptoms and timing fit an enteric infection. Floodwater contact more directly points to an organism that could explain the full pattern."
                     }
                   ]
                 }
@@ -910,7 +1025,7 @@
     },
     {
       "id": "week-07-patient-b",
-      "title": "A quiet transplant follow-up",
+      "title": "A Quiet Transplant Follow-Up",
       "vignette": "Fred Marcus is 65. He received a kidney transplant fifteen years ago for IgA nephropathy, and his graft function has been described as stable. A routine urinalysis detected microscopic blood even though he feels well.",
       "patientCaption": "65-year-old man",
       "scene": {
@@ -956,6 +1071,22 @@
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
+                  ]
+                },
+                {
+                  "id": "ask-history-4",
+                  "label": "What are you taking these days to prevent rejection?",
+                  "to": "history-4",
+                  "recordInvestigationIds": [
+                    "record-history-4"
+                  ]
+                },
+                {
+                  "id": "ask-history-5",
+                  "label": "Any fever, burning with urination, or pain around the transplant?",
+                  "to": "history-5",
+                  "recordInvestigationIds": [
+                    "record-history-5"
                   ]
                 },
                 {
@@ -1008,6 +1139,32 @@
               ]
             },
             {
+              "id": "history-4",
+              "speaker": "Fred Marcus",
+              "portrait": "week-07-patient-2",
+              "text": "I still take the anti-rejection pills every day. The transplant team handles them, and I can bring in the bottles if you need the names and doses.",
+              "choices": [
+                {
+                  "id": "return-history-4",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
+              "id": "history-5",
+              "speaker": "Fred Marcus",
+              "portrait": "week-07-patient-2",
+              "text": "No, nothing like that. I feel the same as I did before they called me.",
+              "choices": [
+                {
+                  "id": "return-history-5",
+                  "label": "Return to questions",
+                  "to": "intake"
+                }
+              ]
+            },
+            {
               "id": "pharmacist",
               "speaker": "Pharmacist",
               "portrait": "pharmacist",
@@ -1037,6 +1194,16 @@
             "id": "history-3",
             "title": "Mode of detection",
             "text": "Asymptomatic microscopic hematuria found on routine urinalysis."
+          },
+          {
+            "id": "history-4",
+            "title": "Ongoing immunosuppression",
+            "text": "Reports continued daily transplant immunosuppression. Drug names and doses need confirmation with the transplant team."
+          },
+          {
+            "id": "history-5",
+            "title": "Associated symptoms",
+            "text": "Denies fever, dysuria, and pain over the graft."
           },
           {
             "id": "vitals",
@@ -1075,6 +1242,24 @@
             "dialogueOnly": true,
             "findingIds": [
               "history-3"
+            ]
+          },
+          {
+            "id": "record-history-4",
+            "label": "What are you taking these days to prevent rejection?",
+            "category": "medication",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-4"
+            ]
+          },
+          {
+            "id": "record-history-5",
+            "label": "Any fever, burning with urination, or pain around the transplant?",
+            "category": "present",
+            "dialogueOnly": true,
+            "findingIds": [
+              "history-5"
             ]
           },
           {
@@ -1388,6 +1573,12 @@
                 "label": "Treat the focal lesion as evidence of graft rejection.",
                 "feedback": "A focal lesion neither establishes rejection nor identifies the lesion’s cause. Dedicated evaluation is needed.",
                 "distractorExplanation": "A focal lesion neither establishes rejection nor identifies the lesion’s cause. Dedicated evaluation is needed."
+              },
+              {
+                "id": "option-4",
+                "label": "Assume the lesion is a simple cyst because Fred has no visible blood in his urine.",
+                "feedback": "The absence of visible blood does not establish whether a focal lesion is a cyst. Its imaging characteristics need a separate review.",
+                "distractorExplanation": "The absence of visible blood does not establish whether a focal lesion is a cyst. Its imaging characteristics need a separate review."
               }
             ],
             "correct": "option-1",
@@ -1440,51 +1631,43 @@
           },
           {
             "id": "connect-evidence",
-            "type": "matching",
-            "title": "Use the history without anchoring on it",
-            "prompt": "You have Fred’s transplant indication, prior skin cancer history, and a new imaging result. Match each to the clinical decision it informs.",
+            "type": "single",
+            "title": "Interpret the Prior Cancer History",
+            "prompt": "A learner says Fred’s prior skin cancers tell us what the graft lesion is. Which response best explains the role of his history?",
             "objectives": [
-              "Distinguish risk context and causes to consider from the finding that directly localizes the workup."
-            ],
-            "items": [
-              {
-                "id": "clue-1",
-                "label": "Remote transplant for IgA nephropathy"
-              },
-              {
-                "id": "clue-2",
-                "label": "Prior cutaneous squamous cell cancers"
-              },
-              {
-                "id": "clue-3",
-                "label": "Focal lesion on graft imaging"
-              }
+              "Separate prior malignancy and immunosuppression as risk information from the studies that characterize a new graft lesion."
             ],
             "options": [
               {
                 "id": "meaning-2",
-                "label": "Provides context when assessing post-transplant malignancy risk"
+                "label": "The prior skin cancers establish that the lesion is a metastasis.",
+                "feedback": "A previous malignancy informs the differential. A new mass still needs to be characterized before assigning it an origin.",
+                "distractorExplanation": "A previous malignancy informs the differential. A new mass still needs to be characterized before assigning it an origin."
               },
               {
                 "id": "meaning-3",
-                "label": "Directs evaluation to a possible tumor in the graft"
+                "label": "The old skin cancers can be set aside because they were removed and his graft function is stable.",
+                "feedback": "Past cancers and ongoing immunosuppression remain relevant context. A focal lesion can develop while filtration remains stable.",
+                "distractorExplanation": "Past cancers and ongoing immunosuppression remain relevant context. A focal lesion can develop while filtration remains stable."
               },
               {
                 "id": "meaning-1",
-                "label": "Keeps recurrence of the original glomerular disease in the differential"
+                "label": "The prior skin cancers and ongoing immunosuppression inform risk. The graft lesion needs its own evaluation to determine what it is."
+              },
+              {
+                "id": "meaning-4",
+                "label": "The skin cancer history lets us rule out a new primary tumor in the graft.",
+                "feedback": "Fred’s history leaves several possible explanations. It does not exclude a separate tumor arising in the transplanted kidney.",
+                "distractorExplanation": "Fred’s history leaves several possible explanations. It does not exclude a separate tumor arising in the transplanted kidney."
               }
             ],
-            "correct": {
-              "clue-1": "meaning-1",
-              "clue-2": "meaning-2",
-              "clue-3": "meaning-3"
-            },
-            "explanation": "The original kidney disease and skin cancer history shape what you consider. The focal imaging finding tells you which structural abnormality needs direct investigation.",
+            "correct": "meaning-1",
+            "explanation": "Prior cutaneous cancers and ongoing immunosuppression are part of Fred’s malignancy risk assessment. Imaging localizes the abnormality to the graft. Its features and specialist evaluation help determine what the lesion is and how it should be treated.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Ask which clues provide background risk and which one locates an abnormality you can investigate now."
+            "retryFeedback": "Separate clues about malignancy risk from evidence that can identify the new lesion."
           },
           {
             "id": "interpret-results",
@@ -1510,6 +1693,12 @@
               {
                 "id": "option-1",
                 "label": "Microscopic hematuria is present without a strongly glomerular sediment pattern. Structural causes remain possible."
+              },
+              {
+                "id": "option-4",
+                "label": "Microscopy localizes the bleeding to a kidney, although it cannot tell whether it is the graft or a native kidney.",
+                "feedback": "The count identifies blood in the urine. This sediment cannot establish which part of the urinary tract it came from.",
+                "distractorExplanation": "The count identifies blood in the urine. This sediment cannot establish which part of the urinary tract it came from."
               }
             ],
             "correct": "option-1",
@@ -1544,6 +1733,12 @@
                 "label": "Defer the cancer evaluation as long as his creatinine stays stable.",
                 "feedback": "A kidney with a focal tumor can still filter. Stable function does not lower the need to characterize the lesion.",
                 "distractorExplanation": "A kidney with a focal tumor can still filter. Stable function does not lower the need to characterize the lesion."
+              },
+              {
+                "id": "option-4",
+                "label": "Choose graft-sparing surgery on the basis of his current creatinine alone.",
+                "feedback": "Graft function matters, but location, tumor characteristics, and whether the team can achieve adequate control also guide treatment.",
+                "distractorExplanation": "Graft function matters, but location, tumor characteristics, and whether the team can achieve adequate control also guide treatment."
               }
             ],
             "correct": "option-1",
@@ -1584,7 +1779,7 @@
             "portrait": "attending"
           },
           "activity": {
-            "title": "Compare urine and imaging",
+            "title": "Compare Urine and Imaging",
             "requires": [
               "investigation:review-panel-1",
               "investigation:review-specimens"
@@ -1626,8 +1821,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "Help me compare the old diagnosis with today’s urine.",
-                      "feedback": "Review the red cell shape and look for casts. The absence of both glomerular clues is a reason to keep other sources under consideration."
+                      "label": "Urine microscopy counted 12 red cells per high-power field.",
+                      "feedback": "That count establishes microscopic hematuria. Red cell shape and casts are more useful when considering a glomerular source."
                     }
                   ]
                 }
@@ -1665,8 +1860,8 @@
                     },
                     {
                       "id": "unsure",
-                      "label": "Help me turn the imaging result into a clear referral question.",
-                      "feedback": "Start with what the reader identified and where. Ask how to characterize the focal finding in the transplanted kidney."
+                      "label": "Ask whether the MRI confirms a recurrence of IgA nephropathy.",
+                      "feedback": "The MRI points to a focal structural finding. It does not diagnose an immune process affecting the glomeruli."
                     }
                   ]
                 }

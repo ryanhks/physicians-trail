@@ -89,7 +89,7 @@ export class RankedDesk {
 
   render(kind) {
     const title = element("h2", "panel-title", {
-      "ranked-account": "Player record", "ranked-case": "Ranked case assessment",
+      "ranked-account": "Player Record", "ranked-case": "Ranked case assessment",
     }[kind]);
     title.id = "dialog-title";
     title.tabIndex = -1;

@@ -207,7 +207,7 @@ export class GameRenderer {
 
     const nav = element("nav", "nav-buttons");
     nav.setAttribute("aria-label", "Game navigation");
-    const map = button("Island map", () => this.openMap(), { className: "nav-button", icon: "map", focusKey: "nav-map" });
+    const map = button("Island Map", () => this.openMap(), { className: "nav-button", icon: "map", focusKey: "nav-map" });
     if (this.screen === "campaign") map.setAttribute("aria-current", "page");
     append(nav, map);
     for (const [name, label] of [["notebook", "Notebook"], ["codex", "Codex"], ["settings", "Settings"]]) {
@@ -222,7 +222,7 @@ export class GameRenderer {
       badges.setAttribute("aria-haspopup", "dialog");
       nav.append(badges);
     }
-    if (this.rank) nav.append(button("Player record", () => this.rank.open(), {
+    if (this.rank) nav.append(button("Player Record", () => this.rank.open(), {
       className: "nav-button", focusKey: "nav-ranked-account",
     }));
     if (this.audio) nav.append(this.audioToggle("nav-button audio-toggle", "nav-audio"));
@@ -409,7 +409,7 @@ export class GameRenderer {
     const page = element("section", "map-screen");
     const description = this.clinicalEpisodeIds.size ? "Choose an available waypoint to start or resume an episode."
       : this.canResume ? "Return to an active waypoint to resume your demo." : "Choose an available waypoint to begin a fictional demo.";
-    append(page, heading("Campaign", "Island map", description));
+    append(page, heading("Campaign", "Island Map", description));
     const layout = element("div", "map-layout");
     const board = element("div", "map-board");
     append(board, artImage("island-map", {

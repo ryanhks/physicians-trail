@@ -90,14 +90,16 @@ function lineWithTypewriter(speech, text) {
   requestAnimationFrame(frame);
 }
 
+export function sceneArt(presentation) {
+  if (!presentation?.art) return null;
+  return append(element("figure", "scene-frame"),
+    artImage(presentation.art, { className: "scene-art" }),
+    presentation.location && element("figcaption", "location-label", presentation.location),
+  );
+}
+
 export function scene(presentation, dialogue, { animate = false, focusable = false } = {}) {
-  const section = element("div", "scene");
-  if (presentation?.art) {
-    append(section, append(element("figure", "scene-frame"),
-      artImage(presentation.art, { className: "scene-art" }),
-      presentation.location && element("figcaption", "location-label", presentation.location),
-    ));
-  }
+  const section = append(element("div", "scene"), sceneArt(presentation));
   const panel = element("div", "dialogue-panel");
   panel.style.setProperty("--dialogue-frame", "url(" + JSON.stringify(artUrl("dialogue-frame")) + ")");
   const portrait = artImage(presentation?.portrait, { className: "portrait" });
