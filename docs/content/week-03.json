@@ -24,7 +24,7 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Fragmentation with profound thrombocytopenia and abnormal coagulation in the first case points toward sepsis-associated consumption. In the second, an intraerythrocytic parasite and dark urine support infection-associated hemolysis. Similar anemia clues can require different timelines, tests, and responses.",
+    "summary": "Fragmentation with profound thrombocytopenia and abnormal coagulation in the first case points toward sepsis-associated consumption. In the second, an intraerythrocytic parasite and dark urine support infection-associated hemolysis. Similar anemia clues can require different timelines, tests, and responses. The first patient’s ADAMTS13 activity, reported later, was above 40%.",
     "sources": [
       "MD3 HEM 3 faculty teaching material · slides 1–4."
     ],
@@ -374,8 +374,11 @@
             "value": ">40%",
             "unit": null,
             "reference": {
-              "label": "Severe deficiency not demonstrated in this record"
-            }
+              "label": "See later report"
+            },
+            "requires": [
+              "pass:care-principle"
+            ]
           }
         ],
         "specimens": [
@@ -421,7 +424,7 @@
             {
               "id": "option-2",
               "label": "Immune thrombotic thrombocytopenic purpura",
-              "feedback": "Thrombocytopenia and schistocytes raise TTP initially. The later ADAMTS13 result and abnormal coagulation studies favor another cause in this case."
+              "feedback": "Thrombocytopenia and schistocytes can raise concern for TTP. The infection and abnormal coagulation studies favor another cause in this chart."
             },
             {
               "id": "option-3",
@@ -449,26 +452,28 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "Which morphology in this field supports mechanical fragmentation?",
+            "prompt": "What do the schistocytes in this field contribute to the differential?",
             "objectives": [
-              "Which morphology in this field supports mechanical fragmentation?"
+              "What do the schistocytes in this field contribute to the differential?"
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Rouleaux"
+                "label": "Confirmation of immune hemolysis",
+                "distractorExplanation": "Schistocytes are a morphology clue. They do not establish an immune mechanism."
               },
               {
                 "id": "option-3",
-                "label": "Intraerythrocytic rings"
+                "label": "Evidence of reduced splenic filtration",
+                "distractorExplanation": "The small dark inclusions in Field B fit his splenectomy history. These fragments look different."
               },
               {
                 "id": "option-1",
-                "label": "Schistocytes"
+                "label": "Evidence of red-cell fragmentation"
               }
             ],
             "correct": "option-1",
-            "explanation": "Irregular red cell fragments are schistocytes. They support a fragmentation process but cannot identify its cause by themselves.",
+            "explanation": "Schistocytes provide evidence of red-cell fragmentation. The infection context and coagulation profile help determine the cause.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -567,26 +572,28 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "Which results most strongly support consumption in this case?",
+            "prompt": "Which result pattern tips the case toward consumption?",
             "objectives": [
-              "Which results most strongly support consumption in this case?"
+              "Which result pattern tips the case toward consumption?"
             ],
             "options": [
               {
                 "id": "option-3",
-                "label": "BUN 24 and creatinine 1.4 alone"
+                "label": "Red-cell inclusions alone",
+                "distractorExplanation": "The inclusions fit the splenectomy. They do not explain the abnormal clotting times."
               },
               {
                 "id": "option-1",
-                "label": "Prolonged PT and PTT with positive D-dimer and low platelets"
+                "label": "Thrombocytopenia, prolonged PT and PTT, and a positive D-dimer"
               },
               {
                 "id": "option-2",
-                "label": "A negative DAT in isolation"
+                "label": "Low haptoglobin alone",
+                "distractorExplanation": "A low haptoglobin supports hemolysis. The broader coagulation pattern gives you evidence about consumption."
               }
             ],
             "correct": "option-1",
-            "explanation": "The combined coagulation abnormalities and thrombocytopenia support consumption when interpreted with the infection and smear.",
+            "explanation": "Thrombocytopenia, prolonged PT and PTT, and a positive D-dimer support consumption when interpreted with the infection and fragmentation.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -642,10 +649,129 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 3 faculty teaching material · slides 1–2."
+            "MD3 HEM 3 faculty teaching material · slides 1–2.",
+            "Merck Manual Professional Edition. Disseminated intravascular coagulation. https://www.merckmanuals.com/professional/hematology/coagulation-disorders/disseminated-intravascular-coagulation-dic"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "sepsis-smear-comparison",
+          "activity": {
+            "title": "Compare the smear fields",
+            "preparation": "Ask about past surgery, review the CBC and coagulation panels, and request both smear fields.",
+            "requires": [
+              "investigation:record-history-2",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens"
+            ]
+          },
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "steps": [
+            {
+              "id": "look-at-fragment",
+              "text": "These broken red-cell pieces are schistocytes. They tell us that fragmentation occurred. To work out the cause, put the field beside the platelet count and coagulation tests.",
+              "evidence": {
+                "title": "Peripheral blood field A",
+                "testIds": [
+                  "panel-1-result-3",
+                  "panel-2-result-3",
+                  "panel-2-result-4",
+                  "panel-2-result-5"
+                ],
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "identify-fragment",
+                  "prompt": "Which feature in Field A looks like a broken red cell?",
+                  "correct": "irregular-fragments",
+                  "hint": "Compare the edges of the smaller pieces with the outlines of nearby whole cells.",
+                  "choices": [
+                    {
+                      "id": "intact-inclusions",
+                      "label": "A small dot in an otherwise intact cell",
+                      "feedback": "That is the pattern to look for in Field B. In this field, follow the irregular outlines of the broken pieces."
+                    },
+                    {
+                      "id": "irregular-fragments",
+                      "label": "Small red-cell pieces with irregular outlines",
+                      "feedback": "The cell outline has been disrupted. This is fragmentation."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Compare an irregular red-cell piece with a nearby whole cell. The shape gives you the first clue."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "look-at-inclusion",
+              "text": "Those round inclusions fit the history of splenectomy. Fragments in the other field tell a different story. During severe infection, very low platelets, prolonged clotting times, and a positive D-dimer support widespread activation and consumption of clotting components.",
+              "evidence": {
+                "title": "Peripheral blood field B",
+                "findingIds": [
+                  "history-2"
+                ],
+                "specimenId": "specimen-2"
+              },
+              "questions": [
+                {
+                  "id": "identify-inclusion",
+                  "prompt": "What finding distinguishes Field B from Field A?",
+                  "correct": "intact-inclusions",
+                  "hint": "Focus on the small dark structures. Check whether the cell around each one still has a complete outline.",
+                  "choices": [
+                    {
+                      "id": "intact-inclusions",
+                      "label": "A small dark dot within a whole red cell",
+                      "feedback": "An intact cell with a dot demonstrates an inclusion. Loss of splenic filtration helps explain why it is visible."
+                    },
+                    {
+                      "id": "irregular-fragments",
+                      "label": "Shards with no intact red-cell outline",
+                      "feedback": "The shards are in Field A. Here, look for a dot contained within a whole cell."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Field B shows whole red cells with small round inclusions. His surgical history helps explain them."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Tie the fragmentation and coagulation profile to the infection, and interpret the inclusions in light of the surgical history."
+          },
+          "mastery": {
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ],
+            "requires": [
+              "investigation:record-history-2",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens",
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-3"
+            ],
+            "preparation": "Review the illness and surgical history, vital signs and exam, both initial lab panels, the microbiology orders, and both smear fields."
+          }
+        }
       }
     },
     {
@@ -691,13 +817,10 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "What changed a week later?",
+                  "label": "What happened when the fever returned?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
-                  ],
-                  "requires": [
-                    "choice:ask-history-1"
                   ]
                 },
                 {
@@ -812,7 +935,7 @@
           },
           {
             "id": "record-history-3",
-            "label": "What changed a week later?",
+            "label": "What happened when the fever returned?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -996,9 +1119,9 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "Select the field location corresponding to the intraerythrocytic ring rather than to the crescent-shaped red cell.",
+            "prompt": "Which site shows the finding that most directly redirects the workup for fever after travel?",
             "objectives": [
-              "Select the field location corresponding to the intraerythrocytic ring rather than to the crescent-shaped red cell."
+              "Which site shows the finding that most directly redirects the workup for fever after travel?"
             ],
             "options": [
               {
@@ -1015,7 +1138,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The source’s arrow points to the intraerythrocytic ring to the lower right of its arrowhead. The arrowhead marks the sickled cell.",
+            "explanation": "Site 1 is the intraerythrocytic ring identified near the long arrow. It points toward a parasite. The separate arrowhead marks a crescent-shaped red cell.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -1110,26 +1233,28 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "What additional test would help guide care?",
+            "prompt": "What additional test information would help assess this malaria episode?",
             "objectives": [
-              "What additional test would help guide care?"
+              "What additional test information would help assess this malaria episode?"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Quantify parasitemia and confirm the species"
+                "label": "Species confirmation and parasite density"
               },
               {
                 "id": "option-2",
-                "label": "Use the urine color to assign a parasite burden"
+                "label": "Urine color on a repeat specimen",
+                "distractorExplanation": "Urine color does not measure parasite burden."
               },
               {
                 "id": "option-3",
-                "label": "Use a normal-looking red cell elsewhere to exclude malaria"
+                "label": "The date of antibiotic exposure alone",
+                "distractorExplanation": "The antibiotic history matters for the differential, but it cannot identify the parasite or measure its burden."
               }
             ],
             "correct": "option-1",
-            "explanation": "The deck supplies neither parasitemia nor independent species confirmation. Quantification and species identification guide severity assessment and treatment.",
+            "explanation": "Species confirmation and parasite density together add information about the organism and burden. The source supplies no quantitative parasitemia or independent species confirmation.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1184,10 +1309,131 @@
             "specimen-1"
           ],
           "references": [
-            "MD3 HEM 3 faculty teaching material · slides 3–4."
+            "MD3 HEM 3 faculty teaching material · slides 3–4.",
+            "CDC. Evaluation and diagnosis of malaria. https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-and-diagnosis.html"
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "travel-fever-smear",
+          "activity": {
+            "title": "Read two smear marks",
+            "preparation": "Ask about travel, the antibiotic, and when the symptoms came back. Then request the original smear.",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:record-history-2",
+              "investigation:record-history-3",
+              "investigation:review-specimens"
+            ],
+            "cards": [
+              {
+                "title": "Travel and symptom timeline",
+                "findingIds": [
+                  "history-1",
+                  "history-2",
+                  "history-3"
+                ]
+              }
+            ]
+          },
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "steps": [
+            {
+              "id": "contrast-smear-marks",
+              "text": "The ring is inside a red cell and points to a parasite. The other marker describes the shape of a different cell. In a traveler with fever, a possible parasite redirects the workup.",
+              "evidence": {
+                "title": "Original peripheral smear",
+              "recap": "The long arrow and separate arrowhead mark different observations in the original field.",
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "locate-ring",
+                  "prompt": "Which mark points you to the ring within a red cell?",
+                  "correct": "arrow",
+                  "hint": "Follow the long arrow. Look just to the lower right of its tip.",
+                  "choices": [
+                    {
+                      "id": "arrowhead",
+                      "label": "The separate arrowhead",
+                      "feedback": "The separate arrowhead points to a crescent-shaped red cell. Compare its outline with the small ring inside another cell."
+                    },
+                    {
+                      "id": "arrow",
+                      "label": "The long arrow",
+                      "feedback": "The ring indicated near the long arrow is a structure inside a red cell."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "The long arrow indicates the intraerythrocytic ring. Use the two markers to keep the findings distinct."
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "separate-cell-shape",
+              "text": "Parasite-associated red-cell destruction can release hemoglobin that reaches the urine. The case also reports sickle cell trait. Keep the cell shape and the reason for the febrile workup separate as you review this timeline.",
+              "evidence": {
+                "title": "Return to the smear",
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "locate-crescent",
+                  "prompt": "Where does the original field mark a crescent-shaped red cell?",
+                  "correct": "arrowhead",
+                  "hint": "Look at the entire red-cell outline instead of looking inside the cell.",
+                  "choices": [
+                    {
+                      "id": "arrowhead",
+                      "label": "At the separate arrowhead",
+                      "feedback": "This marker points to the crescent-shaped outline of the red cell."
+                    },
+                    {
+                      "id": "arrow",
+                      "label": "At the long arrow",
+                      "feedback": "The long arrow points toward the ring inside a red cell. Look for the other marker to find a whole-cell shape."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Use the separate arrowhead to find the crescent-shaped cell, then review the travel and symptom timeline."
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "synthesis": {
+            "text": "Read the marker inside the cell separately from the marker beside a cell’s outline. Ask which finding is most relevant to fever after travel."
+          },
+          "mastery": {
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ],
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:record-history-2",
+              "investigation:record-history-3",
+              "investigation:review-specimens",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2"
+            ],
+            "preparation": "Review the travel and medication history, exam and vital signs, available hematology and urine results, and the original smear."
+          }
+        }
       }
     }
   ]

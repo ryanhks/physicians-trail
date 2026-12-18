@@ -124,8 +124,11 @@ export function chartTeaching(ctx) {
       teachingButton("Start teaching activity", () => ctx.action("start-teaching"),
         { disabled: !ready, className: "game-button amber-button", primary: true }));
   }
-  const cards = activity.cards && append(element("div", "comparison-cards"), ...activity.cards.map((card) => evidenceCard(ctx, card)));
   const step = steps.find(({ id }) => id === stepId);
+  // A focused specimen or result takes the workspace for this step. The paired cards return for synthesis.
+  const cards = !step?.evidence && activity.cards?.length
+    ? append(element("div", "comparison-cards"), ...activity.cards.map((card) => evidenceCard(ctx, card)))
+    : null;
   if (!step) return append(panel, teachingFinish(ctx, cards));
   const task = teachingStep(ctx, step);
   return append(panel, cards ? append(element("div", "evidence-workspace"), cards, task) : task);
@@ -187,6 +190,9 @@ export function masteryWorkspace(ctx) {
   } else if (index === order.length - 1 && canCompleteClinical(config, progress)) {
     taskArea.append(teachingButton("Finish Mastery Check", () => ctx.action("complete"),
       { className: "game-button amber-button", primary: true }));
+    if (ctx.openRanked) {
+      taskArea.append(teachingButton("Open ranked assessment", ctx.openRanked, { focusKey: "ranked-assessment" }));
+    }
   }
   return panel;
 }

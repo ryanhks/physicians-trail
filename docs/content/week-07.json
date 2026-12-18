@@ -54,7 +54,7 @@
             {
               "id": "intake",
               "speaker": "Dr. Jim Beam",
-              "text": "I’ve got a bad headache, fever, muscle aches, and light hurts my eyes. Now my urine is dark.",
+              "text": "I’ve got a fever, aching muscles, and a bad headache. Light bothers my eyes, and now my urine is dark.",
               "portrait": "week-07-patient-1",
               "choices": [
                 {
@@ -67,7 +67,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What were you eating during cleanup?",
+                  "label": "What were you eating that week?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -79,9 +79,6 @@
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
-                  ],
-                  "requires": [
-                    "choice:ask-history-1"
                   ]
                 }
               ]
@@ -171,7 +168,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What were you eating during cleanup?",
+            "label": "What were you eating that week?",
             "category": "social",
             "dialogueOnly": true,
             "findingIds": [
@@ -364,9 +361,9 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "prompt": "Jim develops fever, jaundice, and acute kidney injury after flood cleanup. Which diagnosis best ties the exposure to the illness?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Integrate an exposure with clinical findings that involve several organs."
           ],
           "options": [
             {
@@ -478,9 +475,9 @@
             "id": "connect-evidence",
             "type": "matching",
             "title": "Connect findings to meaning",
-            "prompt": "Match a finding with the evidence it supplies.",
+            "prompt": "Flood cleanup, jaundice, and white cell casts each change how you read the case. Match each finding to the information it adds.",
             "objectives": [
-              "Distinguish what each piece of evidence can tell you."
+              "Use the exposure to refine the differential and the findings to localize illness."
             ],
             "items": [
               {
@@ -526,26 +523,26 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the laboratory pattern",
-            "prompt": "How should the deck’s fourfold antibody rise be interpreted?",
+            "prompt": "The teaching notes describe a fourfold rise in paired antibody titers. What does that tell you about Jim’s record?",
             "objectives": [
-              "How should the deck’s fourfold antibody rise be interpreted?"
+              "Separate general confirmation criteria from a patient’s documented results."
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "A possible confirmatory pattern in paired samples, not a measured result in this vignette"
+                "label": "It describes a way to confirm the suspicion."
               },
               {
                 "id": "option-2",
-                "label": "Already documented as a fourfold rise for this patient"
+                "label": "The rise is documented in Jim’s results."
               },
               {
                 "id": "option-3",
-                "label": "Proof that a negative urine nitrite excludes infection"
+                "label": "Jim’s nitrite result substitutes for this criterion."
               }
             ],
             "correct": "option-1",
-            "explanation": "The answer gives a general confirmation criterion. The case does not include serial titers or PCR results.",
+            "explanation": "The teaching notes supply a confirmation criterion. Jim’s chart has no paired antibody titers.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -604,7 +601,125 @@
             "MD3 REN 3 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "jim-follow-the-exposure",
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "activity": {
+            "title": "Follow the exposure",
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-exam",
+              "investigation:review-panel-1",
+              "investigation:review-panel-2",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Ask what happened the week before, then review the exam, renal chemistry, urine sediment, and original teaching field."
+          },
+          "steps": [
+            {
+              "id": "exposure-and-illness",
+              "evidence": {
+                "title": "Exposure and illness",
+                "findingIds": [
+                  "history-1",
+                  "exam-1"
+                ],
+                "testIds": [
+                  "panel-1-result-2",
+                  "panel-2-result-6"
+                ]
+              },
+              "questions": [
+                {
+                  "id": "organize-the-clues",
+                  "prompt": "How would you place these clues on a timeline for Jim’s illness?",
+                  "hint": "Find the event that occurred a week before the symptoms. Keep the exam and kidney findings together under the illness.",
+                  "correct": "exposure-then-illness",
+                  "choices": [
+                    {
+                      "id": "exposure-then-illness",
+                      "label": "Flood cleanup first. Fever, jaundice, and kidney findings grouped under the illness.",
+                      "feedback": "The cleanup came before the symptoms. The chart reports jaundice and kidney dysfunction during the same illness."
+                    },
+                    {
+                      "id": "illness-then-exposure",
+                      "label": "Fever and jaundice first. Flood cleanup during the illness.",
+                      "feedback": "Check the history again. Jim reports the cleanup about a week before his symptoms."
+                    },
+                    {
+                      "id": "isolated-urinary-illness",
+                      "label": "White cell casts first. Fever and jaundice belong to a separate illness.",
+                      "feedback": "The casts and renal dysfunction were found during the same systemic illness. The record gives no earlier urine result."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start with the cleanup. Then group the fever, jaundice, and kidney findings under the illness that followed."
+                    }
+                  ]
+                },
+                {
+                  "id": "change-the-differential",
+                  "prompt": "Which clue would most change what you look for next?",
+                  "hint": "One clue points to an exposure. The others tell you where the illness is having effects.",
+                  "correct": "cleanup-exposure",
+                  "choices": [
+                    {
+                      "id": "cleanup-exposure",
+                      "label": "Several days of flood cleanup before he became ill.",
+                      "feedback": "The cleanup changes which environmental causes you consider for this combination of findings."
+                    },
+                    {
+                      "id": "jaundice",
+                      "label": "Jaundice on the examination.",
+                      "feedback": "Jaundice helps show that the illness involves more than the kidneys. The cleanup gives more specific context about a possible cause."
+                    },
+                    {
+                      "id": "casts",
+                      "label": "White cell casts in the urine.",
+                      "feedback": "The casts help localize inflammation to the kidney. The history helps narrow the possible causes."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "The flood cleanup points to an exposure. The jaundice and urine findings help put that clue in context."
+                    }
+                  ]
+                }
+              ],
+              "text": "Flood cleanup gives us a reason to consider leptospirosis. His illness involves more than the urinary tract. White cell casts add evidence that the inflammation involves the kidney."
+            },
+            {
+              "id": "localize-the-inflammation",
+              "evidence": {
+                "title": "Renal tissue reference",
+                "specimenId": "specimen-1"
+              },
+              "text": "This is a teaching reference for interstitial nephritis. Notice the inflammation between tubules. In Jim’s own record, it is the urine sediment that gives us evidence of inflammation within the kidney."
+            }
+          ],
+          "synthesis": {
+            "text": "Use the history to ask what could have caused the illness. Use the exam and urine findings to work out which organs are involved."
+          },
+          "mastery": {
+            "requires": [
+              "investigation:review-vitals"
+            ],
+            "preparation": "Review Nurse Hina’s vital signs to complete the examination record.",
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ]
+          }
+        }
       }
     },
     {
@@ -629,7 +744,7 @@
             {
               "id": "intake",
               "speaker": "Fred Marcus",
-              "text": "I feel fine. At a routine visit they told me there was blood under the microscope, and they ordered an MRI of my transplant.",
+              "text": "I feel fine. The urine test at my routine visit showed blood under the microscope.",
               "portrait": "week-07-patient-2",
               "choices": [
                 {
@@ -654,9 +769,6 @@
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
-                  ],
-                  "requires": [
-                    "choice:ask-history-1"
                   ]
                 },
                 {
@@ -915,9 +1027,9 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Commit to a diagnosis",
-          "prompt": "Which diagnosis best integrates the evidence in this chart?",
+          "prompt": "Which diagnosis does the faculty case give after the structural evaluation?",
           "objectives": [
-            "Which diagnosis best integrates the evidence in this chart?"
+            "Connect the final diagnosis to its location in the graft."
           ],
           "options": [
             {
@@ -959,26 +1071,26 @@
             "id": "interpret-specimen",
             "type": "image",
             "title": "Interpret the original field",
-            "prompt": "What is the important structural next step when reviewing this image?",
+            "prompt": "What should finding a lesion in the graft change about your reasoning?",
             "objectives": [
-              "What is the important structural next step when reviewing this image?"
+              "Explain why a focal graft finding warrants characterization."
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Assess the imaged graft for a focal lesion and correlate with the source interpretation"
+                "label": "Characterize the lesion as a possible structural explanation."
               },
               {
                 "id": "option-2",
-                "label": "Use this single image to assign a histologic subtype"
+                "label": "Assume IgA nephropathy has recurred."
               },
               {
                 "id": "option-3",
-                "label": "Treat the image as evidence of glomerular casts"
+                "label": "Dismiss the hematuria because graft function is stable."
               }
             ],
             "correct": "option-1",
-            "explanation": "The deck identifies a lesion in the transplanted kidney. A single teaching image cannot establish subtype, stage, or management eligibility.",
+            "explanation": "The faculty case localizes the new lesion to the transplanted kidney. That finding changes the differential and warrants characterization. A teaching MRI alone cannot establish subtype or stage.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -1155,7 +1267,125 @@
             "MD3 REN 3 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies."
+        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "teachingSequence": {
+          "id": "fred-compare-urine-and-imaging",
+          "mentor": {
+            "speaker": "Dr. Horio",
+            "portrait": "attending"
+          },
+          "activity": {
+            "title": "Compare urine and imaging",
+            "requires": [
+              "investigation:review-panel-1",
+              "investigation:review-specimens"
+            ],
+            "preparation": "Review the urinalysis and sediment, then request the original transplant MRI."
+          },
+          "steps": [
+            {
+              "id": "consider-a-structural-source",
+              "evidence": {
+                "title": "Urine microscopy",
+                "testIds": [
+                  "panel-1-result-1",
+                  "panel-1-result-2",
+                  "panel-1-result-3"
+                ]
+              },
+              "questions": [
+                {
+                  "id": "compare-the-sediment",
+                  "prompt": "What evidence supports looking for a structural cause of Fred’s hematuria?",
+                  "hint": "Look at the shape of the red cells and whether the report describes red cell casts.",
+                  "correct": "sediment-pattern",
+                  "choices": [
+                    {
+                      "id": "sediment-pattern",
+                      "label": "Microscopic blood without dysmorphic red cells or red cell casts.",
+                      "feedback": "That sediment pattern leaves a structural cause worth investigating. It does not rule out every glomerular cause."
+                    },
+                    {
+                      "id": "remote-iga",
+                      "label": "The original kidney disease was IgA nephropathy.",
+                      "feedback": "That history puts recurrence in the differential. The current sediment and imaging tell you where to look now."
+                    },
+                    {
+                      "id": "feels-well",
+                      "label": "Fred has no urinary symptoms.",
+                      "feedback": "The lack of symptoms tells you how the hematuria was found. The sediment gives you a clue about where it may be coming from."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "The report finds microscopic blood with neither dysmorphic red cells nor red cell casts. Check the imaging for a structural finding."
+                    }
+                  ]
+                }
+              ],
+              "text": "No dysmorphic red cells or red cell casts were reported. The urine findings give us a reason to look for a structural source while keeping other causes in mind."
+            },
+            {
+              "id": "locate-the-graft-finding",
+              "evidence": {
+                "title": "Imaging after urine microscopy",
+                "recap": "The urine report describes microscopic blood without dysmorphic red cells or red cell casts.",
+                "specimenId": "specimen-1"
+              },
+              "questions": [
+                {
+                  "id": "locate-the-workup",
+                  "prompt": "Before naming the lesion, which area of the MRI would you ask the radiologist to evaluate?",
+                  "hint": "Look at which kidney the imaging was ordered to assess.",
+                  "correct": "graft",
+                  "choices": [
+                    {
+                      "id": "graft",
+                      "label": "The transplanted kidney.",
+                      "feedback": "The faculty case localizes a focal lesion to the graft. The image and its interpretation belong together."
+                    },
+                    {
+                      "id": "native-only",
+                      "label": "Only the native kidneys.",
+                      "feedback": "The native kidneys are part of the broader evaluation, but the new structural finding in this case is in the graft."
+                    },
+                    {
+                      "id": "bladder-only",
+                      "label": "Only the bladder.",
+                      "feedback": "A structural workup can consider several sites. The supplied case directs attention to a finding in the transplanted kidney."
+                    },
+                    {
+                      "id": "unsure",
+                      "label": "I’m not sure.",
+                      "feedback": "Start with the graft. The faculty interpretation reports a lesion in the transplanted kidney."
+                    }
+                  ]
+                }
+              ],
+              "text": "The image gives us a new finding to investigate in the graft, even though Fred feels well."
+            }
+          ],
+          "synthesis": {
+            "text": "Location guides your next question. A new lesion in a functioning graft still needs characterization."
+          },
+          "mastery": {
+            "requires": [
+              "investigation:record-history-1",
+              "investigation:review-vitals",
+              "investigation:review-exam",
+              "investigation:review-panel-2"
+            ],
+            "preparation": "Record why Fred received the transplant and review the vital signs, focused exam, and transplant follow-up record.",
+            "order": [
+              "interpret-specimen",
+              "diagnosis",
+              "mechanism",
+              "connect-evidence",
+              "interpret-results",
+              "care-principle"
+            ]
+          }
+        }
       }
     }
   ]
