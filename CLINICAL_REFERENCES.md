@@ -1,0 +1,92 @@
+# Physician’s Trail clinical references
+
+This guide accompanies the revised labs, vital signs, and physical exams for the 14 patient encounters. The numerical additions are fictional teaching measurements. The references support the clinical patterns, available tests, and representative reference intervals. The case lab notes identify simulated additions where the faculty cases supplied a qualitative result, an incomplete panel, or a result with an ambiguous unit. Reference intervals can vary with age, assay, and laboratory.
+
+## General reference intervals
+
+- MedlinePlus, *Vital signs*. Resting adult temperature, blood pressure, pulse, and respiratory rate provide a baseline for the adult cases. [MedlinePlus](https://medlineplus.gov/ency/article/002341.htm)
+- Royal Children’s Hospital Melbourne, *Acceptable ranges for physiological variables*. The age-specific heart rate, respiratory rate, and blood pressure ranges informed the two pediatric examinations. [Clinical practice guideline](https://www.rch.org.au/clinicalguide/guideline_index/Normal_Ranges_for_Physiological_Variables/)
+- University of Iowa Health Care, *CBC (Complete Blood Count)*, and Seattle Children’s Hospital Laboratory, *CBC* and *Oncology CBC and differential*. These were representative sources for adult and pediatric blood-count intervals. [University of Iowa](https://www.healthcare.uiowa.edu/path_handbook/handbook/Test299.html) · [Seattle Children’s CBC](https://seattlechildrenslab.testcatalog.org/show/LAB294-1) · [Seattle Children’s oncology differential](https://seattlechildrenslab.testcatalog.org/show/LAB3720-2)
+
+## Week 1 · Hemolysis
+
+### George Stavos · G6PD deficiency
+
+- Phillips J, Henderson AC. *Hemolytic anemia: evaluation and differential diagnosis*. American Family Physician. 2018;98:354–361. Supports the supplemental reticulocyte count, LDH, haptoglobin, DAT, and urine microscopy used to connect the anemia and indirect bilirubin to hemolysis. [Article](https://www.aafp.org/afp/2018/0915/p354)
+- Merck Manual Professional Edition, *Glucose-6-Phosphate Dehydrogenase (G6PD) Deficiency*. Supports oxidative hemolysis with jaundice, abdominal pain, pigmenturia, and bite cells, and the timing caveat for quantitative enzyme testing. [Merck Manual](https://www.merckmanuals.com/professional/hematology/anemias-caused-by-hemolysis/glucose-6-phosphate-dehydrogenase-g6pd-deficiency)
+- Gammal RS et al. *Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype*. Clinical Pharmacology & Therapeutics. 2023;113:973–985. The drug exposure teaching uses drug- and dose-specific risk. CDC’s *Yellow Book: Malaria* discusses pre-prescription quantitative G6PD testing for primaquine. [CPIC guideline](https://doi.org/10.1002/cpt.2735) · [CDC Yellow Book](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html)
+
+### Patricia Night · Paroxysmal nocturnal hemoglobinuria
+
+- Brodsky RA. *How I treat paroxysmal nocturnal hemoglobinuria*. Blood. 2021;137:1304–1309. Supports the combination of intravascular hemolysis, low counts in other cell lines, and clinical concern for kidney injury and thrombosis. The chart retains the original LDH of 2,400 U/L and arrival creatinine of 4.0 mg/dL. The earlier creatinine of 0.82 mg/dL is a teaching addition. [Article](https://doi.org/10.1182/blood.2019003812)
+
+## Week 2 · Acute leukemia
+
+### Alan Lau · Acute lymphoblastic leukemia
+
+- National Cancer Institute, *Childhood Acute Lymphoblastic Leukemia Treatment (PDQ)*. Supports bone pain, anemia, and thrombocytopenia as presenting features and the need for marrow examination and lineage testing. The simulated initial and repeat CBCs use pediatric intervals. The initial differential gives an ANC of 3.69 ×10³/µL. The repeat report has no differential, so it cannot establish the current ANC. [NCI PDQ](https://www.cancer.gov/types/leukemia/hp/child-all-treatment-pdq)
+- Hibi S et al. *Hypercalcemia in children presenting with acute lymphoblastic leukemia*. International Journal of Hematology. 1997;66:353–357. Supports this uncommon presentation with bone symptoms and severe hypercalcemia. Endotext covers interpretation of suppressed PTH. Alan’s source calcium is 15.5 mg/dL. The intact PTH of 5 pg/mL is simulated. [Case series](https://pubmed.ncbi.nlm.nih.gov/9401281/) · [Endotext](https://www.ncbi.nlm.nih.gov/books/NBK279129/) · [Mayo Clinic Laboratories pediatric PTH interval](https://pediatric.testcatalog.org/show/PTH2/)
+
+### Amy Maeda · Acute myeloid leukemia and tumor lysis
+
+- Merck Manual Professional Edition, *Acute Myeloid Leukemia (AML)*. Supports the blast-rich CBC, anemia, thrombocytopenia, and smear findings. [Merck Manual](https://www.merckmanuals.com/professional/oncology/leukemias/acute-myeloid-leukemia-aml)
+- Howard SC, Jones DP, Pui CH. *The tumor lysis syndrome*. New England Journal of Medicine. 2011;364:1844–1854. The simultaneous pretreatment uric acid of 13.2 mg/dL, phosphate of 5.7 mg/dL, potassium of 6.1 mmol/L, and calcium of 7.4 mg/dL illustrate the lysis pattern. The source creatinine is 3.0 mg/dL. [Article](https://doi.org/10.1056/NEJMra0904569) · [eviQ clinical guidance](https://www.eviq.org.au/clinical-resources/side-effect-and-toxicity-management/prophylaxis-and-treatment/108-prevention-of-tumour-lysis-syndrome)
+
+## Week 3 · Consumptive coagulopathy and malaria
+
+### Alan Spelan · Sepsis-associated DIC
+
+- Iba T et al. *Differential diagnoses for sepsis-induced disseminated intravascular coagulation*. Journal of Thrombosis and Haemostasis. 2019;17:415–419. Supports severe thrombocytopenia and a consumptive pattern with prolonged clotting times, elevated D-dimer, and low fibrinogen. The simulated panel includes PT 22.1 seconds, aPTT 51 seconds, and fibrinogen 92 mg/dL. [ISTH communication](https://doi.org/10.1111/jth.14354) · [Merck Manual](https://www.merckmanuals.com/professional/hematology/coagulation-disorders/disseminated-intravascular-coagulation-dic)
+- Mayo Clinic Laboratories, *ADAMTS13 Activity with Reflex Inhibitor Profile*, and CDC, *Altered Immunocompetence*. Support the interpretation of the later ADAMTS13 result and the context of pneumococcal infection after splenectomy. [Mayo assay](https://hematology.testcatalog.org/show/ADAMP) · [CDC](https://www.cdc.gov/vaccines/hcp/imz-best-practices/altered-immunocompetence.html)
+
+### Grover Washington · Malaria with sickle cell trait
+
+- CDC, *Evaluation and Diagnosis of Malaria* and *Clinical Features of Malaria*. Support urgent evaluation of the returning traveler, the anemia and thrombocytopenia, and the receiving laboratory’s species and percentage parasitemia reporting. In the simulation, those results arrive after the referral decision. [Diagnosis](https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-and-diagnosis.html) · [Clinical features](https://www.cdc.gov/malaria/hcp/clinical-features/)
+- American Society of Hematology, *Hemoglobin Electrophoresis in Sickle Cell Disease: A Primer for the Clinician*. The simulated HbA 57.9% and HbS 38.8% reflect the approximate 60:40 pattern of sickle cell trait. Hitzeman et al. review urine dipstick heme and microscopy interpretation. [ASH primer](https://www.hematology.org/trainees/hematopoiesis/hematopoiesis-articles/2021/hemoglobin-electrophoresis-in-sickle-cell-disease) · [Urinalysis review](https://www.aafp.org/afp/2022/0700/office-based-urinalysis)
+
+## Week 4 · Humoral immunity and HIV-associated nephropathy
+
+### Ogden Carr · X-linked agammaglobulinemia
+
+- Smith CIE, Berglöf A. *X-Linked Agammaglobulinemia*. GeneReviews. Supports markedly reduced IgG, IgA, IgM, and circulating B cells, alongside recurrent bacterial respiratory infections. The simulated immunoglobulins and CD19-positive B-cell fraction complement the original protein tracing. [GeneReviews](https://www.ncbi.nlm.nih.gov/books/NBK1453/) · [Mayo pediatric immunoglobulin intervals](https://www.mayocliniclabs.com/test-catalog/overview/8156) · [Pediatric B-cell intervals](https://doi.org/10.1002/cyto.a.22520)
+- CDC, *Clinical Overview of Haemophilus influenzae Disease*. Supports distinguishing the organism in a clinical report from confirmed type b disease. [CDC](https://www.cdc.gov/hi-disease/hcp/clinicians/)
+
+### Peter Schiff · HIV-associated nephropathy
+
+- Lucas GM et al. *Clinical Practice Guideline for the Management of Chronic Kidney Disease in Patients Infected With HIV*. Clinical Infectious Diseases. 2014;59:e96–e138. Supports interpreting kidney function, timed protein excretion, and the biopsy together. The simulated verified repeat is creatinine 5.4 mg/dL. The source report printed a discordant unit. [HIVMA/IDSA guideline](https://www.idsociety.org/practice-guideline/chronic-kidney-disease-in-hiv/)
+- NIH ClinicalInfo, *Cryptococcosis*. Supports the opportunistic-infection context of the existing history and the simulated CD4 count of 42 cells/µL. [NIH guidelines](https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis)
+
+## Week 5 · Pigment-associated AKI and traumatic hematuria
+
+### Marathon runner · Exertional rhabdomyolysis
+
+- Kodadek L et al. *Rhabdomyolysis: an American Association for the Surgery of Trauma Critical Care Committee Clinical Consensus Document*. Trauma Surgery & Acute Care Open. 2022;7:e000836. Supports serial CK and electrolyte testing and the relationship between muscle injury and pigment-associated kidney injury. The simulated CK rises from 7,400 to 21,400 U/L as creatinine rises from 0.9 to 2.8 mg/dL. [AAST consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/)
+- KDIGO, *Clinical Practice Guideline for Acute Kidney Injury*, chapter 2. Supports examining both creatinine and weight-indexed urine output. The simulated 150 mL over eight hours at 62 kg is about 0.30 mL/kg/h. The scenario uses a simulated urine specific gravity of 1.032 in place of the source’s unusually high 1.050. MedlinePlus gives context for the usual urine concentration range. [KDIGO](https://kdigo.org/wp-content/uploads/2019/01/KDIGO-2012-AKI-Guideline-English.pdf) · [Urine concentration test](https://medlineplus.gov/ency/article/003608.htm)
+
+### Rider · Horseshoe kidney and hematuria after blunt trauma
+
+- Morey AF et al. *Urotrauma: AUA Guideline*. Journal of Urology. 2014;192:327–335. Supports interpreting the simulated 35 RBCs/HPF with the trauma mechanism, examination, and imaging. [AUA guideline article](https://pmc.ncbi.nlm.nih.gov/articles/PMC4104146/)
+- Shah HU, Ojili V. *Multimodality imaging spectrum of complications of horseshoe kidney*. Indian Journal of Radiology and Imaging. 2017;27:133–140. Supports the anatomic finding and predisposition to stones. [Imaging review](https://pmc.ncbi.nlm.nih.gov/articles/PMC5510309/)
+
+## Week 6 · Glomerular injury and monoclonal protein
+
+### Hans Schumann · Granulomatosis with polyangiitis
+
+- KDIGO, *2024 Clinical Practice Guideline for the Management of ANCA-Associated Vasculitis*. Supports the pulmonary–renal presentation, dysmorphic hematuria, red cell casts, and interpreting ANCA results in context. The case supplies 58 RBCs/HPF, 2 RBC casts/LPF, and a urine protein-to-creatinine ratio of 1.2 g/g as illustrative data. The source c-ANCA result is a staining pattern. [KDIGO AAV guideline](https://kdigo.org/wp-content/uploads/2024/05/KDIGO-2024-ANCA-Vasculitis-Guideline.pdf) · [Mayo Clinic Laboratories complement intervals](https://www.mayocliniclabs.com/test-notifications/attachment.php?id=80513)
+
+### Ben Jones · Renal amyloid and monoclonal protein
+
+- KDIGO, *2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease*. Supports quantifying urine protein and albumin with creatinine ratios from a new sample. The case supplies paired simulated protein and albumin ratios of 5.2 and 3.8 g/g. The referral copies retain the two undated dipstick grades. [KDIGO CKD guideline](https://kdigo.org/guidelines/ckd-evaluation-and-management/)
+- Leung N et al. *The evaluation of monoclonal gammopathy of renal significance: a consensus report of the International Kidney and Monoclonal Gammopathy Research Group*. Nature Reviews Nephrology. 2019;15:45–59. Supports combining serum and urine studies with tissue characterization. Long et al. give eGFR-based light-chain intervals. Rajkumar et al. describe the independent criteria for active myeloma. [IKMG consensus](https://doi.org/10.1038/s41581-018-0077-4) · [iStopMM study](https://doi.org/10.1038/s41408-022-00732-3) · [IMWG criteria](https://pubmed.ncbi.nlm.nih.gov/25439696/)
+
+## Week 7 · Infectious AKI and transplant follow-up
+
+### Jim Beam · Leptospirosis with kidney and liver involvement
+
+- Rajapakse S. *Leptospirosis: clinical aspects*. Clinical Medicine. 2022;22:14–17. Supports the combination of fever, conjunctival suffusion, calf tenderness, jaundice, and kidney injury after water exposure. The simulated chart records BUN 54 mg/dL, creatinine 3.4 mg/dL, and predominantly direct hyperbilirubinemia. [Review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8813018/) · [CDC clinical overview](https://www.cdc.gov/leptospirosis/hcp/clinical-overview/)
+- *Going Micro in Leptospirosis Kidney Disease*. International Journal of Molecular Sciences. 2022. Describes tubular dysfunction and potassium wasting in leptospirosis-associated AKI. The case’s simulated potassium is 3.1 mmol/L. [Renal review](https://pmc.ncbi.nlm.nih.gov/articles/PMC8869946/)
+
+### Fred Marcus · Renal allograft mass
+
+- Warren H, Olsburgh J. *Management of Renal Cell Carcinoma and Other Renal Masses in the Kidney Graft*. Current Urology Reports. 2020;21:8. Supports evaluating the mass and its relation to graft tissue even when creatinine is stable. The simulated comparison values are 1.36 and 1.39 mg/dL. [Review](https://doi.org/10.1007/s11934-020-0959-4)
+- National Kidney Foundation, *CKD-EPI Creatinine Equation (2021)*. The adult creatinine equation gives estimated GFRs of 58 and 56 mL/min/1.73 m² for Fred’s comparison and current measurements. [Equation and reference](https://www.kidney.org/professionals/ckd-epi-creatinine-equation-2021)

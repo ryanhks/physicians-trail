@@ -118,12 +118,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Teaching additions: temperature 38.2 °C, heart rate 112/min, respiratory rate 25/min, blood pressure 102/64 mm Hg."
+            "text": "Vitals: T 38.2 °C, BP 102/64 mmHg, HR 112 beats/min, RR 25 breaths/min, SpO₂ 96% on room air, weight 25.6 kg."
           },
           {
             "id": "exam-1",
-            "title": "Chest",
-            "text": "Focal crackles on inspiration (fictional teaching addition, site unspecified)."
+            "title": "Focused physical examination",
+            "text": "General: Tired but alert and answering questions. Coughs during the examination.\nHEENT: Moist mucosa. Tonsils are small and without exudate.\nNeck: Supple. No palpable cervical lymphadenopathy.\nCardiovascular: Regular rhythm. Distal pulses are strong. Capillary refill is under 2 seconds.\nPulmonary: Focal inspiratory crackles at the right base. No wheeze, retractions, or nasal flaring.\nAbdomen: Soft and nontender. Liver and spleen are not enlarged on palpation.\nExtremities: Warm, without edema or clubbing.\nSkin: No rash or cyanosis.\nNeurological: Interactive and age appropriate. Moves all extremities symmetrically."
           }
         ],
         "investigations": [
@@ -167,7 +167,10 @@
             "category": "labs",
             "testIds": [
               "panel-1-result-1",
-              "panel-1-result-2"
+              "panel-1-result-2",
+              "hemoglobin",
+              "platelets",
+              "segmented-neutrophils"
             ]
           },
           {
@@ -182,10 +185,14 @@
           },
           {
             "id": "review-panel-3",
-            "label": "Review Serum protein electrophoresis",
+            "label": "Review electrophoresis and immune studies",
             "category": "labs",
             "testIds": [
-              "panel-3-result-1"
+              "panel-3-result-1",
+              "serum-igg",
+              "serum-iga",
+              "serum-igm",
+              "b-cell-percent"
             ]
           },
           {
@@ -205,59 +212,147 @@
             "value": 20,
             "unit": "×10³/µL",
             "reference": {
-              "label": "4.5–13.5 (illustrative pediatric)"
+              "low": 4.5,
+              "high": 13.5
             },
             "flag": "high"
           },
           {
             "id": "panel-1-result-2",
-            "label": "Differential",
+            "label": "Band neutrophils (manual differential)",
             "panel": "CBC and differential",
-            "value": "Left shift",
-            "unit": null,
+            "value": 12,
+            "unit": "%",
             "reference": {
-              "label": "No left shift"
+              "low": 0,
+              "high": 6
             },
-            "flag": "abnormal"
+            "flag": "high"
           },
           {
             "id": "panel-2-result-1",
             "label": "BUN",
             "panel": "Renal screening",
-            "value": "Normal",
-            "unit": null,
+            "value": 12,
+            "unit": "mg/dL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 7,
+              "high": 20
             }
           },
           {
             "id": "panel-2-result-2",
             "label": "Creatinine",
             "panel": "Renal screening",
-            "value": "Normal",
-            "unit": null,
+            "value": 0.46,
+            "unit": "mg/dL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 0.26,
+              "high": 0.61
             }
           },
           {
             "id": "panel-2-result-3",
-            "label": "Urine protein",
+            "label": "Urine protein-to-creatinine ratio",
             "panel": "Renal screening",
-            "value": "No proteinuria",
-            "unit": null,
+            "value": 0.1,
+            "unit": "mg/mg",
             "reference": {
-              "label": "Absent"
+              "high": 0.2
             }
           },
           {
             "id": "panel-3-result-1",
-            "label": "Gamma globulin fraction",
+            "label": "Gamma globulin fraction (rounded)",
             "panel": "Serum protein electrophoresis",
             "value": 0,
-            "unit": null,
+            "unit": "g/dL",
             "reference": {
-              "label": "Gamma fraction ordinarily present"
+              "low": 0.6,
+              "high": 1.6
+            },
+            "flag": "low"
+          },
+          {
+            "id": "hemoglobin",
+            "label": "Hemoglobin",
+            "panel": "CBC and differential",
+            "value": 12.6,
+            "unit": "g/dL",
+            "reference": {
+              "low": 11.5,
+              "high": 15.5
+            }
+          },
+          {
+            "id": "platelets",
+            "label": "Platelets",
+            "panel": "CBC and differential",
+            "value": 335,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 155,
+              "high": 430
+            }
+          },
+          {
+            "id": "segmented-neutrophils",
+            "label": "Segmented neutrophils",
+            "panel": "CBC and differential",
+            "value": 70,
+            "unit": "%",
+            "reference": {
+              "low": 31,
+              "high": 47
+            },
+            "flag": "high"
+          },
+          {
+            "id": "serum-igg",
+            "label": "IgG",
+            "panel": "Quantitative immunoglobulins and flow cytometry",
+            "value": 30,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 462,
+              "high": 1682
+            },
+            "flag": "low"
+          },
+          {
+            "id": "serum-iga",
+            "label": "IgA",
+            "panel": "Quantitative immunoglobulins and flow cytometry",
+            "value": 2,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 34,
+              "high": 274
+            },
+            "flag": "low"
+          },
+          {
+            "id": "serum-igm",
+            "label": "IgM",
+            "panel": "Quantitative immunoglobulins and flow cytometry",
+            "value": 4,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 38,
+              "high": 251
+            },
+            "flag": "low"
+          },
+          {
+            "id": "b-cell-percent",
+            "label": "CD19-positive B cells",
+            "panel": "Quantitative immunoglobulins and flow cytometry",
+            "value": 0.4,
+            "unit": "% of lymphocytes",
+            "reference": {
+              "label": "12–24 (published age-group values)",
+              "low": 12,
+              "high": 24
             },
             "flag": "low"
           }
@@ -278,9 +373,9 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Explain the recurrent pneumonias",
-          "prompt": "An 8-year-old boy has recurrent bacterial pneumonias and an almost absent gamma region. His urine has no protein. Which diagnosis best accounts for that combination?",
+          "prompt": "An 8-year-old boy has recurrent bacterial pneumonias, an almost absent gamma region, and only 0.4% circulating CD19-positive B cells. His urine protein-to-creatinine ratio is 0.10 mg/mg. Which diagnosis fits this pattern?",
           "objectives": [
-            "An 8-year-old boy has recurrent bacterial pneumonias and an almost absent gamma region. His urine has no protein. Which diagnosis best accounts for that combination?"
+            "Distinguish impaired antibody production from urinary protein loss and other immune defects."
           ],
           "options": [
             {
@@ -296,8 +391,8 @@
             {
               "id": "option-3",
               "label": "Nephrotic syndrome with urinary antibody loss",
-              "feedback": "Antibodies can be lost in nephrotic syndrome. Ogden’s urine has no protein to support that explanation.",
-              "distractorExplanation": "Antibodies can be lost in nephrotic syndrome. Ogden’s urine has no protein to support that explanation."
+              "feedback": "Antibodies can be lost in nephrotic syndrome. Ogden’s urine protein-to-creatinine ratio is within the reference interval, and his B cells are markedly reduced.",
+              "distractorExplanation": "Antibodies can be lost in nephrotic syndrome. Ogden’s urine protein-to-creatinine ratio is within the reference interval, and his B cells are markedly reduced."
             },
             {
               "id": "option-4",
@@ -307,7 +402,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "X-linked agammaglobulinemia ties these clues together. A block in B-cell maturation explains broadly reduced antibodies. The clean urine makes urinary protein loss a poor explanation. Quantitative immunoglobulins, B-cell enumeration, and BTK testing can characterize and confirm the suspected defect.",
+          "explanation": "A block in B-cell maturation explains why Ogden has few B cells and low IgG, IgA, and IgM. The urine protein-to-creatinine ratio is within the reference interval, which makes urinary antibody loss a poor explanation. BTK genetic testing can confirm the suspected defect.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -347,7 +442,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The gamma region contains much of the circulating immunoglobulin signal. Its near absence makes a marked reduction in several antibody classes more likely than isolated IgA deficiency. Immunoglobulin levels still need to be measured.",
+            "explanation": "The gamma region contains much of the circulating immunoglobulin signal. Its near absence fits the marked reduction across several antibody classes seen on Ogden’s quantitative panel.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -405,11 +500,11 @@
             "items": [
               {
                 "id": "clue-1",
-                "label": "Gamma fraction of zero"
+                "label": "Gamma fraction reported as 0.0 g/dL"
               },
               {
                 "id": "clue-2",
-                "label": "Normal renal indices with absent proteinuria"
+                "label": "Urine protein-to-creatinine ratio of 0.10 mg/mg"
               },
               {
                 "id": "clue-3",
@@ -446,28 +541,28 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Test a specific prediction",
-            "prompt": "You suspect that Ogden’s gamma region is flat because very few B cells matured. Which two results would test both parts of that prediction directly?",
+            "prompt": "Which pair of findings most directly supports both a shortage of antibodies and a marked reduction in circulating B cells?",
             "objectives": [
-              "You suspect that Ogden’s gamma region is flat because very few B cells matured. Which two results would test both parts of that prediction directly?"
+              "Link the antibody concentrations and B-cell count to a shared immune defect."
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Quantitative immunoglobulins and a circulating B-cell count"
+                "label": "IgG 30 mg/dL and CD19-positive B cells 0.4% of lymphocytes"
               },
               {
                 "id": "option-2",
-                "label": "Serum albumin and urine protein quantification",
+                "label": "Creatinine 0.46 mg/dL and urine protein-to-creatinine ratio 0.10 mg/mg",
                 "distractorExplanation": "These can investigate protein loss. They leave the size of the circulating B-cell compartment unknown."
               },
               {
                 "id": "option-3",
-                "label": "A repeat CBC with differential and C-reactive protein",
+                "label": "WBC 20 ×10³/µL and band neutrophils 12%",
                 "distractorExplanation": "These can show a response to infection. A routine differential does not distinguish mature B cells from other lymphocytes."
               }
             ],
             "correct": "option-1",
-            "explanation": "Quantitative immunoglobulins measure the antibody supply. Flow cytometry can count the circulating mature B cells. The two measurements let you distinguish a shortage of antibodies from the cellular defect you're proposing.",
+            "explanation": "Ogden’s IgG is well below the age-specific interval. The low proportion of CD19-positive cells reflects a small circulating B-cell population. The two results support a defect in antibody production linked to impaired B-cell maturation.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -511,8 +606,8 @@
           "title": "X-linked agammaglobulinemia",
           "overview": "An inherited humoral immunodeficiency from impaired B-cell maturation.",
           "pathophysiology": "BTK deficiency blocks B-cell maturation, leaving few circulating mature B cells and low immunoglobulin levels.",
-          "presentation": "Recurrent bacterial pneumonia in a boy despite documented vaccination. The vignette does not establish vaccine response or serotype.",
-          "labs": "WBC 20K with a left shift. Gamma fraction zero with normal BUN, creatinine, and no proteinuria.",
+          "presentation": "Recurrent bacterial pneumonia in a boy with a reported Hib vaccination. The vaccination history cannot establish vaccine response or the current organism’s serotype.",
+          "labs": "WBC 20 ×10³/µL with 12% bands. The gamma region is nearly absent. IgG, IgA, IgM, and circulating CD19-positive B cells are all markedly reduced. BUN, creatinine, and urine protein-to-creatinine ratio are within their reference intervals.",
           "criteria": "Evaluate quantitative immunoglobulins, circulating B cells, and confirm the molecular diagnosis as appropriate.",
           "treatment": "The faculty source teaches immunoglobulin replacement. Treat documented infections and plan prevention with immunology.",
           "takeaways": "Absent gamma globulin and recurrent bacterial infection point to sustained impaired antibody production.",
@@ -524,18 +619,15 @@
             "specimen-1"
           ],
           "references": [
-            "MD3 HEM 4 faculty teaching material · slides 1–2.",
-            "GeneReviews. X-linked agammaglobulinemia. https://www.ncbi.nlm.nih.gov/books/NBK1453/",
-            "CDC. Clinical Overview of Haemophilus influenzae Disease. https://www.cdc.gov/hi-disease/hcp/clinicians/",
-            "CDC. Clinical Overview of Haemophilus influenzae Disease. https://www.cdc.gov/hi-disease/hcp/clinicians/"
+            "MD3 HEM 4 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "The tracing describes serum protein fractions. The chart includes neither quantitative immunoglobulins nor a count of circulating B cells. Confirm those separately.",
+        "labNote": "Simulation data include the vital signs and examination, the quantitative CBC differential, renal screening, immunoglobulins, and B-cell count. The original tracing and reported WBC of 20 ×10³/µL are retained. The gamma fraction is reported as 0.0 g/dL at the displayed precision.",
         "teachingSequence": {
           "id": "absent-gamma-signal",
           "activity": {
             "title": "Read the missing signal",
-            "preparation": "Ask about prior infections, review the electrophoresis report, and request the original tracing.",
+            "preparation": "Ask about prior infections, review electrophoresis and immune studies, and request the original tracing.",
             "requires": [
               "investigation:record-history-1",
               "investigation:review-panel-3",
@@ -560,7 +652,7 @@
               "questions": [
                 {
                   "id": "region-pick",
-                  "prompt": "Ogden’s white count rose during this infection. Where would you look on this tracing for a separate clue about his antibody supply?",
+                  "prompt": "Ogden’s white count is high during this infection. Where would you look on this tracing for a separate clue about his antibody supply?",
                   "correct": "gamma",
                   "hint": "A white count and a serum protein tracing measure different things. Look for a broad region where antibodies usually migrate.",
                   "choices": [
@@ -590,12 +682,18 @@
             },
             {
               "id": "choose-characterization",
-              "text": "I’d measure the antibodies and count the B cells before settling on a mechanism. I’d also ask the lab for the organism’s serotype. Hib vaccination targets type b. Ogden’s record identifies H. influenzae without specifying the serotype.",
+              "text": "His IgG is 30 mg/dL, and IgA and IgM are also very low. Flow cytometry shows only 0.4% B cells. Together those results support a broad problem making antibodies. I’d still ask the lab for the organism’s serotype. Hib vaccination targets type b, and Ogden’s report identifies H. influenzae without a serotype.",
               "evidence": {
-                "title": "Infection history",
+                "title": "Infection history and immune studies",
                 "findingIds": [
                   "history-1",
                   "history-2"
+                ],
+                "testIds": [
+                  "serum-igg",
+                  "serum-iga",
+                  "serum-igm",
+                  "b-cell-percent"
                 ]
               },
               "questions": [
@@ -626,7 +724,7 @@
             }
           ],
           "synthesis": {
-            "text": "Here’s the case I’d hand off. Ogden keeps getting bacterial lung infections, and the tracing shows a missing antibody signal. We can test whether a shortage of mature B cells explains it."
+            "text": "Ogden keeps getting bacterial lung infections, and electrophoresis first showed us a missing antibody signal. His quantitative results confirm low concentrations across multiple antibody classes and very few circulating B cells."
           },
           "mastery": {
             "order": [
@@ -646,7 +744,7 @@
               "investigation:review-panel-1",
               "investigation:review-panel-2"
             ],
-            "preparation": "Review the infection history, vital signs and exam, CBC, renal screening, electrophoresis report, and original tracing."
+            "preparation": "Review the infection history, vital signs and exam, CBC, renal screening, electrophoresis, immune studies, and original tracing."
           }
         }
       }
@@ -737,12 +835,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Teaching additions: temperature 37.1 °C, heart rate 88/min, respiratory rate 17/min, blood pressure 138/88 mm Hg."
+            "text": "Vitals: T 37.1 °C, BP 138/88 mmHg, HR 88 beats/min, RR 17 breaths/min, SpO₂ 98% on room air, weight 72.4 kg."
           },
           {
             "id": "exam-1",
-            "title": "Peripheral examination",
-            "text": "Trace ankle edema (fictional teaching addition). No other bedside findings were supplied."
+            "title": "Focused physical examination",
+            "text": "General: Alert and comfortable at rest. Speaks in full sentences.\nHEENT: Mild conjunctival pallor. Mucous membranes are moist. No oral plaques.\nNeck: Supple with unrestricted motion. No palpable cervical lymphadenopathy or jugular venous distention.\nCardiovascular: Regular rhythm and normal heart sounds. No murmur.\nPulmonary: Lungs clear bilaterally. Breathing is unlabored.\nAbdomen: Soft and nontender. No palpable hepatosplenomegaly.\nExtremities: Trace symmetric ankle edema. Hands and feet are warm.\nSkin: No rash or visible lesions.\nNeurological: Alert and oriented. Speech is clear and strength is symmetric."
           }
         ],
         "investigations": [
@@ -785,7 +883,12 @@
             "label": "Review Kidney chemistry",
             "category": "labs",
             "testIds": [
-              "panel-1-result-1"
+              "panel-1-result-1",
+              "bun",
+              "sodium",
+              "potassium",
+              "bicarbonate",
+              "albumin"
             ]
           },
           {
@@ -794,7 +897,9 @@
             "category": "labs",
             "testIds": [
               "panel-2-result-1",
-              "panel-2-result-2"
+              "panel-2-result-2",
+              "cd4-count",
+              "hiv-rna"
             ]
           },
           {
@@ -810,13 +915,15 @@
         "tests": [
           {
             "id": "panel-1-result-1",
-            "label": "Creatinine as printed in the source",
+            "label": "Creatinine (verified repeat)",
             "panel": "Kidney chemistry",
             "value": 5.4,
-            "unit": "g/dL",
+            "unit": "mg/dL",
             "reference": {
-              "label": "Source unit needs verification. Do not compare with routine intervals."
-            }
+              "low": 0.74,
+              "high": 1.35
+            },
+            "flag": "high"
           },
           {
             "id": "panel-2-result-1",
@@ -825,7 +932,7 @@
             "value": 2.5,
             "unit": "g/24 h",
             "reference": {
-              "label": "<0.15 (illustrative adult)"
+              "label": "<0.15"
             },
             "flag": "high"
           },
@@ -833,12 +940,93 @@
             "id": "panel-2-result-2",
             "label": "HIV testing",
             "panel": "Urinary protein and infection records",
-            "value": "Positive in the answer slide",
+            "value": "Positive",
             "unit": null,
             "reference": {
               "label": "Negative"
             },
             "flag": "abnormal"
+          },
+          {
+            "id": "bun",
+            "label": "BUN",
+            "panel": "Kidney chemistry",
+            "value": 55,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 8,
+              "high": 24
+            },
+            "flag": "high"
+          },
+          {
+            "id": "sodium",
+            "label": "Sodium",
+            "panel": "Kidney chemistry",
+            "value": 139,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 135,
+              "high": 145
+            }
+          },
+          {
+            "id": "potassium",
+            "label": "Potassium",
+            "panel": "Kidney chemistry",
+            "value": 4.7,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.6,
+              "high": 5.2
+            }
+          },
+          {
+            "id": "bicarbonate",
+            "label": "Bicarbonate",
+            "panel": "Kidney chemistry",
+            "value": 19,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 22,
+              "high": 29
+            },
+            "flag": "low"
+          },
+          {
+            "id": "albumin",
+            "label": "Serum albumin",
+            "panel": "Kidney chemistry",
+            "value": 3.2,
+            "unit": "g/dL",
+            "reference": {
+              "low": 3.5,
+              "high": 5
+            },
+            "flag": "low"
+          },
+          {
+            "id": "cd4-count",
+            "label": "CD4 T-cell count",
+            "panel": "Urinary protein and infection records",
+            "value": 42,
+            "unit": "cells/µL",
+            "reference": {
+              "low": 365,
+              "high": 1437
+            },
+            "flag": "low"
+          },
+          {
+            "id": "hiv-rna",
+            "label": "HIV-1 RNA",
+            "panel": "Urinary protein and infection records",
+            "value": 380000,
+            "unit": "copies/mL",
+            "reference": {
+              "label": "Not detected"
+            },
+            "flag": "high"
           }
         ],
         "specimens": [
@@ -1028,21 +1216,21 @@
           {
             "id": "interpret-results",
             "type": "laboratory",
-            "title": "Write a defensible handoff",
-            "prompt": "You need one quantified abnormality for Peter’s handoff. The creatinine value has an unusual printed unit, and no lymphocyte subset count is supplied. Which statement can you report directly?",
+            "title": "Interpret the timed urine",
+            "prompt": "Peter’s creatinine is 5.4 mg/dL and his serum albumin is 3.2 g/dL. What can you conclude from the timed urine measurement itself?",
             "objectives": [
-              "You need one quantified abnormality for Peter’s handoff. The creatinine value has an unusual printed unit, and no lymphocyte subset count is supplied. Which statement can you report directly?"
+              "Distinguish total urinary protein, albumin, and the amount that defines nephrotic-range proteinuria."
             ],
             "options": [
               {
                 "id": "option-2",
-                "label": "Serum creatinine is 5.4 mg/dL.",
-                "distractorExplanation": "The report has a different unit. Changing the units without a verified value could misstate how impaired his filtration is."
+                "label": "Urine albumin excretion is 2.5 g over 24 hours.",
+                "distractorExplanation": "The collection measured total protein. Use an albumin-specific measurement to quantify albumin excretion."
               },
               {
                 "id": "option-3",
-                "label": "The biopsy establishes a CD4 count below 100 cells/µL.",
-                "distractorExplanation": "An opportunistic infection can suggest immunosuppression. A quantitative CD4 count requires a blood test."
+                "label": "The measured 2.5 g/24 h meets the adult threshold for nephrotic-range proteinuria.",
+                "distractorExplanation": "This is substantial proteinuria. In adults, 2.5 g per day is below the usual 3.5 g per day threshold for nephrotic-range proteinuria."
               },
               {
                 "id": "option-1",
@@ -1050,12 +1238,12 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The timed urine establishes 2.5 g of protein excretion over 24 hours. A verified creatinine and an appropriate comparison would be needed to interpret filtration. Tissue findings do not give a CD4 count.",
+            "explanation": "The timed urine establishes 2.5 g of total protein excretion over 24 hours. That amount is substantial and below the usual adult threshold for nephrotic-range proteinuria.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
             ],
-            "retryFeedback": "Distinguish a result with an interpretable unit from a value you would need to verify or measure."
+            "retryFeedback": "Check what the urine test measured and compare the result with the adult threshold for nephrotic-range proteinuria."
           },
           {
             "id": "care-principle",
@@ -1095,12 +1283,12 @@
           "overview": "The faculty case combines HIV-associated renal disease and cryptococcal infection.",
           "pathophysiology": "Podocyte injury contributes to a focal segmental lesion and protein leak. Tubular microcysts and interstitial changes are part of the biopsy pattern. Encapsulated yeast represents a separate infection.",
           "presentation": "A 24-year-old man with kidney dysfunction and proteinuria. Clinical manifestations of cryptococcosis are not characterized in the slides.",
-          "labs": "Urine protein 2.5 g/24 h, HIV positivity, glomerular and tubulointerstitial changes, and PAS-positive thick-walled structures.",
+          "labs": "Simulated serum creatinine 5.4 mg/dL, 2.5 g of urine protein over 24 hours, HIV RNA 380,000 copies/mL, and CD4 T-cell count 42 cells/µL. The renal biopsy involves glomeruli and tubulointerstitium. A separate image shows PAS-positive thick-walled structures.",
           "criteria": "Integrate HIV status with the renal histology. Confirm fungal identification and extent using appropriate testing. The tissue site of the second field is uncertain.",
           "treatment": "Coordinate HIV, renal, and infection care. ART timing depends on the infectious syndrome. The deck’s transplantation note requires case-specific review.",
-          "takeaways": "A biopsy can provide evidence of more than one process. Verify source units before interpreting unexpected values.",
+          "takeaways": "The timed urine collection quantifies total protein loss. The chemistry panel estimates the severity of kidney dysfunction. The tissue fields may reflect two distinct disease processes.",
           "clinicalPearls": [
-            "The serum creatinine is preserved as printed because the unit appears inconsistent.",
+            "A single elevated creatinine confirms kidney dysfunction at that time. Use prior measurements and the clinical course to determine chronicity.",
             "Mucicarmine staining of the capsule is a morphology clue, not disease staging."
           ],
           "specimenIds": [
@@ -1108,12 +1296,10 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 4 faculty teaching material · slides 3–4.",
-            "HIVMA/IDSA. Chronic kidney disease in HIV. https://www.idsociety.org/practice-guideline/chronic-kidney-disease-in-hiv/",
-            "NIH ClinicalInfo. Cryptococcosis. https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis"
+            "MD3 HEM 4 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "The timed urine protein is interpretable as reported. Call the lab to verify the serum creatinine unit or obtain a verified repeat before using it to estimate kidney function.",
+        "labNote": "The original teaching material prints a discordant creatinine unit. The verified repeat creatinine of 5.4 mg/dL, additional chemistry and HIV results, vitals, and physical exam details are simulation data. The 2.5 g/24 h urine protein and positive HIV status are from the teaching record.",
         "teachingSequence": {
           "id": "renal-and-fungal-tracks",
           "activity": {
@@ -1126,10 +1312,11 @@
             ],
             "cards": [
               {
-                "title": "Verify source unit",
-                "recap": "The printed creatinine unit needs verification.",
+                "title": "Kidney chemistry",
+                "recap": "The repeat creatinine is elevated, and the urine collection quantifies protein loss.",
                 "testIds": [
-                  "panel-1-result-1"
+                  "panel-1-result-1",
+                  "panel-2-result-1"
                 ]
               }
             ]
@@ -1141,10 +1328,11 @@
           "steps": [
             {
               "id": "sort-renal-field",
-              "text": "Start with what Peter asked us to explain. His urine contains 2.5 grams of protein over a day. Podocytes are cells that help keep proteins inside the glomerular circulation. When they’re injured, the filter can leak. I’d check that creatinine unit with the lab before quoting a value.",
+              "text": "Start with what Peter asked us to explain. The repeat creatinine of 5.4 mg/dL shows significant kidney dysfunction. His urine contains 2.5 grams of protein over a day. Podocytes help keep proteins inside the glomerular circulation. When they’re injured, the filter can leak.",
               "evidence": {
                 "title": "Renal field and timed urine",
                 "testIds": [
+                  "panel-1-result-1",
                   "panel-2-result-1"
                 ],
                 "specimenId": "specimen-1"
@@ -1177,11 +1365,14 @@
             },
             {
               "id": "sort-second-field",
-              "text": "Now cover the renal image and look at the arrow on this slide. We have evidence of a possible cryptococcal process from the yeast morphology. I’d want the specimen label and further testing before drawing a conclusion about where the infection is.",
+              "text": "Now cover the renal image and look at the arrow on this slide. Peter’s CD4 count of 42 cells/µL supports advanced immunosuppression, and the yeast morphology raises concern for cryptococcal infection. The specimen label and further testing would help establish the site.",
               "evidence": {
                 "title": "Second tissue field",
                 "recap": "The original annotation marks a round structure. The source does not identify the tissue site.",
-                "specimenId": "specimen-2"
+                "specimenId": "specimen-2",
+                "testIds": [
+                  "cd4-count"
+                ]
               },
               "questions": [
                 {

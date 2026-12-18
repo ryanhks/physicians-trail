@@ -118,17 +118,17 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Fever reported in source. Teaching additions: temperature 38.7 °C, heart rate 118/min, respiratory rate 27/min, blood pressure 101/62 mm Hg."
+            "text": "Vitals: T 38.7 °C, BP 101/62 mmHg, HR 118 beats/min, RR 27 breaths/min, SpO₂ 91% on room air, weight 78 kg."
           },
           {
             "id": "exam-1",
-            "title": "General and mental status",
-            "text": "Increasing confusion, as reported in the source."
+            "title": "Focused examination",
+            "text": "General: Acutely ill and diaphoretic, with increased work of breathing.\nHEENT: Pale conjunctivae and dry oral mucosa.\nNeck: Supple.\nCardiovascular: Rapid, regular rhythm. Capillary refill is about 3 seconds.\nPulmonary: Crackles at the right base, with tachypnea and mild accessory muscle use.\nAbdomen: Soft and nontender. Healed left upper abdominal surgical scar.\nExtremities: No peripheral edema.\nNeurological: Awake but inattentive. Oriented to person only, follows simple commands, and moves all extremities symmetrically."
           },
           {
             "id": "exam-2",
             "title": "Skin",
-            "text": "Bruising documented in the source. Distribution is unspecified."
+            "text": "Skin: Scattered petechiae over the lower legs and ecchymoses over the forearms and shins."
           }
         ],
         "investigations": [
@@ -177,7 +177,8 @@
               "panel-1-result-3",
               "panel-1-result-4",
               "panel-1-result-5",
-              "panel-1-result-6"
+              "panel-1-result-6",
+              "wbc"
             ]
           },
           {
@@ -189,7 +190,8 @@
               "panel-2-result-2",
               "panel-2-result-3",
               "panel-2-result-4",
-              "panel-2-result-5"
+              "panel-2-result-5",
+              "fibrinogen"
             ]
           },
           {
@@ -224,7 +226,8 @@
             "value": 8.7,
             "unit": "g/dL",
             "reference": {
-              "label": "13–17 (illustrative adult male)"
+              "low": 13,
+              "high": 17
             },
             "flag": "low"
           },
@@ -235,7 +238,8 @@
             "value": 25.8,
             "unit": "%",
             "reference": {
-              "label": "40–52 (illustrative adult male)"
+              "low": 40,
+              "high": 52
             },
             "flag": "low"
           },
@@ -246,7 +250,8 @@
             "value": 10,
             "unit": "×10³/µL",
             "reference": {
-              "label": "150–450 (illustrative)"
+              "low": 150,
+              "high": 450
             },
             "flag": "low"
           },
@@ -255,9 +260,10 @@
             "label": "Haptoglobin",
             "panel": "CBC and hemolysis",
             "value": "<6",
-            "unit": null,
+            "unit": "mg/dL",
             "reference": {
-              "label": "Unit and interval not supplied"
+              "low": 30,
+              "high": 200
             },
             "flag": "low"
           },
@@ -276,9 +282,10 @@
             "label": "LDH",
             "panel": "CBC and hemolysis",
             "value": 858,
-            "unit": null,
+            "unit": "U/L",
             "reference": {
-              "label": "Interval and units not supplied"
+              "low": 125,
+              "high": 220
             },
             "flag": "high"
           },
@@ -289,7 +296,8 @@
             "value": 24,
             "unit": "mg/dL",
             "reference": {
-              "label": "7–20 (illustrative)"
+              "low": 7,
+              "high": 20
             },
             "flag": "high"
           },
@@ -300,42 +308,45 @@
             "value": 1.4,
             "unit": "mg/dL",
             "reference": {
-              "label": "0.7–1.3 (illustrative)"
+              "low": 0.7,
+              "high": 1.3
             },
             "flag": "high"
           },
           {
             "id": "panel-2-result-3",
-            "label": "PT",
-            "panel": "Renal and coagulation studies",
-            "value": "Elevated",
-            "unit": null,
+            "label": "Prothrombin time (PT)",
+            "panel": "Coagulation Studies",
+            "value": 22.1,
+            "unit": "s",
             "reference": {
-              "label": "Within assay interval"
+              "low": 11,
+              "high": 14
             },
             "flag": "high"
           },
           {
             "id": "panel-2-result-4",
-            "label": "PTT",
-            "panel": "Renal and coagulation studies",
-            "value": "Elevated",
-            "unit": null,
+            "label": "Activated partial thromboplastin time (aPTT)",
+            "panel": "Coagulation Studies",
+            "value": 51,
+            "unit": "s",
             "reference": {
-              "label": "Within assay interval"
+              "low": 25,
+              "high": 35
             },
             "flag": "high"
           },
           {
             "id": "panel-2-result-5",
             "label": "D-dimer",
-            "panel": "Renal and coagulation studies",
-            "value": "Positive",
-            "unit": null,
+            "panel": "Coagulation Studies",
+            "value": 8.4,
+            "unit": "mg/L FEU",
             "reference": {
-              "label": "Negative"
+              "high": 0.5
             },
-            "flag": "abnormal"
+            "flag": "high"
           },
           {
             "id": "panel-3-result-1",
@@ -372,14 +383,39 @@
             "id": "panel-3-result-4",
             "label": "ADAMTS13 activity (later)",
             "panel": "Microbiology and later reports",
-            "value": ">40%",
-            "unit": null,
+            "value": 47,
+            "unit": "%",
             "reference": {
-              "label": "See later report"
+              "low": 70
             },
             "requires": [
               "pass:care-principle"
-            ]
+            ],
+            "flag": "low"
+          },
+          {
+            "id": "wbc",
+            "label": "White blood cell count",
+            "panel": "CBC and hemolysis",
+            "value": 16.8,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 4,
+              "high": 11
+            },
+            "flag": "high"
+          },
+          {
+            "id": "fibrinogen",
+            "label": "Fibrinogen",
+            "panel": "Coagulation Studies",
+            "value": 92,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 200,
+              "high": 400
+            },
+            "flag": "low"
           }
         ],
         "specimens": [
@@ -408,7 +444,7 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Explain the bleeding and fragmentation",
-          "prompt": "Alan is confused and has severe thrombocytopenia and schistocytes. Which diagnosis best explains those findings together with his PT, PTT, and blood culture?",
+          "prompt": "Alan is confused and has severe thrombocytopenia and schistocytes. Which diagnosis best explains those findings together with his coagulation studies and blood culture?",
           "objectives": [
             "Use coagulation testing and infection evidence to distinguish consumptive coagulopathy from other causes of hemolysis and thrombocytopenia."
           ],
@@ -426,8 +462,8 @@
             {
               "id": "option-2",
               "label": "Immune thrombotic thrombocytopenic purpura",
-              "feedback": "TTP can cause schistocytes, thrombocytopenia, and confusion. The prolonged PT and PTT in the setting of pneumococcal sepsis favor DIC.",
-              "distractorExplanation": "TTP can cause schistocytes, thrombocytopenia, and confusion. The prolonged PT and PTT in the setting of pneumococcal sepsis favor DIC."
+              "feedback": "TTP can cause schistocytes, thrombocytopenia, and confusion. Alan’s prolonged PT and aPTT, low fibrinogen, and pneumococcal sepsis favor DIC.",
+              "distractorExplanation": "TTP can cause schistocytes, thrombocytopenia, and confusion. Alan’s prolonged PT and aPTT, low fibrinogen, and pneumococcal sepsis favor DIC."
             },
             {
               "id": "option-3",
@@ -543,7 +579,7 @@
               },
               {
                 "id": "clue-3",
-                "label": "Prolonged PT and PTT with positive D-dimer"
+                "label": "Prolonged PT and aPTT with elevated D-dimer and low fibrinogen"
               }
             ],
             "options": [
@@ -588,7 +624,7 @@
               },
               {
                 "id": "option-1",
-                "label": "Prolonged PT and PTT with a positive D-dimer"
+                "label": "PT 22.1 s, aPTT 51 s, and fibrinogen 92 mg/dL"
               },
               {
                 "id": "option-2",
@@ -597,7 +633,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "DIC can consume coagulation factors and generate fibrin breakdown products, which explains the prolonged PT and PTT alongside the positive D-dimer. Standard clotting times are usually preserved in TTP. Either disorder can cause a low haptoglobin level or an elevated LDH.",
+            "explanation": "Alan’s prolonged PT and aPTT and low fibrinogen support consumption of clotting factors. Elevated D-dimer adds evidence of fibrin breakdown. Standard clotting times are usually preserved in TTP. Either disorder can lower haptoglobin and elevate LDH.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -642,8 +678,8 @@
           "overview": "An acquired systemic coagulation disorder that can accompany severe infection.",
           "pathophysiology": "Coagulation activation consumes platelets and factors, promotes fibrin formation and breakdown, and can fragment red cells.",
           "presentation": "Rapid progression from cough to fever, dyspnea, bruising, fatigue, diarrhea, and confusion. Remote splenectomy adds context to pneumococcal infection.",
-          "labs": "Platelets 10K, schistocytes, low haptoglobin, negative DAT, high PT/PTT, positive D-dimer, and pneumococcal blood culture.",
-          "criteria": "Interpret serial coagulation and blood counts with the clinical trigger. The source distinguishes DIC from TTP and HUS using the later tests.",
+          "labs": "Platelets 10 ×10³/µL, schistocytes, low haptoglobin, prolonged PT and aPTT, elevated D-dimer, low fibrinogen, and a pneumococcal blood culture.",
+          "criteria": "Interpret platelets, PT, fibrinogen, and D-dimer together with infection severity and trends. The later ADAMTS13 activity of 47% is reduced but above the severe deficiency range associated with TTP.",
           "treatment": "Treat the trigger urgently and provide supportive care. Parallel evaluation for competing emergencies remains important.",
           "takeaways": "Schistocytes point to a mechanism rather than a single diagnosis.",
           "clinicalPearls": [
@@ -655,11 +691,10 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 3 faculty teaching material · slides 1–2.",
-            "Merck Manual Professional Edition. Disseminated intravascular coagulation. https://www.merckmanuals.com/professional/hematology/coagulation-disorders/disseminated-intravascular-coagulation-dic"
+            "MD3 HEM 3 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The faculty case supplies the anemia, platelet count, haptoglobin reporting limit, LDH, kidney values, cultures, and qualitative clotting findings. The measured clotting times, D-dimer, fibrinogen, white count, and exact later ADAMTS13 activity are simulation values. Units and reference intervals are illustrative. The vitals and examination include simulated details.",
         "teachingSequence": {
           "id": "sepsis-smear-comparison",
           "activity": {
@@ -686,7 +721,8 @@
                   "panel-1-result-3",
                   "panel-2-result-3",
                   "panel-2-result-4",
-                  "panel-2-result-5"
+                  "panel-2-result-5",
+                  "fibrinogen"
                 ],
                 "specimenId": "specimen-1"
               },
@@ -718,7 +754,7 @@
             },
             {
               "id": "look-at-inclusion",
-              "text": "These dots are Howell–Jolly bodies, bits of nuclear material that Alan’s spleen would normally remove. His surgery also increased his risk of pneumococcal infection. That history gives us context, and the very low platelets and prolonged clotting times tell us what the current illness is doing.",
+              "text": "These dots are Howell–Jolly bodies, bits of nuclear material that Alan’s spleen would normally remove. His surgery also increased his risk of pneumococcal infection. His current labs tell a different part of the story. Platelets are 10 ×10³/µL, PT and aPTT are prolonged, and fibrinogen is low. Together they point toward widespread consumption of clotting components.",
               "evidence": {
                 "title": "Peripheral blood field B",
                 "findingIds": [
@@ -913,12 +949,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Fever reported in source. Teaching additions: temperature 38.5 °C, heart rate 108/min, respiratory rate 21/min, blood pressure 112/68 mm Hg."
+            "text": "Vitals: T 38.5 °C, BP 112/68 mmHg, HR 108 beats/min, RR 21 breaths/min, SpO₂ 98% on room air, weight 72 kg."
           },
           {
             "id": "exam-1",
-            "title": "Abdomen",
-            "text": "Mild diffuse tenderness without guarding (fictional teaching addition)."
+            "title": "Focused examination",
+            "text": "General: Tired and diaphoretic but converses easily.\nHEENT: Mild conjunctival pallor and faint scleral icterus. Oral mucosa is moist.\nNeck: Supple.\nCardiovascular: Rapid, regular rhythm without a murmur. Extremities are warm.\nPulmonary: Clear bilaterally, without accessory muscle use.\nAbdomen: Soft with mild diffuse tenderness. No guarding or palpable liver or spleen enlargement.\nExtremities: No edema.\nSkin: No rash or petechiae.\nNeurological: Alert, oriented, and walking steadily."
           }
         ],
         "investigations": [
@@ -967,21 +1003,41 @@
           },
           {
             "id": "review-panel-1",
-            "label": "Review Available hematology records",
+            "label": "Review the CBC and malaria smear report",
             "category": "labs",
             "testIds": [
               "panel-1-result-1",
-              "panel-1-result-2"
+              "panel-1-result-2",
+              "malaria-species",
+              "wbc",
+              "rbc",
+              "hemoglobin",
+              "hematocrit",
+              "mcv",
+              "platelets"
             ]
           },
           {
             "id": "review-panel-2",
-            "label": "Review Urine and hemolysis records",
+            "label": "Review urine, hemolysis, and prior hemoglobin testing",
             "category": "labs",
             "testIds": [
               "panel-2-result-1",
               "panel-2-result-2",
-              "panel-2-result-3"
+              "panel-2-result-3",
+              "urine-heme",
+              "urine-rbc",
+              "reticulocytes",
+              "ldh",
+              "haptoglobin",
+              "bilirubin-total",
+              "bilirubin-direct",
+              "bilirubin-indirect",
+              "bun",
+              "creatinine",
+              "hemoglobin-a",
+              "hemoglobin-a2",
+              "hemoglobin-f"
             ]
           },
           {
@@ -997,39 +1053,44 @@
           {
             "id": "panel-1-result-1",
             "label": "Peripheral blood specimen",
-            "panel": "Available hematology records",
-            "value": "Thin smear supplied",
+            "panel": "Malaria smear",
+            "value": "Preliminary thin smear shows an intraerythrocytic ring",
             "unit": null,
             "reference": {
-              "label": "Interpret the supplied field"
-            }
+              "label": "No parasites seen"
+            },
+            "flag": "abnormal"
           },
           {
             "id": "panel-1-result-2",
-            "label": "Parasitemia",
-            "panel": "Available hematology records",
-            "value": "Not quantified in source",
-            "unit": null,
+            "label": "Asexual parasitemia (receiving lab)",
+            "panel": "Malaria smear",
+            "value": 1.2,
+            "unit": "% infected red cells",
             "reference": {
-              "label": "Obtain quantification for clinical assessment"
-            }
+              "high": 0
+            },
+            "flag": "high",
+            "requires": [
+              "pass:care-principle"
+            ]
           },
           {
             "id": "panel-2-result-1",
             "label": "Urine color",
-            "panel": "Urine and hemolysis records",
-            "value": "Dark by patient report",
+            "panel": "Urinalysis",
+            "value": "Dark brown",
             "unit": null,
             "reference": {
-              "label": "Laboratory urinalysis not supplied"
+              "label": "Yellow"
             },
             "flag": "abnormal"
           },
           {
             "id": "panel-2-result-2",
             "label": "Direct antiglobulin test",
-            "panel": "Urine and hemolysis records",
-            "value": "Not reported in source",
+            "panel": "Hemolysis and kidney function",
+            "value": "Negative",
             "unit": null,
             "reference": {
               "label": "Negative"
@@ -1037,12 +1098,246 @@
           },
           {
             "id": "panel-2-result-3",
-            "label": "Hemoglobin fractionation",
-            "panel": "Urine and hemolysis records",
-            "value": "Not reported in source",
+            "label": "Hemoglobin S",
+            "panel": "Hemoglobin fractionation (prior record)",
+            "value": 38.8,
+            "unit": "%",
+            "reference": {
+              "high": 0
+            },
+            "flag": "high"
+          },
+          {
+            "id": "malaria-species",
+            "label": "Species (receiving lab)",
+            "panel": "Malaria smear",
+            "value": "Plasmodium falciparum",
             "unit": null,
             "reference": {
-              "label": "Interpret with red cell phenotype"
+              "label": "No parasites seen"
+            },
+            "flag": "abnormal",
+            "requires": [
+              "pass:care-principle"
+            ]
+          },
+          {
+            "id": "wbc",
+            "label": "White blood cells count",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 4.8,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 4,
+              "high": 11
+            }
+          },
+          {
+            "id": "rbc",
+            "label": "Red blood cells count",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 3.97,
+            "unit": "×10⁶/µL",
+            "reference": {
+              "low": 4.3,
+              "high": 5.9
+            },
+            "flag": "low"
+          },
+          {
+            "id": "hemoglobin",
+            "label": "Hemoglobin",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 11.2,
+            "unit": "g/dL",
+            "reference": {
+              "low": 13,
+              "high": 17
+            },
+            "flag": "low"
+          },
+          {
+            "id": "hematocrit",
+            "label": "Hematocrit",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 33.4,
+            "unit": "%",
+            "reference": {
+              "low": 40,
+              "high": 52
+            },
+            "flag": "low"
+          },
+          {
+            "id": "mcv",
+            "label": "Mean corpuscular volume",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 84,
+            "unit": "fL",
+            "reference": {
+              "low": 80,
+              "high": 100
+            }
+          },
+          {
+            "id": "platelets",
+            "label": "Platelets",
+            "panel": "Complete Blood Count (CBC)",
+            "value": 86,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 150,
+              "high": 450
+            },
+            "flag": "low"
+          },
+          {
+            "id": "urine-heme",
+            "label": "Blood (heme), dipstick",
+            "panel": "Urinalysis",
+            "value": "3+",
+            "unit": null,
+            "reference": {
+              "label": "Negative"
+            },
+            "flag": "abnormal"
+          },
+          {
+            "id": "urine-rbc",
+            "label": "Red cells, urine microscopy",
+            "panel": "Urinalysis",
+            "value": 1,
+            "unit": "/HPF",
+            "reference": {
+              "low": 0,
+              "high": 2
+            }
+          },
+          {
+            "id": "reticulocytes",
+            "label": "Reticulocytes",
+            "panel": "Hemolysis and kidney function",
+            "value": 3.6,
+            "unit": "%",
+            "reference": {
+              "low": 0.5,
+              "high": 2.5
+            },
+            "flag": "high"
+          },
+          {
+            "id": "ldh",
+            "label": "LDH",
+            "panel": "Hemolysis and kidney function",
+            "value": 542,
+            "unit": "U/L",
+            "reference": {
+              "low": 125,
+              "high": 220
+            },
+            "flag": "high"
+          },
+          {
+            "id": "haptoglobin",
+            "label": "Haptoglobin",
+            "panel": "Hemolysis and kidney function",
+            "value": "<10",
+            "unit": "mg/dL",
+            "reference": {
+              "low": 30,
+              "high": 200
+            },
+            "flag": "low"
+          },
+          {
+            "id": "bilirubin-total",
+            "label": "Total bilirubin",
+            "panel": "Hemolysis and kidney function",
+            "value": 2.4,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.2,
+              "high": 1.2
+            },
+            "flag": "high"
+          },
+          {
+            "id": "bilirubin-direct",
+            "label": "Direct bilirubin",
+            "panel": "Hemolysis and kidney function",
+            "value": 0.4,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0,
+              "high": 0.3
+            },
+            "flag": "high"
+          },
+          {
+            "id": "bilirubin-indirect",
+            "label": "Indirect bilirubin",
+            "panel": "Hemolysis and kidney function",
+            "value": 2.0,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.2,
+              "high": 0.9
+            },
+            "flag": "high"
+          },
+          {
+            "id": "bun",
+            "label": "BUN",
+            "panel": "Hemolysis and kidney function",
+            "value": 16,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 7,
+              "high": 20
+            }
+          },
+          {
+            "id": "creatinine",
+            "label": "Creatinine",
+            "panel": "Hemolysis and kidney function",
+            "value": 1.15,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.7,
+              "high": 1.3
+            }
+          },
+          {
+            "id": "hemoglobin-a",
+            "label": "Hemoglobin A",
+            "panel": "Hemoglobin fractionation (prior record)",
+            "value": 57.9,
+            "unit": "%",
+            "reference": {
+              "low": 95,
+              "high": 98
+            },
+            "flag": "low"
+          },
+          {
+            "id": "hemoglobin-a2",
+            "label": "Hemoglobin A₂",
+            "panel": "Hemoglobin fractionation (prior record)",
+            "value": 3.0,
+            "unit": "%",
+            "reference": {
+              "low": 2,
+              "high": 3.5
+            }
+          },
+          {
+            "id": "hemoglobin-f",
+            "label": "Hemoglobin F",
+            "panel": "Hemoglobin fractionation (prior record)",
+            "value": 0.3,
+            "unit": "%",
+            "reference": {
+              "high": 1
             }
           }
         ],
@@ -1082,7 +1377,7 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Reconcile the travel, medication, and smear",
-          "prompt": "Grover’s fever returned after cefotetan. The smear shows both an intraerythrocytic ring and a crescent-shaped red cell. Which working diagnosis best accounts for those two findings?",
+          "prompt": "Grover’s fever returned after cefotetan. His smear shows a ring inside a red cell, and prior testing shows 57.9% HbA and 38.8% HbS. Which working diagnosis best integrates the smear, travel, and fractionation?",
           "objectives": [
             "Weigh a drug exposure against evidence of a parasitic infection and distinguish an associated hemoglobin trait."
           ],
@@ -1106,12 +1401,12 @@
             {
               "id": "option-4",
               "label": "IgA nephropathy causing glomerular hematuria after a respiratory illness",
-              "feedback": "The respiratory symptoms and dark urine make this worth considering. Glomerular bleeding would not explain the intracellular smear finding, and the chart does not provide urine sediment to support it.",
-              "distractorExplanation": "The respiratory symptoms and dark urine make this worth considering. Glomerular bleeding would not explain the intracellular smear finding, and the chart does not provide urine sediment to support it."
+              "feedback": "The respiratory symptoms and dark urine raise the possibility. Grover has only 1 red cell per high-power field despite 3+ heme, and a glomerular process would leave the intracellular ring unexplained.",
+              "distractorExplanation": "The respiratory symptoms and dark urine raise the possibility. Grover has only 1 red cell per high-power field despite 3+ heme, and a glomerular process would leave the intracellular ring unexplained."
             }
           ],
           "correct": "option-1",
-          "explanation": "The teaching case identifies the ring as a P. falciparum form and reports sickle cell trait. The crescent-shaped red cell indicates sickling morphology. Confirming the trait would require hemoglobin analysis, and the pattern is concerning for malaria regardless of trait status.",
+          "explanation": "The intracellular ring and travel raise concern for falciparum malaria. Predominant HbA with about 39% HbS on prior fractionation supports sickle cell trait. The smear and the hemoglobin fractions address different questions.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1163,7 +1458,7 @@
             "id": "mechanism",
             "type": "sequence",
             "title": "How free hemoglobin can reach urine",
-            "prompt": "Suppose follow-up urine testing supports hemoglobinuria. Put the events in order to explain how Grover’s blood infection could change the urine color.",
+            "prompt": "Grover’s urine is 3+ for heme with only 1 red cell per high-power field, and his haptoglobin is low. Order the steps by which malaria-associated hemolysis can produce this pattern.",
             "objectives": [
               "Connect erythrocyte infection to intravascular hemolysis and urinary hemoglobin."
             ],
@@ -1277,7 +1572,7 @@
             "id": "care-principle",
             "type": "management",
             "title": "Choose the urgency",
-            "prompt": "Grover is still alert and can walk into clinic. The lab cannot provide an expert malaria read today. What plan fits the risk suggested by his travel history and the intracellular ring?",
+            "prompt": "At your initial visit, Grover is alert and walked into clinic. A preliminary smear shows a ring form, but local expert interpretation and parasite counts are unavailable. What plan fits the risk suggested by his travel history and the smear?",
             "objectives": [
               "Recognize suspected falciparum malaria as urgent despite a reassuring appearance at the initial exam."
             ],
@@ -1311,23 +1606,22 @@
           "overview": "The deck diagnoses falciparum malaria in a patient with sickle cell trait and attributes dark urine to hemoglobinuria.",
           "pathophysiology": "Infection of red cells and subsequent hemolysis release hemoglobin. Trait offers incomplete protection against severe malaria and does not exclude infection.",
           "presentation": "Fever, chills, abdominal pain, and dark urine after travel and a prior course of cefotetan.",
-          "labs": "Smear shows a ring form and a sickled red cell. No numeric urinalysis, hemolysis panel, or parasitemia is given.",
-          "criteria": "Confirm malaria promptly with appropriate testing, including microscopy for parasitemia. The trait is a source diagnosis without supporting fractionation results in the deck.",
+          "labs": "Smear shows an intraerythrocytic ring and a separate crescent-shaped red cell. A 3+ heme dipstick with 1 red cell per high-power field, low haptoglobin, and elevated LDH support hemoglobinuria in this case.",
+          "criteria": "Confirm malaria urgently, using microscopy to identify the species and quantify infected red cells. The receiving lab confirms P. falciparum at 1.2% parasitemia. Prior fractionation shows predominantly HbA with 38.8% HbS, consistent with sickle cell trait.",
           "treatment": "Severity-guided urgent treatment and assessment for complications. The slides ask about treatment but provide no regimen.",
           "takeaways": "An intraerythrocytic ring and a crescent-shaped erythrocyte support two distinct findings.",
           "clinicalPearls": [
             "Sickle cell trait does not rule out malaria.",
-            "Dark urine can represent released hemoglobin even when an intact urinary red cell count is unavailable."
+            "A heme-positive dipstick with few intact red cells suggests pigment in the urine. Grover’s blood tests support hemolysis as the pigment source."
           ],
           "specimenIds": [
             "specimen-1"
           ],
           "references": [
-            "MD3 HEM 3 faculty teaching material · slides 3–4.",
-            "CDC. Evaluation and diagnosis of malaria. https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-and-diagnosis.html"
+            "MD3 HEM 3 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The faculty case supplies the image, dark urine, and diagnoses. The blood counts, urinalysis, hemolysis markers, prior hemoglobin fractions, and vitals and examination details are simulation data. The receiving laboratory’s simulated species and parasitemia results are an addendum from after the urgent referral. Hemoglobin fraction reference limits describe adults without a hemoglobin variant.",
         "teachingSequence": {
           "id": "travel-fever-smear",
           "activity": {
@@ -1391,7 +1685,7 @@
             },
             {
               "id": "separate-cell-shape",
-              "text": "The cell at the arrowhead is sickled. The case reports sickle cell trait, which would need hemoglobin testing to verify. For the dark urine, think about hemoglobin released when red cells break apart. The color gives you a clue to investigate, and urgent malaria testing can proceed while you investigate it.",
+              "text": "The cell at the arrowhead is sickled. That shape alone can’t tell you which hemoglobin Grover carries. His prior fractionation shows more HbA than HbS, about 60 to 40, which fits sickle cell trait. For the dark urine, compare the strong heme signal with the few red cells in the sediment. His other labs support hemolysis.",
               "evidence": {
                 "title": "Return to the smear",
                 "specimenId": "specimen-1"

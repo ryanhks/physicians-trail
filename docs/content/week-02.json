@@ -170,12 +170,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Vitals: T 38.4 °C, HR 132, RR 24, BP 98/58, SpO2 99% on room air. Weight 15.8 kg (40th percentile; was 50th percentile at 4-year well visit). Cap refill 2 seconds."
+            "text": "Vitals: T 38.4 °C, BP 98/58 mmHg, HR 132 beats/min, RR 24 breaths/min, SpO₂ 99% on room air, weight 15.8 kg."
           },
           {
             "id": "exam-1",
             "title": "Focused physical examination",
-            "text": "General: Pale, tired-appearing 4-year-old clinging to mom. Consolable, interactive, no acute distress.\nHEENT: Pale conjunctivae. No scleral icterus. Petechiae on the soft palate. Mild oozing at the gumline. No tonsillar enlargement. Fundi: no papilledema.\nNeck: Supple, no meningismus.\nLymph nodes: Bilateral anterior and posterior cervical nodes, 1.5–2 cm, firm, rubbery, non-tender, mobile. One 1.5 cm left axillary node. No supraclavicular nodes.\nCardiovascular: Tachycardic, regular rhythm. Soft 2/6 systolic flow murmur at the left sternal border. Pulses 2+ and symmetric.\nPulmonary: Clear bilaterally. No stridor, wheeze, or increased work of breathing. Comfortable lying flat.\nAbdomen: Mildly distended, soft, non-tender. Liver edge 3 cm below the right costal margin. Spleen tip 4 cm below the left costal margin.\nGenitourinary: Testes descended bilaterally, normal size, no masses.\nMusculoskeletal: Point tenderness over the distal femurs and proximal tibias bilaterally. No joint swelling, warmth, or effusion. Full passive range of motion of hips and knees. Antalgic gait; asks to be picked up after a few steps.\nSkin: Scattered non-blanching petechiae on both lower legs. Several ecchymoses of different ages on the shins and lower back. No rash elsewhere.\nNeurological: Alert and age-appropriate. Cranial nerves intact. Normal strength and reflexes. No focal deficits."
+            "text": "General: Pale and tired. Leans against his mother but answers simple questions.\nHEENT: Conjunctival pallor and palatal petechiae. Mild gumline oozing. No scleral icterus.\nNeck: Supple. Mobile bilateral cervical nodes, 1.5–2 cm, and a 1.5 cm left axillary node. No supraclavicular nodes.\nCardiovascular: Regular rhythm with a soft grade 2/6 systolic murmur along the left sternal border. Symmetric pulses and 2-second capillary refill.\nPulmonary: Clear breath sounds and comfortable breathing on room air.\nAbdomen: Soft and mildly distended without tenderness. Liver edge 3 cm below the right costal margin and spleen tip 4 cm below the left.\nGenitourinary: Testes descended without enlargement or a palpable mass.\nMusculoskeletal: Tender over the distal femurs and proximal tibias bilaterally. Full passive hip and knee motion without joint swelling. Takes a few antalgic steps before asking to be carried.\nSkin: Scattered nonblanching petechiae on both legs and ecchymoses on the shins and lower back.\nNeurologic: Alert with symmetric strength and reflexes. No focal deficits."
           }
         ],
         "investigations": [
@@ -237,8 +237,15 @@
             "category": "labs",
             "testIds": [
               "panel-1-result-1",
+              "initial-hematocrit",
+              "initial-mcv",
               "panel-1-result-2",
               "panel-1-result-3",
+              "initial-lymphocytes",
+              "initial-monocytes",
+              "initial-eosinophils",
+              "initial-basophils",
+              "initial-anc",
               "panel-1-result-4"
             ]
           },
@@ -257,7 +264,10 @@
             "category": "labs",
             "testIds": [
               "panel-3-result-1",
+              "repeat-hematocrit",
+              "repeat-mcv",
               "panel-3-result-2",
+              "repeat-platelets",
               "panel-3-result-3"
             ],
             "requires": [
@@ -291,82 +301,198 @@
             "id": "panel-1-result-1",
             "label": "Hemoglobin",
             "panel": "Initial CBC",
-            "value": "Normal",
-            "unit": null,
+            "value": 12.1,
+            "unit": "g/dL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 11.5,
+              "high": 13.5
+            }
+          },
+          {
+            "id": "initial-hematocrit",
+            "label": "Hematocrit",
+            "panel": "Initial CBC",
+            "value": 36.1,
+            "unit": "%",
+            "reference": {
+              "low": 34,
+              "high": 40
+            }
+          },
+          {
+            "id": "initial-mcv",
+            "label": "Mean corpuscular volume",
+            "panel": "Initial CBC",
+            "value": 80,
+            "unit": "fL",
+            "reference": {
+              "low": 75,
+              "high": 87
             }
           },
           {
             "id": "panel-1-result-2",
             "label": "WBC count",
             "panel": "Initial CBC",
-            "value": "Normal",
-            "unit": null,
+            "value": 8.2,
+            "unit": "×10³/µL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 5.0,
+              "high": 13.5
             }
           },
           {
             "id": "panel-1-result-3",
-            "label": "WBC differential",
+            "label": "Neutrophils",
             "panel": "Initial CBC",
-            "value": "Normal",
-            "unit": null,
+            "value": 45,
+            "unit": "%",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 25,
+              "high": 70
+            }
+          },
+          {
+            "id": "initial-lymphocytes",
+            "label": "Lymphocytes",
+            "panel": "Initial CBC",
+            "value": 46,
+            "unit": "%",
+            "reference": {
+              "low": 20,
+              "high": 70
+            }
+          },
+          {
+            "id": "initial-monocytes",
+            "label": "Monocytes",
+            "panel": "Initial CBC",
+            "value": 7,
+            "unit": "%",
+            "reference": {
+              "low": 0,
+              "high": 10
+            }
+          },
+          {
+            "id": "initial-eosinophils",
+            "label": "Eosinophils",
+            "panel": "Initial CBC",
+            "value": 2,
+            "unit": "%",
+            "reference": {
+              "low": 0,
+              "high": 4
+            }
+          },
+          {
+            "id": "initial-basophils",
+            "label": "Basophils",
+            "panel": "Initial CBC",
+            "value": 0,
+            "unit": "%",
+            "reference": {
+              "low": 0,
+              "high": 1
+            }
+          },
+          {
+            "id": "initial-anc",
+            "label": "Absolute neutrophil count",
+            "panel": "Initial CBC",
+            "value": 3.69,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 1.8,
+              "high": 7.0
             }
           },
           {
             "id": "panel-1-result-4",
             "label": "Platelets",
             "panel": "Initial CBC",
-            "value": "Normal",
-            "unit": null,
+            "value": 268,
+            "unit": "×10³/µL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 160,
+              "high": 500
             }
           },
           {
             "id": "panel-2-result-1",
-            "label": "Calcium",
+            "label": "Total calcium",
             "panel": "Calcium and endocrine studies",
             "value": 15.5,
             "unit": "mg/dL",
             "reference": {
-              "label": "8.8–10.8 (illustrative)"
-            },
-            "flag": "high"
+              "low": 9.3,
+              "high": 10.6
+            }
           },
           {
             "id": "panel-2-result-2",
-            "label": "Parathyroid hormone",
+            "label": "Intact parathyroid hormone (PTH)",
             "panel": "Calcium and endocrine studies",
-            "value": "Low",
-            "unit": null,
+            "value": 5,
+            "unit": "pg/mL",
             "reference": {
-              "label": "Interpret with concurrent calcium"
-            },
-            "flag": "low"
+              "low": 11,
+              "high": 59
+            }
           },
           {
             "id": "panel-3-result-1",
             "label": "Hemoglobin",
             "panel": "Repeat CBC and radiology report",
-            "value": "Declined on repeat CBC",
-            "unit": null,
+            "value": 8.6,
+            "unit": "g/dL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 11.5,
+              "high": 13.5
+            }
+          },
+          {
+            "id": "repeat-hematocrit",
+            "label": "Hematocrit",
+            "panel": "Repeat CBC and radiology report",
+            "value": 25.8,
+            "unit": "%",
+            "reference": {
+              "low": 34,
+              "high": 40
+            }
+          },
+          {
+            "id": "repeat-mcv",
+            "label": "Mean corpuscular volume",
+            "panel": "Repeat CBC and radiology report",
+            "value": 82,
+            "unit": "fL",
+            "reference": {
+              "low": 75,
+              "high": 87
             }
           },
           {
             "id": "panel-3-result-2",
             "label": "WBC count",
             "panel": "Repeat CBC and radiology report",
-            "value": "Declined on repeat CBC",
-            "unit": null,
+            "value": 3.1,
+            "unit": "×10³/µL",
             "reference": {
-              "label": "Within the source laboratory’s interval"
+              "low": 5.0,
+              "high": 13.5
+            }
+          },
+          {
+            "id": "repeat-platelets",
+            "label": "Platelets",
+            "panel": "Repeat CBC and radiology report",
+            "value": 42,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 160,
+              "high": 500
             }
           },
           {
@@ -382,25 +508,25 @@
           },
           {
             "id": "panel-4-result-1",
-            "label": "Cellularity",
+            "label": "Core biopsy cellularity (estimated)",
             "panel": "Marrow report",
-            "value": "Increased",
-            "unit": null,
+            "value": 95,
+            "unit": "%",
             "reference": {
-              "label": "Age-dependent cellularity"
-            },
-            "flag": "abnormal"
+              "low": 60,
+              "high": 80
+            }
           },
           {
             "id": "panel-4-result-2",
-            "label": "Cell population",
+            "label": "Blasts on marrow aspirate",
             "panel": "Marrow report",
-            "value": "Increased immature lymphoid cells",
-            "unit": null,
+            "value": 82,
+            "unit": "%",
             "reference": {
-              "label": "No expanded immature lymphoid population"
-            },
-            "flag": "abnormal"
+              "high": 5,
+              "label": "Less than 5"
+            }
           }
         ],
         "specimens": [
@@ -429,7 +555,7 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Commit to a diagnosis",
-          "prompt": "Alan’s first CBC was in range. He now has falling blood counts, calcium of 15.5 mg/dL with low PTH, and marrow expanded by immature lymphoid cells. Which diagnosis best explains the full picture?",
+          "prompt": "Alan’s hemoglobin fell from 12.1 to 8.6 g/dL and his white count and platelets also fell. Calcium is 15.5 mg/dL, intact PTH is 5 pg/mL, and the marrow is expanded by immature lymphoid cells. Which diagnosis best explains the full picture?",
           "objectives": [
             "Integrate the changing blood counts with the marrow findings"
           ],
@@ -553,15 +679,15 @@
             "items": [
               {
                 "id": "clue-1",
-                "label": "Low PTH"
+                "label": "Intact PTH 5 pg/mL"
               },
               {
                 "id": "clue-2",
-                "label": "Declining hemoglobin and WBC"
+                "label": "Hemoglobin 12.1 to 8.6 g/dL and WBC 8.2 to 3.1 ×10³/µL"
               },
               {
                 "id": "clue-3",
-                "label": "Expanded lymphoblast population"
+                "label": "82% marrow blasts with immature lymphoid morphology"
               }
             ],
             "options": [
@@ -613,7 +739,7 @@
               },
               {
                 "id": "option-1",
-                "label": "PTH is suppressed while calcium is high."
+                "label": "Intact PTH is suppressed at 5 pg/mL."
               }
             ],
             "correct": "option-1",
@@ -664,7 +790,7 @@
           "overview": "A malignancy of immature lymphoid cells, illustrated here by a child evaluated for pain and hypercalcemia.",
           "pathophysiology": "Clonal lymphoblast expansion replaces or suppresses normal marrow production. The case’s hypercalcemia is PTH independent, with no further mechanism specified.",
           "presentation": "Progressive fatigue, bruising, and back or leg pain can accompany childhood ALL. In this encounter, Alan has fever and palpable liver and spleen edges.",
-          "labs": "Calcium 15.5, low PTH, a decline in hemoglobin and WBC after an initially normal CBC, and marrow with lymphoblast expansion.",
+          "labs": "Hemoglobin fell from 12.1 to 8.6 g/dL and WBC from 8.2 to 3.1 ×10³/µL. Repeat platelets were 42 ×10³/µL. Calcium was 15.5 mg/dL with intact PTH 5 pg/mL. The marrow aspirate showed 82% blasts.",
           "criteria": "Marrow examination and lineage confirmation establish the diagnosis. No immunophenotype is supplied in the deck.",
           "treatment": "Prompt pediatric hematology assessment and treatment of important metabolic complications. Regimens are beyond this case.",
           "takeaways": "Do not let a normal first CBC override an evolving trend or abnormal marrow.",
@@ -677,12 +803,10 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 2 faculty teaching material · slides 1–2.",
-            "National Cancer Institute. Childhood Acute Lymphoblastic Leukemia (PDQ). https://www.cancer.gov/types/leukemia/patient/child-all-treatment-pdq",
-            "Endotext. Approach to Hypercalcemia. https://www.ncbi.nlm.nih.gov/books/NBK279129/"
+            "MD3 HEM 2 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The source reported calcium of 15.5 mg/dL and described the CBC trend, low PTH, and marrow findings. Exact CBC, PTH, and marrow values were added for the simulation. The initial CBC is from the earlier visit. The repeat CBC and calcium panel are from the current evaluation. The repeat differential is unavailable. The reference intervals are examples for Alan’s age.",
         "teachingSequence": {
           "id": "alan-cbc-walkthrough",
           "mentor": {
@@ -713,10 +837,10 @@
                   "panel-3-result-1"
                 ]
               },
-              "text": "Alan’s mom noticed how quickly he tires. His first hemoglobin was in range, then it fell. That trend makes anemia a plausible contributor to his fatigue, and it tells us something changed between visits.",
+              "text": "Alan’s hemoglobin fell from 12.1 to 8.6 g/dL between visits. The anemia helps explain the fatigue his mom noticed. Compare the two samples before interpreting the first CBC on its own.",
               "diagram": [
-                "Hemoglobin was initially normal",
-                "Hemoglobin declined on repeat",
+                "Initial hemoglobin 12.1 g/dL",
+                "Repeat hemoglobin 8.6 g/dL",
                 "Less oxygen-carrying capacity can contribute to fatigue"
               ]
             },
@@ -729,13 +853,14 @@
                 ],
                 "testIds": [
                   "panel-1-result-2",
+                  "initial-anc",
                   "panel-3-result-2"
                 ]
               },
               "questions": [
                 {
                   "id": "check-differential",
-                  "prompt": "The repeat report shows fewer total white cells, and Alan has a fever. A teammate says that proves he’s neutropenic. Which information would let you test that claim?",
+                  "prompt": "Alan has a fever and his repeat WBC is 3.1 ×10³/µL. A teammate says that proves he’s neutropenic. Which information would let you test that claim?",
                   "hint": "The total white count combines several types of cells. The first differential describes the first blood draw.",
                   "correct": "cbc-diff",
                   "choices": [
@@ -762,7 +887,7 @@
                   ]
                 }
               ],
-              "text": "A low total count raises concern, especially with fever. We don’t have the repeat differential, so we can’t calculate Alan’s current absolute neutrophil count from the chart."
+              "text": "His WBC dropped from 8.2 to 3.1 ×10³/µL. The first sample had an absolute neutrophil count of 3.69 ×10³/µL. Without the repeat differential, we can’t use the first sample to infer his current neutrophil count."
             },
             {
               "id": "marrow-synthesis",
@@ -774,7 +899,7 @@
                 ],
                 "specimenId": "specimen-2"
               },
-              "text": "Now look at where those cells are made. The marrow is crowded with immature lymphoid cells. That gives us a way to connect the fall in hemoglobin and white cells without assuming that both counts fell for separate reasons.",
+              "text": "The marrow aspirate has 82% blasts. An expanding blast population can interfere with normal production of red cells, white cells, and platelets. That fits the decline across Alan’s CBC.",
               "diagram": [
                 "Immature lymphoid cells expand in the marrow",
                 "Normal blood cell production is disrupted",
@@ -915,12 +1040,12 @@
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Teaching additions: temperature 36.8 °C, heart rate 103/min, respiratory rate 22/min, blood pressure 114/70 mm Hg."
+            "text": "Vitals: T 36.8 °C, BP 114/70 mmHg, HR 103 beats/min, RR 22 breaths/min, SpO₂ 98% on room air, weight 68.4 kg."
           },
           {
             "id": "exam-1",
-            "title": "General",
-            "text": "Conjunctival pallor (fictional teaching addition consistent with the documented anemia)."
+            "title": "Focused physical examination",
+            "text": "General: Tired and pale. Speaks in full sentences at rest.\nHEENT: Conjunctival pallor without scleral icterus. No active gingival bleeding.\nNeck: No cervical lymphadenopathy or jugular venous distention.\nCardiovascular: Mild tachycardia with a regular rhythm and symmetric peripheral pulses.\nPulmonary: Clear breath sounds bilaterally without accessory muscle use.\nAbdomen: Soft and nontender. No palpable hepatosplenomegaly or flank tenderness.\nExtremities: Warm without edema.\nSkin: Scattered petechiae over both lower legs. No active bleeding.\nNeurologic: Alert and oriented with symmetric strength and no focal findings."
           }
         ],
         "investigations": [
@@ -963,16 +1088,29 @@
             "label": "Review CBC",
             "category": "labs",
             "testIds": [
-              "panel-1-result-1"
+              "panel-1-result-1",
+              "amy-hematocrit",
+              "amy-mcv",
+              "amy-wbc",
+              "amy-blasts",
+              "amy-anc",
+              "amy-platelets"
             ]
           },
           {
             "id": "review-panel-2",
-            "label": "Review Renal chemistry",
+            "label": "Review renal chemistry and lysis studies",
             "category": "labs",
             "testIds": [
               "panel-2-result-1",
-              "panel-2-result-2"
+              "panel-2-result-2",
+              "amy-baseline-creatinine",
+              "amy-potassium",
+              "amy-phosphate",
+              "amy-uric-acid",
+              "amy-calcium",
+              "amy-albumin",
+              "amy-ldh"
             ]
           },
           {
@@ -993,9 +1131,76 @@
             "value": 7,
             "unit": "g/dL",
             "reference": {
-              "label": "12–16 (illustrative adult female)"
-            },
-            "flag": "low"
+              "low": 12,
+              "high": 16
+            }
+          },
+          {
+            "id": "amy-hematocrit",
+            "label": "Hematocrit",
+            "panel": "CBC",
+            "value": 21.2,
+            "unit": "%",
+            "reference": {
+              "low": 36,
+              "high": 46
+            }
+          },
+          {
+            "id": "amy-mcv",
+            "label": "Mean corpuscular volume",
+            "panel": "CBC",
+            "value": 91,
+            "unit": "fL",
+            "reference": {
+              "low": 80,
+              "high": 100
+            }
+          },
+          {
+            "id": "amy-wbc",
+            "label": "WBC count",
+            "panel": "CBC",
+            "value": 48.6,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 4.5,
+              "high": 11
+            }
+          },
+          {
+            "id": "amy-blasts",
+            "label": "Circulating blasts",
+            "panel": "CBC",
+            "value": 71,
+            "unit": "%",
+            "reference": {
+              "low": 0,
+              "high": 0,
+              "label": "0"
+            }
+          },
+          {
+            "id": "amy-anc",
+            "label": "Absolute neutrophil count",
+            "panel": "CBC",
+            "value": 1.46,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 1.5,
+              "high": 7
+            }
+          },
+          {
+            "id": "amy-platelets",
+            "label": "Platelets",
+            "panel": "CBC",
+            "value": 46,
+            "unit": "×10³/µL",
+            "reference": {
+              "low": 140,
+              "high": 400
+            }
           },
           {
             "id": "panel-2-result-1",
@@ -1004,9 +1209,9 @@
             "value": 30,
             "unit": "mg/dL",
             "reference": {
-              "label": "7–20 (illustrative)"
-            },
-            "flag": "high"
+              "low": 7,
+              "high": 20
+            }
           },
           {
             "id": "panel-2-result-2",
@@ -1015,9 +1220,86 @@
             "value": 3,
             "unit": "mg/dL",
             "reference": {
-              "label": "0.6–1.2 (illustrative)"
-            },
-            "flag": "high"
+              "low": 0.59,
+              "high": 1.04
+            }
+          },
+          {
+            "id": "amy-baseline-creatinine",
+            "label": "Creatinine (5 days earlier)",
+            "panel": "Renal chemistry",
+            "value": 0.88,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 0.59,
+              "high": 1.04
+            }
+          },
+          {
+            "id": "amy-potassium",
+            "label": "Potassium",
+            "panel": "Pretreatment lysis studies",
+            "value": 6.1,
+            "unit": "mmol/L",
+            "reference": {
+              "low": 3.6,
+              "high": 5.2
+            }
+          },
+          {
+            "id": "amy-phosphate",
+            "label": "Phosphate",
+            "panel": "Pretreatment lysis studies",
+            "value": 5.7,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 2.5,
+              "high": 4.5
+            }
+          },
+          {
+            "id": "amy-uric-acid",
+            "label": "Uric acid",
+            "panel": "Pretreatment lysis studies",
+            "value": 13.2,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 2.7,
+              "high": 6.1
+            }
+          },
+          {
+            "id": "amy-calcium",
+            "label": "Total calcium",
+            "panel": "Pretreatment lysis studies",
+            "value": 7.4,
+            "unit": "mg/dL",
+            "reference": {
+              "low": 8.6,
+              "high": 10.0
+            }
+          },
+          {
+            "id": "amy-albumin",
+            "label": "Albumin",
+            "panel": "Pretreatment lysis studies",
+            "value": 4.0,
+            "unit": "g/dL",
+            "reference": {
+              "low": 3.5,
+              "high": 5.0
+            }
+          },
+          {
+            "id": "amy-ldh",
+            "label": "Lactate dehydrogenase (LDH)",
+            "panel": "Pretreatment lysis studies",
+            "value": 1260,
+            "unit": "U/L",
+            "reference": {
+              "low": 122,
+              "high": 222
+            }
           }
         ],
         "specimens": [
@@ -1075,7 +1357,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The Auer rod supports a myeloid blast process. Kidney impairment and uric acid crystals were present before chemotherapy, which supports the working diagnosis of AML with spontaneous tumor lysis. The full lysis chemistry is still needed.",
+          "explanation": "The Auer rod supports myeloid differentiation. Before chemotherapy, Amy had simultaneous hyperuricemia, hyperkalemia, and hyperphosphatemia with an acute creatinine rise, supporting AML with spontaneous clinical tumor lysis.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1215,7 +1497,7 @@
             "title": "Interpret the laboratory pattern",
             "prompt": "A consultant wants to know whether tumor lysis is plausible and whether the available labs meet a formal definition. What can you conclude from the chart?",
             "objectives": [
-              "Separate a supported working diagnosis from one that requires additional serum chemistry."
+              "Distinguish laboratory tumor lysis findings from accompanying acute kidney injury."
             ],
             "options": [
               {
@@ -1225,7 +1507,7 @@
               },
               {
                 "id": "option-1",
-                "label": "Pretreatment kidney injury and uric acid crystals support spontaneous lysis. The serum data are incomplete."
+                "label": "Uric acid, potassium, and phosphate meet laboratory tumor lysis thresholds. The acute creatinine rise before therapy supports spontaneous clinical tumor lysis."
               },
               {
                 "id": "option-2",
@@ -1234,7 +1516,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The pretreatment creatinine elevation and urine crystals support suspected spontaneous tumor lysis. The chart lacks serum uric acid, potassium, phosphate, and calcium values. Urine crystals cannot stand in for that chemistry panel.",
+            "explanation": "Amy’s uric acid is 13.2 mg/dL, potassium 6.1 mmol/L, and phosphate 5.7 mg/dL on one pretreatment draw, all above the adult laboratory tumor lysis thresholds. Creatinine rose from 0.88 to 3 mg/dL, adding a clinical complication. Urine crystals help suggest a mechanism but are not part of the laboratory criteria.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1262,11 +1544,11 @@
               },
               {
                 "id": "option-1",
-                "label": "Arrange urgent hematology and renal assessment and check uric acid, electrolytes, and renal function now."
+                "label": "Escalate to hematology and nephrology now, obtain an ECG, and start urgent assessment and monitoring of hyperkalemia and tumor lysis."
               }
             ],
             "correct": "option-1",
-            "explanation": "Possible tumor lysis with renal dysfunction calls for urgent assessment. Uric acid and electrolyte measurements help uncover complications while hematology evaluates the blast. Her anemia also needs attention.",
+            "explanation": "Potassium of 6.1 mmol/L with acute kidney injury warrants urgent ECG and electrolyte assessment while the hematology and renal teams address tumor lysis.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1279,25 +1561,23 @@
           "overview": "A myeloid blast malignancy presenting with anemia and spontaneous tumor lysis in the faculty case.",
           "pathophysiology": "Tumor-cell breakdown releases purines. Uric acid can precipitate and contribute to acute kidney injury.",
           "presentation": "One month of fatigue and dyspnea. Kidney impairment was present before disease-directed treatment.",
-          "labs": "Hemoglobin 7, BUN 30, creatinine 3, smear with an Auer rod, and urine crystals identified by the source as uric acid.",
-          "criteria": "Use morphology and formal lineage testing for AML. Assess the renal injury and lysis chemistry together. The deck omits the full lysis panel.",
+          "labs": "Hemoglobin 7 g/dL, circulating blasts with an Auer rod, and uric acid crystals in the urine. Creatinine rose from 0.88 to 3 mg/dL. Pretreatment uric acid, potassium, and phosphate were elevated.",
+          "criteria": "Use morphology and formal lineage testing for AML. Simultaneous elevations in urate, potassium, and phosphate support laboratory tumor lysis. The accompanying acute creatinine rise supports clinical tumor lysis.",
           "treatment": "Coordinate urgent hematology and renal management and identify complications. Prevention and urate-directed interventions depend on risk and clinical context.",
           "takeaways": "An Auer rod supports myeloid lineage. Timing differentiates spontaneous lysis from treatment-associated lysis.",
           "clinicalPearls": [
             "Unexpected kidney dysfunction may be part of the initial presentation of a hematologic malignancy.",
-            "Do not assign a formal tumor lysis classification from chemistry values the case never supplied."
+            "Use serum chemistry to classify tumor lysis. Urine crystals support a possible mechanism of kidney injury."
           ],
           "specimenIds": [
             "specimen-1",
             "specimen-2"
           ],
           "references": [
-            "MD3 HEM 2 faculty teaching material · slides 3–4.",
-            "Merck Manual Professional Edition. Acute myeloid leukemia. https://www.merckmanuals.com/professional/oncology/leukemias/acute-myeloid-leukemia-aml",
-            "eviQ. Prevention of tumour lysis syndrome. https://www.eviq.org.au/clinical-resources/side-effect-and-toxicity-management/prophylaxis-and-treatment/108-prevention-of-tumour-lysis-syndrome"
+            "MD3 HEM 2 faculty teaching material · slides 3–4."
           ]
         },
-        "labNote": "Source values and qualitative results are shown as reported. Where the slides omit units or reference intervals, illustrative units and intervals are labeled or described in faculty review. Verify source discrepancies.",
+        "labNote": "The source reported hemoglobin 7 g/dL, BUN 30 mg/dL, creatinine 3 mg/dL, and the smear and urine images. The other CBC results, earlier creatinine, pretreatment lysis studies, and expanded examination were added for the simulation. The lysis studies and creatinine of 3 mg/dL are from the same draw before therapy.",
         "teachingSequence": {
           "id": "amy-evidence-tracks",
           "activity": {
@@ -1350,22 +1630,26 @@
             },
             {
               "id": "separate-renal",
-              "text": "Break open enough cells and their purines become a source of uric acid. When uric acid precipitates in the tubules, it can contribute to kidney injury. Amy already had both clues before chemotherapy. I’d ask for the rest of the lysis chemistry before assigning a formal diagnosis.",
+              "text": "Amy’s creatinine rose from 0.88 to 3 mg/dL before chemotherapy. Her urate, potassium, and phosphate are elevated on the same draw. The crystals suggest urate precipitation may be contributing to the kidney injury.",
               "evidence": {
                 "title": "Renal chemistry and urine sediment",
                 "findingIds": [
                   "history-2"
                 ],
                 "testIds": [
-                  "panel-2-result-1",
-                  "panel-2-result-2"
+                  "amy-baseline-creatinine",
+                  "panel-2-result-2",
+                  "amy-potassium",
+                  "amy-phosphate",
+                  "amy-uric-acid",
+                  "amy-calcium"
                 ],
                 "specimenId": "specimen-2"
               },
               "questions": [
                 {
                   "id": "urine-lane",
-                  "prompt": "Amy’s creatinine is elevated. What does the urine field help you decide when you pair it with the renal chemistry and sample timing?",
+                  "prompt": "Amy’s creatinine rose before chemotherapy, and serum urate is 13.2 mg/dL. What can the urine field add to the serum results and treatment timeline?",
                   "correct": "renal-injury",
                   "hint": "Creatinine shows that filtration is impaired. Look for what the urine sediment adds about the possible cause.",
                   "choices": [
@@ -1390,7 +1674,7 @@
             }
           ],
           "synthesis": {
-            "text": "Give me two sentences for the handoff. Start with what the Auer rod tells you about the blast, then use the urine sediment and timing to explain why the kidney injury could reflect lysis before treatment."
+            "text": "Start your handoff with what the Auer rod tells you about lineage. Then connect the high urate, potassium, and phosphate to rapid cell breakdown. The creatinine rise and urine crystals tell us why that matters for Amy today."
           },
           "mastery": {
             "order": [

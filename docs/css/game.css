@@ -563,6 +563,20 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
   .masthead-inner { min-height: 3.35rem; }
 }
 
+@media (min-width: 49.001rem) and (max-height: 44rem) {
+  .game-frame:has(.scene-interlude) .masthead-inner { min-height: 2.75rem; }
+  .game-frame:has(.scene-interlude) .game-footer { min-height: 1.5rem; padding-bottom: 0.25rem; }
+  .game-main:has(> .scene-interlude) { padding-block: 0.55rem 0.35rem; }
+  .scene-interlude {
+    /* Reserve height for the heading and dialogue, then size the 16:9 art and side panel together. */
+    width: min(100%, clamp(42rem, calc((100svh - 18rem) * 2.85), 71rem));
+  }
+  .scene-interlude .page-heading { margin-bottom: 0.55rem; }
+  .scene-interlude .page-title { font-size: clamp(2.25rem, min(4.2vw, 7.5svh), 4rem); }
+  .scene-interlude .dialogue-panel { margin-top: 0.5rem; padding: 0.25rem; border-width: 0.5rem; }
+  .scene-interlude .portrait { width: min(24%, clamp(3.5rem, 10svh, 5.2rem)); }
+}
+
 @media (max-width: 66rem) {
   .encounter-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .encounter-layout > .notebook { grid-column: 1 / -1; }
