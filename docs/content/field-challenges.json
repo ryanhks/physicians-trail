@@ -36,8 +36,7 @@
         { "id": "ignore-discrepancies", "label": "The neutrophil percentage is probably low only because blasts are abundant, so the absolute neutrophil count is likely normal." }
       ],
       "correct": "link-evidence",
-      "explanation": "Multiply the total white count by the neutrophil fraction. Three percent of 16,000 is 480 neutrophils/µL. A high total can hide a shortage of functional neutrophils when most of the counted cells are blasts.",
-      "bonusXp": 0
+      "explanation": "Multiply the total white count by the neutrophil fraction. Three percent of 16,000 is 480 neutrophils/µL. A high total can hide a shortage of functional neutrophils when most of the counted cells are blasts."
     },
     "week-02-patient-b": {
       "id": "placeholder-challenge",
@@ -48,8 +47,7 @@
         { "id": "link-evidence", "label": "Uric acid, phosphate, and potassium rise while calcium falls." }
       ],
       "correct": "link-evidence",
-      "explanation": "Lysed cells release potassium, phosphate, and nucleic acids. Metabolism of the nucleic acids raises uric acid, and excess phosphate can lower calcium. Kidney injury alongside that cluster supports tumor lysis, which can begin before treatment.",
-      "bonusXp": 0
+      "explanation": "Lysed cells release potassium, phosphate, and nucleic acids. Metabolism of the nucleic acids raises uric acid, and excess phosphate can lower calcium. Kidney injury alongside that cluster supports tumor lysis, which can begin before treatment."
     }
   },
   "week-03": {
@@ -62,8 +60,7 @@
         { "id": "first-result", "label": "Widespread clotting activation consumes platelets and coagulation factors." }
       ],
       "correct": "link-evidence",
-      "explanation": "Severe ADAMTS13 deficiency allows unusually large von Willebrand factor strands to accumulate and recruit platelets into small-vessel clots. Red cells can fragment as they pass through. This pattern favors thrombotic thrombocytopenic purpura (TTP), whereas Alan’s prolonged clotting times supported consumption in DIC.",
-      "bonusXp": 0
+      "explanation": "Severe ADAMTS13 deficiency allows unusually large von Willebrand factor strands to accumulate and recruit platelets into small-vessel clots. Red cells can fragment as they pass through. This pattern favors thrombotic thrombocytopenic purpura (TTP), whereas Alan’s prolonged clotting times supported consumption in DIC."
     },
     "week-03-patient-b": {
       "id": "placeholder-challenge",
@@ -74,8 +71,7 @@
         { "id": "first-result", "label": "One negative smear and a history of sickle cell trait are enough to attribute the fever to another cause." }
       ],
       "correct": "link-evidence",
-      "explanation": "One smear can miss malaria when few parasites are circulating. When suspicion remains high, serial smears improve detection and can help identify the species and parasite burden. Sickle cell trait offers incomplete protection, and antibodies cannot confirm current parasitemia.",
-      "bonusXp": 0
+      "explanation": "One smear can miss malaria when few parasites are circulating. When suspicion remains high, serial smears improve detection and can help identify the species and parasite burden. Sickle cell trait offers incomplete protection, and antibodies cannot confirm current parasitemia."
     }
   },
   "week-04": {
@@ -88,8 +84,7 @@
         { "id": "link-evidence", "label": "IgG transferred across the placenta can still be circulating despite impaired antibody production in the infant." }
       ],
       "correct": "link-evidence",
-      "explanation": "Maternal IgG crosses the placenta and can temporarily mask the infant’s inability to make enough antibody. Flow cytometry counts the infant’s B cells directly, so the low B-cell count remains an important clue even with a normal total IgG early in life.",
-      "bonusXp": 0
+      "explanation": "Maternal IgG crosses the placenta and can temporarily mask the infant’s inability to make enough antibody. Flow cytometry counts the infant’s B cells directly, so the low B-cell count remains an important clue even with a normal total IgG early in life."
     },
     "week-04-patient-b": {
       "id": "placeholder-challenge",
@@ -100,8 +95,7 @@
         { "id": "ignore-discrepancies", "label": "Viral suppression tells you the kidney barrier has recovered, so you can stop measuring urine protein." }
       ],
       "correct": "link-evidence",
-      "explanation": "HIV RNA tracks viral suppression. Creatinine and quantitative urine protein track different aspects of kidney disease and can remain abnormal despite virologic improvement. Follow those trends separately.",
-      "bonusXp": 0
+      "explanation": "HIV RNA tracks viral suppression. Creatinine and quantitative urine protein track different aspects of kidney disease and can remain abnormal despite virologic improvement. Follow those trends separately."
     }
   },
   "week-05": {
@@ -114,8 +108,7 @@
         { "id": "ignore-discrepancies", "label": "A positive heme pad in both patients and a darker sample from the runner." }
       ],
       "correct": "link-evidence",
-      "explanation": "The dipstick detects heme in both myoglobin and hemoglobin. A very high creatine kinase points to skeletal muscle injury. Falling hemoglobin with low haptoglobin points to red cell destruction and release of hemoglobin into plasma.",
-      "bonusXp": 0
+      "explanation": "The dipstick detects heme in both myoglobin and hemoglobin. A very high creatine kinase points to skeletal muscle injury. Falling hemoglobin with low haptoglobin points to red cell destruction and release of hemoglobin into plasma."
     },
     "week-05-patient-b": {
       "id": "placeholder-challenge",
@@ -126,8 +119,7 @@
         { "id": "link-evidence", "label": "Infection behind an obstruction makes urgent drainage part of source control." }
       ],
       "correct": "link-evidence",
-      "explanation": "Infection in an obstructed collecting system is an emergency. The combination calls for urgent assessment for decompression along with antibiotics and stabilization. The fused anatomy can affect planning, but infection plus obstruction drives the urgency.",
-      "bonusXp": 0
+      "explanation": "Infection in an obstructed collecting system is an emergency. The combination calls for urgent assessment for decompression along with antibiotics and stabilization. The fused anatomy can affect planning, but infection plus obstruction drives the urgency."
     }
   },
   "week-06": {
@@ -140,8 +132,7 @@
         { "id": "first-result", "label": "The ANCA level rises while creatinine and urine sediment stay at baseline." }
       ],
       "correct": "link-evidence",
-      "explanation": "A new rise in creatinine with red cell casts raises concern for renewed glomerular injury and warrants evaluation. An ANCA rise can signal higher relapse risk, but does not establish a flare on its own. The combination of changing kidney function and active sediment is more informative.",
-      "bonusXp": 0
+      "explanation": "A new rise in creatinine with red cell casts raises concern for renewed glomerular injury and warrants evaluation. An ANCA rise can signal higher relapse risk, but does not establish a flare on its own. The combination of changing kidney function and active sediment is more informative."
     },
     "week-06-patient-b": {
       "id": "placeholder-challenge",
@@ -152,8 +143,7 @@
         { "id": "first-result", "label": "Albumin accounts for most of the measured protein, which strongly localizes the lesion to the glomerulus." }
       ],
       "correct": "link-evidence",
-      "explanation": "Both ratios use the same creatinine denominator. Total protein includes albumin and other proteins, so the gap points to nonalbumin protein. In this context, test for monoclonal light chains. The gap alone cannot establish the kidney lesion or the type of any deposit.",
-      "bonusXp": 0
+      "explanation": "Both ratios use the same creatinine denominator. Total protein includes albumin and other proteins, so the gap points to nonalbumin protein. In this context, test for monoclonal light chains. The gap alone cannot establish the kidney lesion or the type of any deposit."
     }
   },
   "week-07": {
@@ -166,8 +156,7 @@
         { "id": "link-evidence", "label": "Whole blood for PCR now, with repeat serology later to look for a developing antibody response." }
       ],
       "correct": "link-evidence",
-      "explanation": "It can take several days for antibodies to reach detectable levels. Whole-blood PCR is helpful in the first week, and later serology can detect a developing response. Urine PCR tends to be more useful after the first week.",
-      "bonusXp": 0
+      "explanation": "It can take several days for antibodies to reach detectable levels. Whole-blood PCR is helpful in the first week, and later serology can detect a developing response. Urine PCR tends to be more useful after the first week."
     },
     "week-07-patient-b": {
       "id": "placeholder-challenge",
@@ -178,8 +167,7 @@
         { "id": "ignore-discrepancies", "label": "Whether hematuria can be traced to the graft rather than the patient’s native kidneys." }
       ],
       "correct": "link-evidence",
-      "explanation": "The size, location, and extent of the mass help determine whether a graft-sparing operation is feasible. Creatinine reflects kidney function, and hematuria can be intermittent. Neither can tell you whether the lesion is confined or safely removable.",
-      "bonusXp": 0
+      "explanation": "The size, location, and extent of the mass help determine whether a graft-sparing operation is feasible. Creatinine reflects kidney function, and hematuria can be intermittent. Neither can tell you whether the lesion is confined or safely removable."
     }
   }
 }
