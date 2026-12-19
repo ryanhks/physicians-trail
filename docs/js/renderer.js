@@ -10,6 +10,7 @@ import { CHAPTER_IDS } from "./chapter-release.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
+const QUESTION_ADVANCES = new Set(["teaching-answer", "teaching-next", "mastery-next"]);
 
 export class GameRenderer {
   constructor(root, onAction, bundle, audio) {
@@ -99,6 +100,9 @@ export class GameRenderer {
   render(state, engine, action = { type: "INITIAL" }) {
     const focusKey = document.activeElement?.dataset.focusKey;
     const priorScreen = this.root.dataset.screen;
+    const masterySubmission = action.kind === "submit" && engine.clinicalProgress()?.tab === "mastery";
+    const questionScroll = action.type === "CLINICAL" && (QUESTION_ADVANCES.has(action.kind) || masterySubmission)
+      ? window.scrollY : null;
     this.state = state;
     this.engine = engine;
 
@@ -133,10 +137,19 @@ export class GameRenderer {
       frame.querySelector("[data-final-feedback]")?.focus();
     } else if (action.type === "SUBMIT_ANSWER") {
       frame.querySelector("[data-feedback-heading]")?.focus();
+    } else if (questionScroll !== null) {
+      const target = frame.querySelector(masterySubmission ? "[data-clinical-feedback]" : "[data-question-focus]");
+      target?.focus({ preventScroll: true });
+      if (window.scrollY !== questionScroll) window.scrollTo(window.scrollX, questionScroll);
+      if (target) {
+        const bounds = target.getBoundingClientRect();
+        const menuBottom = this.navigation?.bar.getBoundingClientRect().bottom ?? 0;
+        if (bounds.top < menuBottom || bounds.bottom > window.innerHeight) target.scrollIntoView({ block: "start" });
+      }
     } else if (action.type === "CLINICAL" && action.kind === "submit") {
       frame.querySelector("[data-clinical-feedback]")?.focus();
     } else if (action.type === "CLINICAL" &&
-      ["observe-smear", "start-teaching", "teaching-answer", "teaching-next", "teaching-review", "start-mastery", "mastery-next"].includes(action.kind)) {
+      ["observe-smear", "start-teaching", "teaching-review", "start-mastery"].includes(action.kind)) {
       frame.querySelector("[data-teaching-focus]")?.focus();
     } else if (action.type === "CLINICAL" && action.kind.startsWith("dialogue-")) {
       frame.querySelector("[data-dialogue-focus]")?.focus({ preventScroll: true });

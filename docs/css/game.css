@@ -109,11 +109,11 @@ img { display: block; }
   box-shadow: var(--shadow);
 }
 .masthead-panel .masthead-inner { flex-wrap: wrap; padding-block: 0.35rem; }
-html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
+html:has(.masthead-collapsible) { scroll-padding-top: 2.45rem; }
 
 @media (pointer: coarse) {
   .masthead-collapsible { --menu-height: 2.75rem; }
-  html:has(.masthead-collapsible) { scroll-padding-top: 3rem; }
+  html:has(.masthead-collapsible) { scroll-padding-top: 3.4rem; }
 }
 
 .brand-button, .nav-button {
@@ -391,13 +391,15 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
   flex: none;
   width: min(24%, 5.2rem);
   height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
   border: 1px solid #bc9259;
   border-radius: 0.22rem;
   background: #1b3326;
   image-rendering: pixelated;
 }
 .speaker { margin: 0 0 0.2rem; color: var(--gold); font: bold 1.18rem/1.25 var(--display); }
-.speech { min-width: 0; }
+.speech { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .dialogue-text { margin: 0; color: #fff0d7; }
 .encounter-controls, .notebook, .interlude-controls { padding: 0.86rem 0.9rem; }
 .choice-list { display: grid; gap: 0.33rem; margin-top: 0.55rem; }
@@ -584,7 +586,6 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2rem; }
   .scene-interlude .page-heading { margin-bottom: 0.55rem; }
   .scene-interlude .page-title { font-size: clamp(2.25rem, min(4.2vw, 7.5svh), 4rem); }
   .scene-interlude .dialogue-panel { margin-top: 0.5rem; padding: 0.25rem; border-width: 0.5rem; }
-  .scene-interlude .portrait { width: min(24%, clamp(3.5rem, 10svh, 5.2rem)); }
 }
 
 @media (max-width: 66rem) {
