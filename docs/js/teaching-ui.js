@@ -12,6 +12,12 @@ function focusHeading(label) {
   return heading;
 }
 
+function questionFocus(node) {
+  node.tabIndex = -1;
+  node.dataset.questionFocus = "";
+  return node;
+}
+
 function teachingButton(label, click, options = {}) {
   return button(label, click, { className: "game-button", ...options });
 }
@@ -69,7 +75,7 @@ function teachingStep(ctx, step, feedback) {
   // Keep feedback for the most recent attempt in view while there is another prompt.
   const reviewable = nextQuestion ? responses.slice(0, -1) : responses;
   if (nextQuestion && responses.length) {
-    append(panel, multilineText("p", "paper teaching-feedback", responses.at(-1).feedback));
+    append(panel, questionFocus(multilineText("p", "paper teaching-feedback", responses.at(-1).feedback)));
   }
   if (reviewable.length && (nextQuestion || responses.length > 1)) {
     const history = element("ul", "note-list");
@@ -78,14 +84,18 @@ function teachingStep(ctx, step, feedback) {
     }
     append(panel, append(element("details", "hint"), element("summary", "", "Review your responses"), history));
   } else if (!nextQuestion && responses.length === 1) {
-    append(panel, multilineText("p", "paper teaching-feedback", responses[0].feedback));
+    append(panel, questionFocus(multilineText("p", "paper teaching-feedback", responses[0].feedback)));
   }
   if (nextQuestion) {
-    append(panel, singleChoiceForm(nextQuestion.choices, nextQuestion.prompt, "Submit response",
-      (response) => ctx.action("teaching-answer", { id: nextQuestion.id, response })),
-    nextQuestion.hint && append(element("details", "hint"), element("summary", "", "Show hint"), multilineText("p", "", nextQuestion.hint)));
+    const form = singleChoiceForm(nextQuestion.choices, nextQuestion.prompt, "Submit response",
+      (response) => ctx.action("teaching-answer", { id: nextQuestion.id, response }));
+    if (!responses.length) questionFocus(form.querySelector("legend"));
+    append(panel, form, nextQuestion.hint && append(element("details", "hint"),
+      element("summary", "", "Show hint"), multilineText("p", "", nextQuestion.hint)));
   } else {
-    append(panel, scene(mentor, step.text), step.diagram && mechanismDiagram(step),
+    const dialogue = scene(mentor, step.text);
+    if (responses.length !== 1) questionFocus(dialogue.querySelector(".speech"));
+    append(panel, dialogue, step.diagram && mechanismDiagram(step),
       teachingButton(index === steps.length - 1 ? "Review the evidence" : "Next step",
         () => ctx.action("teaching-next", { id: step.id }), { className: "game-button amber-button", primary: true }));
   }
@@ -96,7 +106,7 @@ function teachingFinish(ctx, evidence) {
   const sequence = ctx.config.teachingSequence;
   const { masteryStarted } = ctx.progress.teaching;
   const ready = canStartMastery(ctx.config, ctx.progress);
-  return append(element("section"), focusHeading("Put the clues together"),
+  return append(element("section"), questionFocus(focusHeading("Put the clues together")),
     scene(sequence.mentor, sequence.synthesis.text), evidence,
     append(element("div", "teaching-controls"),
       teachingButton("Review the walkthrough", () => ctx.action("teaching-review")),
@@ -170,6 +180,7 @@ export function masteryWorkspace(ctx) {
   const feedback = progress.review[task.id];
   const assessment = assessmentForm(task, progress, (response) => ctx.action("submit", { id: task.id, response }),
     { diagnosis: task.id === config.diagnosis.id, mentor });
+  questionFocus(assessment.node.querySelector("h3"));
   const specimen = task.type === "image" && availableSpecimens(config, progress).find(({ id }) => id === task.specimenId);
   const hotspots = specimen && task.interaction === "hotspot" && !feedback?.correct
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, progress) && task.options.some(({ id }) => id === marker.id)) : [];

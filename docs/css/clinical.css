@@ -16,13 +16,14 @@
 .clinical-encounter-header .page-heading { margin: 0; }
 .clinical-encounter-header .page-title { font-size: clamp(1.7rem, 2.65vw, 2.6rem); line-height: 1.1; }
 .clinical-encounter-header .page-subtitle { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.35; }
-.game-main:has(> .clinical-encounter) { padding-top: 0.55rem; }
+.game-main:has(> .clinical-encounter) { padding-top: 1.15rem; }
 .clinical-nav, .encounter-finish {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.35rem;
 }
+.clinical-nav { gap: 0.55rem; }
 .encounter-finish { margin-top: 0.65rem; }
 .clinical-nav .game-button {
   min-height: 2.45rem;
