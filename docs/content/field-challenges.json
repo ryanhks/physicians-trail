@@ -137,8 +137,8 @@
       "choices": [
         {"id": "alternative", "label": "Urine protein increases while creatinine stays at baseline and the sediment remains bland.", "distractorExplanation": "Proteinuria merits follow-up and can reflect prior injury. A creatinine rise with newly active sediment is a stronger signal of glomerular inflammation."},
         {"id": "link-evidence", "label": "Creatinine rises and red cell casts reappear."},
-        {"id": "ignore-discrepancies", "label": "Creatinine rises briefly with poor intake, then returns to baseline with bland urine sediment.", "distractorExplanation": "ANCA trends may help assess risk. By themselves they cannot establish recurrent glomerular inflammation."},
-        {"id": "first-result", "label": "The ANCA level rises while creatinine and urine sediment stay at baseline.", "distractorExplanation": "A transient creatinine rise with a bland sediment and response to hydration fits a hemodynamic cause better."}
+        {"id": "ignore-discrepancies", "label": "Creatinine rises briefly with poor intake, then returns to baseline with bland urine sediment.", "distractorExplanation": "A transient creatinine rise with a bland sediment and response to hydration fits a hemodynamic cause better."},
+        {"id": "first-result", "label": "The ANCA level rises while creatinine and urine sediment stay at baseline.", "distractorExplanation": "ANCA trends may help assess risk. By themselves they cannot establish recurrent glomerular inflammation."}
       ],
       "correct": "link-evidence",
       "explanation": "A new rise in creatinine with red cell casts raises concern for renewed glomerular injury and warrants evaluation. An ANCA rise can signal higher relapse risk, but does not establish a flare on its own. The combination of changing kidney function and active sediment is more informative."
