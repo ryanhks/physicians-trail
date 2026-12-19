@@ -56,8 +56,8 @@ export function finaleScreen(step, name, advance, returnToMap) {
     return append(element("section", "title-stage credits-stage"),
       artImage("title-screen", { className: "title-art", eager: true }),
       append(element("div", "title-plaque"),
-        heading("Credits", "The Physician’s Trail", "A JABSOM MD3 Case and Diagnostic of the Week Activity"),
-        element("p", "credits-creator", "Created by Ryan Shon"),
+        heading("Credits", "The Physician’s Trail", "A JABSOM MD3 Case and Diagnostic of the Week"),
+        element("p", "credits-creator", "Created by Keliʻi Shontell"),
         button("Return to Island Map", returnToMap, controls),
       ));
   }
