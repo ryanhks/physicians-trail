@@ -22,3 +22,12 @@ Run `node --test scripts/phase-3a.test.js` with Node 22.12+ and serve `docs/` ov
 4. With a local server, simulate an unavailable chapter and verify that other chapters still load. Simulate a failed Final Challenges download and retry. The original save and locked answers should survive.
 
 See [the clinical reference notes](CLINICAL_REFERENCES.md#phase-3a--clinical-reasoning-and-safety) for the five revised encounters.
+
+## Phase 3B regression checks
+
+Run `node --test scripts/phase-3a.test.js scripts/phase-3b.test.js` and `node scripts/check-course-content.js`. Serve `docs/` over HTTP. Use an isolated playtest at 320 px with 120% text, 390 px and desktop width.
+
+1. Open the checklist in Week 1. A link should focus a question or order without recording it. Record the five required items and continue to the smear. In Week 2, verify that repeat studies explain which order comes first.
+2. In Lab, expand and collapse panels, jump to urinalysis, filter abnormal results and restore All. Check that a collapsed request cannot fire from a number key. Open the notebook and jump to labs. Verify that the notebook and Lab keep separate views and the Close button stays clear of results.
+3. Compare the Week 2 CBC and Week 5 arrival and next-morning studies. Check both zero sediment counts alongside the heme results. Week 6 referral reports should have no time comparison. To add a time series, list the encounter, time labels and matching test IDs in `docs/js/lab-results.js` and extend the pair checks.
+4. Confirm Week 3 pending reports appear in feedback only after the management decision. Follow the new image links after diagnosis in Weeks 5B, 7A and 7B. Return to Mastery and verify the same question and score.
