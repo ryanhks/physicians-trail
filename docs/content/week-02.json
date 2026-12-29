@@ -920,11 +920,6 @@
                   "correct": "cbc-diff",
                   "choices": [
                     {
-                      "id": "cbc-diff",
-                      "label": "The repeat CBC with a differential from the same blood draw.",
-                      "feedback": "Use the total count and the proportion of neutrophils from the same sample to determine the absolute neutrophil count."
-                    },
-                    {
                       "id": "calcium-pth",
                       "label": "The trend in calcium and PTH as his white count fell.",
                       "feedback": "These results help interpret the hypercalcemia. They don’t tell you which white cells account for the fall."
@@ -933,6 +928,11 @@
                       "id": "radiograph",
                       "label": "The degree of osteopenia on the spine radiograph.",
                       "feedback": "The image helps evaluate bone findings. It does not measure neutrophils."
+                    },
+                    {
+                      "id": "cbc-diff",
+                      "label": "The repeat CBC with a differential from the same blood draw.",
+                      "feedback": "Use the total count and the proportion of neutrophils from the same sample to determine the absolute neutrophil count."
                     },
                     {
                       "id": "unsure",
@@ -1508,11 +1508,13 @@
               {
                 "id": "option-2",
                 "label": "The inclusion is an intraerythrocytic ring, supporting a parasitic cause of anemia.",
+                "feedback": "Check which cell contains the inclusion. Is it a mature red cell or a nucleated blast?",
                 "distractorExplanation": "This inclusion is in a large immature cell rather than in a mature red cell. The thin rod is consistent with an Auer rod."
               },
               {
                 "id": "option-3",
                 "label": "The blast’s large size supports lymphoid differentiation.",
+                "feedback": "Blast sizes overlap. Look for a structure inside the cytoplasm that narrows the lineage.",
                 "distractorExplanation": "Blast size overlaps across lineages. The specific rod-shaped inclusion is more informative here."
               },
               {
@@ -1666,6 +1668,7 @@
               {
                 "id": "option-2",
                 "label": "Obtain lineage confirmation first and add lysis monitoring once the chemotherapy plan is in place.",
+                "feedback": "Look at the pretreatment potassium and creatinine. Which risk could become critical while you wait for lineage testing?",
                 "distractorExplanation": "The kidney findings appeared before chemotherapy and need assessment while the lineage workup proceeds."
               },
               {
@@ -1677,6 +1680,7 @@
               {
                 "id": "option-3",
                 "label": "Prioritize the symptomatic anemia and repeat kidney testing after it has been corrected.",
+                "feedback": "Anemia could explain the dyspnea. Can it also account for the urine crystals and rising potassium?",
                 "distractorExplanation": "The anemia explains some symptoms, but it does not explain the pretreatment urine crystals and may be only one part of the presentation."
               },
               {
@@ -1748,14 +1752,14 @@
                   "hint": "Look for a structure inside the large immature cell, then ask what it can tell you about the cell’s identity.",
                   "choices": [
                     {
-                      "id": "renal-injury",
-                      "label": "It can show whether uric acid is precipitating in the kidney.",
-                      "feedback": "This image is a blood smear. Look at the urine sediment for evidence of crystals."
-                    },
-                    {
                       "id": "lineage",
                       "label": "It can provide a morphology clue to the lineage of the blast.",
                       "feedback": "The needle-shaped inclusion is an Auer rod, which supports myeloid differentiation."
+                    },
+                    {
+                      "id": "renal-injury",
+                      "label": "It can show whether uric acid is precipitating in the kidney.",
+                      "feedback": "This image is a blood smear. Look at the urine sediment for evidence of crystals."
                     },
                     {
                       "id": "unsure",
@@ -1802,11 +1806,6 @@
                       "feedback": "The blood smear addresses blast lineage. The urine sediment helps you look for an explanation for the kidney injury."
                     },
                     {
-                      "id": "renal-injury",
-                      "label": "Whether crystals might be contributing to kidney injury already present before treatment.",
-                      "feedback": "Yes. The sediment shows crystals identified as uric acid. Together with the creatinine and timeline, that supports crystal-associated injury."
-                    },
-                    {
                       "id": "unsure",
                       "label": "It shows that the low calcium came from calcium phosphate precipitation in the kidney.",
                       "feedback": "The observed crystals were identified as uric acid. The image does not establish the cause of the low calcium."
@@ -1815,6 +1814,11 @@
                       "id": "onset",
                       "label": "It shows when the kidney injury began compared with the first leukemia treatment.",
                       "feedback": "The urine sediment can suggest a mechanism. Use the collection times and medication record to establish the timing."
+                    },
+                    {
+                      "id": "renal-injury",
+                      "label": "Whether crystals might be contributing to kidney injury already present before treatment.",
+                      "feedback": "Yes. The sediment shows crystals identified as uric acid. Together with the creatinine and timeline, that supports crystal-associated injury."
                     }
                   ]
                 }

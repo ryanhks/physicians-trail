@@ -576,6 +576,7 @@
               {
                 "id": "option-2",
                 "label": "The field supports antibody-mediated removal of intact red cells.",
+                "feedback": "Look for fragments versus intact spherocytes. How does Alan’s DAT affect the likelihood of immune hemolysis?",
                 "distractorExplanation": "The angular pieces support fragmentation. Alan’s negative direct antiglobulin test also weighs against an antibody-mediated explanation."
               },
               {
@@ -587,6 +588,7 @@
               {
                 "id": "option-3",
                 "label": "Nuclear remnants in the field explain the ongoing hemolysis after splenectomy.",
+                "feedback": "A remnant sits inside an intact cell. Look at what has happened to the cell borders in Field A.",
                 "distractorExplanation": "Retained nuclear remnants explain the small dark dots in Field B. They do not explain the pieces of red cells in Field A."
               },
               {
@@ -694,6 +696,7 @@
               {
                 "id": "option-3",
                 "label": "Negative direct antiglobulin test with severe thrombocytopenia",
+                "feedback": "The DAT asks about immune coating of red cells. Which tests address consumption of clotting factors?",
                 "distractorExplanation": "That pattern weighs against antibody-mediated hemolysis of red cells but remains compatible with either DIC or TTP."
               },
               {
@@ -703,6 +706,7 @@
               {
                 "id": "option-2",
                 "label": "Low haptoglobin and elevated LDH",
+                "feedback": "Low haptoglobin and high LDH tell you that cells are breaking down. Which finding would distinguish the two proposed causes?",
                 "distractorExplanation": "These findings support hemolysis, which occurs in both DIC and TTP."
               },
               {
@@ -732,11 +736,13 @@
               {
                 "id": "option-2",
                 "label": "Complete the specialized hemolysis workup before deciding whether the infection needs treatment.",
+                "feedback": "Consider the risk of leaving a serious infection untreated during the wait for a send-out assay.",
                 "distractorExplanation": "The immediate infection risk is high enough to act while the specialized workup proceeds."
               },
               {
                 "id": "option-3",
                 "label": "Correct the platelet count and clotting tests first, then reassess whether infection explains those changes.",
+                "feedback": "What could keep consuming platelets and clotting factors even after you replace them?",
                 "distractorExplanation": "Support may be needed, but correcting the laboratory abnormalities alone leaves the trigger untreated."
               },
               {
@@ -825,14 +831,14 @@
                       "feedback": "That can explain a small dot inside an intact cell. It cannot account for these sharp-edged fragments."
                     },
                     {
-                      "id": "irregular-fragments",
-                      "label": "Circulating red cells are being mechanically sheared.",
-                      "feedback": "Schistocytes are fragments of red cells. They can appear in more than one disease, so we still need the rest of the chart."
-                    },
-                    {
                       "id": "rounded-cells",
                       "label": "Intact red cells are becoming rounder as they lose membrane.",
                       "feedback": "That would leave small, round cells. The sharp-edged pieces here are fragments rather than intact cells."
+                    },
+                    {
+                      "id": "irregular-fragments",
+                      "label": "Circulating red cells are being mechanically sheared.",
+                      "feedback": "Schistocytes are fragments of red cells. They can appear in more than one disease, so we still need the rest of the chart."
                     },
                     {
                       "id": "unsure",
@@ -861,14 +867,14 @@
                   "hint": "The spleen can remove small inclusions from circulating red cells. Think about which field shows intact cells with something left inside.",
                   "choices": [
                     {
-                      "id": "intact-inclusions",
-                      "label": "The small dark inclusions inside otherwise intact red cells",
-                      "feedback": "That pattern can persist after splenectomy. It does not require the new infection."
-                    },
-                    {
                       "id": "irregular-fragments",
                       "label": "The angular fragments of red cells",
                       "feedback": "Fragmentation points to mechanical injury in the circulation. An old splenectomy alone does not explain that change."
+                    },
+                    {
+                      "id": "intact-inclusions",
+                      "label": "The small dark inclusions inside otherwise intact red cells",
+                      "feedback": "That pattern can persist after splenectomy. It does not require the new infection."
                     },
                     {
                       "id": "round-no-pallor",
@@ -1574,11 +1580,13 @@
               {
                 "id": "option-2",
                 "label": "Site 2",
+                "feedback": "Follow the tapered ends at this site. Is the change in the cell’s outline or inside the cell?",
                 "distractorExplanation": "The crescent-shaped red cell supports sickling morphology. The shape change does not explain fever after travel."
               },
               {
                 "id": "option-3",
                 "label": "Site 3",
+                "feedback": "Look inside this round cell. Can you identify a separate stained structure that would explain the travel-associated fever?",
                 "distractorExplanation": "This site marks a red cell without the characteristic intracellular ring that raises concern for malaria."
               },
               {
@@ -1693,11 +1701,13 @@
               {
                 "id": "option-2",
                 "label": "Whether red-cell pigment is still detectable on a repeat urine sample",
+                "feedback": "Urine pigment can accompany hemolysis. How would you measure the proportion of circulating red cells involved?",
                 "distractorExplanation": "Urine studies can characterize the dark urine. They do not measure the parasite burden."
               },
               {
                 "id": "option-3",
                 "label": "Whether a rapid malaria antigen test is positive, without microscopy",
+                "feedback": "An antigen result can be positive across a range of parasite densities. What would a cell count add?",
                 "distractorExplanation": "A rapid test can support prompt treatment. It does not quantify parasitemia, and it cannot reliably establish the exact species."
               },
               {
@@ -1727,6 +1737,7 @@
               {
                 "id": "option-3",
                 "label": "Arrange a next-day review if the fever returns because he looks stable and sickle cell trait offers some protection.",
+                "feedback": "How much reassurance can trait status or a single stable exam provide when the smear is concerning?",
                 "distractorExplanation": "Trait provides incomplete protection against severe malaria. Current stability gives you no basis for postponing assessment of suspected infection."
               },
               {
@@ -1736,6 +1747,7 @@
               {
                 "id": "option-2",
                 "label": "Prioritize testing for drug-induced hemolysis and defer malaria evaluation until those results return.",
+                "feedback": "The drug history deserves attention. Which finding on the smear would remain unexplained by drug-induced hemolysis?",
                 "distractorExplanation": "Cefotetan is relevant, but possible malaria requires urgent assessment in parallel."
               },
               {
@@ -1825,11 +1837,6 @@
                       "feedback": "That marker gives a different clue about red-cell shape. It does not show an organism."
                     },
                     {
-                      "id": "arrow",
-                      "label": "The long arrow near the small ring inside a cell",
-                      "feedback": "That intracellular ring is concerning for a malaria parasite. It fits fever after travel and warrants prompt evaluation."
-                    },
-                    {
                       "id": "central-pallor",
                       "label": "The pale center of an unmarked, round red cell",
                       "feedback": "Central pallor is a usual feature of red cells. Look for a discrete, stained ring inside a cell instead."
@@ -1838,6 +1845,11 @@
                       "id": "unsure",
                       "label": "The line where two red cells overlap in the upper half of the field",
                       "feedback": "That line follows the cell borders. Look for a stained structure inside one red cell."
+                    },
+                    {
+                      "id": "arrow",
+                      "label": "The long arrow near the small ring inside a cell",
+                      "feedback": "That intracellular ring is concerning for a malaria parasite. It fits fever after travel and warrants prompt evaluation."
                     }
                   ]
                 }

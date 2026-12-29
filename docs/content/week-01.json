@@ -1112,11 +1112,6 @@
                   "correct": "less-damage",
                   "choices": [
                     {
-                      "id": "less-damage",
-                      "label": "Fewer clumps of damaged hemoglobin form.",
-                      "feedback": "Right. Reduced glutathione helps prevent oxidant damage, so fewer Heinz bodies form."
-                    },
-                    {
                       "id": "more-damage",
                       "label": "Hemoglobin clumps form at the same rate, then get cleared faster.",
                       "feedback": "The difference begins inside the cell. Stronger antioxidant defenses limit how many clumps form in the first place."
@@ -1130,6 +1125,11 @@
                       "id": "unsure",
                       "label": "More clumps form because NADPH speeds up oxidation.",
                       "feedback": "Glutathione recycling uses NADPH to limit oxidation. With more protection, fewer damaged hemoglobin clumps should form."
+                    },
+                    {
+                      "id": "less-damage",
+                      "label": "Fewer clumps of damaged hemoglobin form.",
+                      "feedback": "Right. Reduced glutathione helps prevent oxidant damage, so fewer Heinz bodies form."
                     }
                   ]
                 }
@@ -2379,14 +2379,14 @@
                   "correct": "flow",
                   "choices": [
                     {
-                      "id": "flow",
-                      "label": "Find a population missing GPI-linked markers by flow cytometry.",
-                      "feedback": "Flow cytometry can distinguish that population of cells from cells with normal markers."
-                    },
-                    {
                       "id": "repeat-ua",
                       "label": "Document hemoglobin in another urine sample during an episode.",
                       "feedback": "That would support recurrent intravascular hemolysis. It would leave the cause open."
+                    },
+                    {
+                      "id": "flow",
+                      "label": "Find a population missing GPI-linked markers by flow cytometry.",
+                      "feedback": "Flow cytometry can distinguish that population of cells from cells with normal markers."
                     },
                     {
                       "id": "repeat-cbc",

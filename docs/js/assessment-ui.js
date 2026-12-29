@@ -5,7 +5,22 @@ import { append, button, distractorDetails, element, mentorHint, multilineText }
 // Keep unsubmitted responses across workspace switches only. A replay gets fresh progress.
 const drafts = new WeakMap();
 
-export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9, mentor } = {}) {
+function answerList(task) {
+  const list = element(task.type === "sequence" ? "ol" : "ul", "review-answer");
+  if (task.type === "matching") {
+    for (const item of task.items) {
+      const match = task.options.find(option => option.id === task.correct[item.id]);
+      list.append(element("li", "", item.label + " → " + match.label));
+    }
+    return list;
+  }
+  for (const id of [task.correct].flat()) {
+    list.append(element("li", "", task.options.find(option => option.id === id).label));
+  }
+  return list;
+}
+
+export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9, mentor, practice = false } = {}) {
   const review = progress.review[task.id];
   const area = element("section", "assessment");
   append(area,
@@ -15,28 +30,41 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   );
 
   const objectives = element("ul", "objectives");
-  for (const objective of task.objectives) objectives.append(multilineText("li", "", objective));
-  area.append(append(element("details", "hint objectives-panel"), element("summary", "", "Learning objectives"), objectives));
+  for (const objective of task.objectives ?? []) objectives.append(multilineText("li", "", objective));
+  if (objectives.childElementCount) area.append(append(element("details", "hint objectives-panel"), element("summary", "", "Learning objectives"), objectives));
   if (review) {
     const outcome = element("div", "feedback assessment-feedback" + (review.correct ? " is-correct" : " is-incorrect"));
-    const label = element("h4", "", review.correct ? "Mastered" : "Review and retry");
+    const label = element("h4", "", review.correct ? (practice ? "Correct in review" : "Mastered") : "Review and retry");
     label.tabIndex = -1;
     label.dataset.clinicalFeedback = "true";
     outcome.append(label);
     const feedback = taskFeedback(task, review);
     if (!review.correct) {
-      outcome.append(multilineText("p", "", task.retryFeedback ?? "Review the evidence and submit another response."));
+      if (feedback.cue) outcome.append(element("p", "", feedback.cue));
+      if (!feedback.options.length && (task.retryFeedback || !feedback.cue)) {
+        outcome.append(multilineText("p", "", task.retryFeedback ?? "Review the evidence and submit another response."));
+      }
       for (const option of feedback.options) {
-        outcome.append(append(multilineText("p"), element("strong", "", option.label + ". "), document.createTextNode(option.feedback)));
+        outcome.append(append(multilineText("p", "option-feedback"), element("strong", "", option.label),
+          document.createTextNode(option.feedback)));
+      }
+      if (feedback.options.length && task.retryFeedback) {
+        outcome.append(append(element("details", "hint"), element("summary", "", "Another clue"),
+          multilineText("p", "", task.retryFeedback)));
       }
     }
+    if (practice && review.correct) outcome.append(answerList(task));
     if (feedback.explanation) outcome.append(multilineText("p", "", feedback.explanation));
     const score = progress.scores[task.id];
-    if (review.correct) outcome.append(element("small", "xp-earned", "+" + score.xp + " XP credited"));
-    else if (isChoiceAssessment(task)) {
+    if (review.correct && !practice) outcome.append(element("small", "xp-earned", "+" + score.xp + " XP credited"));
+    else if (!practice && isChoiceAssessment(task)) {
       outcome.append(element("p", "chart-count", score?.mastered
         ? score.xp + " XP already credited for this question."
         : remainingPracticeXp(task, score) + " of " + task.xp + " XP still available."));
+    }
+    if (practice && !review.correct) {
+      outcome.append(append(element("details", "hint review-solution"), element("summary", "", "Show answer and explanation"),
+        answerList(task), multilineText("p", "", task.explanation)));
     }
     area.append(outcome);
     if (review.correct && isChoiceAssessment(task)) {

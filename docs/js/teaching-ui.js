@@ -43,7 +43,7 @@ function timeLine(ctx, entries) {
   return append(element("section", "paper teaching-evidence"), element("h3", "panel-title", "Medication timeline"), list);
 }
 
-function evidenceCard(ctx, card, level = "h3") {
+export function evidenceCard(ctx, card, level = "h3") {
   const findings = new Map([...chartFindings(ctx.config, ctx.progress).values()].flat().map((item) => [item.id, item]));
   const labs = new Map(labResults(ctx.config, ctx.progress).map((row) => [row.id, row]));
   const cardNode = append(element("section", "paper teaching-evidence"), element(level, "panel-title", card.title),

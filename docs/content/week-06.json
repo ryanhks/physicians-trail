@@ -894,11 +894,6 @@
                   "correct": "hemoptysis-casts",
                   "choices": [
                     {
-                      "id": "hemoptysis-casts",
-                      "label": "Hemoptysis paired with red cell casts on urine microscopy.",
-                      "feedback": "The first clue points to the respiratory tract. The second indicates that red cells entered the urine within the kidney."
-                    },
-                    {
                       "id": "dyspnea-creatinine",
                       "label": "Dyspnea paired with a creatinine of 2.5 mg/dL.",
                       "feedback": "These symptoms and results identify important problems, but impaired filtration alone cannot localize the bleeding to the glomeruli."
@@ -912,6 +907,11 @@
                       "id": "unsure",
                       "label": "Hemoptysis paired with negative urine nitrites.",
                       "feedback": "The respiratory symptom matters, but negative nitrites cannot identify where the urinary bleeding began. Use the sediment to localize it."
+                    },
+                    {
+                      "id": "hemoptysis-casts",
+                      "label": "Hemoptysis paired with red cell casts on urine microscopy.",
+                      "feedback": "The first clue points to the respiratory tract. The second indicates that red cells entered the urine within the kidney."
                     }
                   ]
                 }
@@ -1855,14 +1855,14 @@
                   "correct": "spike-and-polarization",
                   "choices": [
                     {
-                      "id": "spike-and-polarization",
-                      "label": "The narrow spike suggests a monoclonal protein. The polarized Congo red stain demonstrates tissue amyloid.",
-                      "feedback": "Those two findings make AL plausible. Typing the amyloid is the step that connects the deposit to a specific precursor."
-                    },
-                    {
                       "id": "reverse-evidence",
                       "label": "The bright deposit identifies a monoclonal light chain. The spike estimates the amount deposited in the kidney.",
                       "feedback": "Birefringence tells you the deposit is amyloid. The tracing measures a serum protein pattern and cannot show how much of a protein is in one organ."
+                    },
+                    {
+                      "id": "spike-and-polarization",
+                      "label": "The narrow spike suggests a monoclonal protein. The polarized Congo red stain demonstrates tissue amyloid.",
+                      "feedback": "Those two findings make AL plausible. Typing the amyloid is the step that connects the deposit to a specific precursor."
                     },
                     {
                       "id": "dipstick-evidence",

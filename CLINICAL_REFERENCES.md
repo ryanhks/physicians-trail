@@ -135,3 +135,12 @@ The handoffs invite students to make a provisional judgment using the current ch
 | 5 | Interpret heme with urine microscopy, then consider the pigment source. | [AAFP urinalysis review](https://www.aafp.org/afp/2022/0700/office-based-urinalysis), Malia’s existing Final Challenge |
 | 6 | Distinguish tissue evidence of amyloid from its type. Relate crescent formation to the rest of the case. | [Amyloid typing and evaluation for systemic disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC9705961/), Phase 3A references for Hans and Ben |
 | 7 | Distinguish time since exposure from time since symptom onset. Both antibody test dates are hypothetical. | [CDC Yellow Book on leptospirosis](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html), Phase 3A imaging reference for Fred |
+
+## Phase 3D · Retry clues and learning objectives
+
+The clues direct learners back to findings in the original cases. The keyed answers and post-success explanations are unchanged. The following sources supplement the case references above.
+
+- **Week 2** · [ASH Image Bank on Auer rods](https://imagebank.hematology.org/image/66084/auer-rod-in-aml) and [eviQ on tumor lysis syndrome](https://education.eviq.org.au/getmedia/78c5995e-2a97-40db-9025-6e1f3a9020d9/TLSv2-summary-sheet.pdf.aspx).
+- **Week 3** · See the DIC and malaria references above and the [Surviving Sepsis Campaign antibiotic timing framework](https://www.sccm.org/SCCM/media/SCCM/PDFs/SSC-Adult-Antibiotic-Timing-Framework-Infographic-2026.pdf).
+- **Week 4** · See the antibody deficiency reference above and [NIH guidance on cryptococcosis in people with HIV](https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis). The second field has no documented tissue source.
+- **Week 5** · [MSD Manual on urinary casts](https://www.msdmanuals.com/professional/multimedia/table/urinary-casts), [AAST consensus on rhabdomyolysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/) and [AUA urotrauma guideline](https://www.auanet.org/documents/Guidelines/PDF/Urotrauma-JU.pdf).

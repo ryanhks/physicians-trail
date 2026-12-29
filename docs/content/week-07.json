@@ -947,11 +947,6 @@
                   "correct": "exposure-then-illness",
                   "choices": [
                     {
-                      "id": "exposure-then-illness",
-                      "label": "Flood cleanup a week before febrile illness with jaundice and kidney injury.",
-                      "feedback": "This connects the timing and the two involved organs without treating the exposure as proof."
-                    },
-                    {
                       "id": "illness-then-exposure",
                       "label": "Fever and jaundice followed by a new floodwater exposure during the illness.",
                       "feedback": "The history places the flood cleanup before his symptoms. Getting the order right helps you evaluate whether an exposure fits."
@@ -965,6 +960,11 @@
                       "id": "unsure",
                       "label": "Possible foodborne illness followed by kidney injury from fluid loss.",
                       "feedback": "A food exposure and possible diarrhea warrant consideration. Fluid loss alone would leave the jaundice and inflammatory urine sediment unexplained."
+                    },
+                    {
+                      "id": "exposure-then-illness",
+                      "label": "Flood cleanup a week before febrile illness with jaundice and kidney injury.",
+                      "feedback": "This connects the timing and the two involved organs without treating the exposure as proof."
                     }
                   ]
                 },
@@ -975,14 +975,14 @@
                   "correct": "cleanup-exposure",
                   "choices": [
                     {
-                      "id": "cleanup-exposure",
-                      "label": "Several days cleaning a flooded laboratory shortly before illness.",
-                      "feedback": "The floodwater exposure raises a different infectious possibility when paired with the systemic findings."
-                    },
-                    {
                       "id": "jaundice",
                       "label": "Jaundice on examination.",
                       "feedback": "Jaundice tells you the illness extends beyond the urinary tract. The exposure does more to narrow which organism to consider."
+                    },
+                    {
+                      "id": "cleanup-exposure",
+                      "label": "Several days cleaning a flooded laboratory shortly before illness.",
+                      "feedback": "The floodwater exposure raises a different infectious possibility when paired with the systemic findings."
                     },
                     {
                       "id": "casts",
@@ -1774,11 +1774,6 @@
                   "correct": "sediment-pattern",
                   "choices": [
                     {
-                      "id": "sediment-pattern",
-                      "label": "The sediment has microscopic blood without dysmorphic red cells or red cell casts.",
-                      "feedback": "That pattern leaves a structural explanation open. A quiet sediment does not rule out all glomerular disease."
-                    },
-                    {
                       "id": "remote-iga",
                       "label": "IgA nephropathy caused his original kidney failure.",
                       "feedback": "The history makes recurrence plausible. It does not confirm the source of blood in the urine today."
@@ -1787,6 +1782,11 @@
                       "id": "feels-well",
                       "label": "Fred has not noticed any urinary symptoms.",
                       "feedback": "That tells you the hematuria was incidental. People can still have a glomerular or structural problem without symptoms."
+                    },
+                    {
+                      "id": "sediment-pattern",
+                      "label": "The sediment has microscopic blood without dysmorphic red cells or red cell casts.",
+                      "feedback": "That pattern leaves a structural explanation open. A quiet sediment does not rule out all glomerular disease."
                     },
                     {
                       "id": "unsure",

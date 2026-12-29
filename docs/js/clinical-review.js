@@ -2,7 +2,7 @@ import { assessments, scoreSummary } from "./clinical-engine.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
 import { episodeAchievements } from "./milestone-ui.js";
 
-export function episodeReview(episode, engine, returnToMap, openCodex, account, openFinale) {
+export function episodeReview(episode, engine, returnToMap, openCodex, account, openFinale, reviewButton) {
   const cases = episode.encounters.map(encounter => {
     const progress = engine.clinicalProgress(episode, encounter);
     return {
@@ -28,6 +28,7 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account, 
     element("p", "chart-count", "First attempts: " + totals.first + " correct of " + totals.attempts),
     ranked && element("p", "", "Ranked unit score: " + ranked.baseXp + " base XP + " + ranked.challengeXp + " Challenge XP = " + ranked.totalXp + " XP"),
     episodeAchievements(engine.state.achievements, episode.id),
+    reviewButton,
     openFinale && button("Continue to the Credits", openFinale, {
       className: "game-button amber-button", shortcut: 1, primary: true,
     }),

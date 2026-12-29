@@ -46,3 +46,15 @@ Run `node --test scripts/phase-3*.test.js` and `node scripts/check-course-conten
 2. In Week 2, check that Amy’s handoff comes before her walkthrough. Skip with a draft and confirm it remains in the notebook. Check that each patient’s debrief shows only the handoff explicitly saved for that patient.
 3. In Week 5, reveal the comparison. Verify the hypothetical urine value stays separate from the actual laboratory record and the pigment explanation is available without a second graded question.
 4. Check keyboard focus, 320 px at 120% text, 390 px and desktop. Resume an earlier save already in teaching or Mastery. It should continue at the same step.
+
+## Phase 3D · Feedback and missed questions
+
+Choose **Review missed questions** in the weekly debrief for that week's cases, or on the Island Map for all available weeks. The button appears when a completed patient has a saved miss. Use the question picker to move between cases, expand **Case evidence** for the chart and labs, or use the original specimen controls. A miss gives a clue. In review you can also choose **Show answer and explanation** after trying the question.
+
+- Mastery uses the original first-attempt record, even after a successful retry. The locked practice Final Challenge stays locked.
+- Walkthrough misses include the saved smear observation and questions from the completed walkthrough. Starting a case replay resets that walkthrough. The existing Mastery scores and Final Challenge remain available.
+- Review keeps drafts and correct answers only while the dialog is open. Closing discards that session. It leaves the original answers, XP, achievements, notes and ranked records unchanged. Review uses the local practice save and has no submission endpoint.
+
+When authoring a choice, give each incorrect option a short `feedback` clue and a separate `distractorExplanation` for after success. Write objectives as skills. Keep numbered specimen sites in place and preserve option IDs when balancing walkthrough answer positions.
+
+Run `node --test scripts/phase-3*.test.js` and `node scripts/check-course-content.js`. For a manual check, miss a Mastery question, retry it and finish the week. Open review from the debrief, make a selection, switch questions and return. Confirm the draft survives. Retry, close, then reopen from the map. The original XP and first-attempt totals should be unchanged and the new session should start with no answers selected.
