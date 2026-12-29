@@ -4,6 +4,7 @@ import { findingKey } from "./state.js";
 import { append, button, distractorDetails, element, heading, mentorHint, multilineText, scene } from "./ui.js";
 import { clinicalChart, clinicalEncounter, codexPanel } from "./clinical-ui.js";
 import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./clinical-engine.js";
+import { missedQuestions, missedReview } from "./missed-review.js";
 import { episodeReview } from "./clinical-review.js";
 import { achievementList, episodeAchievements, finaleScreen, practiceChallenge, welcomeScreen } from "./milestone-ui.js";
 import { CHAPTER_IDS } from "./chapter-release.js";
@@ -40,6 +41,10 @@ export class GameRenderer {
       if (!this.dialog.open && this.dialogKind) {
         const kind = this.dialogKind;
         this.dialogKind = null;
+        if (kind === "missed") {
+          this.reviewPanel = null;
+          this.dialog.replaceChildren();
+        }
         if (kind.startsWith("ranked")) this.refreshRankedView();
         const key = kind === "ranked-case" ? "ranked-assessment"
           : kind.startsWith("ranked") ? "nav-ranked-account" : "nav-" + kind;
@@ -134,6 +139,7 @@ export class GameRenderer {
     if (["RESET", "OPEN_CAMPAIGN", "START_EPISODE"].includes(action.type)) this.detour = null;
     if (action.type === "RESET") {
       this.selectedWaypoint = null;
+      this.reviewPanel = null;
       this.dialogKind = null;
       this.dialog.close();
       this.spoken.clear();
@@ -542,7 +548,7 @@ export class GameRenderer {
     }
 
     const selection = this.campaign.find((slot) => slot.slot === this.selectedWaypoint);
-    append(waypoints, title, list, selection && element("p", "map-note", selection.title + " will open in a future episode."),
+    append(waypoints, title, this.reviewButton(), list, selection && element("p", "map-note", selection.title + " will open in a future episode."),
       this.campaignComplete && button("View Credits", () => this.showFinale(), {
         className: "game-button amber-button map-credits", focusKey: "map-credits",
       }));
@@ -689,7 +695,7 @@ export class GameRenderer {
     const episode = this.engine.currentEpisode();
     if (this.clinicalEpisodeIds.has(episode.id) && episode.encounters.length === 2) {
       return episodeReview(episode, this.engine, () => this.openMap(), () => this.openDialog("codex"), this.rank?.account,
-        this.campaignComplete ? () => this.showFinale() : undefined);
+        this.campaignComplete ? () => this.showFinale() : undefined, this.reviewButton(episode.id));
     }
     const encounter = this.engine.currentEncounter();
     const config = encounter?.clinical;
@@ -729,10 +735,21 @@ export class GameRenderer {
     );
   }
 
+  reviewButton(weekId) {
+    const items = missedQuestions(this.engine, weekId);
+    if (!items.length) return null;
+    const control = button("Review missed questions (" + items.length + ")", () => {
+      this.reviewPanel = missedReview(items);
+      this.openDialog("missed");
+    }, { className: "game-button review-launch", focusKey: "review-missed" });
+    control.setAttribute("aria-haspopup", "dialog");
+    return control;
+  }
+
   openDialog(kind) {
     if (!this.dialog.open) this.dialogOpener = document.activeElement;
     this.dialogKind = kind;
-    this.dialog.classList.toggle("wide-dialog", kind === "codex" || kind.startsWith("ranked") || (kind === "notebook" && Boolean(this.clinicalContext())));
+    this.dialog.classList.toggle("wide-dialog", kind === "missed" || kind === "codex" || kind.startsWith("ranked") || (kind === "notebook" && Boolean(this.clinicalContext())));
     this.renderDialog();
     if (!this.dialog.open) this.dialog.showModal();
   }
@@ -778,6 +795,11 @@ export class GameRenderer {
 
     if (this.dialogKind?.startsWith("ranked")) {
       this.dialog.replaceChildren(this.rank.render(this.dialogKind), close);
+      return;
+    }
+
+    if (this.dialogKind === "missed") {
+      this.dialog.replaceChildren(this.reviewPanel, close);
       return;
     }
 

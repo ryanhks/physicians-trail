@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { assessments } from "../docs/js/clinical-engine.js";
+import { assessments, isChoiceAssessment } from "../docs/js/clinical-engine.js";
 import { attachFieldChallenges, loadGameContent } from "../docs/js/content.js";
 import { validateContentBundle, validateEpisode } from "../docs/js/engine.js";
 
@@ -27,6 +27,17 @@ for (const episode of [...bundle.episodes, training]) {
     }
     if (clinical.mode !== "clinical") continue;
     clinicalCases += 1;
+    for (const task of assessments(clinical)) {
+      const name = id + "/" + task.id;
+      assert.ok(task.objectives.every(text => text.trim() !== task.prompt.trim()),
+        name + " repeats the question as an objective");
+      if (!isChoiceAssessment(task)) continue;
+      for (const option of task.options) {
+        if ([task.correct].flat().includes(option.id)) continue;
+        assert.ok(option.feedback?.trim() && option.distractorExplanation?.trim(),
+          name + "/" + option.id + " needs both a retry clue and a post-success explanation");
+      }
+    }
     const recorded = new Set(clinical.dialogue.nodes.flatMap(({ choices }) =>
       choices.flatMap(({ recordInvestigationIds = [] }) => recordInvestigationIds)));
     const topics = clinical.investigations.filter((item) =>

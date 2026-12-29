@@ -224,7 +224,7 @@ async function start() {
     const markerToggle = target instanceof Element && target.closest(".image-workstation input[type=checkbox]");
     if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]") &&
         !(markerToggle && /^[1-9]$/.test(event.key))) return;
-    const shortcuts = root.querySelector("dialog[open]") ?? root;
+    const shortcuts = root.querySelector(".workstation-fullscreen[open]") ?? root.querySelector("dialog[open]") ?? root;
 
     if (/^[1-9]$/.test(event.key)) {
       const button = shortcuts.querySelector(`button[data-shortcut="${event.key}"]:not(:disabled)`);

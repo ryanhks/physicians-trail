@@ -621,7 +621,7 @@
           "title": "Explain the Urine and Overnight Decline",
           "prompt": "After her first marathon, Malia’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?",
           "objectives": [
-            "After her first marathon, Malia’s urine is 4+ for heme with 0 red cells per high-power field. After fluids, creatinine rises from 0.9 to 2.8 mg/dL and a tubular epithelial cast appears. Which explanation fits both the urine signal and the later kidney injury?"
+            "Integrate exercise history, urine microscopy and serial kidney function to explain acute kidney injury."
           ],
           "options": [
             {
@@ -669,7 +669,7 @@
             "title": "Localize the Injury with Urine Sediment",
             "prompt": "The overnight creatinine rises even after initial fluids. Which interpretation of the structure in this urine field favors tubular injury over reduced perfusion alone?",
             "objectives": [
-              "The overnight creatinine rises even after initial fluids. Which interpretation of the structure in this urine field favors tubular injury over reduced perfusion alone?"
+              "Use urinary cast morphology to distinguish tubular injury from isolated hypoperfusion."
             ],
             "options": [
               {
@@ -679,11 +679,13 @@
               {
                 "id": "option-2",
                 "label": "An erythrocyte cast from glomerular bleeding",
+                "feedback": "Look inside the cast. Can you trace individual red-cell outlines within its matrix?",
                 "distractorExplanation": "The field does not show recognizable packed red cells. The coarse debris is more consistent with a damaged tubular epithelium."
               },
               {
                 "id": "option-3",
                 "label": "A bland hyaline cast from concentrated urine",
+                "feedback": "A hyaline cast is usually faint and smooth. Compare that appearance with the texture in this field.",
                 "distractorExplanation": "A hyaline cast is relatively smooth and translucent. The dense granularity in this field supports epithelial debris."
               },
               {
@@ -787,17 +789,19 @@
             "title": "Decide Whether Renal Function Is Recovering",
             "prompt": "The urine looks lighter the next morning, and the heme pad falls from 4+ to 1+. A colleague calls that renal recovery. Which two trends most directly challenge that conclusion?",
             "objectives": [
-              "The urine looks lighter the next morning, and the heme pad falls from 4+ to 1+. A colleague calls that renal recovery. Which two trends most directly challenge that conclusion?"
+              "Assess kidney function over time when urine appearance and renal indices diverge."
             ],
             "options": [
               {
                 "id": "option-2",
                 "label": "Dipstick heme falls and BUN stays unchanged.",
+                "feedback": "Heme intensity tracks pigment, and BUN has several determinants. Which measures directly track kidney function and urine production?",
                 "distractorExplanation": "The dipstick tracks heme in urine. BUN can be influenced by several factors, and its stability does not outweigh the clear worsening in creatinine and output."
               },
               {
                 "id": "option-3",
                 "label": "The urine remains free of intact red cells and BUN stays unchanged.",
+                "feedback": "The red-cell count helps identify the source of the heme signal. What does it tell you about filtration overnight?",
                 "distractorExplanation": "Red cells help distinguish hematuria from pigmenturia. Their absence does not tell you how filtration is changing."
               },
               {
@@ -825,7 +829,7 @@
             "title": "Reassess after the First Fluids",
             "prompt": "She received saline overnight, yet she is now making less urine and creatinine has climbed. Which next step best addresses the risks of muscle breakdown and acute kidney injury?",
             "objectives": [
-              "She received saline overnight, yet she is now making less urine and creatinine has climbed. Which next step best addresses the risks of muscle breakdown and acute kidney injury?"
+              "Select monitoring and escalation priorities for oliguric acute kidney injury after muscle injury."
             ],
             "options": [
               {
@@ -835,11 +839,13 @@
               {
                 "id": "option-2",
                 "label": "Continue escalating fluids using urine color as the main endpoint.",
+                "feedback": "If urine output keeps falling, where will the extra fluid go? Reassess volume status before deciding on more fluid.",
                 "distractorExplanation": "Urine color can improve while renal function worsens. Giving more fluid without reassessing volume can be harmful when urine output drops."
               },
               {
                 "id": "option-3",
                 "label": "Decide on dialysis from the creatinine rise before checking volume or electrolytes.",
+                "feedback": "Which electrolyte, acid–base or volume complications would make kidney replacement urgent?",
                 "distractorExplanation": "The change in creatinine signals injury. Dialysis decisions also depend on clinical complications, including severe electrolyte or volume problems."
               },
               {
@@ -934,11 +940,6 @@
                   "correct": "rising-creatinine",
                   "choices": [
                     {
-                      "id": "rising-creatinine",
-                      "label": "Kidney function worsened as the heme signal weakened.",
-                      "feedback": "Creatinine rose and output fell. A fading pigment signal can coexist with evolving kidney injury."
-                    },
-                    {
                       "id": "weaker-heme",
                       "label": "The lighter heme signal indicates that filtration recovered.",
                       "feedback": "The dipstick is a urine chemistry test. Filtration is better assessed with the creatinine trend and urine output."
@@ -947,6 +948,11 @@
                       "id": "absent-red-cells",
                       "label": "The unchanged red cell count indicates stable kidney function.",
                       "feedback": "Neither sample has intact red cells. That helps explain the urine appearance. It leaves the creatinine rise and falling output to be explained."
+                    },
+                    {
+                      "id": "rising-creatinine",
+                      "label": "Kidney function worsened as the heme signal weakened.",
+                      "feedback": "Creatinine rose and output fell. A fading pigment signal can coexist with evolving kidney injury."
                     },
                     {
                       "id": "unsure",
@@ -1364,7 +1370,7 @@
           "title": "Name the Findings and Keep the Cause Open",
           "prompt": "The trauma images show a calculus and continuous renal tissue crossing the midline. Urine microscopy shows 35 red cells per high-power field. Which diagnosis captures what the imaging establishes?",
           "objectives": [
-            "The trauma images show a calculus and continuous renal tissue crossing the midline. Urine microscopy shows 35 red cells per high-power field. Which diagnosis captures what the imaging establishes?"
+            "Distinguish anatomic findings on trauma imaging from a proven source of hematuria."
           ],
           "options": [
             {
@@ -1411,17 +1417,19 @@
             "title": "Recognize a Congenital Fusion on CT",
             "prompt": "Which feature on this axial image distinguishes renal fusion from two separate kidneys that lie close to the midline?",
             "objectives": [
-              "Which feature on this axial image distinguishes renal fusion from two separate kidneys that lie close to the midline?"
+              "Identify the imaging feature that distinguishes renal fusion from close apposition."
             ],
             "options": [
               {
                 "id": "option-2",
                 "label": "Both kidneys sit low and look close to the midline.",
+                "feedback": "Two kidneys can sit close together. Follow their medial borders to see whether tissue actually connects them.",
                 "distractorExplanation": "Low position can accompany fusion, but proximity alone cannot show that the kidneys are connected."
               },
               {
                 "id": "option-3",
                 "label": "A calcification projects over a renal region.",
+                "feedback": "The calcification may explain a stone. Which soft-tissue feature would establish the anatomy?",
                 "distractorExplanation": "That can support a calculus. Renal fusion is shown by continuity of tissue between the kidneys."
               },
               {
@@ -1529,12 +1537,13 @@
             "title": "Use Microscopy to Test the Meaning of Heme",
             "prompt": "Imagine that Eli’s dipstick is heme positive, just as Malia’s was. What result would distinguish Eli’s hematuria from Malia’s likely pigmenturia?",
             "objectives": [
-              "Imagine that Eli’s dipstick is heme positive, just as Malia’s was. What result would distinguish Eli’s hematuria from Malia’s likely pigmenturia?"
+              "Use microscopy to distinguish hematuria from pigmenturia when the dipstick detects heme."
             ],
             "options": [
               {
                 "id": "option-3",
                 "label": "Eli’s urine is visibly darker than Malia’s.",
+                "feedback": "Both cells and soluble pigments can darken urine. Which test shows the particles in the sample?",
                 "distractorExplanation": "Different pigments and intact red cells can darken the urine. Appearance alone does not identify what is present."
               },
               {
@@ -1544,6 +1553,7 @@
               {
                 "id": "option-2",
                 "label": "Eli’s dipstick shows a strongly positive heme reaction.",
+                "feedback": "The heme pad reacts to several sources of heme. What can microscopy distinguish that the pad cannot?",
                 "distractorExplanation": "Either red cells or dissolved pigment can give a strong heme reaction. The grade alone does not distinguish them."
               },
               {
@@ -1567,17 +1577,19 @@
             "title": "Avoid Stopping at an Incidental Diagnosis",
             "prompt": "The team finds a stone and a horseshoe kidney. He has stable vital signs, hematuria, and pain that began after the fall. What should guide the next assessment?",
             "objectives": [
-              "The team finds a stone and a horseshoe kidney. He has stable vital signs, hematuria, and pain that began after the fall. What should guide the next assessment?"
+              "Prioritize evaluation of post-traumatic hematuria in the presence of a stone and a congenital renal anomaly."
             ],
             "options": [
               {
                 "id": "option-2",
                 "label": "Refer for correction of the fusion as the first step toward resolving his hematuria.",
+                "feedback": "The kidneys were already joined before the fall. Which finding or symptom is new?",
                 "distractorExplanation": "The fusion is congenital and may be incidental. Management depends on actual symptoms and complications."
               },
               {
                 "id": "option-3",
                 "label": "Treat the stone as the established source of bleeding because he is hemodynamically stable.",
+                "feedback": "Stable vital signs help assess immediate risk. Do they establish the source of blood after a fall?",
                 "distractorExplanation": "Stable vitals help inform the trauma assessment. They do not establish that a calculus caused the bleeding."
               },
               {

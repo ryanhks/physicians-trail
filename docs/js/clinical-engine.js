@@ -359,11 +359,23 @@ function applyTeachingAction(config, progress, action) {
 
 export function taskFeedback(task, review) {
   if (review.correct) return { explanation: task.explanation, options: [] };
+  if (task.type === "sequence") {
+    const index = review.response.findIndex((id, i) => task.correct[i] !== id);
+    const step = task.options.find(option => option.id === review.response[index]);
+    return {
+      explanation: null,
+      cue: "Recheck step " + (index + 1) + ". Which event must happen first for this step to occur?",
+      options: step?.feedback ? [{ label: step.label, feedback: step.feedback }] : [],
+    };
+  }
   const selected = Array.isArray(review.response) ? review.response
     : isRecord(review.response) ? Object.values(review.response) : [review.response];
   return {
     explanation: task.revealExplanation === "attempt" ? task.explanation : null,
-    options: task.options.filter((option) => option.feedback && selected.includes(option.id))
+    cue: task.type === "multi" && selected.every(id => task.correct.includes(id))
+      ? "Your selections fit so far. Check the remaining choices for another match." : null,
+    options: task.options.filter((option) => option.feedback && selected.includes(option.id) &&
+      (task.type !== "multi" || !task.correct.includes(option.id)))
       .map(({ label, feedback }) => ({ label, feedback })),
   };
 }

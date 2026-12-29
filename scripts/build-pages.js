@@ -37,6 +37,8 @@ const runtimeFiles = [
   "js/lab-results.js",
   "js/notebook.js",
   "js/milestone-ui.js",
+  "js/missed-review.js",
+  "js/teaching-ui.js",
   "js/profile.js",
   "js/ranked-client.js",
   "js/ranked-ui.js",
