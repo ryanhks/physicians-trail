@@ -7,11 +7,50 @@ import { availableSpecimens, chartFindings, labResults, scoreSummary } from "./c
 import { missedQuestions, missedReview } from "./missed-review.js";
 import { episodeReview } from "./clinical-review.js";
 import { achievementList, episodeAchievements, finaleScreen, practiceChallenge, welcomeScreen } from "./milestone-ui.js";
-import { CHAPTER_IDS } from "./chapter-release.js";
+import { chapterLink, CHAPTER_IDS } from "./chapter-release.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
 const QUESTION_ADVANCES = new Set(["teaching-answer", "teaching-next", "mastery-next"]);
+
+function chapterLinks(slots, currentId) {
+  if (!slots.length) return null;
+  const picker = element("select");
+  picker.setAttribute("aria-label", "Week to share");
+  for (const slot of slots) {
+    const option = element("option", "", "Week " + slot.slot + " · " + slot.title);
+    option.value = slot.episodeId;
+    option.selected = slot.episodeId === currentId;
+    picker.append(option);
+  }
+  const link = element("input");
+  link.type = "url";
+  link.readOnly = true;
+  link.setAttribute("aria-label", "Chapter link");
+  link.addEventListener("focus", () => link.select());
+  const status = element("span");
+  status.setAttribute("role", "status");
+  function update() {
+    link.value = chapterLink(window.location.href, picker.value);
+    status.textContent = "";
+  }
+  picker.addEventListener("change", update);
+  update();
+  const copy = button("Copy link", async () => {
+    const url = link.value;
+    try {
+      await navigator.clipboard.writeText(url);
+      if (link.value === url) status.textContent = "Week " + slots[picker.selectedIndex].slot + " link copied.";
+    } catch {
+      if (link.value !== url) return;
+      link.focus();
+      link.select();
+      status.textContent = "Use your device’s Copy command for the selected link.";
+    }
+  });
+  return append(element("details", "hint chapter-links"), element("summary", "", "Share a weekly chapter"),
+    append(element("div"), picker, link, copy, status));
+}
 
 export class GameRenderer {
   constructor(root, onAction, bundle, audio) {
@@ -511,13 +550,18 @@ export class GameRenderer {
     title.id = "waypoint-heading";
     waypoints.setAttribute("aria-labelledby", title.id);
     const list = element("ol", "waypoint-list");
+    const shareable = [];
+    let currentId;
 
     for (const slot of this.campaign) {
       const available = this.engine.canOpenEpisode(slot.episodeId);
       const complete = available && this.state.completedEpisodes.includes(slot.episodeId);
       const resume = this.engine.canResumeEpisode(slot.episodeId);
       const clinical = this.clinicalEpisodeIds.has(slot.episodeId);
-      const status = slot.unavailable ? "Unavailable · Retry" : resume ? (clinical ? "Resume episode" : "Resume demo")
+      if (available && clinical && CHAPTER_IDS.includes(slot.episodeId)) shareable.push(slot);
+      const current = clinical && resume && slot.episodeId === this.state.currentEpisodeId;
+      if (current) currentId = slot.episodeId;
+      const status = current ? "Current week · Resume episode" : slot.unavailable ? "Unavailable · Retry" : resume ? (clinical ? "Resume episode" : "Resume demo")
         : complete ? "Completed · Replay" : available ? (clinical ? "Start episode" : "Play demo") : "Coming soon";
       const selected = this.selectedWaypoint === slot.slot;
       const activate = () => this.visit(slot);
@@ -534,7 +578,7 @@ export class GameRenderer {
         marker.tabIndex = -1; // The equivalent list below is the keyboard route.
         marker.setAttribute("aria-label", "Waypoint " + slot.slot + ", " + slot.title + ", " + status);
         marker.title = slot.title + " · " + status;
-        if (selected) marker.setAttribute("aria-current", "location");
+        if (current) marker.setAttribute("aria-current", "location");
         board.append(marker);
       }
 
@@ -543,12 +587,12 @@ export class GameRenderer {
         shortcut: slot.slot, primary: available, focusKey: "stop-" + slot.slot,
       });
       stop.append(element("span", "waypoint-status", status));
-      if (selected) stop.setAttribute("aria-current", "location");
+      if (current) stop.setAttribute("aria-current", "location");
       list.append(append(element("li"), stop));
     }
 
     const selection = this.campaign.find((slot) => slot.slot === this.selectedWaypoint);
-    append(waypoints, title, this.reviewButton(), list, selection && element("p", "map-note", selection.title + " will open in a future episode."),
+    append(waypoints, title, this.reviewButton(), chapterLinks(shareable, currentId), list, selection && element("p", "map-note", selection.title + " will open in a future episode."),
       this.campaignComplete && button("View Credits", () => this.showFinale(), {
         className: "game-button amber-button map-credits", focusKey: "map-credits",
       }));

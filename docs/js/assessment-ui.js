@@ -161,5 +161,8 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   append(area, append(element("div", "assessment-actions"), commit));
   if (task.hint) area.append(mentorHint(task.hint, mentor));
   update();
-  return { node: area, choose, observeSelection };
+  function describeOption(id, descriptionId) {
+    buttons.get(id)?.setAttribute("aria-describedby", descriptionId);
+  }
+  return { node: area, choose, observeSelection, describeOption };
 }

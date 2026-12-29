@@ -178,7 +178,15 @@
         "alt": { "$ref": "#/$defs/text" },
         "attribution": { "$ref": "#/$defs/text" },
         "requires": { "$ref": "#/$defs/conditions" },
-        "hotspots": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/mark" } },
+        "hotspots": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/mark",
+            "required": ["description"],
+            "properties": { "description": { "$ref": "#/$defs/text" } }
+          }
+        },
         "annotations": {
           "type": "array",
           "items": {

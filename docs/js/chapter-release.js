@@ -28,3 +28,12 @@ export function requestedChapter(url) {
   const id = new URL(url).searchParams.get("chapter");
   return CHAPTER_IDS.includes(id) ? id : null;
 }
+
+export function chapterLink(url, id) {
+  if (!CHAPTER_IDS.includes(id)) throw new Error("Unknown chapter.");
+  const link = new URL(url);
+  link.search = "";
+  link.hash = "";
+  link.searchParams.set("chapter", id);
+  return link.href;
+}

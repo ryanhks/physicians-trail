@@ -319,7 +319,22 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2.45rem; }
   font-weight: 800;
 }
 .map-marker:hover, .map-marker.is-selected { border-color: var(--glow); background: #243b30a6; }
-.waypoints { padding: 0.9rem; }
+.map-marker[aria-current] { background: #243b30b3; border: 3px solid #ffdc77; box-shadow: 0 0 0 2px #243b30; }
+.waypoints { min-width: 0; padding: 0.9rem; }
+.chapter-links summary { padding-block: 0.65rem; min-height: 2.75rem; }
+.chapter-links > div { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.4rem; }
+.chapter-links :is(select, input) {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: 1rem;
+  background: #fff8e5;
+  color: var(--ink);
+  border: 1px solid #76593a;
+  border-radius: 0.32rem;
+  padding: 0.35rem;
+}
 .waypoint-list, .choice-list, .note-list { margin: 0; padding: 0; list-style: none; }
 .waypoint-list { display: grid; gap: 0.3rem; margin-top: 0.65rem; }
 .waypoint-button {
@@ -340,6 +355,7 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2.45rem; }
 }
 .waypoint-button .keycap { grid-row: span 2; }
 .waypoint-button.is-available { background: #e3edcf; border-color: #8d9d6c; }
+.waypoint-button[aria-current] { border-color: #305836; box-shadow: inset 4px 0 #305836; }
 .waypoint-button:hover, .waypoint-button.is-selected { border-color: #9b6633; background: #ffe9ba; }
 .waypoint-status { grid-column: 2; color: var(--soft-ink); font-size: 0.82rem; font-weight: 600; }
 .waypoint-button.is-available .waypoint-status { color: #305836; }
@@ -598,7 +614,7 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2.45rem; }
 }
 @media (max-width: 49rem) {
   .map-layout, .welcome-layout { grid-template-columns: minmax(0, 1fr); }
-  .waypoint-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .waypoint-list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
   .title-art { object-position: 63% center; }
   .title-plaque { width: min(100%, 28rem); }
 }

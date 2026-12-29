@@ -804,7 +804,7 @@
             "assetPath": "assets/specimens/week-01-specimen-1.jpg",
             "width": 321,
             "height": 232,
-            "alt": "Peripheral blood smear showing erythrocytes of varying shapes and staining intensity.",
+            "alt": "Most cells are round. Near the center, several red cells can be traced all the way around without touching a neighbor. A few have a smooth inward curve along one edge. Where cells touch elsewhere in the field, their outlines are harder to follow.",
             "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 1."
           }
         ],
@@ -1917,7 +1917,7 @@
             "assetPath": "assets/specimens/week-01-specimen-2.png",
             "width": 410,
             "height": 262,
-            "alt": "Peripheral blood smear showing erythrocytes of varying shapes and staining intensity.",
+            "alt": "Most red cells are pink with pale centers. Several larger blue-gray cells near the top center and lower right have less visible central pallor.",
             "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 3. Reproduced with permission."
           }
         ],

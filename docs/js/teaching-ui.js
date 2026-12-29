@@ -191,9 +191,7 @@ export function guidedSpecimen(ctx, specimen) {
   const released = answer ? observation.highlight : undefined;
   const cleanSpecimen = answer ? specimen : { ...specimen, annotations: [] };
   const image = append(element("div"),
-    imageWorkstation(cleanSpecimen, ctx.progress, [], undefined, released),
-    append(element("details", "hint"), element("summary", "", "Read the image description"),
-      multilineText("p", "", observation.visualDescription)),
+    imageWorkstation({ ...cleanSpecimen, alt: observation.visualDescription }, ctx.progress, [], undefined, released),
     released && multilineText("p", "muted-copy teaching-highlight-description", released.description));
 
   if (!answer) {
