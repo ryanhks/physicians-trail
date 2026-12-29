@@ -149,6 +149,7 @@ export function clinicalChart(ctx, { full = false, titleTag = "h2", editable = t
     for (const [field, label] of [["differential", "Differential diagnoses"], ["notes", "Personal notes (optional)"]]) {
       const textarea = element("textarea");
       textarea.rows = 3;
+      textarea.dataset.chartField = field;
       textarea.maxLength = CHART_LIMIT;
       textarea.value = ctx.progress[field];
       textarea.disabled = !editable;
@@ -380,7 +381,7 @@ function investigationChecklist(ctx) {
   const tab = teaching.masteryStarted ? "mastery" : config.teachingSequence.activity ? "teaching" : "specimens";
   const destination = next ? "Next · " + CLINICAL_TABS[next.tab] :
     teaching.masteryStarted ? "Mastery Check" : teaching.walkthroughComplete ? "Review & start" :
-      config.teachingSequence.activity ? "Walkthrough" : "View smear";
+      config.teachingSequence.activity || teaching.answer || teaching.pendingObservation ? "Walkthrough" : "View smear";
   const action = button(destination, () => jump(next ?? { tab }), { className: "case-next", focusKey: "next-investigation" });
   if (next) action.setAttribute("aria-label", destination + " · " + next.item.label);
   else if (progress.tab === tab) action.hidden = true;

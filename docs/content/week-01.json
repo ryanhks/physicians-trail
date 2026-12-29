@@ -18,6 +18,10 @@
     "portrait": "attending"
   },
   "debrief": {
+    "comparison": {
+      "prompt": "Suppose George’s urine darkened before his first dose of the new medication. How would that change your explanation? Which evidence of hemolysis would still matter?",
+      "explanation": "The first dose could no longer explain the onset. The anemia, indirect bilirubin elevation and bite cells would still support hemolysis with oxidative injury. Ask about other exposures before attributing the episode to that drug."
+    },
     "summary": "For George, the medication timing gave us a lead. The shape of his red cells helped explain how the exposure could cause anemia. With Patricia, flow cytometry can identify a clone with impaired protection from complement. When two patients share a symptom, ask which findings describe what is happening and which identify why it is happening.",
     "sources": [],
     "reviewDate": null
@@ -1030,6 +1034,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "How does the timing of George’s symptoms fit with the cells you saw?",
           "id": "g6pd-guided",
           "observation": {
             "specimenId": "smear",
@@ -2268,6 +2273,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Which clue in Patricia’s chart would be hardest to explain with the same diagnosis as George’s?",
           "id": "pnh-chart-comparison",
           "mentor": {
             "speaker": "Dr. Horio",

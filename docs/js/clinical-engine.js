@@ -155,9 +155,19 @@ export function restoreClinicalProgress(config, saved) {
     const teaching = saved.teaching;
     const chart = sequence.activity;
     if (saved.tab === "teaching" && chart) progress.tab = saved.tab;
+    if (teaching?.id === sequence.id && !chart && !teaching.answer &&
+        sequence.observation.choices.some(choice => choice.id === teaching.pendingObservation) &&
+        availableSpecimens(config, progress).some(s => s.id === sequence.observation.specimenId)) {
+      progress.teaching.pendingObservation = teaching.pendingObservation;
+    }
     if (teaching?.id === sequence.id && (chart ? teaching.activityStarted === true :
       sequence.observation.choices.some(({ id }) => id === teaching.answer))) {
       const step = sequence.steps.find(({ id }) => id === teaching.stepId);
+      // Legacy walkthroughs have no snapshot. Never infer one from later notes.
+      if (teaching.handoff === null) progress.teaching.handoff = null;
+      if (typeof teaching.handoff === "string" && teaching.handoff.trim()) {
+        progress.teaching.handoff = teaching.handoff.slice(0, CHART_LIMIT).trim();
+      }
       if (chart) progress.teaching.activityStarted = true;
       else progress.teaching.answer = teaching.answer;
       progress.teaching.responses = Object.fromEntries(sequence.steps.flatMap(({ questions = [] }) =>
@@ -277,18 +287,37 @@ function applyTeachingAction(config, progress, action) {
   const step = sequence.steps.find(({ id }) => id === teaching.stepId);
   switch (action.kind) {
     case "start-teaching":
-      if (!sequence.activity || progress.tab !== activeTab || teaching.activityStarted ||
-        !eligible(sequence.activity, progress)) return false;
-      teaching.activityStarted = true;
+    case "stage-observation":
+    case "observe-smear": {
+      if (progress.tab !== activeTab || teaching.activityStarted || teaching.answer) return false;
+      if (action.kind === "start-teaching") {
+        if (!sequence.activity || !eligible(sequence.activity, progress)) return false;
+      } else {
+        if (!sequence.observation ||
+            !availableSpecimens(config, progress).some(s => s.id === sequence.observation.specimenId) ||
+            !sequence.observation.choices.some(choice => choice.id === action.id)) return false;
+        if (action.kind === "stage-observation") {
+          if (!sequence.handoffPrompt || teaching.pendingObservation) return false;
+          teaching.pendingObservation = action.id;
+          return true;
+        }
+        if (teaching.pendingObservation && action.id !== teaching.pendingObservation) return false;
+      }
+      // Capture only explicit submissions, before any explanation becomes visible.
+      if (action.handoff === "save") {
+        if (!sequence.handoffPrompt || !progress.differential.trim()) return false;
+        teaching.handoff = progress.differential.trim();
+      } else if (action.handoff === "skip") {
+        teaching.handoff = null;
+      } else if (action.handoff !== undefined) return false;
+      if (sequence.activity) teaching.activityStarted = true;
+      else {
+        teaching.answer = action.id;
+        delete teaching.pendingObservation;
+      }
       teaching.stepId = sequence.steps[0].id;
       return true;
-    case "observe-smear":
-      if (!sequence.observation || teaching.answer || progress.tab !== "specimens" ||
-        !availableSpecimens(config, progress).some(({ id }) => id === sequence.observation.specimenId) ||
-        !sequence.observation.choices.some(({ id }) => id === action.id)) return false;
-      teaching.answer = action.id;
-      teaching.stepId = sequence.steps[0].id;
-      return true;
+    }
     case "teaching-answer": {
       const question = step?.questions?.find(({ id }) => id === action.id);
       if (progress.tab !== activeTab || !question || Object.hasOwn(teaching.responses ?? {}, action.id) ||

@@ -1,6 +1,6 @@
 import { assessmentForm } from "./assessment-ui.js";
 import { displaySpeaker } from "./art.js";
-import { availableSpecimens, availableTask, canCompleteClinical, canStartMastery, chartFindings, eligible, labResults, masteryTask } from "./clinical-engine.js";
+import { CHART_LIMIT, availableSpecimens, availableTask, canCompleteClinical, canStartMastery, chartFindings, eligible, labResults, masteryTask } from "./clinical-engine.js";
 import { singleChoiceForm } from "./milestone-ui.js";
 import { append, button, element, multilineText, scene } from "./ui.js";
 import { imageWorkstation } from "./workstation.js";
@@ -119,12 +119,58 @@ function teachingFinish(ctx, evidence) {
     !ready && multilineText("p", "muted-copy", sequence.mastery.preparation ?? "Record the prerequisite clues before starting the Mastery Check."));
 }
 
+// Let students commit a working differential before seeing the mentor's first clue.
+function handoffPanel(ctx, observation) {
+  const { config, episode, progress } = ctx;
+  const sequence = config.teachingSequence;
+  const panel = element("section", "handoff");
+  const title = element("h3", "panel-title", "Your one-sentence handoff");
+  title.id = "handoff-heading";
+  title.tabIndex = -1;
+  panel.setAttribute("aria-labelledby", title.id);
+  const prompt = element("p", "handoff-prompt", sequence.handoffPrompt);
+  prompt.id = "handoff-prompt";
+  const guide = element("p", "handoff-guide", episode.week <= 2
+    ? "Give your leading diagnosis, the finding that supports it most, and what would change your mind."
+    : episode.week <= 4 ? "Leading diagnosis · Strongest clue · What would change your mind?" : "Working diagnosis · Evidence · Uncertainty");
+  guide.id = "handoff-guide";
+  const input = element("textarea");
+  input.rows = 3;
+  input.maxLength = CHART_LIMIT;
+  input.value = progress.differential;
+  input.dataset.chartField = "differential";
+  input.setAttribute("aria-describedby", "handoff-prompt handoff-guide handoff-note");
+  input.addEventListener("input", () => ctx.action("edit-chart", { field: "differential", value: input.value }));
+  const note = element("p", "muted-copy", "Typing updates your local notebook. Save a copy for the debrief or skip and keep your notes. Use fictional details only.");
+  note.id = "handoff-note";
+  const start = handoff => observation
+    ? ctx.action("observe-smear", { id: observation.id, handoff })
+    : ctx.action("start-teaching", { handoff });
+  const save = teachingButton("Save & start walkthrough", () => start("save"), {
+    className: "game-button amber-button", disabled: !input.value.trim(), focusKey: "save-handoff",
+  });
+  return append(panel,
+    element("p", "assessment-type", "Clinical reasoning · Optional · No XP"),
+    title,
+    observation && element("p", "handoff-observation", "Your observation · " + observation.label),
+    prompt, guide,
+    episode.week === 1 && element("p", "handoff-model",
+      "Example from another case · “I suspect a foodborne illness because three diners got sick after the same meal, but I’d reconsider if symptoms began before dinner.”"),
+    append(element("label", "chart-field"),
+      element("span", "", "Field notebook · Differential diagnoses"), input),
+    note,
+    append(element("div", "teaching-controls"), save,
+      teachingButton("Skip & start walkthrough", () => start("skip"), { focusKey: "skip-handoff" }),
+      teachingButton("Review notebook", ctx.openChart, { className: "chart-link", focusKey: "handoff-chart" })));
+}
+
 export function chartTeaching(ctx) {
   const { activity, steps } = ctx.config.teachingSequence;
   const { activityStarted, stepId } = ctx.progress.teaching;
   const panel = append(element("div", "paper clinical-workspace"), focusHeading(activity.title));
   if (!activityStarted) {
     const ready = eligible(activity, ctx.progress);
+    if (ready && ctx.config.teachingSequence.handoffPrompt) return append(panel, handoffPanel(ctx));
     return append(panel, element("p", "muted-copy", ready ? "Your evidence is ready. This activity carries no XP." : activity.preparation),
       teachingButton("Start teaching activity", () => ctx.action("start-teaching"),
         { disabled: !ready, className: "game-button amber-button", primary: true }));
@@ -151,10 +197,13 @@ export function guidedSpecimen(ctx, specimen) {
     released && multilineText("p", "muted-copy teaching-highlight-description", released.description));
 
   if (!answer) {
+    const pending = observation.choices.find(choice => choice.id === ctx.progress.teaching.pendingObservation);
+    if (pending) return append(element("section", "guided-specimen"), focusHeading("Observe the smear"),
+      append(element("div", "teaching-layout handoff-smear"), handoffPanel(ctx, pending), image));
     return append(element("section", "guided-specimen"), focusHeading("Observe the smear"), image,
       element("p", "muted-copy", "This observation carries no XP."),
       singleChoiceForm(observation.choices, observation.prompt, "Submit observation",
-        (id) => ctx.action("observe-smear", { id })));
+        (id) => ctx.action(sequence.handoffPrompt ? "stage-observation" : "observe-smear", { id })));
   }
 
   const stepIndex = sequence.steps.findIndex(({ id }) => id === stepId);

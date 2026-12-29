@@ -24,6 +24,10 @@
     "art": "examination-room"
   },
   "debrief": {
+    "comparison": {
+      "prompt": "Imagine a negative leptospirosis antibody test in Jim. How would you interpret it on illness day 3 versus day 14? What uncertainty remains after Fred’s MRI?",
+      "explanation": "An early negative antibody test is less reassuring because antibodies may still be developing. Whole-blood PCR can help during the first week. Fred’s MRI locates a mass in the graft. Its histology still needs confirmation."
+    },
     "summary": "Jim’s flood exposure gave us a plausible cause for a febrile illness involving both liver and kidney. His white cell casts showed inflammation within the kidney. Fred’s microscopy helped us decide what to investigate next, and imaging revealed a focal lesion in the graft. In the faculty case, the mass proved to be renal cell carcinoma in the transplanted kidney. Our initial MRI description established the location and prompted further evaluation.",
     "sources": [
       "MD3 REN 3 faculty teaching material · slides 1–4."
@@ -902,6 +906,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Hand off Jim’s exposure history. What timing would you still need to clarify?",
           "id": "jim-follow-the-exposure",
           "mentor": {
             "speaker": "Dr. Limm-Chan",
@@ -1736,6 +1741,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Hand off Fred’s case, including the limit of the imaging evidence.",
           "id": "fred-compare-urine-and-imaging",
           "mentor": {
             "speaker": "Dr. Limm-Chan",

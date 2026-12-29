@@ -24,6 +24,10 @@
     "art": "examination-room"
   },
   "debrief": {
+    "comparison": {
+      "prompt": "Suppose Alan’s PT was normal. How much would that change your differential for the fragmented cells? Which of Grover’s findings would still need an urgent response?",
+      "explanation": "A normal PT would weaken one clue to consumption. The prolonged aPTT, low fibrinogen and sepsis would still matter. In Grover, the combination of fever, travel and a ring within a red cell warrants urgent evaluation for malaria while confirmation is pending."
+    },
     "summary": "Alan’s smear showed cell fragments and small inclusions. The coagulation studies helped explain the fragments, and his surgical history explained the inclusions. Grover’s smear also showed two distinct clues. The structure inside a red cell changed the urgency of his travel workup. In the original case, Alan died before his ADAMTS13 result came back. The reported activity was above 40%. Grover’s receiving laboratory confirmed P. falciparum at 1.2% parasitemia. The preliminary smear was enough to act while those details were pending.",
     "sources": [
       "MD3 HEM 3 faculty teaching material · slides 1–4."
@@ -777,6 +781,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Which of Alan’s findings do you think is new, and which could predate this illness?",
           "id": "sepsis-smear-comparison",
           "activity": {
             "title": "One Smear, Two Mechanisms",
@@ -1771,6 +1776,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Which clue most changes the urgency of Grover’s evaluation? What is still uncertain?",
           "id": "travel-fever-smear",
           "activity": {
             "title": "Two Marks on the Blood Smear",

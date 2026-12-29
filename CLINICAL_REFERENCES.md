@@ -121,3 +121,17 @@ The revised questions ask what a student can establish using the evidence availa
 - **Hans.** [KDIGO 2024 corrected induction algorithm and Practice Point 9.3.1.9](https://kdigo.org/wp-content/uploads/2024/01/KDIGO-2024-ANCA-Vasculitis-Guideline-Exec-Summary-Corrigendum.pdf) describes the separate indications to consider adjunctive plasma exchange.
 - **Ben.** [IMWG criteria](https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma) distinguish tissue amyloid, identification of the light-chain precursor and establishment of multiple myeloma.
 - **Fred.** [EAU renal cell carcinoma guidance, section 5.2](https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation) addresses characterization of renal masses and limits of imaging.
+
+## Phase 3C · Clinical reasoning checkpoints
+
+The handoffs invite students to make a provisional judgment using the current chart. The weekly comparison changes one finding for discussion only. These hypothetical findings never enter the patient record or scoring key.
+
+| Week | Reasoning focus | Supporting material |
+| --- | --- | --- |
+| 1 | Separate the timing of an exposure from evidence of hemolysis. | George’s medication history and smear, [MSD Manual overview of hemolytic anemia](https://www.msdmanuals.com/professional/hematology-and-oncology/anemias-caused-by-hemolysis/overview-of-hemolytic-anemia) |
+| 2 | Use treatment timing to distinguish spontaneous from treatment-associated tumor lysis. | [Diagnosis and Management of Oncologic Emergencies](https://pmc.ncbi.nlm.nih.gov/articles/PMC6404710/) |
+| 3 | Reweigh a single normal clotting time alongside the remaining evidence. Preserve urgency while malaria studies are pending. | [MSD Manual on DIC](https://www.msdmanuals.com/professional/hematology-and-oncology/coagulation-disorders/disseminated-intravascular-coagulation-dic), [CDC malaria evaluation](https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-and-diagnosis.html) |
+| 4 | Compare urinary protein loss with impaired antibody production. | Ogden’s flow cytometry and Peter’s timed urine collection, [MSD Manual on X-linked agammaglobulinemia](https://www.msdmanuals.com/professional/immunology-allergic-disorders/immunodeficiency-disorders/x-linked-agammaglobulinemia) |
+| 5 | Interpret heme with urine microscopy, then consider the pigment source. | [AAFP urinalysis review](https://www.aafp.org/afp/2022/0700/office-based-urinalysis), Malia’s existing Final Challenge |
+| 6 | Distinguish tissue evidence of amyloid from its type. Relate crescent formation to the rest of the case. | [Amyloid typing and evaluation for systemic disease](https://pmc.ncbi.nlm.nih.gov/articles/PMC9705961/), Phase 3A references for Hans and Ben |
+| 7 | Distinguish time since exposure from time since symptom onset. Both antibody test dates are hypothetical. | [CDC Yellow Book on leptospirosis](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html), Phase 3A imaging reference for Fred |

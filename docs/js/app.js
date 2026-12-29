@@ -40,6 +40,7 @@ function noticeFor(action, state, engine) {
         return engine.clinicalProgress()?.review[action.id]?.correct ? "Correct. Explanation available." : "Review the feedback and try again.";
       }
       if (action.kind === "investigate") return "Investigation recorded in the field notebook.";
+      if (action.kind === "stage-observation") return "Observation recorded. You can now give an optional handoff.";
       if (action.kind === "observe-smear") return "Observation recorded. Dr. Horio’s walkthrough is ready.";
       if (action.kind === "start-mastery") return "Mastery Check started.";
       if (action.kind === "complete") return "Encounter complete.";
@@ -178,7 +179,19 @@ async function start() {
         if (!main.querySelector(".save-error")) main.prepend(element("p", "storage-warning save-error", saved.error));
       }
     });
-    if (action.type === "CLINICAL" && action.kind === "edit-chart") return;
+    if (action.type === "CLINICAL" && action.kind === "edit-chart") {
+      // The notebook modal and the handoff share one live field. Keep the
+      // active textarea mounted to preserve caret position and input composition.
+      if (action.field === "differential") {
+        const draft = engine.clinicalProgress().differential;
+        for (const field of root.querySelectorAll('[data-chart-field="differential"]')) {
+          if (field.value !== draft) field.value = draft;
+        }
+        const save = root.querySelector('[data-focus-key="save-handoff"]');
+        if (save) save.disabled = !draft.trim();
+      }
+      return;
+    }
     renderer.setNotice(noticeFor(action, state, engine));
     renderer.render(state, engine, action);
   });

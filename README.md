@@ -31,3 +31,18 @@ Run `node --test scripts/phase-3a.test.js scripts/phase-3b.test.js` and `node sc
 2. In Lab, expand and collapse panels, jump to urinalysis, filter abnormal results and restore All. Check that a collapsed request cannot fire from a number key. Open the notebook and jump to labs. Verify that the notebook and Lab keep separate views and the Close button stays clear of results.
 3. Compare the Week 2 CBC and Week 5 arrival and next-morning studies. Check both zero sediment counts alongside the heme results. Week 6 referral reports should have no time comparison. To add a time series, list the encounter, time labels and matching test IDs in `docs/js/lab-results.js` and extend the pair checks.
 4. Confirm Week 3 pending reports appear in feedback only after the management decision. Follow the new image links after diagnosis in Weeks 5B, 7A and 7B. Return to Mastery and verify the same question and score.
+
+## Phase 3C clinical reasoning checkpoints
+
+Each patient has an optional, ungraded handoff before the walkthrough. The draft is the notebook differential. Saving takes a copy for that playthrough’s debrief. Skipping leaves the differential in the notebook. Later note edits leave the copy intact. Starting a replay clears the old handoff and keeps notebook notes. Handoffs stay in the existing local save and never enter ranked answers or XP calculations.
+
+Each week opens its debrief with a hypothetical change. Discuss it aloud or think it through, then choose **Reveal comparison** to see the rationale, attending summary and patient cards. The map and credits remain available independently.
+
+For new cases, set `clinical.teachingSequence.handoffPrompt` to a question students can address with evidence available before teaching. Add `debrief.comparison.prompt` and `debrief.comparison.explanation` to the week. An optional `challengeCaseId` in the comparison reuses a final challenge explanation from that week. Week 5 uses this for the two pigments.
+
+Run `node --test scripts/phase-3*.test.js` and `node scripts/check-course-content.js`. Serve `docs/` locally for the following checks.
+
+1. In Week 1, submit a smear observation. Confirm the unmarked smear remains available. Edit the draft in the notebook, reload and save the handoff. The feedback and highlight should now appear.
+2. In Week 2, check that Amy’s handoff comes before her walkthrough. Skip with a draft and confirm it remains in the notebook. Check that each patient’s debrief shows only the handoff explicitly saved for that patient.
+3. In Week 5, reveal the comparison. Verify the hypothetical urine value stays separate from the actual laboratory record and the pigment explanation is available without a second graded question.
+4. Check keyboard focus, 320 px at 120% text, 390 px and desktop. Resume an earlier save already in teaching or Mastery. It should continue at the same step.

@@ -24,6 +24,10 @@
     "art": "examination-room"
   },
   "debrief": {
+    "comparison": {
+      "prompt": "Imagine Amy’s metabolic abnormalities first appeared just after chemotherapy. Which part of your diagnosis would change? How does the timing of Alan’s two blood counts affect your interpretation of his first CBC?",
+      "explanation": "Tumor lysis would still fit Amy’s lab pattern, but treatment could now be the trigger. In the actual case, the abnormalities preceded therapy. Alan’s later cytopenias show why a single earlier CBC can be falsely reassuring."
+    },
     "summary": "Alan’s first blood count was one moment in time. The repeat showed what changed, and the marrow gave us a way to explain it. In Amy’s case, the smear helped identify the cell lineage, and the timing of the kidney findings mattered. Both cases asked us to connect what we saw in the blood with what the patient was experiencing.",
     "sources": [
       "MD3 HEM 2 faculty teaching material · slides 1–4."
@@ -858,6 +862,7 @@
         },
         "labNote": "The initial CBC is from the earlier visit. The repeat CBC and calcium panel are from today. A repeat differential is unavailable.",
         "teachingSequence": {
+          "handoffPrompt": "What changed between Alan’s visits? Include one finding that needs attention while you investigate the cause.",
           "id": "alan-cbc-walkthrough",
           "mentor": {
             "speaker": "Dr. Horio",
@@ -1711,6 +1716,7 @@
         },
         "labNote": "The lysis studies and current creatinine are from the same blood draw before leukemia treatment.",
         "teachingSequence": {
+          "handoffPrompt": "What links Amy’s blood and kidney findings? Include one result you would flag immediately.",
           "id": "amy-evidence-tracks",
           "activity": {
             "title": "A Blood Clue and a Kidney Clue",

@@ -506,3 +506,42 @@ button.case-task:hover, .case-next:hover, .case-shortcut:hover { background: #3a
   .case-task small { grid-column: 1; }
   .clinical-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Clinical reasoning checkpoints */
+.handoff, .comparison-question, .comparison-answer { min-width: 0; padding: 1rem; }
+.handoff {
+  margin-top: 0.75rem;
+  background: #fff6de;
+  border: 1px solid #c6a977;
+  border-top: 4px solid #40634a;
+  border-radius: 0.38rem;
+}
+.handoff-smear { align-items: start; }
+.handoff .panel-title { scroll-margin-top: 3.5rem; }
+.handoff-smear .handoff { margin-top: 0; }
+.handoff p, .comparison-question p, .comparison-answer p { margin-block: 0.55rem; }
+.handoff .assessment-type, .comparison-question .assessment-type { margin-top: 0; }
+.handoff-prompt { color: #274634; font-weight: 700; }
+.handoff-guide { font-size: 0.95rem; }
+.handoff-model, .handoff-observation, .handoff-recall, .reflection-cue {
+  padding: 0.55rem 0.75rem;
+  background: #e6edcf;
+  border-left: 3px solid #4e704e;
+  color: #254331;
+}
+.handoff-model { font-size: 0.92rem; }
+.handoff .chart-field { margin-top: 0.8rem; }
+.handoff textarea { font-weight: 400; background: #fffdf5; }
+.handoff .chart-link { margin-inline: 0.25rem; }
+.comparison-back, .comparison-response, .comparison-response .dialogue-panel { margin-top: 0.9rem; }
+.comparison-answer { border-left: 4px solid #668664; }
+.handoff-recall { margin-block: 0.7rem; }
+.handoff-recall blockquote { margin: 0.25rem 0 0; white-space: pre-wrap; }
+.episode-review-case { overflow-wrap: anywhere; }
+.episode-review-case .handoff-rationale { margin-top: 0.45rem; }
+@media (max-width: 41rem) {
+  .handoff, .comparison-question, .comparison-answer { padding: 0.7rem; }
+  .handoff .teaching-controls { display: grid; }
+  .handoff .chart-link { justify-self: center; }
+  .handoff .game-button, .comparison-question .game-button { min-height: max(44px, 2.75rem); text-align: center; }
+}

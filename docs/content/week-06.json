@@ -24,6 +24,10 @@
     "art": "examination-room"
   },
   "debrief": {
+    "comparison": {
+      "prompt": "Suppose Ben’s urine immunofixation showed no monoclonal light chain. What would his kidney biopsy still establish? How does that compare with what crescents establish in Hans?",
+      "explanation": "Ben’s biopsy would still show amyloid. The deposit needs typing, even with a circulating monoclonal protein. In Hans, crescents show severe glomerular injury. The lung findings and serology help identify its cause."
+    },
     "summary": "Hans and Ben both had impaired filtration. In Hans, red cell casts directed us toward glomerular inflammation, and the lung and kidney biopsies helped connect it to a systemic disease. In Ben, the protein studies and tissue stain raised different questions about the circulating protein and what had deposited in the kidney. The faculty case identifies multiple myeloma with renal AL amyloidosis. To reach that conclusion independently, we would need amyloid typing and separate evidence meeting myeloma criteria.",
     "sources": [
       "MD3 REN 2 faculty teaching material · slides 1–4."
@@ -852,6 +856,7 @@
         },
         "labNote": "The c-ANCA result reports a staining pattern. Antigen-specific PR3 and MPO results are unavailable.",
         "teachingSequence": {
+          "handoffPrompt": "How would you connect Hans’s lung and kidney findings?",
           "id": "hans-lung-kidney",
           "mentor": {
             "speaker": "Dr. Limm-Chan",
@@ -1805,6 +1810,7 @@
         },
         "labNote": "The referral dipsticks are undated. Interpret the serum free light-chain ratio using the kidney-adjusted reference interval.",
         "teachingSequence": {
+          "handoffPrompt": "How specific can you be about Ben’s diagnosis today?",
           "id": "ben-protein-evidence",
           "mentor": {
             "speaker": "Dr. Limm-Chan",
