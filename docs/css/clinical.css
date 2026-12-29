@@ -84,7 +84,14 @@
 .chart-count { margin: 0.28rem 0; color: var(--soft-ink); font-size: 0.88rem; }
 .xp-total { margin: 0.35rem 0 0; font: bold 1.8rem/1.2 var(--display); color: #31543d; }
 .wide-dialog { width: min(calc(100% - 2rem), 47rem); }
-.clinical-chart + .close-button { margin-top: 0.7rem; }
+.game-dialog[open]:has(> .clinical-chart) {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.game-dialog > .clinical-chart { overflow-y: auto; padding: 0.35rem; overscroll-behavior: contain; }
+.game-dialog .clinical-chart + .close-button { position: static; align-self: flex-end; margin-top: 0.5rem; }
+.clinical-chart .notebook-heading { flex-wrap: wrap; }
 .chart-fields { display: grid; gap: 0.5rem; margin-bottom: 0.4rem; }
 .chart-field { display: grid; gap: 0.18rem; font-weight: 750; }
 .chart-field textarea, .match-select {
@@ -98,20 +105,11 @@
   font: 1rem/1.48 var(--body);
 }
 .chart-field textarea { resize: vertical; }
-.lab-scroll { max-width: 100%; overflow-x: auto; border: 1px solid #c5a26e; border-radius: 0.34rem; }
-.lab-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+.lab-table { width: 100%; table-layout: fixed; overflow-wrap: anywhere; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
 .lab-table :is(th, td) { padding: 0.42rem 0.55rem; border-bottom: 1px solid #c5a26e; vertical-align: top; }
 .lab-table thead { background: #fff3d8; }
-.lab-table .lab-panel-title {
-  padding: 0.55rem 0.65rem;
-  border-top: 2px solid #af804c;
-  background: #ebc995;
-  color: #4a2f20;
-  font: bold 1.1rem/1.25 var(--display);
-}
 .lab-table .lab-result:nth-child(even) { background: #fff6de; }
-.lab-result td:nth-child(2) { font-variant-numeric: tabular-nums; }
-.lab-result td:nth-child(3) { white-space: nowrap; }
+.lab-result td { font-variant-numeric: tabular-nums; }
 .lab-flag { color: #36553c; font-size: 0.86rem; font-weight: 800; }
 .lab-flag:is([data-result-flag="pending"], [data-result-flag="reported"]) { color: var(--soft-ink); }
 .lab-flag:is([data-result-flag="high"], [data-result-flag="low"], [data-result-flag="abnormal"]) {
@@ -350,4 +348,161 @@
 @media (min-width: 64rem) {
   .clinical-encounter-header { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
   .clinical-nav { justify-content: flex-end; }
+}
+
+/* Case navigation and investigation progress */
+.case-shortcuts { display: none; }
+.case-guide {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+  padding: 0.25rem;
+  background: #172f25;
+  border: 1px solid #62775a;
+  border-radius: 0.5rem;
+}
+.case-guide:has(.case-checklist[open]) { flex-wrap: wrap; }
+.case-checklist { min-width: 0; flex: 1; }
+.case-checklist[open] { flex-basis: 100%; }
+.case-checklist summary, .lab-panel summary, .lab-orders summary {
+  padding: 0.65rem 0.55rem;
+  font-weight: 700;
+  cursor: pointer;
+  line-height: 1.4;
+  min-height: 2.75rem;
+}
+.case-checklist strong { margin-left: 0.5rem; color: var(--glow); font-variant-numeric: tabular-nums; }
+.case-checklist progress { vertical-align: middle; margin-inline-start: 1rem; width: 35%; height: 0.6rem; accent-color: var(--gold); }
+.case-checklist p { margin: 0 0.55rem 0.5rem; color: var(--muted); font-size: 0.9rem; }
+.case-tasks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0 0.35rem 0.35rem;
+  margin: 0;
+}
+.case-task, .case-next {
+  min-height: 2.75rem;
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.6rem;
+  line-height: 1.3;
+  font-size: 0.93rem;
+  color: var(--cream);
+  background: #2a4535;
+  border: 1px solid #89996f;
+}
+.case-task {
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  gap: 0.25rem;
+  align-items: center;
+  overflow-wrap: anywhere;
+  text-align: left;
+  width: 100%;
+  height: 100%;
+}
+.case-task small { grid-column: 2; }
+.task-state { color: var(--glow); font-size: 0.86rem; font-weight: bold; }
+div.case-task { background: transparent; border-color: var(--line); color: var(--muted); }
+.task-done .task-state { color: #c5e3b2; }
+.case-next { margin-left: auto; color: var(--glow); font-weight: bold; }
+button.case-task:hover, .case-next:hover, .case-shortcut:hover { background: #3a5741; }
+.evidence-target:focus, .lab-result:focus { outline: 3px solid #125849; outline-offset: -3px; }
+
+/* Keep test names and reference ranges next to their values, even in the notebook. */
+.lab-orders { margin-block: 0.5rem; border-block: 1px solid #c5a26e; }
+.lab-orders .investigation-category { display: none; }
+.lab-tables, .clinical-chart-body > * { min-width: 0; }
+.lab-tables { container-type: inline-size; margin-block: 0.7rem; }
+.lab-filters, .lab-tools { display: flex; gap: 0.4rem; align-items: stretch; flex-wrap: wrap; }
+.lab-filter, .lab-jump {
+  min-width: 0;
+  min-height: 2.75rem;
+  border: 1px solid #97764b;
+  background: #fff8e6;
+  color: var(--ink);
+  border-radius: 0.35rem;
+  padding: 0.35rem 0.6rem;
+  font: 700 0.94rem/1.25 var(--body);
+}
+.lab-filter { flex: 1 1 auto; }
+.lab-filter[aria-pressed=true] { color: var(--cream); background: #264936; border-color: #264936; }
+.lab-jump { flex: 1; font-size: 1rem; color-scheme: light; }
+.lab-status { margin: 0.45rem 0; font-size: 0.9rem; color: var(--soft-ink); }
+.lab-panel { margin-top: 0.4rem; border: 1px solid #c5a26e; border-radius: 0.35rem; }
+.lab-panel summary { background: #ebcf9d; border-radius: 0.35rem; }
+.lab-panel summary:hover { background: #ffe4b5; }
+.panel-count { display: inline-block; margin-left: 0.5rem; font-size: 0.86rem; color: #5c4029; font-weight: 600; }
+.lab-reference { display: block; font-weight: 400; color: var(--soft-ink); font-size: 0.86rem; }
+.lab-table td { font-weight: 650; }
+.lab-time { display: none; }
+@container (width > 19rem) {
+  .lab-comparison tr > :first-child { width: 39%; }
+}
+.released-results { padding: 0.5rem 0.8rem; margin: 0.65rem 0; background: #e3edcf; border-left: 4px solid #446343; }
+.released-results p { margin: 0; }
+@container (max-width: 32rem) {
+  .panel-count { display: block; margin-left: 1.05rem; }
+  .lab-filter { padding: 0.3rem; font-size: 0.88rem; }
+  .lab-table :is(th, td) { padding: 0.45rem 0.35rem; }
+  .lab-table .lab-flag[data-result-flag] { padding-inline: 0.1rem; }
+}
+@container (max-width: 19rem) {
+  .lab-comparison { position: relative; }
+  .lab-comparison thead { position: absolute; width: 100%; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .lab-comparison .lab-result { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lab-comparison .lab-result th { grid-column: 1 / -1; border-bottom: 0; padding-bottom: 0; }
+  .lab-comparison .lab-time { display: block; color: var(--soft-ink); font-weight: 500; font-size: 0.85rem; }
+  .lab-table :is(th, td) { padding-inline: 0.15rem; }
+  .lab-tools { display: grid; }
+  .lab-tools .chart-link { justify-self: center; }
+  .lab-filter:last-child:nth-child(3) { flex-basis: 100%; }
+}
+
+@media (max-width: 64rem) {
+  .masthead-collapsible { --menu-height: max(44px, 2.75rem); background: #0d211a; }
+  html:has(.masthead-collapsible) { scroll-padding-top: max(50px, 3.4rem); }
+  .masthead-toggle-row { width: min(100%, 48rem); }
+  .masthead-toggle { padding-inline: 0.45rem; gap: 0.3rem; }
+  .case-shortcuts { display: flex; flex: 1; }
+  .case-shortcut {
+    flex: 1 0 auto;
+    background: transparent;
+    color: var(--cream);
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 0.25rem;
+    border: 0;
+    border-right: 1px solid var(--line);
+  }
+  .case-shortcut:focus-visible { outline-offset: -3px; }
+  .clinical-encounter:has(.case-guide) .clinical-sidebar { display: none; }
+  .clinical-nav .game-button, .masthead-panel .nav-button,
+  .clinical-encounter :is(button:not(.image-hotspot), summary), .wide-dialog :is(button:not(.image-hotspot), summary) { min-height: max(44px, 2.75rem); }
+  .game-main:has(> .clinical-encounter) { padding-top: 0.65rem; }
+}
+@media (max-width: 41rem) {
+  .clinical-encounter { container-type: inline-size; }
+  .clinical-nav { display: grid; grid-template-columns: 1fr 1.25fr 0.65fr 1.25fr; gap: 0.32rem; align-items: stretch; }
+  .clinical-nav .game-button { text-align: center; padding: 0.35rem 0.15rem; font-size: 0.87rem; line-height: 1.25; }
+  .clinical-nav :is([data-workspace="teaching"], [data-workspace="mastery"]) { grid-column: span 2; }
+  .clinical-nav [data-workspace="teaching"]:last-child { grid-column: 1 / -1; }
+  .clinical-workspace, .dialogue-choices { padding: 0.65rem; }
+  .game-dialog.wide-dialog { width: calc(100% - 0.8rem); max-width: 100%; padding: 0.65rem; }
+  .case-checklist > summary { padding: 0.3rem; font-size: 0.93rem; }
+  .case-checklist progress { display: block; width: calc(100% - 1rem); margin: 0.1rem 0 0 1rem; }
+  .case-next { max-width: 43%; font-size: 0.88rem; padding-inline: 0.4rem; }
+}
+@media (max-width: 23rem) {
+  .masthead-toggle-row :is(.masthead-toggle, .case-shortcut) { padding-inline: 0.15rem; font-size: 0.82rem; }
+}
+@container (max-width: 21rem) {
+  .case-guide { flex-wrap: wrap; gap: 0.18rem; }
+  .case-checklist { flex-basis: 100%; }
+  .case-guide .case-next { max-width: none; width: 100%; }
+  .case-task { grid-template-columns: minmax(0, 1fr); }
+  .case-task small { grid-column: 1; }
+  .clinical-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

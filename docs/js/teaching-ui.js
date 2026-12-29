@@ -55,7 +55,7 @@ function evidenceCard(ctx, card, level = "h3") {
   }
   for (const id of card.testIds ?? []) {
     const row = labs.get(id);
-    if (row?.result != null) append(evidence, element("dt", "", row.label), element("dd", "", [row.result, row.unit].filter(Boolean).join(" ")));
+    if (row?.result != null) append(evidence, element("dt", "", row.label), element("dd", "", [row.result, row.unit].join(" ").trim()));
   }
   const specimen = availableSpecimens(ctx.config, ctx.progress).find(({ id }) => id === card.specimenId);
   return append(cardNode, evidence.childElementCount && evidence, specimen && imageWorkstation(specimen, ctx.progress));
@@ -186,6 +186,25 @@ export function masteryWorkspace(ctx) {
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, progress) && task.options.some(({ id }) => id === marker.id)) : [];
   append(panel, element("p", "assessment-type", "Question " + (index + 1) + " of " + order.length),
     specimen && imageWorkstation(specimen, progress, hotspots, assessment), assessment.node);
+  if (feedback?.correct) {
+    const unlocked = item => item.requires?.includes("pass:" + task.id) && eligible(item, progress);
+    const released = config.tests.filter(unlocked);
+    if (released.length) {
+      const rows = labResults(config, progress).filter(row => released.some(test => test.id === row.id));
+      if (rows.length) {
+        const notice = element("div", "released-results");
+        for (const row of rows) notice.append(element("p", "", row.label + " · " + [row.result, row.unit].join(" ").trim()));
+        panel.append(append(notice, button("View new results in Lab", () => ctx.jumpTo("laboratory", null, rows[0].id),
+          { className: "chart-link" })));
+      }
+    }
+    for (const item of config.investigations.filter(unlocked)) {
+      if (item.specimenIds?.length && !progress.investigated.includes(item.id)) {
+        panel.append(button("New image request · " + item.label, () => ctx.jumpTo("specimens", "investigate-" + item.id),
+          { className: "chart-link" }));
+      }
+    }
+  }
   if (index < order.length - 1 && (feedback?.correct || task.optional)) {
     panel.append(teachingButton(feedback?.correct ? "Next question" : "Skip optional question",
       () => ctx.action("mastery-next", { id: task.id }), { className: "game-button amber-button", primary: feedback?.correct }));

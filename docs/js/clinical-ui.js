@@ -2,7 +2,7 @@ import { artImage } from "./art.js";
 import { assessmentForm } from "./assessment-ui.js";
 import {
   availableSpecimens, availableTask, canCompleteClinical, chartFindings,
-  CHART_LIMIT, CLINICAL_TABS, eligible, labResults, unlockedTopic,
+  CHART_LIMIT, CLINICAL_TABS, eligible, investigationPlan, labResults, unlockedTopic,
 } from "./clinical-engine.js";
 import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./clinical-schema.js";
 import { labTables } from "./lab-results.js";
@@ -74,7 +74,11 @@ function investigationCard(ctx, item, index) {
       if (item.category === "exam") result.append(element("p", "note-title", finding.title));
       result.append(findingText(finding, item.category));
     }
-    if (item.testIds?.length) result.append(element("p", "", "See the readings in the Lab and field notebook."));
+    if (item.testIds?.length) {
+      const count = item.testIds.length;
+      result.append(button("View " + count + (count === 1 ? " result" : " results"),
+        () => ctx.jumpTo("laboratory", null, item.testIds[0]), { className: "chart-link" }));
+    }
     if (item.specimenIds?.length) result.append(element("p", "", "See the released images in Specimens and the field notebook."));
     row.append(result);
   }
@@ -118,8 +122,15 @@ export function clinicalChart(ctx, { full = false, titleTag = "h2", editable = t
     }
     body.append(collapsible(INVESTIGATION_CATEGORIES[category], entries, key + category, ctx.chartSections));
   }
-  if (tests.length && full) body.append(collapsible("Laboratory results",
-    labTables(tests, ctx.config.investigations), key + "lab-results", ctx.chartSections, true));
+  if (tests.length && full) {
+    const labs = collapsible("Laboratory results", labTables(tests, ctx, "notebook"), key + "lab-results", ctx.chartSections);
+    body.append(labs);
+    title.parentElement.append(button("Jump to labs", () => {
+      labs.open = true;
+      labs.querySelector("summary").focus({ preventScroll: true });
+      labs.scrollIntoView({ block: "start" });
+    }, { className: "chart-link", focusKey: "notebook-labs" }));
+  }
   if (tests.length && !full) body.append(element("p", "chart-count", tests.length + " recorded lab tests"));
   if (specimens.length) {
     const links = element("ul", "note-list");
@@ -213,9 +224,12 @@ function specimenWorkspace(ctx) {
   }
   const guided = ctx.config.teachingSequence;
   if (guided) {
-    return append(panel, specimens.length > 1 && picker,
+    const requests = append(element("details", "hint"), element("summary", "", "Image requests"), actions);
+    const ready = actions.querySelector("button:not(:disabled)");
+    requests.open = Boolean(ready);
+    return append(panel, ready && requests, specimens.length > 1 && picker,
       specimen.id === guided.observation?.specimenId ? guidedSpecimen(ctx, specimen) : imageWorkstation(specimen, ctx.progress),
-      append(element("details", "hint"), element("summary", "", "Image requests"), actions));
+      !ready && requests);
   }
   const imageTasks = ctx.config.challenges.filter((task) => task.specimenId === specimen.id && availableTask(ctx.config, ctx.progress, task));
   const imageTask = imageTasks.find(({ id }) => id === ctx.progress.challengeId) ??
@@ -281,11 +295,18 @@ function workspace(ctx) {
           ? "History is recorded in Dialogue. Review other available findings here."
           : "Choose observations in any available order. Findings are logged once."),
         investigations(ctx, (item) => item.category !== "labs" && item.category !== "imaging" && !item.dialogueOnly));
-    case "laboratory":
-      return append(panel, panelHeading("Laboratory"),
-        investigations(ctx, (item) => item.category === "labs"),
+    case "laboratory": {
+      const orders = ctx.config.investigations.filter(item => item.category === "labs");
+      const count = orders.filter(item => ctx.progress.investigated.includes(item.id)).length;
+      const results = labResults(ctx.config, ctx.progress);
+      const requests = append(element("details", "lab-orders"),
+        element("summary", "", "Lab requests · " + count + "/" + orders.length + " recorded"),
+        investigations(ctx, item => item.category === "labs"));
+      requests.open = !results.length || count < orders.length;
+      return append(panel, panelHeading("Laboratory"), requests,
         ctx.config.labNote && multilineText("p", "muted-copy", ctx.config.labNote),
-        labTables(labResults(ctx.config, ctx.progress), ctx.config.investigations));
+        labTables(results, ctx, "workspace"));
+    }
     case "specimens":
       return specimenWorkspace(ctx);
     case "diagnosis": {
@@ -317,6 +338,55 @@ function workspace(ctx) {
   }
 }
 
+function investigationChecklist(ctx) {
+  const { config, progress } = ctx;
+  const { core, extra, next, completed } = investigationPlan(config, progress);
+  const section = element("section", "case-guide");
+  section.setAttribute("aria-label", "Investigation checklist");
+  const details = element("details", "case-checklist");
+  const summary = element("summary");
+  const meter = element("progress");
+  meter.max = core.length;
+  meter.value = completed;
+  meter.setAttribute("aria-label", "Required investigations recorded");
+  append(summary, element("span", "", "Investigations"), element("strong", "", completed + "/" + core.length), meter);
+  details.append(summary);
+  const list = (items) => {
+    const group = element("ul", "case-tasks");
+    for (const entry of items) {
+      const { item, tab, done, ready, blocker } = entry;
+      const row = element("li");
+      const label = done ? "Recorded" : !ready ? "Locked" : CLINICAL_TABS[tab];
+      const content = done || !ready ? element("div", "case-task") :
+        button(item.label, () => jump(entry), { className: "case-task", focusKey: "check-" + item.id });
+      if (done || !ready) content.append(element("span", "", item.label));
+      content.prepend(element("span", "task-state", label));
+      if (done) content.classList.add("task-done");
+      if (blocker) content.append(element("small", "", "First · " + blocker));
+      group.append(append(row, content));
+    }
+    return group;
+  };
+
+  function jump(entry) {
+    details.open = false;
+    ctx.jumpTo(entry.tab, entry.focusKey);
+  }
+
+  append(details, element("p", "", "Required for this case. Choose an open item to find it."), list(core));
+  if (extra.length) details.append(append(element("details", "optional-tasks"),
+    element("summary", "", "Optional investigations"), list(extra)));
+  const teaching = progress.teaching;
+  const tab = teaching.masteryStarted ? "mastery" : config.teachingSequence.activity ? "teaching" : "specimens";
+  const destination = next ? "Next · " + CLINICAL_TABS[next.tab] :
+    teaching.masteryStarted ? "Mastery Check" : teaching.walkthroughComplete ? "Review & start" :
+      config.teachingSequence.activity ? "Walkthrough" : "View smear";
+  const action = button(destination, () => jump(next ?? { tab }), { className: "case-next", focusKey: "next-investigation" });
+  if (next) action.setAttribute("aria-label", destination + " · " + next.item.label);
+  else if (progress.tab === tab) action.hidden = true;
+  return append(section, details, action);
+}
+
 export function clinicalEncounter(ctx) {
   const page = element("section", "clinical-encounter");
   const training = ctx.config.mode === "training";
@@ -328,6 +398,7 @@ export function clinicalEncounter(ctx) {
   if (guided && ctx.progress.teaching.masteryStarted) tabs.push(["mastery", "Mastery Check"]);
   for (const [id, label] of tabs) {
     const control = button(label, () => ctx.action("tab", { id }), { className: "game-button", focusKey: "workspace-" + id });
+    control.dataset.workspace = id;
     if (ctx.progress.tab === id) control.setAttribute("aria-current", "page");
     nav.append(control);
   }
@@ -343,7 +414,7 @@ export function clinicalEncounter(ctx) {
     heading(training ? "Fictional training encounter · Nonclinical" : null, title, patientCaption ?? vignette), nav);
   const primary = append(element("div", "clinical-primary"), workspace(ctx), actions);
   const notebook = append(element("aside", "clinical-sidebar"), clinicalChart(ctx));
-  return append(page, header, append(element("div", "clinical-layout"), primary, notebook));
+  return append(page, header, guided && investigationChecklist(ctx), append(element("div", "clinical-layout"), primary, notebook));
 }
 
 export function codexPanel(entries, close) {

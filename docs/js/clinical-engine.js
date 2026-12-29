@@ -376,6 +376,10 @@ export function applyClinicalAction(config, progress, action) {
       const item = config.investigations.find(({ id }) => id === action.id);
       if (!item || progress.investigated.includes(item.id) || !eligible(item, progress)) return false;
       progress.investigated.push(item.id);
+      if (item.specimenIds?.length && item.requires?.some(r => r.startsWith("pass:"))) {
+        const added = availableSpecimens(config, progress).find(s => item.specimenIds.includes(s.id));
+        if (added) progress.specimenId = added.id;
+      }
       return true;
     }
     case "tab":
@@ -440,4 +444,48 @@ export function applyClinicalAction(config, progress, action) {
     default:
       return applyTeachingAction(config, progress, action);
   }
+}
+
+// The checklist is a projection of the current case, never a second progression gate.
+export function investigationPlan(config, progress) {
+  const sequence = config.teachingSequence;
+  const required = new Set();
+  const include = (source) => {
+    for (const condition of source?.requires ?? []) {
+      const [type, id] = condition.split(":");
+      if (type !== "investigation" || required.has(id)) continue;
+      required.add(id);
+      include(config.investigations.find(item => item.id === id));
+    }
+  };
+  include(sequence?.activity);
+  include(sequence?.mastery);
+  for (const task of assessments(config)) if (!task.optional) include(task);
+  if (sequence?.observation) {
+    const provider = config.investigations.find(item => item.specimenIds?.includes(sequence.observation.specimenId));
+    if (provider) {
+      required.add(provider.id);
+      include(provider);
+    }
+  }
+
+  const topics = config.dialogue.nodes.find(node => node.id === config.dialogue.start).choices;
+  const items = config.investigations.map(item => {
+    const topic = item.dialogueOnly && topics.find(choice => choice.recordInvestigationIds?.includes(item.id));
+    const tab = item.dialogueOnly ? "dialogue" : item.category === "labs" ? "laboratory"
+      : item.category === "imaging" ? "specimens" : "investigation";
+    const ready = eligible(item, progress) && (!item.dialogueOnly || Boolean(topic && unlockedTopic(config, progress, topic)));
+    const dependency = item.requires?.find(r => r.startsWith("investigation:") &&
+      !progress.investigated.includes(r.split(":")[1]));
+    return {
+      item, tab, ready, required: required.has(item.id), done: progress.investigated.includes(item.id),
+      focusKey: topic ? "topic-" + topic.id : "investigate-" + item.id,
+      blocker: dependency && config.investigations.find(i => i.id === dependency.split(":")[1])?.label,
+    };
+  });
+  const core = items.filter(entry => entry.required);
+  const extra = items.filter(entry => !entry.required && (entry.done || entry.ready));
+  const next = core.find(entry => !entry.done && entry.ready);
+  const completed = core.filter(entry => entry.done).length;
+  return { core, extra, next, completed };
 }

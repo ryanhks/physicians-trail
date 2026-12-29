@@ -97,6 +97,31 @@ export class GameRenderer {
     control?.focus({ preventScroll: true });
   }
 
+  focusEvidence(target, block = "center") {
+    if (!target) return;
+    target.focus({ preventScroll: true });
+    const rect = target.getBoundingClientRect();
+    if (rect.top < (this.navigation?.bar.getBoundingClientRect().bottom ?? 0) || rect.bottom > window.innerHeight) {
+      target.scrollIntoView({ block });
+    }
+  }
+
+  jumpToEvidence(tab, focusKey, resultId) {
+    const { config, progress, action } = this.clinicalContext();
+    if (progress.tab !== tab) action("tab", { id: tab });
+    if (tab === "dialogue" && progress.node !== config.dialogue.start) action("dialogue-topics");
+    const primary = this.frame.querySelector(".clinical-primary");
+    if (resultId) {
+      primary.querySelector(".lab-tables")?.dispatchEvent(new CustomEvent("reveal-result", { detail: resultId }));
+      return;
+    }
+    const target = this.findControl(focusKey, primary) ?? primary.querySelector("[data-teaching-focus], [data-clinical-panel-heading]");
+    const detail = target?.closest("details");
+    if (detail) detail.open = true;
+    target?.classList.add("evidence-target");
+    this.focusEvidence(target);
+  }
+
   render(state, engine, action = { type: "INITIAL" }) {
     const focusKey = document.activeElement?.dataset.focusKey;
     const priorScreen = this.root.dataset.screen;
@@ -152,10 +177,12 @@ export class GameRenderer {
       ["observe-smear", "start-teaching", "teaching-review", "start-mastery"].includes(action.kind)) {
       frame.querySelector("[data-teaching-focus]")?.focus();
     } else if (action.type === "CLINICAL" && action.kind.startsWith("dialogue-")) {
-      frame.querySelector("[data-dialogue-focus]")?.focus({ preventScroll: true });
+      this.focusEvidence(frame.querySelector("[data-dialogue-focus]"), "start");
     } else if (action.type === "CLINICAL" && action.kind === "investigate") {
       const result = [...frame.querySelectorAll("[data-investigation-result]")].find((node) => node.dataset.investigationResult === action.id);
-      (result ?? frame.querySelector("[data-teaching-focus]") ?? frame.querySelector("[data-clinical-panel-heading]"))?.focus({ preventScroll: true });
+      const closed = result?.closest("details:not([open])");
+      const target = closed ? frame.querySelector(".lab-orders summary, [data-teaching-focus], [data-clinical-panel-heading]") : result;
+      this.focusEvidence(target ?? frame.querySelector("[data-clinical-panel-heading]"), "start");
     } else if (action.type === "CLINICAL" && action.kind === "open-specimen") {
       frame.querySelector("[data-clinical-panel-heading]")?.focus();
     } else if (action.type === "REVEAL_FINDING") {
@@ -277,7 +304,7 @@ export class GameRenderer {
     }
 
     bar.classList.add("masthead-collapsible");
-    bar.addEventListener("pointerenter", (event) => {
+    toggle.addEventListener("pointerenter", (event) => {
       if (event.pointerType !== "mouse") return;
       hovered = true;
       show(true);
@@ -296,7 +323,28 @@ export class GameRenderer {
 
     show(false);
     this.navigation = { bar, panel, show };
-    return append(bar, append(element("div", "masthead-toggle-row"), toggle), panel);
+    const row = element("div", "masthead-toggle-row");
+    if (this.engine.currentEncounter()?.clinical?.teachingSequence) {
+      const shortcuts = element("div", "case-shortcuts");
+      const shortcut = (label, key, activate) => button(label, () => {
+        show(false);
+        activate();
+      }, { className: "case-shortcut", focusKey: "quick-" + key });
+      const notebook = shortcut("Notebook", "notebook", () => this.openDialog("notebook"));
+      notebook.setAttribute("aria-haspopup", "dialog");
+      row.append(append(shortcuts, shortcut("Case ↑", "case", () => {
+        this.frame.querySelector(".clinical-nav [aria-current]").focus({ preventScroll: true });
+        window.scrollTo(0, 0);
+      }), shortcut("Checklist", "checklist", () => {
+        const list = this.frame.querySelector(".case-checklist");
+        list.open = true;
+        list.querySelector("summary").focus({ preventScroll: true });
+        const nav = this.frame.querySelector(".clinical-nav");
+        const anchor = nav.offsetHeight < window.innerHeight / 3 ? nav : list;
+        anchor.scrollIntoView({ block: "start" });
+      }), notebook));
+    }
+    return append(bar, append(row, toggle), panel);
   }
 
   audioToggle(className, focusKey, icon) {
@@ -709,6 +757,7 @@ export class GameRenderer {
       openRanked: ranked && (ranked.stage !== "complete" || !this.engine.clinicalProgress().completedEver)
         ? () => this.rank.targetCase(episode.id, encounter.id) : null,
       action: (kind, options = {}) => this.onAction({ type: "CLINICAL", kind, ...options }),
+      jumpTo: (tab, focusKey, resultId) => this.jumpToEvidence(tab, focusKey, resultId),
       openChart: () => this.openDialog("notebook"),
       openSpecimen: this.state.screen === "encounter" ? (id) => {
         this.detour = null;

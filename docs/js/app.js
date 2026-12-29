@@ -215,7 +215,7 @@ async function start() {
 
     if (/^[1-9]$/.test(event.key)) {
       const button = shortcuts.querySelector(`button[data-shortcut="${event.key}"]:not(:disabled)`);
-      if (button) {
+      if (button && !button.closest("details:not([open])")) {
         event.preventDefault();
         if (event.isTrusted) audio.activate();
         button.click();
