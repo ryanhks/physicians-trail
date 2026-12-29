@@ -193,6 +193,10 @@ export class GameRenderer {
   }
 
   visit(slot) {
+    if (slot.unavailable) {
+      window.location.reload();
+      return;
+    }
     if (this.engine.canOpenEpisode(slot.episodeId)) {
       this.openEpisode(slot.episodeId);
       return;
@@ -341,7 +345,8 @@ export class GameRenderer {
     main.id = "game-main";
     main.tabIndex = -1;
     if (this.storageWarning) main.append(element("p", "storage-warning", this.storageWarning));
-    if (this.chapterReleaseWarning) main.append(element("p", "storage-warning", this.chapterReleaseWarning));
+    if (this.chapterReleaseWarning) main.append(append(element("div", "storage-warning"),
+      element("p", "", this.chapterReleaseWarning), button("Retry loading", () => window.location.reload())));
 
     switch (this.screen) {
       case "welcome":
@@ -456,7 +461,7 @@ export class GameRenderer {
       const complete = available && this.state.completedEpisodes.includes(slot.episodeId);
       const resume = this.engine.canResumeEpisode(slot.episodeId);
       const clinical = this.clinicalEpisodeIds.has(slot.episodeId);
-      const status = resume ? (clinical ? "Resume episode" : "Resume demo")
+      const status = slot.unavailable ? "Unavailable · Retry" : resume ? (clinical ? "Resume episode" : "Resume demo")
         : complete ? "Completed · Replay" : available ? (clinical ? "Start episode" : "Play demo") : "Coming soon";
       const selected = this.selectedWaypoint === slot.slot;
       const activate = () => this.visit(slot);
@@ -781,8 +786,9 @@ export class GameRenderer {
     panel.id = "game-main";
     panel.tabIndex = -1;
     append(panel,
-      heading("Game unavailable", "The trail couldn’t open", "Check the local server or reload the game to try again."),
+      heading("Game unavailable", "The trail couldn’t open", "Check your connection and try again."),
       element("p", "fatal-message", error instanceof Error ? error.message : "Unknown content error."),
+      button("Retry loading", () => window.location.reload(), { className: "game-button amber-button" }),
     );
     this.root.replaceChildren(panel);
     this.root.setAttribute("aria-busy", "false");

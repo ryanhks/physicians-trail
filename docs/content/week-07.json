@@ -24,13 +24,13 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Jim’s flood exposure gave us a plausible cause for a febrile illness involving both liver and kidney. His white cell casts showed inflammation within the kidney. Fred’s microscopy helped us decide what to investigate next, and imaging revealed a focal lesion in the graft.",
+    "summary": "Jim’s flood exposure gave us a plausible cause for a febrile illness involving both liver and kidney. His white cell casts showed inflammation within the kidney. Fred’s microscopy helped us decide what to investigate next, and imaging revealed a focal lesion in the graft. In the faculty case, the mass proved to be renal cell carcinoma in the transplanted kidney. Our initial MRI description established the location and prompted further evaluation.",
     "sources": [
       "MD3 REN 3 faculty teaching material · slides 1–4."
     ],
     "reviewDate": null
   },
-  "releaseStatus": "faculty-approved",
+  "releaseStatus": "phase-3a-review-pending",
   "encounters": [
     {
       "id": "week-07-patient-a",
@@ -559,7 +559,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-2-result-5",
@@ -1036,7 +1037,7 @@
       "sourceRefs": [
         "MD3 REN 3 faculty teaching material · slides 3–4."
       ],
-      "reviewStatus": "faculty-approved",
+      "reviewStatus": "phase-3a-review-pending",
       "clinical": {
         "mode": "clinical",
         "dialogue": {
@@ -1345,7 +1346,8 @@
             "unit": null,
             "reference": {
               "label": "Absent"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-1-result-3",
@@ -1355,7 +1357,8 @@
             "unit": null,
             "reference": {
               "label": "Absent"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "urine-wbc",
@@ -1505,14 +1508,14 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Integrate the Urine and Graft Imaging",
-          "prompt": "Fred’s urine contains microscopic blood without dysmorphic red cells or red cell casts. Imaging points to a focal graft lesion. Which diagnosis best fits the result of the faculty case’s structural evaluation?",
+          "prompt": "Fred has microscopic hematuria without dysmorphic red cells or red cell casts. The MRI review describes a focal lesion in the graft. What working assessment should you communicate to the transplant team now?",
           "objectives": [
-            "Integrate urine microscopy and graft imaging to distinguish a tumor from recurrent glomerular disease and other transplant problems."
+            "Localize the lesion and distinguish suspicion of malignancy from a definitive diagnosis."
           ],
           "options": [
             {
               "id": "option-1",
-              "label": "Renal cell carcinoma in the transplanted kidney"
+              "label": "A renal allograft mass concerning for renal cell carcinoma"
             },
             {
               "id": "option-2",
@@ -1534,7 +1537,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The teaching case identifies an RCC in the transplanted kidney. The sediment raised consideration of a structural source, and imaging gave that source a location. Definitive characterization requires more than a glimpse of the MRI.",
+          "explanation": "The MRI localizes a mass in the transplanted kidney. Malignancy is a concern, but the limited description does not establish histology. Ask transplant and urology specialists to characterize the lesion and plan the next steps.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1673,7 +1676,7 @@
             "id": "care-principle",
             "type": "management",
             "title": "Balance Tumor Control and Graft Function",
-            "prompt": "Fred wants to know whether finding a tumor means he will lose the transplanted kidney. What should guide the conversation with the transplant and oncology teams?",
+            "prompt": "Fred asks whether this mass means he will lose the transplanted kidney. What should guide the conversation with the transplant, urology and oncology teams?",
             "objectives": [
               "Recognize that tumor control and preserving functioning renal tissue can both inform the treatment plan."
             ],
@@ -1728,7 +1731,8 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 REN 3 faculty teaching material · slides 3–4."
+            "MD3 REN 3 faculty teaching material · slides 3–4.",
+            "European Association of Urology. Renal Cell Carcinoma Guidelines, Diagnostic Evaluation, section 5.2."
           ]
         },
         "teachingSequence": {

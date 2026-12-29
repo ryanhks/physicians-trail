@@ -5,7 +5,7 @@ import { ACHIEVEMENT_ART, achievementTitle } from "./achievements.js";
 
 const welcomeLines = [
   "Welcome to The Physician’s Trail. I’m Dr. Horio, your attending physician.",
-  "We’ll be traveling to multiple clinics around the island over the next 6 weeks.",
+  "We’ll make seven stops at clinics around the island.",
   "At each clinic I'll have you see a couple patients. We can work through the diagnoses and management together.",
   "Before we meet our first patient, how should I introduce you?",
 ];

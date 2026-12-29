@@ -233,7 +233,8 @@ export function labResults(config, progress) {
     const result = eligible(test, progress) ? test.value : null;
     let flag = "Pending";
     if (result !== null) {
-      flag = test.flag ?? "normal";
+      // A report or a pointer to an image carries no implied clinical interpretation.
+      flag = test.flag ?? (typeof result === "number" ? "normal" : "reported");
       if (!test.flag && typeof result === "number") {
         if (result < test.reference.low) flag = "low";
         else if (result > test.reference.high) flag = "high";

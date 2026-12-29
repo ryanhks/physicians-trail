@@ -24,13 +24,13 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Hans and Ben both had impaired filtration. In Hans, red cell casts directed us toward glomerular inflammation, and the lung and kidney biopsies helped connect it to a systemic disease. In Ben, the protein studies and tissue stain raised different questions about the circulating protein and what had deposited in the kidney.",
+    "summary": "Hans and Ben both had impaired filtration. In Hans, red cell casts directed us toward glomerular inflammation, and the lung and kidney biopsies helped connect it to a systemic disease. In Ben, the protein studies and tissue stain raised different questions about the circulating protein and what had deposited in the kidney. The faculty case identifies multiple myeloma with renal AL amyloidosis. To reach that conclusion independently, we would need amyloid typing and separate evidence meeting myeloma criteria.",
     "sources": [
       "MD3 REN 2 faculty teaching material · slides 1–4."
     ],
     "reviewDate": null
   },
-  "releaseStatus": "faculty-approved",
+  "releaseStatus": "phase-3a-review-pending",
   "encounters": [
     {
       "id": "week-06-patient-a",
@@ -46,7 +46,7 @@
       "sourceRefs": [
         "MD3 REN 2 faculty teaching material · slides 1–2."
       ],
-      "reviewStatus": "faculty-approved",
+      "reviewStatus": "phase-3a-review-pending",
       "clinical": {
         "mode": "clinical",
         "dialogue": {
@@ -453,7 +453,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-2-result-4",
@@ -463,7 +464,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-2-result-5",
@@ -518,7 +520,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-3-result-2",
@@ -832,7 +835,7 @@
           "presentation": "Acute hemoptysis, dyspnea, fever, hematuria, and crackles in a 40-year-old man.",
           "labs": "Creatinine 2.5 mg/dL with dysmorphic red cells and red cell casts. The c-ANCA pattern is positive, anti-GBM is negative, and C3 and C4 are within their intervals.",
           "criteria": "Integrate urine sediment, ANCA results, and tissue findings. Antigen-specific ANCA testing and kidney immunofluorescence are unavailable in this case.",
-          "treatment": "Prompt specialist-directed disease control for organ-threatening disease. The original slides mention steroids, cyclophosphamide, and plasma exchange. Confirm current indications before applying them.",
+          "treatment": "Organ-threatening disease requires urgent specialist care. Induction commonly combines rituximab or cyclophosphamide with glucocorticoids. Consider adjunctive plasma exchange selectively for severe kidney involvement (creatinine above 3.4 mg/dL, dialysis dependence or rapidly rising creatinine) or diffuse alveolar hemorrhage with hypoxemia. Hemoptysis alone does not establish that indication.",
           "takeaways": "An active sediment can localize the kidney component of pulmonary-renal disease.",
           "clinicalPearls": [
             "Crescents indicate severe glomerular injury and have multiple causes.",
@@ -843,7 +846,8 @@
             "specimen-2"
           ],
           "references": [
-            "MD3 REN 2 faculty teaching material · slides 1–2."
+            "MD3 REN 2 faculty teaching material · slides 1–2.",
+            "KDIGO 2024 Guideline for ANCA-Associated Vasculitis, corrected Practice Point 9.3.1.9."
           ]
         },
         "labNote": "The c-ANCA result reports a staining pattern. Antigen-specific PR3 and MPO results are unavailable.",
@@ -969,7 +973,7 @@
       "sourceRefs": [
         "MD3 REN 2 faculty teaching material · slides 3–4."
       ],
-      "reviewStatus": "faculty-approved",
+      "reviewStatus": "phase-3a-review-pending",
       "clinical": {
         "mode": "clinical",
         "dialogue": {
@@ -1362,7 +1366,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "urine-protein-creatinine-ratio",
@@ -1530,9 +1535,9 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Identify the Process Injuring the Glomerulus",
-          "prompt": "Ben has longstanding diabetes, a narrow M spike, and Congo red-positive birefringent glomerular deposits. Which diagnosis best fits the faculty case when you integrate the tracing and the tissue finding?",
+          "prompt": "Ben has diabetes, a narrow M spike, monoclonal urinary kappa light chains and Congo red-positive glomerular deposits with birefringence. Which assessment is best supported before deposit typing and marrow evaluation?",
           "objectives": [
-            "Use characteristic biopsy staining to discriminate renal AL amyloidosis from other causes of kidney disease in a patient with a monoclonal protein."
+            "Distinguish evidence for renal amyloid from evidence identifying its precursor and the underlying clone."
           ],
           "options": [
             {
@@ -1543,7 +1548,7 @@
             },
             {
               "id": "option-1",
-              "label": "Renal AL amyloidosis in the setting of multiple myeloma"
+              "label": "Renal amyloidosis with a monoclonal gammopathy, suspicious for AL"
             },
             {
               "id": "option-2",
@@ -1559,7 +1564,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The teaching case identifies myeloma with renal AL amyloidosis. The biopsy stain supports tissue amyloid, and the narrow M spike with monoclonal light-chain evidence raises suspicion for AL. To establish the diagnosis independently, type the amyloid and evaluate the clone against myeloma criteria.",
+          "explanation": "The biopsy establishes amyloid. The monoclonal protein raises suspicion for light-chain (AL) amyloidosis. Type the deposits and assess the plasma cell clone separately against myeloma criteria. The M spike and renal impairment alone cannot establish multiple myeloma.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1618,7 +1623,7 @@
             "id": "mechanism",
             "type": "sequence",
             "title": "From an Abnormal Plasma Cell to Proteinuria",
-            "prompt": "Order the steps connecting the plasma cell abnormality to protein loss through the glomerulus.",
+            "prompt": "If tissue typing confirms AL amyloidosis, how would the abnormal light chain lead to proteinuria? Put the steps in order.",
             "objectives": [
               "Connect a circulating monoclonal light chain to fibril deposition and altered glomerular barrier function."
             ],
@@ -1794,7 +1799,8 @@
             "specimen-3"
           ],
           "references": [
-            "MD3 REN 2 faculty teaching material · slides 3–4."
+            "MD3 REN 2 faculty teaching material · slides 3–4.",
+            "International Myeloma Working Group. Diagnostic criteria for multiple myeloma and systemic AL amyloidosis."
           ]
         },
         "labNote": "The referral dipsticks are undated. Interpret the serum free light-chain ratio using the kidney-adjusted reference interval.",

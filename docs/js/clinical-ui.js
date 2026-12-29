@@ -225,7 +225,7 @@ function specimenWorkspace(ctx) {
   const hotspots = imageTask?.interaction === "hotspot" && !ctx.progress.review[imageTask.id]?.correct
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, ctx.progress) && imageTask.options.some(({ id }) => id === marker.id))
     : [];
-  append(panel, picker, imageWorkstation(specimen, ctx.progress, hotspots, assessment?.choose));
+  append(panel, picker, imageWorkstation(specimen, ctx.progress, hotspots, assessment));
   if (imageTasks.length > 1) {
     const questions = element("div", "specimen-picker");
     for (const task of imageTasks) {

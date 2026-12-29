@@ -26,3 +26,41 @@ export function attachFieldChallenges(bundle, challenges = {}) {
   }
   return bundle;
 }
+
+// The published campaign has a required final question for every patient.
+// Isolate a failed chapter without hydrating its save against incomplete data.
+export async function loadPracticeCampaign(readJson, validateEpisode) {
+  const [catalog, challenges] = await Promise.all([
+    readJson("demo.json"),
+    readJson("field-challenges.json").catch(() => {
+      throw new Error("The Final Challenges could not load. Your saved progress is unchanged.");
+    }),
+  ]);
+  const files = episodeFiles(catalog);
+  const results = await Promise.allSettled(files.map(async (file) => {
+    const episode = await readJson(file);
+    if (episode.id + ".json" !== file) throw new Error("Unexpected chapter ID.");
+    attachFieldChallenges({ episodes: [episode] }, challenges);
+    validateEpisode(episode);
+    if (episode.encounters.some(({ clinical }) => clinical?.mode === "clinical" && !clinical.finalChallenge)) {
+      throw new Error("Missing Final Challenge.");
+    }
+    return episode;
+  }));
+  const episodes = [...catalog.episodes];
+  const unavailable = [];
+  for (const [index, result] of results.entries()) {
+    if (result.status === "fulfilled") {
+      episodes.push(result.value);
+      continue;
+    }
+    const slot = catalog.campaign.find((item) => item.episodeId + ".json" === files[index]);
+    if (!slot) throw result.reason;
+    unavailable.push(slot.slot);
+    Object.assign(slot, { status: "coming-soon", episodeId: null, unavailable: true });
+  }
+  if (unavailable.length && !episodes.length) {
+    throw new Error("The chapters or their Final Challenges could not load. Your saved progress is unchanged.");
+  }
+  return { ...catalog, episodes, unavailable };
+}

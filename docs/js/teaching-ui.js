@@ -185,7 +185,7 @@ export function masteryWorkspace(ctx) {
   const hotspots = specimen && task.interaction === "hotspot" && !feedback?.correct
     ? (specimen.hotspots ?? []).filter((marker) => eligible(marker, progress) && task.options.some(({ id }) => id === marker.id)) : [];
   append(panel, element("p", "assessment-type", "Question " + (index + 1) + " of " + order.length),
-    specimen && imageWorkstation(specimen, progress, hotspots, assessment.choose), assessment.node);
+    specimen && imageWorkstation(specimen, progress, hotspots, assessment), assessment.node);
   if (index < order.length - 1 && (feedback?.correct || task.optional)) {
     panel.append(teachingButton(feedback?.correct ? "Next question" : "Skip optional question",
       () => ctx.action("mastery-next", { id: task.id }), { className: "game-button amber-button", primary: feedback?.correct }));

@@ -111,3 +111,13 @@ Vital signs, exam details, and reference intervals include illustrative addition
 | Ben Jones | Creatinine, two undated dipstick grades, urine kappa finding, and tracing | Other numerical labs and paired repeat urine protein and albumin ratios. Estimated GFR comes from the chart creatinine. |
 | Jim Beam | Marked BUN and creatinine elevations, 1+ heme and protein, positive leukocyte esterase, negative nitrite, and urine white cells and casts | Numerical blood measurements and additional urinalysis details |
 | Fred Marcus | Stable graft function and microscopic hematuria without dysmorphic cells or red cell casts | Creatinine, estimated GFR, urine counts, albumin-to-creatinine ratio, and additional numerical labs |
+
+## Phase 3A · Clinical reasoning and safety
+
+The revised questions ask what a student can establish using the evidence available at that step. The Week 3, 6 and 7 debriefs retain the original case outcomes. The edits to five encounters (1B, 3B, 6A, 6B and 7B) are marked for faculty review. These references inform the revisions and do not represent a new faculty sign-off.
+
+- **Patricia.** [CDC guidance for complement inhibitor recipients](https://www.cdc.gov/meningococcal/hcp/clinical-guidance/complement-inhibitor.html) covers MenACWY and MenB vaccination, boosters and ongoing meningococcal risk.
+- **Grover.** [CDC malaria diagnosis guidance](https://www.cdc.gov/malaria/hcp/clinical-guidance/evaluation-and-diagnosis.html) distinguishes a preliminary smear sufficient to initiate treatment from subsequent determination of species and parasite density.
+- **Hans.** [KDIGO 2024 corrected induction algorithm and Practice Point 9.3.1.9](https://kdigo.org/wp-content/uploads/2024/01/KDIGO-2024-ANCA-Vasculitis-Guideline-Exec-Summary-Corrigendum.pdf) describes the separate indications to consider adjunctive plasma exchange.
+- **Ben.** [IMWG criteria](https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma) distinguish tissue amyloid, identification of the light-chain precursor and establishment of multiple myeloma.
+- **Fred.** [EAU renal cell carcinoma guidance, section 5.2](https://uroweb.org/guidelines/renal-cell-carcinoma/chapter/diagnostic-evaluation) addresses characterization of renal masses and limits of imaging.

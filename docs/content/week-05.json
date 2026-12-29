@@ -484,7 +484,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-2-result-5",
