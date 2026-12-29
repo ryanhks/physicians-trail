@@ -24,6 +24,10 @@
     "art": "examination-room"
   },
   "debrief": {
+    "comparison": {
+      "prompt": "Suppose Ogden had heavy proteinuria like Peter. Which result would still point toward impaired antibody production? What would you check to distinguish production from loss?",
+      "explanation": "Urinary loss could contribute to low antibody levels. Ogden’s very low B-cell count still points toward impaired production. Compare the quantitative immunoglobulins and B-cell count with the measured urine protein in each available record."
+    },
     "summary": "Ogden’s infections came back because his antibody defenses were weak. The missing gamma signal gave us a way to test that idea. Peter’s results called for two explanations. The kidney findings explain the protein leak, and the separate tissue field raises a question about an opportunistic infection.",
     "sources": [
       "MD3 HEM 4 faculty teaching material · slides 1–4."
@@ -732,6 +736,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "How could you account for Ogden’s infection history and his laboratory pattern together?",
           "id": "absent-gamma-signal",
           "activity": {
             "title": "Read the Missing Signal",
@@ -1527,6 +1532,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Can one process explain both of Peter’s tissue fields? State the limits of your interpretation.",
           "id": "renal-and-fungal-tracks",
           "activity": {
             "title": "Sort the Two Fields",

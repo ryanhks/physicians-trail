@@ -153,6 +153,13 @@ export function validateEpisode(episode, path = "episode") {
   }
   assert(isText(episode.transition), `${path}.transition`, "is required");
   assert(isObject(episode.debrief), `${path}.debrief`, "must be an object");
+  if (episode.debrief.comparison !== undefined) {
+    const { comparison } = episode.debrief;
+    assert(isObject(comparison), path + ".debrief.comparison", "must be an object");
+    for (const field of ["prompt", "explanation"]) {
+      assert(isText(comparison[field]), path + ".debrief.comparison." + field, "is required");
+    }
+  }
   assert(isText(episode.debrief.summary), `${path}.debrief.summary`, "is required");
   assert(Array.isArray(episode.debrief.sources), `${path}.debrief.sources`, "must be an array");
   assert(episode.debrief.reviewDate === null || isText(episode.debrief.reviewDate), `${path}.debrief.reviewDate`, "must be text or null");
@@ -160,6 +167,11 @@ export function validateEpisode(episode, path = "episode") {
   assert(Array.isArray(episode.encounters) && episode.encounters.length > 0, `${path}.encounters`, "needs at least one encounter");
   episode.encounters.forEach((item, index) => validateEncounter(item, `${path}.encounters[${index}]`));
   uniqueIds(episode.encounters, `${path}.encounters`);
+  const challengeCase = episode.debrief.comparison?.challengeCaseId;
+  if (challengeCase !== undefined) {
+    assert(episode.encounters.some(item => item.id === challengeCase),
+      path + ".debrief.comparison.challengeCaseId", "must reference a patient in this week");
+  }
   return episode;
 }
 

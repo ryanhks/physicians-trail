@@ -171,6 +171,8 @@ export class GameRenderer {
         const menuBottom = this.navigation?.bar.getBoundingClientRect().bottom ?? 0;
         if (bounds.top < menuBottom || bounds.bottom > window.innerHeight) target.scrollIntoView({ block: "start" });
       }
+    } else if (action.type === "CLINICAL" && action.kind === "stage-observation") {
+      this.focusEvidence(frame.querySelector("#handoff-heading"), "start");
     } else if (action.type === "CLINICAL" && action.kind === "submit") {
       frame.querySelector("[data-clinical-feedback]")?.focus();
     } else if (action.type === "CLINICAL" &&

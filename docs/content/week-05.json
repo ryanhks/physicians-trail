@@ -24,6 +24,11 @@
     "art": "examination-room"
   },
   "debrief": {
+    "comparison": {
+      "challengeCaseId": "week-05-patient-a",
+      "prompt": "If Malia’s urine microscopy showed 35 red cells per high-power field, as Eli’s did, how would you interpret her positive heme dipstick? With zero red cells, what helps distinguish myoglobin from hemoglobin?",
+      "explanation": "Intact red cells would support hematuria and could contribute to the heme signal. Muscle injury could still coexist. In Malia’s actual sample, the mismatch between dipstick and microscopy raises the question of pigment."
+    },
     "summary": "Start with what’s actually in the urine. Malia had a positive heme pad with no intact red cells, then developed evidence of tubular injury. Eli had intact red cells and two findings on imaging. His scan tells us what anatomy is there. His history still matters when deciding what caused the bleeding.",
     "sources": [
       "MD3 REN 1 faculty teaching material · slides 1–4."
@@ -875,6 +880,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "What best explains the change in Malia’s kidney function?",
           "id": "marathon-renal-trend",
           "mentor": {
             "speaker": "Dr. Limm-Chan",
@@ -1617,6 +1623,7 @@
           ]
         },
         "teachingSequence": {
+          "handoffPrompt": "Which uncertainty would you flag when handing off Eli’s case?",
           "id": "riding-trauma-anatomy",
           "mentor": {
             "speaker": "Dr. Limm-Chan",

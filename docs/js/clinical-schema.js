@@ -155,6 +155,7 @@ export function validateClinical(config, path, assert) {
     const teaching = config.teachingSequence;
     object(teaching, "teachingSequence");
     id(teaching.id, "teachingSequence.id");
+    optionalText(teaching.handoffPrompt, "teachingSequence.handoffPrompt");
     check((teaching.observation === undefined) !== (teaching.activity === undefined),
       "teachingSequence", "requires either an observation or a chart activity");
     if (teaching.activity !== undefined) {
