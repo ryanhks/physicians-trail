@@ -1,7 +1,8 @@
-import { GameEngine } from "./engine.js";
+import { append, button, element } from "./ui.js";
+import { GameEngine, validateEpisode } from "./engine.js";
 import { GameRenderer } from "./renderer.js?v=playtest";
 import { createStorage, STORAGE_KEY } from "./storage.js?v=playtest";
-import { attachFieldChallenges, loadGameContent } from "./content.js";
+import { loadPracticeCampaign } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
 import { GameAudio, loadAudioManifest } from "./audio.js";
 import { dispatchWithAudio } from "./audio-cues.js";
@@ -52,7 +53,7 @@ async function start() {
   const currentUrl = new URL(window.location.href);
   const requestedPlaytest = currentUrl.searchParams.get("playtest");
   const playtest = /^[a-z0-9-]{1,40}$/.test(requestedPlaytest ?? "") ? requestedPlaytest : null;
-  const content = loadGameContent(async (file) => {
+  const content = loadPracticeCampaign(async (file) => {
     const response = await fetch(new URL("../content/" + file, import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Couldn’t open " + file + " (" + response.status + ").");
     try {
@@ -60,20 +61,17 @@ async function start() {
     } catch {
       throw new Error("Invalid JSON in " + file + ".");
     }
-  });
-  const [bundle, chapterRelease, pilots, rankedProject] = await Promise.all([
+  }, validateEpisode);
+  const [bundle, chapterRelease, rankedProject] = await Promise.all([
     content, loadChapterRelease(new URL("../chapter-release.json", import.meta.url)),
-    fetch(new URL("../content/field-challenges.json", import.meta.url), { cache: "no-store" }).then(
-      (response) => response.ok ? response.json() : null,
-    ).catch(() => null),
     playtest ? null : loadRankedConfig(new URL("../ranked-config.json", import.meta.url)),
   ]);
-  attachFieldChallenges(bundle, pilots);
+  if (!chapterRelease) throw new Error("Chapter availability could not load. Your saved progress is unchanged.");
   const storage = createStorage(undefined, playtest ? STORAGE_KEY + ":playtest:" + playtest : STORAGE_KEY);
   const loaded = storage.load();
   const engine = new GameEngine(bundle, loaded.value, chapterRelease);
   const recovered = loaded.value && !Array.isArray(loaded.value.achievements) && engine.state.achievements.length
-    ? storage.save({ ...loaded.value, achievements: engine.state.achievements }) : loaded;
+    ? await storage.save({ ...loaded.value, achievements: engine.state.achievements }) : loaded;
   const manifestUrl = new URL("../assets/audio/manifest.json", import.meta.url);
   const audio = new GameAudio(manifestUrl);
   audio.setHidden(document.hidden);
@@ -100,7 +98,41 @@ async function start() {
     });
   }, { capture: true });
 
+  let conflict;
+  function pauseStaleTab() {
+    if (conflict) return;
+    conflict = element("dialog", "paper game-dialog");
+    conflict.setAttribute("aria-labelledby", "save-conflict");
+    const title = element("h2", "panel-title", "Progress changed in another tab");
+    title.id = "save-conflict";
+    append(conflict, title, element("p", "", "Saving has paused here to protect the latest progress. Reload to continue from the saved game."));
+    const progress = engine.clinicalProgress();
+    const notes = [progress?.differential, progress?.notes].filter(Boolean).join("\n\n");
+    if (notes) {
+      const copy = element("textarea", "trail-input");
+      copy.readOnly = true;
+      copy.value = notes;
+      copy.rows = 4;
+      conflict.append(append(element("label", "", "Copy any notes you want to keep before reloading."), copy));
+    }
+    const reload = button("Reload saved game", () => location.reload(), { className: "game-button amber-button" });
+    conflict.append(reload);
+    conflict.addEventListener("cancel", (event) => event.preventDefault());
+    root.append(conflict);
+    conflict.showModal();
+    reload.focus();
+  }
+
+  function checkOtherTab() {
+    if (storage.changed()) pauseStaleTab();
+  }
+  window.addEventListener("storage", (event) => {
+    if (event.key === storage.key || event.key === null) checkOtherTab();
+  });
+  window.addEventListener("pageshow", checkOtherTab);
+
   const handleAction = (action) => {
+    if (conflict || storage.changed()) return pauseStaleTab();
     if (action.type === "REQUEST_RESET") {
       const confirmed = globalThis.confirm(
         playtest ? "Clear saved progress for this playtest and return to the title screen?"
@@ -129,26 +161,38 @@ async function start() {
   }
   audio.onPreferencesChanged = () => renderer.syncAudioControls();
   void loadAudioManifest(manifestUrl).then((manifest) => audio.configure(manifest));
-  if (!chapterRelease) renderer.chapterReleaseWarning = "Chapter releases could not be loaded. Reload to try again.";
+  if (bundle.unavailable.length) {
+    renderer.chapterReleaseWarning = "Temporarily unavailable · Week " + bundle.unavailable.join(", ") +
+      ". Other chapters are still playable.";
+  }
   if (!recovered.ok) renderer.setStorageWarning(recovered.error);
 
   engine.subscribe((state, action) => {
-    const saved = action.type === "RESET" ? storage.clear() : storage.save(state);
-    renderer.setStorageWarning(saved.ok ? null : saved.error);
+    const pending = action.type === "RESET" ? storage.clear() : storage.save(state);
+    pending.then((saved) => {
+      if (saved.conflict) return pauseStaleTab();
+      renderer.setStorageWarning(saved.error);
+      if (!saved.ok) {
+        renderer.live.textContent = saved.error;
+        const main = root.querySelector("main");
+        if (!main.querySelector(".save-error")) main.prepend(element("p", "storage-warning save-error", saved.error));
+      }
+    });
     if (action.type === "CLINICAL" && action.kind === "edit-chart") return;
-    renderer.setNotice(action.type === "RESET" && !saved.ok ? saved.error : noticeFor(action, state, engine));
+    renderer.setNotice(noticeFor(action, state, engine));
     renderer.render(state, engine, action);
   });
 
   renderer.detour = "title";
   renderer.setNotice(loaded.value ? "Saved local progress restored." : "The Physician’s Trail is ready.");
   renderer.render(engine.state, engine);
+  if (recovered.conflict) return pauseStaleTab();
   if (renderer.rank.client?.savedSession()) void renderer.rank.perform(() => renderer.rank.refreshAccount());
   const chapter = requestedChapter(currentUrl);
   if (chapter) {
-    currentUrl.searchParams.delete("chapter");
-    window.history.replaceState(window.history.state, "", currentUrl);
     if (engine.canOpenEpisode(chapter)) {
+      currentUrl.searchParams.delete("chapter");
+      window.history.replaceState(window.history.state, "", currentUrl);
       if (engine.state.currentEpisodeId !== chapter || engine.state.screen !== "end") {
         renderer.openEpisode(chapter);
       } else {
@@ -162,9 +206,11 @@ async function start() {
   }
 
   document.addEventListener("keydown", (event) => {
-    if (event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (conflict || event.defaultPrevented || event.repeat || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
-    if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]")) return;
+    const markerToggle = target instanceof Element && target.closest(".image-workstation input[type=checkbox]");
+    if (target instanceof Element && target.closest("input, textarea, select, [contenteditable]") &&
+        !(markerToggle && /^[1-9]$/.test(event.key))) return;
     const shortcuts = root.querySelector("dialog[open]") ?? root;
 
     if (/^[1-9]$/.test(event.key)) {

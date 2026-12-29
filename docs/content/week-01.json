@@ -22,7 +22,7 @@
     "sources": [],
     "reviewDate": null
   },
-  "releaseStatus": "faculty-approved",
+  "releaseStatus": "phase-3a-review-pending",
   "encounters": [
     {
       "id": "week-01-patient-a",
@@ -1183,7 +1183,7 @@
         "portrait": "patient-02"
       },
       "sourceRefs": [],
-      "reviewStatus": "faculty-approved",
+      "reviewStatus": "phase-3a-review-pending",
       "clinical": {
         "mode": "clinical",
         "dialogue": {
@@ -2239,7 +2239,7 @@
               }
             ],
             "correct": "c5",
-            "explanation": "Eculizumab binds C5 and prevents its cleavage. Without C5b to initiate membrane attack complex assembly, susceptible red cells are less likely to lyse in the circulation.",
+            "explanation": "Eculizumab binds C5 and prevents its cleavage. Without C5b to initiate membrane attack complex assembly, susceptible red cells are less likely to lyse in the circulation. Loss of terminal complement activity also raises the risk of invasive meningococcal disease.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -2256,13 +2256,15 @@
           "treatment": "Specialist-directed complement inhibition and supportive care; assess thrombosis and infection risks.",
           "takeaways": "Morning urine is not required for diagnosis; morphology alone is not diagnostic.",
           "clinicalPearls": [
-            "Thrombosis is the leading cause of death for PNH. Consider pathologies like Budd-Chiari syndrome if a patient presents with abdominal pain."
+            "Thrombosis is the leading cause of death for PNH. Consider pathologies like Budd-Chiari syndrome if a patient presents with abdominal pain.",
+            "With C5 inhibition, give both MenACWY and MenB vaccines with recommended boosters. Protection remains incomplete. Fever or other symptoms of meningococcal disease warrant immediate assessment, even after vaccination."
           ],
           "specimenIds": [
             "smear"
           ],
           "references": [
-            "MD3 Hematology Week 1 teaching case, teaching slides 3–4."
+            "MD3 Hematology Week 1 teaching case, teaching slides 3–4.",
+            "CDC. Clinical Guidance for Managing Meningococcal Disease Risk in Patients Receiving Complement Inhibitor Therapy (2026)."
           ]
         },
         "teachingSequence": {

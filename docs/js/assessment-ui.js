@@ -2,6 +2,9 @@ import { isChoiceAssessment, normalizeResponse, remainingPracticeXp, taskFeedbac
 import { CHALLENGE_TYPES } from "./clinical-schema.js";
 import { append, button, distractorDetails, element, mentorHint, multilineText } from "./ui.js";
 
+// Keep unsubmitted responses across workspace switches only. A replay gets fresh progress.
+const drafts = new WeakMap();
+
 export function assessmentForm(task, progress, submit, { diagnosis = false, commitKey = 9, mentor } = {}) {
   const review = progress.review[task.id];
   const area = element("section", "assessment");
@@ -44,7 +47,8 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
 
   const multiple = task.type === "multi" || task.type === "sequence";
   const matching = task.type === "matching";
-  let response = review ? structuredClone(review.response)
+  const draft = drafts.get(progress);
+  let response = draft?.id === task.id ? draft.response : review ? structuredClone(review.response)
     : multiple ? [] : matching ? {} : null;
   const controls = element("div", "assessment-options");
   const buttons = new Map();
@@ -53,10 +57,23 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   selection.setAttribute("role", "status");
   const commit = button(diagnosis ? "Commit diagnosis" : "Submit response", () => {
     const answer = normalizeResponse(task, response);
-    if (answer !== null) submit(answer);
+    if (answer !== null) {
+      drafts.delete(progress);
+      submit(answer);
+    }
   }, { className: "game-button amber-button", shortcut: commitKey, primary: !diagnosis, focusKey: "commit-" + task.id });
 
+  // Each open specimen view mirrors the form's single source of truth.
+  const observers = new Set();
+  function observeSelection(listener) {
+    observers.add(listener);
+    listener(response);
+    return () => observers.delete(listener);
+  }
+
   function update() {
+    drafts.set(progress, { id: task.id, response });
+    for (const listener of observers) listener(response);
     for (const [id, control] of buttons) {
       const selected = multiple ? response.includes(id) : response === id;
       control.setAttribute("aria-pressed", String(selected));
@@ -116,5 +133,5 @@ export function assessmentForm(task, progress, submit, { diagnosis = false, comm
   append(area, append(element("div", "assessment-actions"), commit));
   if (task.hint) area.append(mentorHint(task.hint, mentor));
   update();
-  return { node: area, choose };
+  return { node: area, choose, observeSelection };
 }

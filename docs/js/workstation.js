@@ -20,7 +20,7 @@ function position(mark, { x, y }) {
   return mark;
 }
 
-function createViewport(specimen, progress, hotspots, choose, highlight) {
+function createViewport(specimen, progress, hotspots, assessment, highlight) {
   const viewport = element("div", "workstation-viewport");
   viewport.tabIndex = 0;
   viewport.setAttribute("role", "region");
@@ -49,6 +49,7 @@ function createViewport(specimen, progress, hotspots, choose, highlight) {
     x = clamp(x, Math.max(0, (layer.offsetWidth * zoom - viewport.clientWidth) / 2));
     y = clamp(y, Math.max(0, (layer.offsetHeight * zoom - viewport.clientHeight) / 2));
     layer.style.transform = "translate(" + x + "px," + y + "px) scale(" + zoom + ")";
+    layer.style.setProperty("--inverse-zoom", String(1 / zoom));
     viewport.classList.toggle("is-zoomed", zoom > 1);
     status.textContent = Math.round(zoom * 100) + "%";
     zoomOut.disabled = zoom === 1;
@@ -64,14 +65,30 @@ function createViewport(specimen, progress, hotspots, choose, highlight) {
   const controls = append(element("div", "workstation-controls"), zoomOut, status, zoomIn,
     button("Reset view", reset, { className: "game-button image-control" }));
 
-  for (const [index, marker] of hotspots.entries()) {
-    const target = button(String(index + 1), () => {
-      choose(marker.id);
-      for (const control of hotspotLayer.children) control.setAttribute("aria-pressed", String(control === target));
-    }, { className: "image-hotspot" });
-    target.setAttribute("aria-label", marker.label);
-    target.setAttribute("aria-pressed", "false");
-    hotspotLayer.append(position(target, marker));
+  let unsubscribe;
+  if (hotspots.length) {
+    for (const marker of hotspots) {
+      const number = specimen.hotspots.indexOf(marker) + 1;
+      const target = button(String(number), () => assessment.choose(marker.id), { className: "image-hotspot" });
+      target.dataset.optionId = marker.id;
+      target.dataset.shortcut = String(number);
+      target.dataset.side = marker.x < 0.4 ? "left" : "right";
+      target.setAttribute("aria-label", marker.label);
+      target.setAttribute("aria-keyshortcuts", String(number));
+      hotspotLayer.append(position(target, marker));
+    }
+    unsubscribe = assessment.observeSelection((selected) => {
+      for (const target of hotspotLayer.children) {
+        target.setAttribute("aria-pressed", String(target.dataset.optionId === selected));
+      }
+    });
+    const toggle = element("input");
+    toggle.type = "checkbox";
+    toggle.checked = true;
+    toggle.addEventListener("change", () => { hotspotLayer.hidden = !toggle.checked; });
+    controls.append(append(element("label", "annotation-control"), toggle, document.createTextNode("Show site markers")));
+    controls.append(append(element("details", "hint"), element("summary", "", "Read the field description"),
+      element("p", "", specimen.alt)));
   }
   const annotations = (specimen.annotations ?? []).filter((mark) => eligible(mark, progress));
   for (const mark of annotations) {
@@ -118,23 +135,24 @@ function createViewport(specimen, progress, hotspots, choose, highlight) {
     } else return;
     event.preventDefault();
   });
-  return { viewport: append(viewport, append(layer, image, hotspotLayer, marks), failure), controls };
+  return { viewport: append(viewport, append(layer, image, hotspotLayer, marks), failure), controls, unsubscribe };
 }
 
-export function imageWorkstation(specimen, progress, hotspots = [], choose = () => {}, highlight) {
+export function imageWorkstation(specimen, progress, hotspots = [], assessment, highlight) {
   const root = element("section", "image-workstation");
   const heading = element("h3", "panel-title", specimen.title);
-  const { viewport, controls } = createViewport(specimen, progress, hotspots, choose, highlight);
+  const { viewport, controls } = createViewport(specimen, progress, hotspots, assessment, highlight);
   const full = button("Full screen", () => {
     const dialog = element("dialog", "workstation-fullscreen");
     dialog.setAttribute("aria-label", specimen.title + ", full screen specimen");
-    const large = createViewport(specimen, progress, hotspots, choose, highlight);
+    const large = createViewport(specimen, progress, hotspots, assessment, highlight);
     const close = button("Close full screen", () => dialog.close(), { className: "game-button" });
     close.autofocus = true;
     append(dialog, append(element("header", "fullscreen-heading"), element("h2", "panel-title", specimen.title), close),
       large.viewport, large.controls, element("p", "workstation-instructions", panInstructions));
     dialog.addEventListener("close", () => {
       if (document.fullscreenElement === dialog) void document.exitFullscreen().catch(() => {});
+      large.unsubscribe?.();
       dialog.remove();
       full.focus();
     }, { once: true });

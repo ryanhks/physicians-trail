@@ -342,8 +342,10 @@ export function validateClinical(config, path, assert) {
       if (key === config.diagnosis.id && optionId !== task.correct) text(option.feedback, field + ".options." + optionId + ".feedback");
     }
     if (task.interaction === "hotspot") {
-      const markers = new Set((specimens.get(task.specimenId).hotspots ?? []).map((marker) => marker.id));
-      check([...options.keys()].every((optionId) => markers.has(optionId)), field + ".options", "hotspot options must match specimen hotspot IDs");
+      const markers = specimens.get(task.specimenId).hotspots ?? [];
+      check(task.options.length === markers.length && task.options.every((option, i) =>
+        option.id === markers[i].id && option.label === markers[i].label),
+        field + ".options", "hotspot IDs and labels must match the specimen in shortcut order");
     }
 
     if (task.type === "matching") {

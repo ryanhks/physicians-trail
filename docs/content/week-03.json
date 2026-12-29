@@ -24,13 +24,13 @@
     "art": "examination-room"
   },
   "debrief": {
-    "summary": "Alan’s smear showed cell fragments and small inclusions. The coagulation studies helped explain the fragments, and his surgical history explained the inclusions. Grover’s smear also showed two distinct clues. The structure inside a red cell changed the urgency of his travel workup. In the original case, Alan died before his ADAMTS13 result came back. The reported activity was above 40%.",
+    "summary": "Alan’s smear showed cell fragments and small inclusions. The coagulation studies helped explain the fragments, and his surgical history explained the inclusions. Grover’s smear also showed two distinct clues. The structure inside a red cell changed the urgency of his travel workup. In the original case, Alan died before his ADAMTS13 result came back. The reported activity was above 40%. Grover’s receiving laboratory confirmed P. falciparum at 1.2% parasitemia. The preliminary smear was enough to act while those details were pending.",
     "sources": [
       "MD3 HEM 3 faculty teaching material · slides 1–4."
     ],
     "reviewDate": null
   },
-  "releaseStatus": "faculty-approved",
+  "releaseStatus": "phase-3a-review-pending",
   "encounters": [
     {
       "id": "week-03-patient-a",
@@ -345,7 +345,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-1-result-6",
@@ -437,7 +438,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-3-result-3",
@@ -919,7 +921,7 @@
       "sourceRefs": [
         "MD3 HEM 3 faculty teaching material · slides 3–4."
       ],
-      "reviewStatus": "faculty-approved",
+      "reviewStatus": "phase-3a-review-pending",
       "clinical": {
         "mode": "clinical",
         "dialogue": {
@@ -1218,7 +1220,8 @@
             "unit": null,
             "reference": {
               "label": "Negative"
-            }
+            },
+            "flag": "normal"
           },
           {
             "id": "panel-2-result-3",
@@ -1473,7 +1476,7 @@
             "assetPath": "assets/specimens/week-03-b-1.jpg",
             "width": 964,
             "height": 582,
-            "alt": "Red cells with two pre-existing markers indicating different structures in the original field.",
+            "alt": "A thin blood film shows pink red cells. Site 1 contains a fine purple loop with a darker dot inside a red cell. Site 2 is a curved cell with tapered ends. Site 3 is a round red cell. Site 4 marks the paler center of a red cell.",
             "attribution": "MD3 HEM 3 faculty teaching material · slide 4. Reproduced with permission.",
             "hotspots": [
               {
@@ -1514,7 +1517,7 @@
           "options": [
             {
               "id": "option-1",
-              "label": "Falciparum malaria with sickle cell trait"
+              "label": "Suspected malaria with underlying sickle cell trait"
             },
             {
               "id": "option-2",
@@ -1536,7 +1539,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The intracellular ring and travel raise concern for falciparum malaria. Predominant HbA with about 39% HbS on prior fractionation supports sickle cell trait. The smear and the hemoglobin fractions address different questions.",
+          "explanation": "The fever, travel and intracellular ring raise urgent concern for malaria. Species and parasite density are pending. The predominance of HbA with about 39% HbS supports sickle cell trait, which can coexist with malaria.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1560,11 +1563,6 @@
             ],
             "options": [
               {
-                "id": "option-3",
-                "label": "Site 3",
-                "distractorExplanation": "This site marks a red cell without the characteristic intracellular ring that raises concern for malaria."
-              },
-              {
                 "id": "option-1",
                 "label": "Site 1"
               },
@@ -1572,6 +1570,11 @@
                 "id": "option-2",
                 "label": "Site 2",
                 "distractorExplanation": "The crescent-shaped red cell supports sickling morphology. The shape change does not explain fever after travel."
+              },
+              {
+                "id": "option-3",
+                "label": "Site 3",
+                "distractorExplanation": "This site marks a red cell without the characteristic intracellular ring that raises concern for malaria."
               },
               {
                 "id": "option-4",
@@ -1723,7 +1726,7 @@
               },
               {
                 "id": "option-1",
-                "label": "Arrange urgent evaluation with rapid access to malaria testing and start severity-guided treatment as indicated."
+                "label": "Arrange immediate hospital evaluation and begin treatment covering possible falciparum malaria while confirming species and severity."
               },
               {
                 "id": "option-2",
@@ -1738,7 +1741,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "Arrange immediate evaluation at a facility equipped to test for and treat malaria. Clinical appearance can change quickly, especially with falciparum malaria. A report of sickle cell trait does not rule out infection or severe disease.",
+            "explanation": "A concerning preliminary smear is enough to start treatment promptly. Assess severity and obtain expert microscopy in parallel. The receiving laboratory subsequently reports P. falciparum at 1.2% parasitemia.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1753,7 +1756,7 @@
           "presentation": "Fever, chills, abdominal pain, and dark urine after travel and a prior course of cefotetan.",
           "labs": "Smear shows an intraerythrocytic ring and a separate crescent-shaped red cell. A 3+ heme dipstick with 1 red cell per high-power field, low haptoglobin, and elevated LDH support hemoglobinuria in this case.",
           "criteria": "Confirm malaria urgently, using microscopy to identify the species and quantify infected red cells. The receiving lab confirms P. falciparum at 1.2% parasitemia. Prior fractionation shows predominantly HbA with 38.8% HbS, consistent with sickle cell trait.",
-          "treatment": "Severity-guided urgent treatment and assessment for complications. The slides ask about treatment but provide no regimen.",
+          "treatment": "Start urgent treatment covering possible falciparum malaria, assess severity and obtain expert microscopy. Adjust treatment to the species, exposure region and severity.",
           "takeaways": "An intraerythrocytic ring and a crescent-shaped erythrocyte support two distinct findings.",
           "clinicalPearls": [
             "Sickle cell trait does not rule out malaria.",
@@ -1763,7 +1766,8 @@
             "specimen-1"
           ],
           "references": [
-            "MD3 HEM 3 faculty teaching material · slides 3–4."
+            "MD3 HEM 3 faculty teaching material · slides 3–4.",
+            "CDC. Evaluation and Diagnosis of Malaria (2026)."
           ]
         },
         "teachingSequence": {

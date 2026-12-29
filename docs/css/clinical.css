@@ -113,7 +113,7 @@
 .lab-result td:nth-child(2) { font-variant-numeric: tabular-nums; }
 .lab-result td:nth-child(3) { white-space: nowrap; }
 .lab-flag { color: #36553c; font-size: 0.86rem; font-weight: 800; }
-.lab-flag[data-result-flag="pending"] { color: var(--soft-ink); }
+.lab-flag:is([data-result-flag="pending"], [data-result-flag="reported"]) { color: var(--soft-ink); }
 .lab-flag:is([data-result-flag="high"], [data-result-flag="low"], [data-result-flag="abnormal"]) {
   border-radius: 0.3rem;
   padding: 0.1rem 0.3rem;
@@ -172,20 +172,42 @@
 .diagnostic-image { width: 100%; height: auto; object-fit: contain; image-rendering: auto; transform: none; filter: none; }
 .diagnostic-hotspots, .diagnostic-annotations { position: absolute; inset: 0; pointer-events: none; }
 .image-hotspot {
+  --marker: #112f42;
+  --number: #fff7df;
   position: absolute;
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  transform: translate(-50%, -50%);
-  border: 2px solid #fff3d5;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  transform: translate(-50%, -50%) scale(var(--inverse-zoom, 1));
+  border: 2px solid var(--marker);
+  box-shadow: 0 0 0 1px white;
   border-radius: 50%;
-  background: #0c263be6;
-  color: #fff5d9;
-  font: bold 0.92rem/1 var(--body);
+  background: transparent;
   pointer-events: auto;
 }
-.image-hotspot[aria-pressed="true"] { background: #fbe19e; color: #172014; border-color: #213529; }
+.image-hotspot .button-label {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  background: var(--marker);
+  color: var(--number);
+  border: 1px solid white;
+  border-radius: 50%;
+  font: bold 14px/1 var(--body);
+}
+.image-hotspot[data-side="left"] .button-label { left: auto; right: 100%; }
+.image-hotspot[aria-pressed="true"] {
+  --marker: #ffdc77;
+  --number: #152e29;
+  box-shadow: 0 0 0 2px #152e29;
+}
+.image-hotspot[aria-pressed="true"] .button-label { border: 2px solid #152e29; }
+.image-hotspot:focus-visible { outline: 3px solid #15628e; outline-offset: 3px; }
 .image-annotation {
   position: absolute;
   max-width: 13rem;
