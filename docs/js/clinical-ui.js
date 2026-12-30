@@ -8,7 +8,7 @@ import { CHALLENGE_TYPES, CODEX_SECTIONS, INVESTIGATION_CATEGORIES } from "./cli
 import { labTables } from "./lab-results.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
 import { chartTeaching, guidedSpecimen, masteryWorkspace } from "./teaching-ui.js";
-import { imageWorkstation, specimenImage } from "./workstation.js";
+import { codexFigure, imageWorkstation } from "./workstation.js";
 
 function panelHeading(title) {
   const name = element("h2", "panel-title", title);
@@ -440,8 +440,7 @@ export function codexPanel(entries, close) {
     }
     const specimens = (codex.specimenIds ?? []).map((id) => config.specimens.find((item) => item.id === id));
     for (const specimen of specimens) {
-      details.append(append(element("figure", "codex-specimen"), specimenImage(specimen),
-        element("figcaption", "", specimen.title)));
+      details.append(codexFigure(specimen));
     }
     const refs = element("ul", "codex-references");
     for (const reference of codex.references) refs.append(multilineText("li", "", reference));

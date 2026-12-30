@@ -619,7 +619,7 @@
             "assetPath": "assets/specimens/week-07-a-1.jpg",
             "width": 560,
             "height": 360,
-            "alt": "Original answer-slide stained kidney field with inflammation between tubular profiles.",
+            "alt": "Many small, dark purple nuclei crowd the spaces between round and elongated pink tubules. Several tubule openings are still visible.",
             "attribution": "MD3 REN 3 faculty teaching material · slide 2. Reproduced with permission."
           },
           {
@@ -629,7 +629,7 @@
             "assetPath": "assets/specimens/week-07-a-2.jpg",
             "width": 560,
             "height": 360,
-            "alt": "Original answer-slide field with dark slender structures in stained tissue.",
+            "alt": "Thin, dark, branching lines extend among the orange-pink tissue profiles. Several red dots lie in a pale area near the center.",
             "attribution": "MD3 REN 3 faculty teaching material · slide 2. Reproduced with permission.",
             "requires": [
               "pass:diagnosis"
@@ -1492,7 +1492,7 @@
             "assetPath": "assets/specimens/week-07-b-1.jpg",
             "width": 308,
             "height": 242,
-            "alt": "Original coronal MR image of the abdomen and pelvis. Small edge overlays are part of the source image.",
+            "alt": "On the left of this coronal image, a kidney-shaped structure lies low near the pelvic brim. Its lower pole contains a round, lighter area with a dark rim.",
             "attribution": "MD3 REN 3 faculty teaching material · slide 3. Reproduced with permission."
           },
           {
@@ -1502,7 +1502,7 @@
             "assetPath": "assets/specimens/week-07-b-2.jpg",
             "width": 260,
             "height": 194,
-            "alt": "Original stained tissue field from the answer slide. Slide text does not specify stain, subtype, or stage.",
+            "alt": "Clusters of large cells with clear or pale interiors and round purple nuclei are separated by thin pink strands containing small red dots.",
             "attribution": "MD3 REN 3 faculty teaching material · slide 4. Reproduced with permission.",
             "requires": [
               "pass:diagnosis"

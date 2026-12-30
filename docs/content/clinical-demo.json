@@ -100,10 +100,10 @@
             "alt": "Color diagram showing three round fittings on a horizontal lantern assembly.",
             "attribution": "Original training illustration for The Physician’s Trail.",
             "hotspots": [
-              { "id": "left", "label": "Left fitting", "x": 0.222, "y": 0.505 },
-              { "id": "center", "label": "Center fitting", "x": 0.5, "y": 0.505 },
-              { "id": "right", "label": "Right fitting", "x": 0.778, "y": 0.505 },
-              { "id": "housing", "label": "Lower housing edge", "x": 0.5, "y": 0.71 }
+              { "id": "left", "label": "Left fitting", "description": "A continuous yellow ring surrounds a small green dot on the left.", "x": 0.222, "y": 0.505 },
+              { "id": "center", "label": "Center fitting", "description": "The middle yellow ring has a break on its lower right side.", "x": 0.5, "y": 0.505 },
+              { "id": "right", "label": "Right fitting", "description": "A continuous yellow ring surrounds a small green dot on the right.", "x": 0.778, "y": 0.505 },
+              { "id": "housing", "label": "Lower housing edge", "description": "A horizontal line runs beneath all three fittings.", "x": 0.5, "y": 0.71 }
             ],
             "annotations": [
               { "id": "gap", "label": "The center ring has an offset gap.", "x": 0.5, "y": 0.698, "requires": ["pass:locate-ring"] }

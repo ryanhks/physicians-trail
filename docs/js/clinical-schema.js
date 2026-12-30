@@ -303,6 +303,7 @@ export function validateClinical(config, path, assert) {
       for (const [markerId, marker] of markers) {
         const markerPath = field + "." + role + "." + markerId;
         text(marker.label, markerPath + ".label");
+        if (role === "hotspots") text(marker.description, markerPath + ".description");
         for (const axis of ["x", "y"]) {
           check(Number.isFinite(marker[axis]) && marker[axis] >= 0 && marker[axis] <= 1, markerPath + "." + axis, "must be a normalized coordinate from 0 to 1");
         }

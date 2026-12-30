@@ -58,3 +58,17 @@ Choose **Review missed questions** in the weekly debrief for that week's cases, 
 When authoring a choice, give each incorrect option a short `feedback` clue and a separate `distractorExplanation` for after success. Write objectives as skills. Keep numbered specimen sites in place and preserve option IDs when balancing walkthrough answer positions.
 
 Run `node --test scripts/phase-3*.test.js` and `node scripts/check-course-content.js`. For a manual check, miss a Mastery question, retry it and finish the week. Open review from the debrief, make a selection, switch questions and return. Confirm the draft survives. Retry, close, then reopen from the map. The original XP and first-attempt totals should be unchanged and the new session should start with no answers selected.
+
+## Phase 3E · Specimens and weekly links
+
+On the Island Map, **Current week** identifies the active case. Expand **Share a weekly chapter**, choose an available week and select **Copy link**. If the browser blocks clipboard access, copy the selected address manually. The link opens that week with the recipient’s regular local progress. To share a separate playtest, use the course director link above.
+
+In a specimen, expand **Read the image description** to inspect the field in words. For a small original, **Source size** limits the fitted view to the original width in CSS pixels. **Reset view** restores the fitted view. Focus the image and use + or − to zoom and arrow keys to pan. Tab through numbered sites or press the matching number. A failed image opens its description and offers **Retry image**.
+
+Run `node --test scripts/phase-3*.test.js` and `node scripts/check-course-content.js`. For browser regression checks, serve `docs/` and verify the following.
+
+1. In Week 3B, inspect the accessible descriptions of each site and corresponding answer with the disclosure closed. Check focus at maximum zoom and in full screen. Close full screen and check the answer descriptions again.
+2. Block the smear request. Choose a site, restore the connection and retry the image. The selection should remain intact without scoring an attempt.
+3. Open the map from an active case. Test the link picker with a locked week and clipboard access denied. Confirm the copied address omits the playtest ID, extra parameters and fragment.
+
+Keep the [specimen and faculty review register](CLINICAL_REFERENCES.md#specimen-and-faculty-review-register) current when replacing an image.

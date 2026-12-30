@@ -144,3 +144,52 @@ The clues direct learners back to findings in the original cases. The keyed answ
 - **Week 3** · See the DIC and malaria references above and the [Surviving Sepsis Campaign antibiotic timing framework](https://www.sccm.org/SCCM/media/SCCM/PDFs/SSC-Adult-Antibiotic-Timing-Framework-Infographic-2026.pdf).
 - **Week 4** · See the antibody deficiency reference above and [NIH guidance on cryptococcosis in people with HIV](https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis). The second field has no documented tissue source.
 - **Week 5** · [MSD Manual on urinary casts](https://www.msdmanuals.com/professional/multimedia/table/urinary-casts), [AAST consensus on rhabdomyolysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/) and [AUA urotrauma guideline](https://www.auanet.org/documents/Guidelines/PDF/Urotrauma-JU.pdf).
+
+## Specimen and faculty review register
+
+Technical review on 2026-12-29 covered the 26 clinical images, descriptions and source dimensions. The status and attribution columns reproduce the course metadata. A dash means the course has no recorded faculty review date. Enter a confirmed date in the weekly debrief and here when available. Keep supporting permission correspondence in the private course records.
+
+| Week | Release status in content | Faculty review date |
+| --- | --- | --- |
+| 1 | `phase-3a-review-pending` | — |
+| 2 | `faculty-approved` | — |
+| 3 | `phase-3a-review-pending` | — |
+| 4 | `faculty-approved` | — |
+| 5 | `faculty-approved` | — |
+| 6 | `phase-3a-review-pending` | — |
+| 7 | `phase-3a-review-pending` | — |
+
+### Image sources and permissions
+
+The Week 1A attribution names the source but has no permission statement. Confirm the scope of permission for public use against the original records. The other 25 attributions include a permission statement. These entries document existing credits and do not independently verify permission.
+
+The available MD3 teaching materials contained the same pixel dimensions for the Week 2B peripheral field, Week 5A sediment and Week 6A kidney field. If higher-resolution originals become available, verify the field, orientation, scale and permission, then update the file, dimensions, description and any marker coordinates together. Check the student view before and after feedback.
+
+| Encounter | Original | Pixels | Course attribution |
+| --- | --- | --- | --- |
+| 1A | [week-01-specimen-1.jpg](docs/assets/specimens/week-01-specimen-1.jpg) | 321 × 232 | Original microscopy image from MD3 Hematology Week 1, teaching slide 1. |
+| 1B | [week-01-specimen-2.png](docs/assets/specimens/week-01-specimen-2.png) | 410 × 262 | Original microscopy image from MD3 Hematology Week 1, teaching slide 3. Reproduced with permission. |
+| 2A | [week-02-a-1.jpg](docs/assets/specimens/week-02-a-1.jpg) | 227 × 140 | MD3 HEM 2 faculty teaching material · slide 1. Reproduced with permission. |
+| 2A | [week-02-a-2.jpg](docs/assets/specimens/week-02-a-2.jpg) | 212 × 173 | MD3 HEM 2 faculty teaching material · slide 2. Reproduced with permission. |
+| 2B | [week-02-b-1.jpg](docs/assets/specimens/week-02-b-1.jpg) | 188 × 170 | MD3 HEM 2 faculty teaching material · slide 3. Reproduced with permission. |
+| 2B | [week-02-b-2.jpg](docs/assets/specimens/week-02-b-2.jpg) | 640 × 489 | MD3 HEM 2 faculty teaching material · slide 3. Reproduced with permission. |
+| 3A | [week-03-a-1.jpg](docs/assets/specimens/week-03-a-1.jpg) | 520 × 347 | MD3 HEM 3 faculty teaching material · slide 1. Reproduced with permission. |
+| 3A | [week-03-a-2.jpg](docs/assets/specimens/week-03-a-2.jpg) | 838 × 607 | MD3 HEM 3 faculty teaching material · slide 1. Reproduced with permission. |
+| 3B | [week-03-b-1.jpg](docs/assets/specimens/week-03-b-1.jpg) | 964 × 582 | MD3 HEM 3 faculty teaching material · slide 4. Reproduced with permission. |
+| 4A | [week-04-a-1.png](docs/assets/specimens/week-04-a-1.png) | 1448 × 504 | MD3 HEM 4 faculty teaching material · slide 1. Reproduced with permission. |
+| 4B | [week-04-b-1.png](docs/assets/specimens/week-04-b-1.png) | 256 × 211 | MD3 HEM 4 faculty teaching material · slide 3. Reproduced with permission. |
+| 4B | [week-04-b-2.jpg](docs/assets/specimens/week-04-b-2.jpg) | 604 × 544 | MD3 HEM 4 faculty teaching material · slide 3. Reproduced with permission. |
+| 5A | [week-05-a-1.jpg](docs/assets/specimens/week-05-a-1.jpg) | 184 × 187 | MD3 REN 1 faculty teaching material · slide 1. Reproduced with permission. |
+| 5A | [week-05-a-2.jpg](docs/assets/specimens/week-05-a-2.jpg) | 137 × 133 | MD3 REN 1 faculty teaching material · slide 1. Reproduced with permission. |
+| 5B | [week-05-b-1.jpg](docs/assets/specimens/week-05-b-1.jpg) | 164 × 200 | MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission. |
+| 5B | [week-05-b-2.jpg](docs/assets/specimens/week-05-b-2.jpg) | 200 × 200 | MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission. |
+| 5B | [week-05-b-3.jpg](docs/assets/specimens/week-05-b-3.jpg) | 232 × 201 | MD3 REN 1 faculty teaching material · slide 4. Adjacent slide credit: Vernadeth B. Alarcón, PhD. Reproduced with permission. |
+| 6A | [week-06-a-1.jpg](docs/assets/specimens/week-06-a-1.jpg) | 300 × 225 | MD3 REN 2 faculty teaching material · slide 1. Reproduced with permission. |
+| 6A | [week-06-a-2.jpg](docs/assets/specimens/week-06-a-2.jpg) | 160 × 105 | MD3 REN 2 faculty teaching material · slide 2. Reproduced with permission. |
+| 6B | [week-06-b-1.jpg](docs/assets/specimens/week-06-b-1.jpg) | 445 × 390 | MD3 REN 2 faculty teaching material · slide 3. Reproduced with permission. |
+| 6B | [week-06-b-2.jpg](docs/assets/specimens/week-06-b-2.jpg) | 318 × 158 | MD3 REN 2 faculty teaching material · slide 3. Reproduced with permission. |
+| 6B | [week-06-b-3.jpg](docs/assets/specimens/week-06-b-3.jpg) | 225 × 273 | MD3 REN 2 faculty teaching material · slide 4. Reproduced with permission. |
+| 7A | [week-07-a-1.jpg](docs/assets/specimens/week-07-a-1.jpg) | 560 × 360 | MD3 REN 3 faculty teaching material · slide 2. Reproduced with permission. |
+| 7A | [week-07-a-2.jpg](docs/assets/specimens/week-07-a-2.jpg) | 560 × 360 | MD3 REN 3 faculty teaching material · slide 2. Reproduced with permission. |
+| 7B | [week-07-b-1.jpg](docs/assets/specimens/week-07-b-1.jpg) | 308 × 242 | MD3 REN 3 faculty teaching material · slide 3. Reproduced with permission. |
+| 7B | [week-07-b-2.jpg](docs/assets/specimens/week-07-b-2.jpg) | 260 × 194 | MD3 REN 3 faculty teaching material · slide 4. Reproduced with permission. |

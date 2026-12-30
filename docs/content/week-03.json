@@ -502,7 +502,7 @@
             "assetPath": "assets/specimens/week-03-a-1.jpg",
             "width": 520,
             "height": 347,
-            "alt": "Red cell field with several irregular red cell fragments.",
+            "alt": "Intact round red cells lie beside smaller angular pieces. Some are triangular and others have a curved edge with pointed ends.",
             "attribution": "MD3 HEM 3 faculty teaching material · slide 1. Reproduced with permission."
           },
           {
@@ -512,7 +512,7 @@
             "assetPath": "assets/specimens/week-03-a-2.jpg",
             "width": 838,
             "height": 607,
-            "alt": "Red cells with small dark round inclusions within some cells.",
+            "alt": "Several round pink cells each contain a single small, dark purple dot near one edge. Most cells have no such dot.",
             "attribution": "MD3 HEM 3 faculty teaching material · slide 1. Reproduced with permission."
           }
         ],
@@ -1487,32 +1487,36 @@
             "assetPath": "assets/specimens/week-03-b-1.jpg",
             "width": 964,
             "height": 582,
-            "alt": "A thin blood film shows pink red cells. Site 1 contains a fine purple loop with a darker dot inside a red cell. Site 2 is a curved cell with tapered ends. Site 3 is a round red cell. Site 4 marks the paler center of a red cell.",
+            "alt": "A thin blood film shows pink cells with pale centers. A black arrow and a triangular arrowhead point to different features on the left.",
             "attribution": "MD3 HEM 3 faculty teaching material · slide 4. Reproduced with permission.",
             "hotspots": [
               {
                 "id": "option-1",
                 "x": 0.336,
                 "y": 0.664,
-                "label": "Site 1"
+                "label": "Site 1",
+                "description": "Below the curved cell, the black arrow points to a fine purple loop with a darker dot inside a pink cell."
               },
               {
                 "id": "option-2",
                 "x": 0.307,
                 "y": 0.498,
-                "label": "Site 2"
+                "label": "Site 2",
+                "description": "Just under the triangular arrowhead, the cell curves in an arc and tapers at both ends."
               },
               {
                 "id": "option-3",
                 "x": 0.462,
                 "y": 0.541,
-                "label": "Site 3"
+                "label": "Site 3",
+                "description": "To the right of the curved cell is a round pink cell with a smooth outline."
               },
               {
                 "id": "option-4",
                 "x": 0.296,
                 "y": 0.174,
-                "label": "Site 4"
+                "label": "Site 4",
+                "description": "Above the arrowhead, the center of a round red cell is paler than its rim."
               }
             ]
           }
