@@ -1,6 +1,7 @@
 import { append, button, element } from "./ui.js";
 import { GameEngine, validateEpisode } from "./engine.js?v=3f";
-import { GameRenderer } from "./renderer.js?v=playtest";
+import { GameRenderer } from "./renderer.js?v=analytics1";
+import { createAnalytics } from "./analytics.js";
 import { createStorage, STORAGE_KEY } from "./storage.js?v=playtest";
 import { loadPracticeCampaign } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
@@ -132,6 +133,8 @@ async function start() {
   });
   window.addEventListener("pageshow", checkOtherTab);
 
+  const analytics = createAnalytics(currentUrl, rankedProject);
+  let resuming = false;
   const handleAction = (action) => {
     if (conflict || storage.changed()) return pauseStaleTab();
     if (action.type === "REQUEST_RESET") {
@@ -143,10 +146,12 @@ async function start() {
       engine.dispatch({ type: "RESET" });
       return;
     }
+    resuming = action.type === "START_EPISODE" && engine.canResumeEpisode(action.episodeId);
     dispatchWithAudio(engine, action, playCue);
   };
 
   renderer = new GameRenderer(root, handleAction, bundle, audio);
+  renderer.analytics = analytics;
   renderer.profileEnabled = true;
   renderer.playtest = Boolean(playtest);
   renderer.rank = new RankedDesk({ renderer, onNickname: (value) => handleAction({ type: "SET_NICKNAME", value }) });
@@ -169,6 +174,8 @@ async function start() {
   if (!recovered.ok) renderer.setStorageWarning(recovered.error);
 
   engine.subscribe((state, action) => {
+    analytics?.transition(action.type, action.kind, state.currentEpisodeId, state.encounterIndex,
+      state.screen, resuming, action.kind === "tab" ? action.id : undefined);
     const pending = action.type === "RESET" ? storage.clear() : storage.save(state);
     pending.then((saved) => {
       if (saved.conflict) return pauseStaleTab();

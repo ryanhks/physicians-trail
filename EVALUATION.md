@@ -31,7 +31,7 @@ Open **Learning & feedback** on the Island Map or in a weekly debrief. Students 
 1. Select the week and expand **Optional feedback**. Skip any prompt. Week 1 includes the smear task. Every week covers starting Mastery, resuming, the usefulness of reasoning explanations and clues, and one improvement priority.
 2. To include practice counts, check the separate box for that week. It is off by default and only appears when there are counts to share.
 3. Choose **Preview feedback**. Changing any response or the counts checkbox clears the previous preview. Choose **Download feedback** only if you want a local JSON copy. Switching weeks keeps drafts separate while the window is open. **Clear responses** resets the selected week. Closing the window discards all drafts.
-4. A download stays on the device until the student chooses to share or delete it. Closing the panel cannot delete an existing download. There is no in-game submission, automatic reporting, analytics service or instructor access to local saves.
+4. A download stays on the device until the student chooses to share or delete it. Closing the panel cannot delete an existing download. There is no in-game submission of feedback or instructor access to local saves. Separate [optional usage analytics](POSTHOG.md) exclude playtests and feedback data.
 
 The file contains a format version, week, practice or playtest mode, selected fixed responses and any explicitly included weekly counts. It excludes nicknames, identifiers, playtest labels, dates, URLs, device details, XP, individual question responses, notes and handoffs. File metadata and sharing channels may identify a sender. Counts or unusual response combinations may also be recognizable in a small group.
 
