@@ -84,13 +84,13 @@
 .chart-count { margin: 0.28rem 0; color: var(--soft-ink); font-size: 0.88rem; }
 .xp-total { margin: 0.35rem 0 0; font: bold 1.8rem/1.2 var(--display); color: #31543d; }
 .wide-dialog { width: min(calc(100% - 2rem), 47rem); }
-.game-dialog[open]:has(> .clinical-chart, > .missed-review) {
+.game-dialog[open]:has(> .clinical-chart, > .missed-review, > .learning-panel) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
 }
-.game-dialog > :is(.clinical-chart, .missed-review) { overflow-y: auto; padding: 0.35rem; overscroll-behavior: contain; }
-.game-dialog :is(.clinical-chart, .missed-review) + .close-button { position: static; align-self: flex-end; margin-top: 0.5rem; }
+.game-dialog > :is(.clinical-chart, .missed-review, .learning-panel) { overflow-y: auto; padding: 0.35rem; overscroll-behavior: contain; }
+.game-dialog :is(.clinical-chart, .missed-review, .learning-panel) + .close-button { position: static; align-self: flex-end; margin-top: 0.5rem; }
 .clinical-chart .notebook-heading { flex-wrap: wrap; }
 .chart-fields { display: grid; gap: 0.5rem; margin-bottom: 0.4rem; }
 .chart-field { display: grid; gap: 0.18rem; font-weight: 750; }
@@ -573,3 +573,47 @@ button.case-task:hover, .case-next:hover, .case-shortcut:hover { background: #3a
 .review-content .teaching-evidence { margin-block: 0.5rem; box-shadow: none; }
 .review-content .assessment-feedback { scroll-margin-top: 0.65rem; }
 .review-answer { padding-inline-start: 1.4rem; margin: 0.45rem 0; }
+
+/* Practice progress and voluntary feedback share the existing paper dialog. */
+.learning-panel { min-width: 0; overflow-wrap: anywhere; }
+.learning-total { margin: 0.45rem 0; color: #284a32; font-weight: 750; }
+.learning-panel h3 { margin: 1rem 0 0; font: bold 1.35rem/1.25 var(--display); }
+.learning-panel h4 { margin: 0.75rem 0 0.4rem; font-size: 1rem; }
+.learning-panel :is(select, button) { min-height: 2.75rem; text-overflow: ellipsis; }
+.learning-bar {
+  display: flex;
+  height: 0.8rem;
+  overflow: hidden;
+  border-radius: 0.2rem;
+  outline: 1px solid #846a42;
+  margin: 0.65rem 1px;
+}
+.learning-first { background: #29583d; }
+.learning-retry { background: #266f83; }
+.learning-open { background: #ac4b23; }
+.learning-prior { background: #59436b; }
+.learning-new { background: #e0c796; }
+.learning-legend { display: grid; gap: 0.25rem 1.2rem; margin: 0.55rem 0; }
+.learning-legend div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; }
+.learning-legend dt { display: flex; align-items: baseline; gap: 0.45rem; }
+.learning-legend dt span { flex: 0 0 0.7rem; height: 0.7rem; border-radius: 0.12rem; }
+.learning-legend dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+.learning-skills { border-block: 1px solid #b89a68; }
+.learning-skills .learning-breakdown { padding-bottom: 0.4rem; }
+.learning-panel summary { padding: 0.7rem 0; font-weight: 750; cursor: pointer; color: #284a32; }
+.learning-comparison { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.5rem; margin-bottom: 0.7rem; }
+.learning-comparison progress { width: 100%; accent-color: #29583d; }
+.learning-comparison p { grid-column: 1 / -1; }
+.learning-final { margin: 0.75rem 0 0; font-weight: 700; }
+.learning-feedback { margin: 0.85rem 0 0.25rem; padding-inline: 0.75rem; border: 1px solid #998054; border-radius: 0.35rem; background: #fff6df; }
+.learning-feedback p { margin: 0 0 0.65rem; }
+.feedback-field { display: grid; gap: 0.3rem; margin-top: 0.85rem; font-weight: 700; }
+.feedback-field select { font-weight: 400; }
+.feedback-counts { display: flex; align-items: flex-start; gap: 0.55rem; margin-top: 1rem; }
+.feedback-counts input { margin: 0.15rem 0; flex: 0 0 1.15rem; height: 1.15rem; }
+.feedback-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block: 1rem; }
+.feedback-preview:not(:empty) { margin-bottom: 0.9rem; }
+.feedback-preview pre { background: #f6e7c6; padding: 0.6rem; white-space: pre-wrap; font-size: 0.88rem; }
+@media (min-width: 42rem) {
+  .learning-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

@@ -42,7 +42,34 @@ async function play(page, url, released) {
   await screen("campaign");
   assert.equal(await page.locator(".waypoint-button").count(), 7);
   assert.equal(await page.locator(".waypoint-button.is-available").count(), released.length);
+  const learning = page.locator('[data-focus-key="learning"]');
+  assert.equal(await learning.count(), released.length ? 1 : 0);
   if (!released.length) return;
+
+  // Feedback stays outside the save, even after preview and download.
+  const saved = () => page.evaluate(async () => {
+    const key = "physicians-trail-progress";
+    await navigator.locks.request(key, () => {});
+    return localStorage.getItem(key);
+  });
+  const before = await saved();
+  await learning.click();
+  const weeks = page.locator(".learning-panel > label select option");
+  assert.deepEqual(await weeks.evaluateAll(nodes => nodes.map(node => node.value)), released);
+  await page.locator(".learning-feedback summary").click();
+  await page.locator(".learning-feedback select").first().selectOption({ index: 1 });
+  await page.getByRole("button", { name: "Preview feedback" }).click();
+  const preview = await page.locator(".feedback-preview pre").textContent();
+  const record = JSON.parse(preview);
+  assert.deepEqual(Object.keys(record).sort(), ["feedback", "format", "mode", "week"]);
+  assert.equal(record.week, Number(released[0].slice(-2)));
+  const pending = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download feedback" }).click();
+  const download = await pending;
+  assert.equal(await readFile(await download.path(), "utf8"), preview);
+  await page.keyboard.press("Escape");
+  await page.locator(".learning-panel").waitFor({ state: "detached" });
+  assert.equal(await saved(), before);
 
   await page.locator(".chapter-links summary").click();
   const options = page.locator(".chapter-links option");

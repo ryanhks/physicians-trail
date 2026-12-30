@@ -16,8 +16,8 @@ const supportFiles = [
   "setup/RANKED_PLAY.md", "setup/clinical-episode.schema.json", "setup/supabase/202612030001_ranked_trail.sql",
   ...[
     "achievements", "app", "art", "assessment-ui", "audio", "audio-cues", "chapter-release",
-    "clinical-engine", "clinical-review", "clinical-schema", "clinical-ui", "content", "engine",
-    "lab-results", "milestone-ui", "missed-review", "notebook", "profile", "ranked-client",
+    "clinical-engine", "clinical-review", "clinical-schema", "clinical-ui", "content", "engine", "evaluation",
+    "lab-results", "learning-ui", "milestone-ui", "missed-review", "notebook", "profile", "ranked-client",
     "ranked-ui", "renderer", "state", "storage", "teaching-ui", "ui", "workstation",
   ].map(name => "js/" + name + ".js"),
 ];
