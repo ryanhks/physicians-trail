@@ -149,7 +149,10 @@ html:has(.masthead-collapsible) { scroll-padding-top: 2.45rem; }
 .game-main { flex: 1; padding-block: 1.1rem 0.8rem; }
 .analytics-choice { min-inline-size: 0; margin: 0 0 1rem; }
 .analytics-choice legend { background: #243d32; color: white; border-radius: 0.3rem; padding: 0.25rem 0.6rem; }
-.analytics-choice p { margin: 0 0 0.6rem; }
+.analytics-choice p { margin: 0; }
+.analytics-details { margin-bottom: 0.45rem; }
+.analytics-details summary { padding-block: 0.6rem; cursor: pointer; font-weight: 700; }
+.analytics-details p { margin: 0 0 0.6rem; }
 .game-main:focus:not(:focus-visible) { outline: none; }
 .page-heading { margin-bottom: 1rem; }
 .eyebrow {

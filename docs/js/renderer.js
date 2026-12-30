@@ -468,9 +468,14 @@ export class GameRenderer {
       if (!settings) actions.append(button("No thanks", () => choose(false)));
     };
     update();
+    const details = append(element("details", "analytics-details"),
+      element("summary", "", "What gets shared?"),
+      element("p", "", "PostHog receives a random browser ID, times, week and case milestones, and tool use including missed-question review. It receives your IP address and is set to discard it. We exclude nicknames, notes, handoffs, answers, scores and feedback."),
+      element("p", "", "Your choice applies to this browser. Turn analytics off in Settings to stop future sharing. Earlier events remain."));
+    details.open = settings;
     return append(panel, legend,
-      element("p", "", "Help the course team improve the game. PostHog receives a random browser ID, times, week and case milestones, and tool use including missed-question review. Requests expose your IP address. No nickname, notes, answers, scores or feedback are sent."),
-      element("p", "", "Play either way. Your choice applies to this browser. Turn it off in Settings to stop future sharing. Earlier events remain."),
+      element("p", "", "Share game milestones and tool use with the course team through PostHog? You can play either way."),
+      details,
       actions, status);
   }
 

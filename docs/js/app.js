@@ -1,7 +1,7 @@
 import { append, button, element } from "./ui.js";
 import { GameEngine, validateEpisode } from "./engine.js?v=3f";
-import { GameRenderer } from "./renderer.js?v=analytics1";
-import { createAnalytics } from "./analytics.js";
+import { GameRenderer } from "./renderer.js?v=analytics2";
+import { createAnalytics, loadAnalyticsConfig } from "./analytics.js?v=2";
 import { createStorage, STORAGE_KEY } from "./storage.js?v=playtest";
 import { loadPracticeCampaign } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
@@ -64,9 +64,10 @@ async function start() {
       throw new Error("Invalid JSON in " + file + ".");
     }
   }, validateEpisode);
-  const [bundle, chapterRelease, rankedProject] = await Promise.all([
+  const [bundle, chapterRelease, rankedProject, analyticsConfig] = await Promise.all([
     content, loadChapterRelease(new URL("../chapter-release.json", import.meta.url)),
     playtest ? null : loadRankedConfig(new URL("../ranked-config.json", import.meta.url)),
+    loadAnalyticsConfig(currentUrl),
   ]);
   if (!chapterRelease) throw new Error("Chapter availability could not load. Your saved progress is unchanged.");
   const storage = createStorage(undefined, playtest ? STORAGE_KEY + ":playtest:" + playtest : STORAGE_KEY);
@@ -133,7 +134,7 @@ async function start() {
   });
   window.addEventListener("pageshow", checkOtherTab);
 
-  const analytics = createAnalytics(currentUrl, rankedProject);
+  const analytics = createAnalytics(currentUrl, rankedProject, analyticsConfig);
   let resuming = false;
   const handleAction = (action) => {
     if (conflict || storage.changed()) return pauseStaleTab();

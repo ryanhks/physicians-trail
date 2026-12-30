@@ -1,18 +1,22 @@
 # The Physician’s Trail | Optional usage analytics
 
-The default build is off. The game loads no PostHog script and sends no data to PostHog until configured and explicitly allowed in that browser. All seven chapters work without opting in. Learning & feedback remains a separate local export.
+The [production game](https://ryanhks.github.io/physicians-trail/) offers optional analytics. The game loads no PostHog script. Only **Allow analytics** starts sharing future events from that browser. **No thanks** remembers the decision. Players can also skip the choice, play all seven chapters and change the setting later. Learning & feedback remains a separate local export.
 
-## Course setup
+## Deployment and verification
 
-1. Check the [UH third-party tool guidance](https://www.uhonline.hawaii.edu/uhoic/resources-page/instructional-online-tools/) and confirm the course's process for student notice, access, retention and deletion. Use the data for course improvement. Limit access to the course team and avoid reporting small groups.
-2. Create a dedicated [PostHog project](https://posthog.com/docs/settings/projects) for the game. Set its time zone to Pacific/Honolulu. Under Settings → Project → General, discard IP data. Also disable GeoIP enrichment under Transformations. Keep autocapture, heatmaps and session replay off. Skip the generic tracking snippet. See [PostHog data controls](https://posthog.com/docs/privacy/data-collection).
-3. Use only the public project token beginning with `phc_` and its matching region (`us` or `eu`). Never put a personal API key or project secret in this public repository. The public token allows submissions from outside the game. Treat these figures as estimates.
-4. For a pre-release check, use a local browser override of `docs/js/analytics.js` on the production URL in an isolated browser with fictional progress. Change the config to enabled with a separate test project's region and public token in the override only. Use the ordinary game URL. A playtest link always suppresses analytics. Check [Activity → Live](https://posthog.com/docs/activity) and the browser Network panel. Decline first, then opt in from Settings, play a case, withdraw, and confirm that only events during opt-in arrived. Verify the payload and check for unexpected location data. Remove the override.
-5. To launch, review the production config in `docs/js/analytics.js` with the course team. Set the token and region and change enabled to true. Run `node --test` and `node scripts/build-pages.js --smoke` before deployment. After publishing, verify the ordinary game and a playtest link in fresh browsers. Revert to the disabled config to stop collection on reload. Existing open pages retain their loaded code.
+1. Keep the course team’s student notice, access, retention and deletion procedures current. Check the [UH third-party tool guidance](https://www.uhonline.hawaii.edu/uhoic/resources-page/instructional-online-tools/). Avoid reporting small groups.
+2. Use the dedicated US project with Pacific/Honolulu time. Keep IP discarding on and GeoIP enrichment, autocapture, heatmaps and session replay off. See [PostHog data controls](https://posthog.com/docs/privacy/data-collection).
+3. The production settings in `docs/posthog-config.json` contain only the enable flag, the region and the public write-only project token. Never commit a personal API key or project secret. Anyone can submit events with the public token, so treat the counts as estimates.
+4. Run `node --test` and `node scripts/build-pages.js --smoke` before deployment. Local, preview and playtest URLs skip analytics. In automated production simulations, intercept requests before navigation and keep synthetic events out of the live project.
+5. After GitHub Pages updates, open the regular URL in a fresh browser. Decline and open the Notebook. Check the network panel for zero requests to PostHog. With an authorized tester using fictional progress, opt in through Settings, then open the Notebook again. Check [Activity → Live](https://posthog.com/docs/activity) for `trail_feature_opened` with `feature=notebook`. Verify that no IP, location or private gameplay fields are present. This one real tool open will count in the dashboard. Turn analytics off in Settings and check that subsequent opens produce no requests. A course director playtest link must stay silent even after a regular-game opt-in.
+
+## Turning analytics off for the site
+
+Replace the entire contents of `docs/posthog-config.json` with `{"enabled":false}` and publish. The game reads the same-origin configuration on each eligible page load. Missing, malformed, blocked or timed-out settings leave analytics off. Already open pages keep their loaded settings until reload. Disabling the site configuration does not erase prior choices or events. Restoring the same configuration honors an earlier browser choice.
 
 ## Dashboard
 
-Create a private MD3 dashboard and use **Add insight** for each chart. Use unique browsers unless counting repeat actions. Start with a seven-day window for a chapter due that week. Allow the full window before interpreting abandonment.
+The MD3 dashboard shows 60 days of activity. Overall charts cover all seven chapters. The detailed funnels focus on Week 1 and the return for Week 2. To inspect another chapter, duplicate a funnel and update the week filters on every step. Use unique browsers unless counting repeat actions. Start with a seven-day window for a chapter due that week. Allow the full window before interpreting abandonment.
 
 | Question | PostHog insight |
 | --- | --- |
