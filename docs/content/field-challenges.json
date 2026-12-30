@@ -28,7 +28,7 @@
   },
   "week-02": {
     "week-02-patient-a": {
-      "id": "placeholder-challenge",
+      "id": "anc-among-blasts",
       "prompt": "A different child with ALL has a white cell count of 16,000/µL. The differential shows 80% lymphoblasts and 3% neutrophils. Why shouldn’t the high white count reassure you about his ability to fight bacteria?",
       "choices": [
         {"id": "alternative", "label": "The neutrophil count is about 12,800/µL because lymphoblasts count toward the ANC.", "distractorExplanation": "The ANC includes neutrophils, not lymphoblasts. Use 3% of the total white cell count."},
@@ -40,7 +40,7 @@
       "explanation": "Multiply the total white count by the neutrophil fraction. Three percent of 16,000 is 480 neutrophils/µL. A high total can hide a shortage of functional neutrophils when most of the counted cells are blasts."
     },
     "week-02-patient-b": {
-      "id": "placeholder-challenge",
+      "id": "spontaneous-tumor-lysis",
       "prompt": "Another patient with newly diagnosed AML develops a rising creatinine before any leukemia treatment. Which additional trend points most strongly to rapid breakdown of leukemia cells?",
       "choices": [
         {"id": "first-result", "label": "Urea rises and urine becomes more concentrated after two days of poor intake.", "distractorExplanation": "This could support a fall in kidney perfusion after poor intake. It does not show widespread release of material from leukemia cells."},
@@ -54,7 +54,7 @@
   },
   "week-03": {
     "week-03-patient-a": {
-      "id": "placeholder-challenge",
+      "id": "adamts13-microthrombi",
       "prompt": "Another patient has schistocytes and severe thrombocytopenia. PT and aPTT are normal, and ADAMTS13 activity is 4%. ADAMTS13 normally trims long strands of von Willebrand factor that bind platelets. Which process best fits this pattern?",
       "choices": [
         {"id": "link-evidence", "label": "Platelet-rich microthrombi form because the long strands persist."},
@@ -66,7 +66,7 @@
       "explanation": "Severe ADAMTS13 deficiency allows unusually large von Willebrand factor strands to accumulate and recruit platelets into small-vessel clots. Red cells can fragment as they pass through. This pattern favors thrombotic thrombocytopenic purpura (TTP), whereas Alan’s prolonged clotting times supported consumption in DIC."
     },
     "week-03-patient-b": {
-      "id": "placeholder-challenge",
+      "id": "repeat-malaria-smears",
       "prompt": "Another volunteer with sickle cell trait develops fever and chills after returning from a malaria-endemic area. The first thick and thin blood smears are negative, but the exposure and symptoms still raise concern. What would address the limitation of that first sample?",
       "choices": [
         {"id": "ignore-discrepancies", "label": "Measure malaria antibodies to determine whether parasites are currently circulating.", "distractorExplanation": "Antibodies can reflect past exposure. They do not demonstrate current parasitemia."},
@@ -80,7 +80,7 @@
   },
   "week-04": {
     "week-04-patient-a": {
-      "id": "placeholder-challenge",
+      "id": "maternal-igg-transfer",
       "prompt": "Ogden’s family asks about a newborn boy who is also at risk for X-linked agammaglobulinemia. His total IgG is within range, but flow cytometry shows very few B cells. How can both results be true?",
       "choices": [
         {"id": "alternative", "label": "Placental transfer brings enough maternal B cells into the infant’s blood to maintain IgG production.", "distractorExplanation": "Maternal IgG itself crosses the placenta. The infant’s low B-cell count still reflects impaired B-cell development."},
@@ -92,7 +92,7 @@
       "explanation": "Maternal IgG crosses the placenta and can temporarily mask the infant’s inability to make enough antibody. Flow cytometry counts the infant’s B cells directly, so the low B-cell count remains an important clue even with a normal total IgG early in life."
     },
     "week-04-patient-b": {
-      "id": "placeholder-challenge",
+      "id": "viral-and-renal-response",
       "prompt": "A patient with biopsy-confirmed HIV-associated nephropathy returns after starting HIV treatment. HIV RNA is now undetectable, but creatinine remains elevated and urine protein remains high. How should you interpret the follow-up?",
       "choices": [
         {"id": "link-evidence", "label": "HIV is suppressed in plasma. The kidney findings still need separate follow-up."},
@@ -106,7 +106,7 @@
   },
   "week-05": {
     "week-05-patient-a": {
-      "id": "placeholder-challenge",
+      "id": "source-of-pigmenturia",
       "prompt": "The marathon runner and a patient with intravascular hemolysis both have dark urine, a strongly positive dipstick for blood, and no red cells on microscopy. Which paired results would help identify where each pigment came from?",
       "choices": [
         {"id": "first-result", "label": "Concentrated urine in the runner and a larger creatinine rise in the other patient.", "distractorExplanation": "These describe concentration and kidney function. They do not distinguish myoglobin from free hemoglobin."},
@@ -118,7 +118,7 @@
       "explanation": "The dipstick detects heme in both myoglobin and hemoglobin. A very high creatine kinase points to skeletal muscle injury. Falling hemoglobin with low haptoglobin points to red cell destruction and release of hemoglobin into plasma."
     },
     "week-05-patient-b": {
-      "id": "placeholder-challenge",
+      "id": "infected-obstruction",
       "prompt": "A different patient with a horseshoe kidney has a ureteral stone with hydronephrosis above it. He develops rigors and fever and his blood pressure falls. Which feature changes the priority compared with an incidental stone?",
       "choices": [
         {"id": "first-result", "label": "The fused kidney changes the priority to correcting its anatomy before addressing the stone.", "distractorExplanation": "The fused anatomy matters for planning access. It does not supersede treatment of infection and obstruction."},
@@ -132,7 +132,7 @@
   },
   "week-06": {
     "week-06-patient-a": {
-      "id": "placeholder-challenge",
+      "id": "recurrent-glomerular-inflammation",
       "prompt": "Months after treatment for GPA, a patient’s creatinine and urine sediment had normalized. Which new change would make you most concerned that glomerular inflammation has returned?",
       "choices": [
         {"id": "alternative", "label": "Urine protein increases while creatinine stays at baseline and the sediment remains bland.", "distractorExplanation": "Proteinuria merits follow-up and can reflect prior injury. A creatinine rise with newly active sediment is a stronger signal of glomerular inflammation."},
@@ -144,7 +144,7 @@
       "explanation": "A new rise in creatinine with red cell casts raises concern for renewed glomerular injury and warrants evaluation. An ANCA rise can signal higher relapse risk, but does not establish a flare on its own. The combination of changing kidney function and active sediment is more informative."
     },
     "week-06-patient-b": {
-      "id": "placeholder-challenge",
+      "id": "nonalbumin-proteinuria",
       "prompt": "A second patient with a monoclonal protein has a spot urine protein-to-creatinine ratio of 3.5 g/g and an albumin-to-creatinine ratio of 0.20 g/g from the same sample. What does the difference suggest?",
       "choices": [
         {"id": "ignore-discrepancies", "label": "The difference is explained by urine dilution because one measurement is corrected for creatinine.", "distractorExplanation": "Both ratios are indexed to creatinine and come from the same sample, so dilution does not explain their difference."},
@@ -158,7 +158,7 @@
   },
   "week-07": {
     "week-07-patient-a": {
-      "id": "placeholder-challenge",
+      "id": "early-leptospirosis-testing",
       "prompt": "After cleaning a flooded building, a patient develops fever, severe calf pain, and jaundice. On day three of symptoms the first leptospirosis antibody test is negative. Which next sample best addresses the timing of that result?",
       "choices": [
         {"id": "ignore-discrepancies", "label": "A second antibody sample today because a negative result this early is generally a collection error.", "distractorExplanation": "An early antibody result can be negative because the immune response has not yet reached a detectable level."},
@@ -170,7 +170,7 @@
       "explanation": "It can take several days for antibodies to reach detectable levels. Whole-blood PCR is helpful in the first week, and later serology can detect a developing response. Urine PCR tends to be more useful after the first week."
     },
     "week-07-patient-b": {
-      "id": "placeholder-challenge",
+      "id": "graft-nephron-preservation",
       "prompt": "A transplant recipient with stable creatinine has a small, solid enhancing mass near the outer edge of the graft. Which feature matters most when considering whether part of the kidney could be preserved?",
       "choices": [
         {"id": "link-evidence", "label": "Whether imaging shows a localized tumor that can be removed while preserving functioning graft tissue."},

@@ -212,6 +212,33 @@ function optionIsCorrect(challenge, optionId) {
   return challenge.type !== "sequence" && challenge.correct === optionId;
 }
 
+// Weeks 2–7 originally shared one Final Challenge ID. Both the save key
+// and the replacement ID must match before carrying over a locked answer.
+const renamedFinals = Object.freeze({
+  "week-02:week-02-patient-a": "anc-among-blasts",
+  "week-02:week-02-patient-b": "spontaneous-tumor-lysis",
+  "week-03:week-03-patient-a": "adamts13-microthrombi",
+  "week-03:week-03-patient-b": "repeat-malaria-smears",
+  "week-04:week-04-patient-a": "maternal-igg-transfer",
+  "week-04:week-04-patient-b": "viral-and-renal-response",
+  "week-05:week-05-patient-a": "source-of-pigmenturia",
+  "week-05:week-05-patient-b": "infected-obstruction",
+  "week-06:week-06-patient-a": "recurrent-glomerular-inflammation",
+  "week-06:week-06-patient-b": "nonalbumin-proteinuria",
+  "week-07:week-07-patient-a": "early-leptospirosis-testing",
+  "week-07:week-07-patient-b": "graft-nephron-preservation"
+});
+
+function restoreCase(config, saved, key) {
+  const final = saved?.finalChallenge;
+  if (final?.id === "placeholder-challenge" && config.finalChallenge &&
+      renamedFinals[key] === config.finalChallenge.id) {
+    // Restore through normal grading so unknown choices and saved XP are never trusted.
+    saved = { ...saved, finalChallenge: { ...final, id: config.finalChallenge.id } };
+  }
+  return restoreClinicalProgress(config, saved);
+}
+
 export class GameEngine {
   constructor(bundle, persistedState = null, chapterRelease = null) {
     this.bundle = validateContentBundle(bundle);
@@ -254,7 +281,7 @@ export class GameEngine {
       for (const encounter of episode.encounters) {
         const key = encounterKey(episode.id, encounter.id);
         if (encounter.clinical && Object.hasOwn(saved, key)) {
-          this.state.clinical[key] = restoreClinicalProgress(encounter.clinical, saved[key]);
+          this.state.clinical[key] = restoreCase(encounter.clinical, saved[key], key);
         }
       }
     }

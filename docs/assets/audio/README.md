@@ -1,6 +1,6 @@
 # Audio setup for The Physician’s Trail
 
-The game ships with every audio slot disabled. The **Audio** button in the navigation bar enables or mutes playback. **Settings → Audio** contains independent music and sound effects volume sliders. Preferences are saved in this browser separately from trail progress. On a return visit, the browser may require a click or a keyboard action before playing audio.
+The practice game enables music, lab results and XP sounds. The island map and encounters share one track so moving between them keeps the playback position. The **Audio** button in the navigation bar enables or mutes playback. **Settings → Audio** contains independent music and sound effects volume sliders. Preferences are saved in this browser separately from trail progress. On a return visit, the browser may require a click or a keyboard action before playing audio.
 
 ## Add audio through GitHub
 
@@ -10,7 +10,7 @@ The game ships with every audio slot disabled. The **Audio** button in the navig
 
 Use a filename such as `island-map.mp3`. The manifest expects a filename with an extension, without a folder, URL, or query string. Filenames can contain letters, numbers, periods, underscores, and hyphens and must begin with a letter or number. Match capitalization exactly. An absent slot or a slot with `"enabled": false` stays silent.
 
-This example enables the island map track. Leave the other entries in the manifest as they are.
+To give the map its own music, upload a separate track and change its slot as shown below. Leave the other entries in the manifest as they are.
 
 ```json
 "island-map": {
@@ -22,7 +22,7 @@ This example enables the island map track. Leave the other entries in the manife
 | Manifest group | Slot | Suggested file | When it plays |
 | --- | --- | --- | --- |
 | `music` | `main-menu` | `main-menu.mp3` | Main menu |
-| `music` | `island-map` | `island-map.mp3` | Island map and waypoint exploration |
+| `music` | `island-map` | `clinical-encounter.mp3` | Island map and waypoint exploration |
 | `music` | `clinical-encounter` | `clinical-encounter.mp3` | Episode introductions, encounters, feedback, and patient transitions |
 | `music` | `chapter-complete` | `chapter-complete.mp3` | Episode debrief and completion screen |
 | `effects` | `ui-click` | `ui-click.mp3` | Standard button or disclosure interactions |
@@ -43,8 +43,8 @@ MP3 is the recommended format for broad browser support. The manifest also accep
 
 ## Defaults and replacements
 
-In the manifest’s `defaults` object, set `musicVolume` and `effectsVolume` to numbers from `0` (silent) to `1` (full). The initial defaults are `0.4` and `0.65`. Players’ saved slider values take precedence, and new players start muted.
+In the manifest’s `defaults` object, set `musicVolume` and `effectsVolume` to numbers from `0` (silent) to `1` (full). The initial defaults are `0.4` and `0.65`. New players start with audio on. The player’s saved mute setting and slider values take precedence on return visits.
 
 To replace a track, upload a new file, update the slot’s `file`, and commit. A new filename such as `island-map-v2.mp3` avoids a browser or CDN serving an older copy. You can also set `enabled` to `false` without deleting the file. These edits take effect on the next page load after Pages deploys them and require no application rebuild. Missing or unsupported files stay silent for that page load. Reload after correcting a filename or upload.
 
-The build creates the deployment manifest only if it is absent and retains uploaded audio files in the two audio folders. If you upload the entire `docs/` folder from a separate local copy, keep the GitHub copies of the manifest and audio files or sync them into that workspace first.
+The public practice build checks the manifest and requires every enabled file. Remove unused tracks when replacing them or keep them assigned to a disabled slot. The separate authoring build retains uploaded audio files in the two audio folders. If you upload the entire `docs/` folder from a separate local copy, keep the GitHub copies of the manifest and audio files or sync them into that workspace first.

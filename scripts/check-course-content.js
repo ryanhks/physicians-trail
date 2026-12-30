@@ -3,10 +3,13 @@ import { readFile } from "node:fs/promises";
 import { assessments, isChoiceAssessment } from "../docs/js/clinical-engine.js";
 import { attachFieldChallenges, loadGameContent } from "../docs/js/content.js";
 import { validateContentBundle, validateEpisode } from "../docs/js/engine.js";
+import { checkFinals } from "./practice-pages.js";
 
 const read = async (name) => JSON.parse(await readFile(new URL("../docs/content/" + name, import.meta.url), "utf8"));
 const bundle = await loadGameContent(read);
-validateContentBundle(attachFieldChallenges(bundle, await read("field-challenges.json")));
+const book = await read("field-challenges.json");
+validateContentBundle(attachFieldChallenges(bundle, book));
+checkFinals(bundle, book);
 const training = validateEpisode(await read("clinical-demo.json"));
 
 const historyCategories = new Set(["intake", "present", "past", "medication", "family", "social"]);

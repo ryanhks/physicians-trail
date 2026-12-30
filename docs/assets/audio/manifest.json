@@ -10,7 +10,7 @@
     },
     "island-map": {
       "enabled": true,
-      "file": "island-map.mp3"
+      "file": "clinical-encounter.mp3"
     },
     "clinical-encounter": {
       "enabled": true,
