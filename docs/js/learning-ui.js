@@ -148,7 +148,7 @@ export function learningPanel(weeks, selected, playtest) {
   update();
   return append(element("section", "learning-panel"), title,
     element("p", "learning-total", completed + " of " + total + " cases complete across open weeks"),
-    element("p", "muted-copy", (playtest ? "Playtest" : "Practice") + " progress in this browser. Nothing is shared automatically."),
+    element("p", "muted-copy", (playtest ? "Playtest" : "Practice") + " progress in this browser. Feedback files are never sent automatically."),
     weeks.length > 1 && weeks.some(week => attempted(week.mastery)) && courseSummary(weeks),
     append(element("label", "feedback-field"), "Review a week", picker), content);
 }

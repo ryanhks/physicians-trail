@@ -252,6 +252,9 @@ export class GameRenderer {
   }
 
   show(view) {
+    if (this.canResume && view === this.state.screen && this.detour) {
+      this.analytics?.resume(this.state.currentEpisodeId);
+    }
     this.detour = view === this.state.screen ? null : view;
     this.render(this.state, this.engine, { type: "NAVIGATE" });
   }
@@ -437,10 +440,45 @@ export class GameRenderer {
     return settings;
   }
 
+  analyticsControls(settings = false) {
+    if (!this.analytics || (!settings && this.analytics.choice !== null)) return null;
+    const panel = element("fieldset", settings ? "audio-settings" : "paper analytics-choice");
+    const legend = element("legend");
+    const actions = element("div", "scale-buttons");
+    const status = element("span");
+    status.setAttribute("role", "status");
+    const update = () => {
+      const active = this.analytics.choice === true;
+      legend.textContent = "Optional usage analytics · " + (active ? "On" : "Off");
+      const choose = (allow) => {
+        const saved = this.analytics.choose(allow);
+        status.textContent = saved ? "Usage analytics " + (allow ? "on." : "off.")
+          : "Analytics paused here. Could not save your choice. Clear site data to remove a previous choice and saved game.";
+        if (settings) {
+          this.frame.querySelector(".analytics-choice")?.remove();
+          update();
+          actions.firstElementChild.focus();
+        } else {
+          panel.replaceChildren(status);
+          panel.tabIndex = -1;
+          panel.focus({ preventScroll: true });
+        }
+      };
+      actions.replaceChildren(button(active ? "Turn off analytics" : "Allow analytics", () => choose(!active)));
+      if (!settings) actions.append(button("No thanks", () => choose(false)));
+    };
+    update();
+    return append(panel, legend,
+      element("p", "", "Help the course team improve the game. PostHog receives a random browser ID, times, week and case milestones, and tool use including missed-question review. Requests expose your IP address. No nickname, notes, answers, scores or feedback are sent."),
+      element("p", "", "Play either way. Your choice applies to this browser. Turn it off in Settings to stop future sharing. Earlier events remain."),
+      actions, status);
+  }
+
   renderMain() {
     const main = element("main", "game-main");
     main.id = "game-main";
     main.tabIndex = -1;
+    if (["title", "welcome", "campaign"].includes(this.screen)) append(main, this.analyticsControls());
     if (this.storageWarning) main.append(element("p", "storage-warning", this.storageWarning));
     if (this.chapterReleaseWarning) main.append(append(element("div", "storage-warning"),
       element("p", "", this.chapterReleaseWarning), button("Retry loading", () => window.location.reload())));
@@ -774,7 +812,7 @@ export class GameRenderer {
   }
 
   renderFooter() {
-    const saveLabel = this.playtest ? "Playtest progress stays on this device" : "Progress stays on this device";
+    const saveLabel = this.playtest ? "Playtest progress stays on this device" : "Game saves stay on this device";
     return append(element("footer", "game-footer"),
       element("span", "", "Number keys to choose · Enter to continue"),
       append(element("span", "save-status"), artImage("save", { className: "ui-icon", eager: true }),
@@ -806,6 +844,7 @@ export class GameRenderer {
 
   openDialog(kind) {
     if (!this.dialog.open) this.dialogOpener = document.activeElement;
+    this.analytics?.feature(kind);
     this.dialogKind = kind;
     this.dialog.classList.toggle("wide-dialog", kind === "missed" || kind === "learning" || kind === "codex" || kind.startsWith("ranked") || (kind === "notebook" && Boolean(this.clinicalContext())));
     this.renderDialog();
@@ -906,7 +945,7 @@ export class GameRenderer {
     });
     animation.setAttribute("aria-pressed", String(animated));
     this.dialog.replaceChildren(title, textSize, scales, append(element("div", "animation-setting"), animation));
-    append(this.dialog, this.renderAudioSettings(), append(element("div", "dialog-actions"),
+    append(this.dialog, this.renderAudioSettings(), this.analyticsControls(true), append(element("div", "dialog-actions"),
       button("Reset progress", () => this.onAction({ type: "REQUEST_RESET" }), { className: "game-button reset-button" }),
       close,
     ));

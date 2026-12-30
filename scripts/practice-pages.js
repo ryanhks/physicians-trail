@@ -15,7 +15,7 @@ const supportFiles = [
   "assets/audio/manifest.json", "assets/audio/README.md", "assets/art/portraits/staff/attending.png",
   "setup/RANKED_PLAY.md", "setup/clinical-episode.schema.json", "setup/supabase/202612030001_ranked_trail.sql",
   ...[
-    "achievements", "app", "art", "assessment-ui", "audio", "audio-cues", "chapter-release",
+    "achievements", "analytics", "app", "art", "assessment-ui", "audio", "audio-cues", "chapter-release",
     "clinical-engine", "clinical-review", "clinical-schema", "clinical-ui", "content", "engine", "evaluation",
     "lab-results", "learning-ui", "milestone-ui", "missed-review", "notebook", "profile", "ranked-client",
     "ranked-ui", "renderer", "state", "storage", "teaching-ui", "ui", "workstation",

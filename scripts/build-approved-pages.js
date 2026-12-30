@@ -21,6 +21,7 @@ const runtimeFiles = [
   ...Object.values(ACHIEVEMENT_ART),
   "css/game.css",
   "css/clinical.css",
+  "js/analytics.js",
   "js/app.js",
   "js/art.js",
   "js/audio.js",
