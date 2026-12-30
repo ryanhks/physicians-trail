@@ -1,5 +1,5 @@
 import { append, button, element } from "./ui.js";
-import { GameEngine, validateEpisode } from "./engine.js";
+import { GameEngine, validateEpisode } from "./engine.js?v=3f";
 import { GameRenderer } from "./renderer.js?v=playtest";
 import { createStorage, STORAGE_KEY } from "./storage.js?v=playtest";
 import { loadPracticeCampaign } from "./content.js";

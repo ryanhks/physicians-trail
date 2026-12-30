@@ -48,7 +48,7 @@ export class GameAudio {
     this.preferences = { muted: false };
     try {
       const saved = JSON.parse(storage?.getItem(STORAGE_KEY) ?? "null");
-      if (saved?.muted === false) this.preferences.muted = false;
+      if (typeof saved?.muted === "boolean") this.preferences.muted = saved.muted;
       for (const name of volumes) {
         if (validVolume(saved?.[name])) this.preferences[name] = saved[name];
       }

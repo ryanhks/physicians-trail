@@ -1,6 +1,41 @@
 # physicians-trail
 An interactive hematology and nephrology clinical adventure for medical students.
 
+## Phase 3F · Reproduce the public practice build
+
+GitHub Pages serves `docs/` directly. This checkout contains the practice game and its public answer keys. Keep student records, private seeds and development credentials outside it.
+
+From a clean checkout with Node 22.12+ run the following commands. The tests and packaging step use only Node.
+
+```sh
+node --test
+node scripts/build-pages.js
+```
+
+The build runs the course validator, checks the seven weekly files and 14 required Final Challenges, verifies the release flags, artwork, specimens and enabled audio, and requires ranked play to be disabled. It rejects unexpected files and symbolic links in the practice tree. On success it prints the path to a new temporary directory containing a byte-checked copy. You can serve that folder over local HTTP and remove it after review. The command leaves `docs/` unchanged.
+
+### Browser smoke test
+
+With Playwright and Chromium installed, run `node scripts/build-pages.js --smoke`. For a fresh local setup, use the following commands.
+
+```sh
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+node scripts/build-pages.js --smoke
+```
+
+Set `CHROMIUM_PATH` to use an existing Chromium executable. The test serves a fresh copy on loopback under `/physicians-trail/` and uses a disposable browser profile. It checks onboarding and released waypoints. If a week is open, it enters the first available case and checks that Lab resumes after reload. The test removes its temporary copy on exit. No deployment or database is involved.
+
+### Existing progress
+
+Weeks 2–7 now have distinct Final Challenge IDs. An older locked response is recognized only for the matching week, patient and replacement question. The game grades the stored choice with the existing answer key, keeps the lock on replay and writes the canonical ID on the next normal save. A temporarily unavailable chapter keeps its original data until it loads. Preserve these IDs and choice IDs during copy edits.
+
+### Separate authoring workspace
+
+The original release builder is preserved in `scripts/build-approved-pages.js`. When `public/`, `ASSET_MANIFEST.json` and `release-approvals.json` are present, the standard build command routes to that builder, which checks approval records and writes `docs/`. A partial authoring workspace fails the build. Keep the private sources, root clinical schema, artwork, ranked seed tools and approval records together in that workspace. Sync reviewed changes back to the authoring sources before regenerating a release.
+
+A public package verifies the committed practice material without granting faculty approval or changing release flags. See the [review register](CLINICAL_REFERENCES.md#specimen-and-faculty-review-register) for the recorded status.
+
 ## Playtesting with a fresh save
 
 Share the [course director playtest link](https://ryanhks.github.io/physicians-trail/?playtest=course-directors). It starts a new local save on the first visit and resumes that save on later visits. The regular game link keeps each player’s existing progress. For another fresh round, use an unused `playtest` value such as `course-directors-round-2`.

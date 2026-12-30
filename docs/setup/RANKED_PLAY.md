@@ -1,6 +1,6 @@
 # Ranked play development setup
 
-The Pages build starts in practice mode. New players meet Dr. Horio and choose a nickname. Returning players select **Continue** to reopen their saved trail. **Player Record** contains the nickname and, when configured, ranked scoring controls. The [Achievements view](ACHIEVEMENTS.md) is available with or without ranking and uses local gameplay records.
+The Pages build starts in practice mode. New players meet Dr. Horio and choose a nickname. Returning players select **Continue** to reopen their saved trail. **Player Record** contains the nickname and, when configured, ranked scoring controls. The Achievements view is available with or without ranking and uses local gameplay records.
 
 Ranked play uses the existing clinical questions and immediate teaching feedback. Supabase scores the first answer submitted for each question in the current playthrough using the original question weights. Practice retries can clear requirements for clinical progression. If a case has a final Challenge, its first server-accepted answer is locked before the ranked debrief. A wrong Challenge adds zero XP. Base XP, Challenge XP, and total XP are shown separately. A finished ranked case remains replayable in practice; old browser-only work is never automatically added to the standings.
 
@@ -43,17 +43,17 @@ where cohort_id = 'dev-pilot' and unit_id = 'week-01';
 }
 ```
 
-The Pages build preserves this config if it exists. For the localhost test, serve `docs/` as static files. The separate faculty preview intentionally uses practice mode. Seed any other week with the same command using its `week-0N` ID, and enable it only when available for that cohort. Increment the revision argument for changed scoring definitions. Existing started attempts retain the definition and point weights captured when they began. Coordinate question edits with instructors before starting a new cohort.
+The full authoring build preserves this config if it exists. The public practice check requires a file containing only `{"enabled": false}`. Keep any development configuration in a separate development copy. For the localhost test, serve `docs/` as static files. The separate faculty preview intentionally uses practice mode. Seed any other week with the same command using its `week-0N` ID, and enable it only when available for that cohort. Increment the revision argument for changed scoring definitions. Existing started attempts retain the definition and point weights captured when they began. Coordinate question edits with instructors before starting a new cohort.
 
 Supabase documentation covers [passwordless sign-in](https://supabase.com/docs/guides/auth/auth-email-passwordless) and [row-level security](https://supabase.com/docs/guides/database/postgres/row-level-security).
 
 ## Author a final Challenge
 
-Add an optional `clinical.finalChallenge` with an independent lowercase `id`, `prompt`, two to eight `choices` (each with an `id` and `label`), `correct` set to a choice ID, and an `explanation`. Set `bonusXp` to an integer from 0 to 1,000 to override the default of 20% of that encounter’s base XP cap, rounded to the nearest integer. Mark core questions with `mechanism: true` to include them in Mechanism Mastery. Existing sequence tasks count by default. Use `mechanism: false` for sequences that do not test mechanism. See the [episode schema](clinical-episode.schema.json).
+The practice campaign requires exactly one Final Challenge per encounter in `docs/content/field-challenges.json`. Use a unique, stable lowercase `id`, `prompt`, two to eight `choices` (each with an `id` and `label`), `correct` set to a choice ID, and an `explanation`. Set `bonusXp` to an integer from 0 to 1,000 to override the default of 20% of that encounter’s base XP cap, rounded to the nearest integer. Mark core questions with `mechanism: true` to include them in Mechanism Mastery. Existing sequence tasks count by default. Use `mechanism: false` for sequences that do not test mechanism. See the [episode schema](clinical-episode.schema.json).
 
 The site loads `docs/content/field-challenges.json` alongside the cases. Week 1, Patient A asks students to interpret a G6PD activity assay during hemolysis. [Clinical source](https://ashpublications.org/blood/article-pdf/35/1/90/754438/90.pdf#page=1). When you edit an approved source case itself, follow the existing faculty release process. Regenerate the development scoring definitions after edits to scored questions.
 
-To edit a Challenge, find its week and patient ID and update the `prompt`, `choices`, `correct`, and `explanation`. Keep `correct` equal to one of the choice IDs. Omit `bonusXp` to use the default bonus. GitHub Pages picks up edits after deployment. Keep the same edits in `public/content/field-challenges.json` before rebuilding locally so they carry forward.
+To edit a Challenge, find its week and patient ID and update the `prompt`, `choices`, `correct`, and `explanation`. Keep `correct` equal to one of the choice IDs. Omit `bonusXp` to use the default bonus. GitHub Pages picks up edits after deployment. In the separate authoring workspace, keep the same edits in `public/content/field-challenges.json` before generating an approved release. Preserve choice IDs and check existing locked answers before changing scoring.
 
 The student-facing achievements use the browser's save. Ranked submissions are independent of the badge list.
 
@@ -68,4 +68,4 @@ The student-facing achievements use the browser's save. Ranked submissions are i
 
 Older local saves have no stored first answers. Students can continue those saves for practice, then start a fresh playthrough of the case if they want to submit ranked score. Before locking, an unsubmitted Challenge answer may need to be reselected on refresh. Accepted answers are retained by Supabase across devices.
 
-The workspace checks are `node --test` and `node scripts/build-pages.js`. A disposable local database check is also available as `node scripts/check-ranked-db.js PATH_TO_PGLITE_DIST_INDEX_JS`. It runs the migration and generated seed in an in-memory PostgreSQL instance with test roles. Complete the hosted checks above in the development project to verify real email delivery, Supabase integration, and concurrent requests in separate database connections.
+The public practice checks are `node --test` and `node scripts/build-pages.js`. In the full authoring workspace only, a disposable local database check is available as `node scripts/check-ranked-db.js PATH_TO_PGLITE_DIST_INDEX_JS`. It runs the migration and generated seed in an in-memory PostgreSQL instance with test roles. Complete the hosted checks above in the development project to verify real email delivery, Supabase integration, and concurrent requests in separate database connections.
