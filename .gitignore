@@ -1,1 +1,4 @@
 /node_modules/
+
+# Feedback downloads belong outside the public checkout.
+trail-week-*-feedback*.json

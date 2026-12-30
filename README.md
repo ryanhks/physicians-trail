@@ -1,6 +1,12 @@
 # physicians-trail
 An interactive hematology and nephrology clinical adventure for medical students.
 
+## Phase 3G · Learning and educational evaluation
+
+Choose **Learning & feedback** on the Island Map or during a weekly debrief. Compare open weeks and inspect Mastery results by skill, including first tries, corrections and outstanding items. Final Challenges are counted separately. This view reads existing local progress without changing scores or saving new tracking events.
+
+Optional weekly feedback is previewed and downloaded locally. Practice counts require a separate choice. No responses are sent to a server. See the [MD3 pilot guide](EVALUATION.md) for the Week 1 observation plan, student instructions, privacy boundaries and offline reporting with `node scripts/feedback-report.js PRIVATE_FOLDER`.
+
 ## Phase 3F · Reproduce the public practice build
 
 GitHub Pages serves `docs/` directly. This checkout contains the practice game and its public answer keys. Keep student records, private seeds and development credentials outside it.
@@ -24,7 +30,7 @@ npx playwright install chromium
 node scripts/build-pages.js --smoke
 ```
 
-Set `CHROMIUM_PATH` to use an existing Chromium executable. The test serves a fresh copy on loopback under `/physicians-trail/` and uses a disposable browser profile. It checks onboarding and released waypoints. If a week is open, it enters the first available case and checks that Lab resumes after reload. The test removes its temporary copy on exit. No deployment or database is involved.
+Set `CHROMIUM_PATH` to use an existing Chromium executable. The test serves a fresh copy on loopback under `/physicians-trail/` and uses a disposable browser profile. It checks onboarding and released waypoints, then verifies a feedback download against the preview and checks the save for changes when a week is open. If a week is open, it enters the first available case and checks that Lab resumes after reload. The test removes its temporary copy on exit. No deployment or database is involved.
 
 ### Existing progress
 
