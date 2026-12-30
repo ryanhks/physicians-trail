@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createAnalytics } from "../docs/js/analytics.js";
+import { createAnalytics, loadAnalyticsConfig, validAnalyticsConfig } from "../docs/js/analytics.js";
 
 const url = new URL("https://ryanhks.github.io/physicians-trail/?chapter=week-01&private=never-send");
 const settings = { enabled: true, region: "us", token: "phc_testprojectonly123456" };
@@ -110,4 +110,38 @@ test("storage and network failures do not interrupt play", async () => {
   assert.equal(a.choose(true), false);
   a.resume("week-07");
   assert.equal(calls.length, 0);
+});
+
+test("only eligible pages request same-origin configuration without URL parameters or referrer", async () => {
+  const requests = [];
+  const read = async (target, options) => {
+    requests.push(target.href);
+    assert.equal(options.credentials, "omit");
+    assert.equal(options.cache, "no-store");
+    assert.equal(options.redirect, "error");
+    assert.equal(options.referrerPolicy, "no-referrer");
+    return Response.json(settings);
+  };
+  for (const path of ["?playtest=staff", "?playtest=", "/other/", "https://example.com/physicians-trail/"]) {
+    assert.equal(await loadAnalyticsConfig(new URL(path, url), read), null);
+  }
+  assert.deepEqual(requests, []);
+  assert.deepEqual(await loadAnalyticsConfig(url, read), settings);
+  assert.deepEqual(await loadAnalyticsConfig(new URL("index.html?chapter=week-03", url), read), settings);
+  assert.deepEqual(requests, Array(2).fill("https://ryanhks.github.io/physicians-trail/posthog-config.json"));
+});
+
+test("analytics fails closed for missing, blocked, disabled or unsafe configuration", async () => {
+  assert.equal(validAnalyticsConfig({ enabled: false }), true);
+  assert.equal(await loadAnalyticsConfig(url, async () => Response.json({ enabled: false })), null);
+  for (const value of [null, {}, { enabled: false, token: "test" }, { ...settings, token: ["phc_testprojectonly123456"] },
+    { ...settings, token: "phs_privateprojectkey" }, { ...settings, extra: "forbidden" }, { ...settings, region: "other" }]) {
+    assert.equal(validAnalyticsConfig(value), false);
+    assert.equal(await loadAnalyticsConfig(url, async () => Response.json(value)), null);
+    assert.equal(createAnalytics(url, null, value), null);
+  }
+  for (const read of [() => Response.json(settings, { status: 404 }), () => new Response("<html>"),
+    () => { throw Error("unavailable"); }]) {
+    assert.equal(await loadAnalyticsConfig(url, read), null);
+  }
 });

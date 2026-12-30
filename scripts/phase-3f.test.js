@@ -139,6 +139,10 @@ test("builds reproduce every byte and reject stray files, ranked credentials and
   await writeFile(stray, "test");
   await assert.rejects(buildPractice(first.directory), /Unexpected practice file/);
   await unlink(stray);
+  const analytics = join(first.directory, "posthog-config.json");
+  await writeFile(analytics, JSON.stringify({ enabled: true, region: "us", token: "phx_personalkeyplaceholder" }));
+  await assert.rejects(buildPractice(first.directory), /Invalid public analytics/);
+  await writeFile(analytics, JSON.stringify({ enabled: false }));
   const config = join(first.directory, "ranked-config.json");
   await writeFile(config, JSON.stringify({ enabled: false, publishableKey: "test" }));
   await assert.rejects(buildPractice(first.directory), /Public practice requires/);

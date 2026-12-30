@@ -1,15 +1,42 @@
 import { CHAPTER_IDS } from "./chapter-release.js";
 
-// Public write-only project token only. Changes to the data collected require a new opt-in.
-const config = Object.freeze({ enabled: false, region: "us", token: "" });
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 
-export function createAnalytics(url, ranked, settings = config, browser = globalThis) {
-  const { enabled, region, token } = settings;
-  if (enabled !== true || !["us", "eu"].includes(region) || !/^phc_[a-zA-Z0-9_-]{16,}$/.test(token) ||
-      url.origin !== "https://ryanhks.github.io" || !["/physicians-trail/", "/physicians-trail/index.html"].includes(url.pathname) ||
-      url.searchParams.has("playtest") || ranked) return null;
+function productionPage(url) {
+  return url.origin === "https://ryanhks.github.io" &&
+    ["/physicians-trail/", "/physicians-trail/index.html"].includes(url.pathname) &&
+    !url.searchParams.has("playtest");
+}
 
+// The release check and browser accept only the same public settings.
+export function validAnalyticsConfig(value) {
+  if (value?.enabled === false) return Object.keys(value).length === 1;
+  return value?.enabled === true && Object.keys(value).length === 3 &&
+    ["us", "eu"].includes(value.region) && typeof value.token === "string" &&
+    /^phc_[a-zA-Z0-9_-]{16,}$/.test(value.token);
+}
+
+export async function loadAnalyticsConfig(url, fetcher = fetch) {
+  if (!productionPage(url)) return null;
+  try {
+    const response = await fetcher(new URL("posthog-config.json", url), {
+      cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+      signal: AbortSignal.timeout(2500),
+    });
+    if (!response.ok) return null;
+    const config = await response.json();
+    return validAnalyticsConfig(config) && config.enabled ? config : null;
+  } catch {
+    // A blocked, timed out or malformed config must leave the game playable.
+    return null;
+  }
+}
+
+export function createAnalytics(url, ranked, settings, browser = globalThis) {
+  if (ranked || !productionPage(url) || !validAnalyticsConfig(settings) || !settings.enabled) return null;
+  const { region, token } = settings;
+
+  // Changes to the data collected require a new opt-in.
   const key = "physicians-trail-analytics-v1:" + region + ":" + token;
   let blocked = false;
   function preference() {

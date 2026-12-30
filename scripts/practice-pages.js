@@ -3,6 +3,7 @@ import { lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { ACHIEVEMENT_ART } from "../docs/js/achievements.js";
+import { validAnalyticsConfig } from "../docs/js/analytics.js";
 import { ART } from "../docs/js/art.js";
 import { AUDIO_FILENAME, DEFAULT_AUDIO_MANIFEST } from "../docs/js/audio.js";
 import { CHAPTER_IDS, parseChapterRelease } from "../docs/js/chapter-release.js";
@@ -10,7 +11,7 @@ import { attachFieldChallenges, loadGameContent } from "../docs/js/content.js";
 import { validateContentBundle, validateEpisode } from "../docs/js/engine.js";
 
 const supportFiles = [
-  "index.html", "css/game.css", "css/clinical.css", "chapter-release.json", "ranked-config.json",
+  "index.html", "css/game.css", "css/clinical.css", "chapter-release.json", "ranked-config.json", "posthog-config.json",
   "content/demo.json", "content/clinical-demo.json", "content/field-challenges.json",
   "assets/audio/manifest.json", "assets/audio/README.md", "assets/art/portraits/staff/attending.png",
   "setup/RANKED_PLAY.md", "setup/clinical-episode.schema.json", "setup/supabase/202612030001_ranked_trail.sql",
@@ -80,6 +81,7 @@ async function practiceFiles(source) {
     return JSON.parse(files.get(path));
   };
   assert.deepEqual(json("ranked-config.json"), { enabled: false }, "Public practice requires ranked play disabled and no credentials");
+  assert.ok(validAnalyticsConfig(json("posthog-config.json")), "Invalid public analytics configuration");
   parseChapterRelease(json("chapter-release.json"));
   json("setup/clinical-episode.schema.json");
   const expected = new Set([

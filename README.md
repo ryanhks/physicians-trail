@@ -5,7 +5,7 @@ An interactive hematology and nephrology clinical adventure for medical students
 
 Choose **Learning & feedback** on the Island Map or during a weekly debrief. Compare open weeks and inspect Mastery results by skill, including first tries, corrections and outstanding items. Final Challenges are counted separately. This view reads existing local progress without changing scores or saving new tracking events.
 
-[Optional PostHog usage analytics](POSTHOG.md) is off by default. When configured, it requires browser opt-in and excludes playtests and ranked play.
+The production game offers [optional PostHog usage analytics](POSTHOG.md). Each browser starts with sharing off. Only an explicit opt-in allows future events. Playtests, ranked play, local builds and previews are excluded.
 
 Optional weekly feedback is previewed and downloaded locally. Practice counts require a separate choice. No responses are sent to a server. See the [MD3 pilot guide](EVALUATION.md) for the Week 1 observation plan, student instructions, privacy boundaries and offline reporting with `node scripts/feedback-report.js PRIVATE_FOLDER`.
 

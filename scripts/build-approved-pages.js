@@ -3,6 +3,7 @@ import { copyFile, lstat, mkdir, readFile, readdir, writeFile } from "node:fs/pr
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ACHIEVEMENT_ART } from "../public/js/achievements.js";
+import { validAnalyticsConfig } from "../public/js/analytics.js";
 import { ART } from "../public/js/art.js";
 import { AUDIO_FILENAME, DEFAULT_AUDIO_MANIFEST } from "../public/js/audio.js";
 import { DEFAULT_CHAPTER_RELEASE } from "../public/js/chapter-release.js";
@@ -156,11 +157,12 @@ for (const episode of bundle.episodes) {
 const files = [...runtimeFiles, ...artFiles.keys(), ...specimenFiles.keys()];
 const chapterSettingsFile = "chapter-release.json";
 const rankedSettingsFile = "ranked-config.json";
+const analyticsSettingsFile = "posthog-config.json";
 const audioRoot = "assets/audio/";
 const audioManifestFile = audioRoot + "manifest.json";
 const audioFolders = ["music", "sfx"].map((name) => audioRoot + name + "/");
 const audioKeepFiles = audioFolders.map((folder) => folder + ".gitkeep");
-const expected = [".nojekyll", chapterSettingsFile, rankedSettingsFile, audioManifestFile, ...audioKeepFiles, ...files];
+const expected = [".nojekyll", chapterSettingsFile, rankedSettingsFile, analyticsSettingsFile, audioManifestFile, ...audioKeepFiles, ...files];
 await mkdir(output, { recursive: true });
 assert.ok((await lstat(output)).isDirectory(), "Expected an ordinary docs directory");
 for (const file of await listFiles(output)) {
@@ -201,6 +203,9 @@ async function writeIfMissing(file, contents) {
 }
 await writeIfMissing(chapterSettingsFile, JSON.stringify(DEFAULT_CHAPTER_RELEASE, null, 2) + "\n");
 await writeIfMissing(rankedSettingsFile, await readFile(join(source, rankedSettingsFile)));
+await writeIfMissing(analyticsSettingsFile, JSON.stringify({ enabled: false }, null, 2) + "\n");
+assert.ok(validAnalyticsConfig(JSON.parse(await readFile(join(output, analyticsSettingsFile), "utf8"))),
+  "Invalid public analytics configuration");
 await writeIfMissing(audioManifestFile, JSON.stringify(DEFAULT_AUDIO_MANIFEST, null, 2) + "\n");
 for (const path of audioKeepFiles) await writeIfMissing(path, "");
 
