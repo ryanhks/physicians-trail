@@ -145,3 +145,38 @@ test("analytics fails closed for missing, blocked, disabled or unsafe configurat
     assert.equal(await loadAnalyticsConfig(url, read), null);
   }
 });
+
+test("a four-second configuration load succeeds and the timeout is cleared", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let signal;
+  const pending = loadAnalyticsConfig(url, async (_, options) => {
+    signal = options.signal;
+    await new Promise(resolve => setTimeout(resolve, 4000));
+    return Response.json(settings);
+  });
+  t.mock.timers.tick(4000);
+  assert.equal(signal.aborted, false);
+  assert.deepEqual(await pending, settings);
+  t.mock.timers.tick(30_000);
+  assert.equal(signal.aborted, false);
+});
+
+test("a stalled response body is aborted at 30 seconds and leaves analytics off", async t => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  let signal;
+  const pending = loadAnalyticsConfig(url, (_, options) => {
+    signal = options.signal;
+    return {
+      ok: true,
+      json: () => new Promise((resolve, reject) => {
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+      }),
+    };
+  });
+  await Promise.resolve();
+  t.mock.timers.tick(29_999);
+  assert.equal(signal.aborted, false);
+  t.mock.timers.tick(1);
+  assert.equal(signal.aborted, true);
+  assert.equal(await pending, null);
+});

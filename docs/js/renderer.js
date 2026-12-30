@@ -12,6 +12,7 @@ import { achievementList, episodeAchievements, finaleScreen, practiceChallenge, 
 import { chapterLink, CHAPTER_IDS } from "./chapter-release.js";
 
 const TEXT_SCALES = [0.9, 1, 1.1, 1.2];
+const ANALYTICS_SCREENS = new Set(["title", "welcome", "campaign"]);
 const ACTIVE_SCREENS = new Set(["intro", "encounter", "feedback", "transition", "final-challenge"]);
 const QUESTION_ADVANCES = new Set(["teaching-answer", "teaching-next", "mastery-next"]);
 
@@ -440,6 +441,22 @@ export class GameRenderer {
     return settings;
   }
 
+  // A late response must not rebuild the screen, interrupt dialogue or replace a focused input.
+  attachAnalytics(analytics) {
+    this.analytics = analytics;
+    if (ANALYTICS_SCREENS.has(this.screen)) {
+      const main = this.frame.querySelector("main");
+      const panel = this.analyticsControls();
+      if (panel) {
+        if (this.screen === "title") main.prepend(panel);
+        else main.append(panel);
+      }
+    }
+    if (this.dialog.open && this.dialogKind === "settings") {
+      this.dialog.querySelector(".dialog-actions").before(this.analyticsControls(true));
+    }
+  }
+
   analyticsControls(settings = false) {
     if (!this.analytics || (!settings && this.analytics.choice !== null)) return null;
     const panel = element("fieldset", settings ? "audio-settings" : "paper analytics-choice");
@@ -483,7 +500,7 @@ export class GameRenderer {
     const main = element("main", "game-main");
     main.id = "game-main";
     main.tabIndex = -1;
-    if (["title", "welcome", "campaign"].includes(this.screen)) append(main, this.analyticsControls());
+    if (ANALYTICS_SCREENS.has(this.screen)) append(main, this.analyticsControls());
     if (this.storageWarning) main.append(element("p", "storage-warning", this.storageWarning));
     if (this.chapterReleaseWarning) main.append(append(element("div", "storage-warning"),
       element("p", "", this.chapterReleaseWarning), button("Retry loading", () => window.location.reload())));

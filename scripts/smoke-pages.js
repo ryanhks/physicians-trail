@@ -90,6 +90,51 @@ async function play(page, url, released) {
   await page.locator('[data-workspace="laboratory"][aria-current="page"]').waitFor();
 }
 
+// Serve the packaged game at its eligible URL entirely through Playwright.
+// Hold back just the settings file. No request may reach the public site or PostHog.
+async function delayedAnalytics(browser, directory, files) {
+  const url = "https://ryanhks.github.io" + prefix;
+  const page = await browser.newPage({ reducedMotion: "reduce", serviceWorkers: "block" });
+  const errors = [];
+  const gate = Promise.withResolvers();
+  page.setDefaultTimeout(8000);
+  page.on("pageerror", error => errors.push(error.message));
+  await page.route("**/*", async route => {
+    const target = route.request().url();
+    const path = new URL(target).pathname.slice(prefix.length) || "index.html";
+    if (!target.startsWith(url) || !files.includes(path)) {
+      errors.push("Unexpected request during analytics check");
+      return route.abort();
+    }
+    if (path === "posthog-config.json") {
+      await gate.promise;
+      return route.fulfill({ json: { enabled: true, region: "us", token: "phc_localbrowsercheckonly" } });
+    }
+    return route.fulfill({ path: join(directory, path) });
+  });
+  try {
+    await page.clock.install();
+    await page.goto(url);
+    await page.locator('[data-screen="title"]').waitFor();
+    await page.locator('[data-focus-key="nav-settings"]').click();
+    const close = page.locator('dialog [data-focus-key="dialog-close"]');
+    await close.focus();
+    await page.clock.fastForward(4000);
+    assert.equal(await page.locator(".analytics-details").count(), 0);
+    gate.resolve();
+    await page.locator("dialog .analytics-details").waitFor();
+    assert.ok(await close.evaluate(node => node === document.activeElement));
+    await close.click();
+    assert.equal(await page.locator(".analytics-choice").count(), 1);
+    await page.getByRole("button", { name: "No thanks" }).click();
+    await page.locator('[data-focus-key="nav-notebook"]').click();
+    assert.deepEqual(errors, []);
+  } finally {
+    gate.resolve();
+    await page.close();
+  }
+}
+
 export async function smoke(directory, files) {
   const { chromium } = createRequire(import.meta.url)("playwright");
   const server = practiceServer(directory, files);
@@ -114,6 +159,7 @@ export async function smoke(directory, files) {
       if (response.status() >= 400) errors.push(response.status() + " " + response.url());
     });
     await play(page, url, released);
+    await delayedAnalytics(browser, directory, files);
     assert.deepEqual(errors, []);
     console.log("Packaged game passed the browser smoke test. Open weeks · " + released.length);
   } finally {

@@ -1,7 +1,7 @@
 import { append, button, element } from "./ui.js";
 import { GameEngine, validateEpisode } from "./engine.js?v=3f";
-import { GameRenderer } from "./renderer.js?v=analytics2";
-import { createAnalytics, loadAnalyticsConfig } from "./analytics.js?v=2";
+import { GameRenderer } from "./renderer.js?v=analytics3";
+import { createAnalytics, loadAnalyticsConfig } from "./analytics.js?v=3";
 import { createStorage, STORAGE_KEY } from "./storage.js?v=playtest";
 import { loadPracticeCampaign } from "./content.js";
 import { loadChapterRelease, requestedChapter } from "./chapter-release.js";
@@ -55,6 +55,18 @@ async function start() {
   const currentUrl = new URL(window.location.href);
   const requestedPlaytest = currentUrl.searchParams.get("playtest");
   const playtest = /^[a-z0-9-]{1,40}$/.test(requestedPlaytest ?? "") ? requestedPlaytest : null;
+  // Start the request early. Neither a slow config nor a stalled body should block play.
+  const rankedReady = playtest ? null : loadRankedConfig(new URL("../ranked-config.json", import.meta.url));
+  let renderer;
+  let analytics = null;
+  let resetWhileLoading = false;
+  void Promise.all([loadAnalyticsConfig(currentUrl), rankedReady]).then(([config, ranked]) => {
+    analytics = createAnalytics(currentUrl, ranked, config);
+    if (!analytics) return;
+    if (resetWhileLoading) analytics.choose(false);
+    renderer?.attachAnalytics(analytics);
+  });
+
   const content = loadPracticeCampaign(async (file) => {
     const response = await fetch(new URL("../content/" + file, import.meta.url), { cache: "no-store" });
     if (!response.ok) throw new Error("Couldn’t open " + file + " (" + response.status + ").");
@@ -64,10 +76,9 @@ async function start() {
       throw new Error("Invalid JSON in " + file + ".");
     }
   }, validateEpisode);
-  const [bundle, chapterRelease, rankedProject, analyticsConfig] = await Promise.all([
+  const [bundle, chapterRelease, rankedProject] = await Promise.all([
     content, loadChapterRelease(new URL("../chapter-release.json", import.meta.url)),
-    playtest ? null : loadRankedConfig(new URL("../ranked-config.json", import.meta.url)),
-    loadAnalyticsConfig(currentUrl),
+    rankedReady,
   ]);
   if (!chapterRelease) throw new Error("Chapter availability could not load. Your saved progress is unchanged.");
   const storage = createStorage(undefined, playtest ? STORAGE_KEY + ":playtest:" + playtest : STORAGE_KEY);
@@ -79,7 +90,6 @@ async function start() {
   const audio = new GameAudio(manifestUrl);
   audio.setHidden(document.hidden);
   document.addEventListener("visibilitychange", () => audio.setHidden(document.hidden));
-  let renderer;
   let interaction;
 
   function playCue(cue) {
@@ -134,7 +144,6 @@ async function start() {
   });
   window.addEventListener("pageshow", checkOtherTab);
 
-  const analytics = createAnalytics(currentUrl, rankedProject, analyticsConfig);
   let resuming = false;
   const handleAction = (action) => {
     if (conflict || storage.changed()) return pauseStaleTab();
@@ -175,6 +184,7 @@ async function start() {
   if (!recovered.ok) renderer.setStorageWarning(recovered.error);
 
   engine.subscribe((state, action) => {
+    if (action.type === "RESET" && !analytics) resetWhileLoading = true;
     analytics?.transition(action.type, action.kind, state.currentEpisodeId, state.encounterIndex,
       state.screen, resuming, action.kind === "tab" ? action.id : undefined);
     const pending = action.type === "RESET" ? storage.clear() : storage.save(state);

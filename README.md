@@ -32,7 +32,7 @@ npx playwright install chromium
 node scripts/build-pages.js --smoke
 ```
 
-Set `CHROMIUM_PATH` to use an existing Chromium executable. The test serves a fresh copy on loopback under `/physicians-trail/` and uses a disposable browser profile. It checks onboarding and released waypoints, then verifies a feedback download against the preview and checks the save for changes when a week is open. If a week is open, it enters the first available case and checks that Lab resumes after reload. The test removes its temporary copy on exit. No deployment or database is involved.
+Set `CHROMIUM_PATH` to use an existing Chromium executable. The test serves a fresh copy on loopback under `/physicians-trail/` and uses a disposable browser profile. It checks onboarding and released waypoints, then verifies a feedback download against the preview and checks the save for changes when a week is open. If a week is open, it enters the first available case and checks that Lab resumes after reload. It also simulates a slow analytics configuration on the production URL using intercepted requests and local files. It verifies that Settings stays interactive and retains keyboard focus when the controls arrive. The test removes its temporary copy on exit. No deployment or database is involved.
 
 ### Existing progress
 

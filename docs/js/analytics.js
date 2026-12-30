@@ -18,17 +18,22 @@ export function validAnalyticsConfig(value) {
 
 export async function loadAnalyticsConfig(url, fetcher = fetch) {
   if (!productionPage(url)) return null;
+  let timer;
   try {
+    const controller = new AbortController();
+    timer = setTimeout(() => controller.abort(), 30_000);
     const response = await fetcher(new URL("posthog-config.json", url), {
       cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
-      signal: AbortSignal.timeout(2500),
+      signal: controller.signal,
     });
     if (!response.ok) return null;
     const config = await response.json();
-    return validAnalyticsConfig(config) && config.enabled ? config : null;
+    return !controller.signal.aborted && validAnalyticsConfig(config) && config.enabled ? config : null;
   } catch {
     // A blocked, timed out or malformed config must leave the game playable.
     return null;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
