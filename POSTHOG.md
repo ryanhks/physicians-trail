@@ -2,6 +2,12 @@
 
 The [production game](https://ryanhks.github.io/physicians-trail/) offers optional analytics. The game loads no PostHog script. Only **Allow analytics** starts sharing future events from that browser. **No thanks** remembers the decision. Players can also skip the choice, play all seven chapters and change the setting later. Learning & feedback remains a separate local export.
 
+## Slow connections
+
+The game starts while the browser fetches the analytics settings. The request has up to 30 seconds, including reading the response. If the file arrives late, the controls appear on the title, welcome or campaign screen and in Settings. A player who has already started a case can open Settings without losing their place.
+
+Only actions after valid configuration and opt-in can be sent. Earlier actions are never queued or replayed, even for a returning browser that previously opted in. A slow connection can therefore cause a missing start in a funnel. A timeout leaves analytics off for that page load. Reloading the game tries again.
+
 ## Deployment and verification
 
 1. Keep the course team’s student notice, access, retention and deletion procedures current. Check the [UH third-party tool guidance](https://www.uhonline.hawaii.edu/uhoic/resources-page/instructional-online-tools/). Avoid reporting small groups.
