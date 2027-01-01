@@ -617,3 +617,20 @@ button.case-task:hover, .case-next:hover, .case-shortcut:hover { background: #3a
 @media (min-width: 42rem) {
   .learning-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+.case-discussion {
+  margin-block: 1rem;
+  padding-block: 0.75rem;
+  border-block-start: 1px solid currentColor;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.case-discussion h3 { font-size: 1rem; margin-block: 0.75rem 0.25rem; }
+.case-discussion p { margin-block: 0.5rem; }
+.case-discussion summary {
+  cursor: pointer;
+  font-weight: bold;
+  padding-block: 0.75rem;
+  min-height: 44px;
+}
+.case-discussion summary:focus-visible { outline: 2px solid currentColor; }

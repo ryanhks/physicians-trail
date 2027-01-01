@@ -730,21 +730,23 @@
         "codex": {
           "title": "X-linked agammaglobulinemia",
           "overview": "An inherited humoral immunodeficiency from impaired B-cell maturation.",
-          "pathophysiology": "BTK deficiency blocks B-cell maturation, leaving few circulating mature B cells and low immunoglobulin levels.",
+          "pathophysiology": "Pathogenic variants in BTK at Xq22.1 impair maturation of B cells. Very few mature B cells reach the blood, and antibody production falls.",
           "presentation": "Recurrent bacterial pneumonia in a boy with a reported Hib vaccination. The vaccination history cannot establish vaccine response or the current organism’s serotype.",
           "labs": "WBC 20 ×10³/µL with 12% bands. The gamma region is nearly absent. IgG, IgA, IgM, and circulating CD19-positive B cells are all markedly reduced. BUN, creatinine, and urine protein-to-creatinine ratio are within their reference intervals.",
           "criteria": "Evaluate quantitative immunoglobulins, circulating B cells, and confirm the molecular diagnosis as appropriate.",
-          "treatment": "The faculty source teaches immunoglobulin replacement. Treat documented infections and plan prevention with immunology.",
+          "treatment": "Regular IV or subcutaneous immunoglobulin replacement reduces bacterial infections. Identify and treat active infections promptly with immunology support.",
           "takeaways": "Absent gamma globulin and recurrent bacterial infection point to sustained impaired antibody production.",
           "clinicalPearls": [
             "A vaccination history alone does not measure the response to that vaccine.",
-            "Trace abnormalities should be interpreted alongside actual immunoglobulin levels and clinical history."
+            "Trace abnormalities should be interpreted alongside actual immunoglobulin levels and clinical history.",
+            "Ogden Bruton reported agammaglobulinemia in 1952. He later started the pediatric residency at Tripler Army Medical Center in Honolulu in 1955."
           ],
           "specimenIds": [
             "specimen-1"
           ],
           "references": [
-            "MD3 HEM 4 faculty teaching material · slides 1–2."
+            "MD3 HEM 4 faculty teaching material · slides 1–2.",
+            "Pediatric Medical Education in the United States Military. Pediatrics. 2012."
           ]
         },
         "teachingSequence": {
@@ -876,7 +878,14 @@
             ],
             "preparation": "Review the infection history, vital signs and exam, CBC, renal screening, electrophoresis, immune studies, and original tracing."
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "prognosis",
+            "prompt": "How does immunoglobulin replacement change Ogden’s outlook and what still needs surveillance?",
+            "explanation": "Serious bacterial infections generally decrease. Respiratory infections and bronchiectasis can still occur, and enteroviral infection can be severe. Follow lung health, infection frequency and response to replacement."
+          }
+        ]
       }
     },
     {
@@ -1277,12 +1286,12 @@
           },
           {
             "id": "specimen-2",
-            "title": "Additional tissue field",
+            "title": "Additional tissue field (source unverified)",
             "modality": "Histopathology",
             "assetPath": "assets/specimens/week-04-b-2.jpg",
             "width": 604,
             "height": 544,
-            "alt": "Several round pink bodies with concentric rings lie within the glomerular tuft. Two black arrows point to examples in the lower half of the field.",
+            "alt": "A round tuft contains concentric pink structures. Three black arrows point to examples in its lower half. The teaching image has no specimen label.",
             "attribution": "MD3 HEM 4 faculty teaching material · slide 3. Reproduced with permission."
           }
         ],
@@ -1310,8 +1319,8 @@
             {
               "id": "option-4",
               "label": "Cryptococcal involvement of the kidney as the sole process",
-              "feedback": "The fungal field’s site is unknown and the pattern in the kidney has its own explanation. The image does not establish fungal invasion of the kidney.",
-              "distractorExplanation": "The fungal field’s site is unknown and the pattern in the kidney has its own explanation. The image does not establish fungal invasion of the kidney."
+              "feedback": "The teaching field appears glomerular, but its link to Peter’s biopsy is unverified. Fungal infection alone would leave the characteristic pattern of podocyte and tubular injury unexplained.",
+              "distractorExplanation": "The teaching field appears glomerular, but its link to Peter’s biopsy is unverified. Fungal infection alone would leave the characteristic pattern of podocyte and tubular injury unexplained."
             },
             {
               "id": "option-1",
@@ -1366,7 +1375,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "The renal findings support an injured filtration barrier. The second field shows morphology compatible with Cryptococcus, so possible fungal disease needs a separate evaluation. The image alone leaves the tissue site and extent unknown.",
+            "explanation": "The renal findings support an injured filtration barrier. The second field shows morphology compatible with Cryptococcus, so possible fungal disease needs a separate evaluation. The field resembles a glomerulus. Verify its origin before attributing kidney infection to Peter, and evaluate for dissemination.",
             "xp": 50,
             "requires": [
               "investigation:review-specimens"
@@ -1526,7 +1535,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "Arrange coordinated renal, HIV, and infectious disease evaluation. Work up the cryptococcal finding to establish the site and extent of infection, which can influence treatment and when to start ART.",
+            "explanation": "Arrange coordinated renal, HIV, and infectious disease evaluation. Work up the cryptococcal finding to establish the site and extent of infection, which can influence treatment and when to start ART. Check for CNS disease before setting the ART start date.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1537,11 +1546,11 @@
         "codex": {
           "title": "HIV-associated nephropathy with cryptococcal infection",
           "overview": "The faculty case combines HIV-associated renal disease and cryptococcal infection.",
-          "pathophysiology": "Podocyte injury contributes to a focal segmental lesion and protein leak. Tubular microcysts and interstitial changes are part of the biopsy pattern. Encapsulated yeast represents a separate infection.",
+          "pathophysiology": "Classic HIV-associated nephropathy features collapsing focal segmental glomerulosclerosis with podocyte proliferation, tubular microcysts and interstitial injury. Glomerular damage promotes protein loss.",
           "presentation": "A 24-year-old man with kidney dysfunction and proteinuria. Clinical manifestations of cryptococcosis are not characterized in the slides.",
-          "labs": "Simulated serum creatinine 5.4 mg/dL, 2.5 g of urine protein over 24 hours, HIV RNA 380,000 copies/mL, and CD4 T-cell count 42 cells/µL. The renal biopsy involves glomeruli and tubulointerstitium. A separate image shows PAS-positive thick-walled structures.",
-          "criteria": "Integrate HIV status with the renal histology. Confirm fungal identification and extent using appropriate testing. The tissue site of the second field is uncertain.",
-          "treatment": "Coordinate HIV, renal, and infection care. ART timing depends on the infectious syndrome. The deck’s transplantation note requires case-specific review.",
+          "labs": "Simulated serum creatinine 5.4 mg/dL, 2.5 g of urine protein over 24 hours, HIV RNA 380,000 copies/mL, and CD4 T-cell count 42 cells/µL. In the separate teaching image, PAS highlights fungal walls. Mucicarmine can highlight the cryptococcal capsule.",
+          "criteria": "The second field appears glomerular. Verify the specimen source and its connection to this patient before assigning a site of infection. Confirm the organism and investigate disease extent.",
+          "treatment": "Assess for disseminated and CNS infection urgently and treat the fungal syndrome. ART is central to HIV care. In cryptococcal meningitis, ART initiation is generally deferred for 4–6 weeks after starting antifungals. Assess transplant candidacy individually after infection control.",
           "takeaways": "The timed urine collection quantifies total protein loss. The chemistry panel estimates the severity of kidney dysfunction. The tissue fields may reflect two distinct disease processes.",
           "clinicalPearls": [
             "A single elevated creatinine confirms kidney dysfunction at that time. Use prior measurements and the clinical course to determine chronicity.",
@@ -1591,7 +1600,8 @@
                   "panel-1-result-1",
                   "panel-2-result-1"
                 ],
-                "specimenId": "specimen-1"
+                "specimenId": "specimen-1",
+                "recap": "The biopsy report describes podocyte proliferation, collapse of the glomerular tuft and microcystic tubules. Consider the glomerular injury alongside the timed urine protein."
               },
               "questions": [
                 {
@@ -1608,7 +1618,7 @@
                     {
                       "id": "fungal",
                       "label": "The field localizes a fungal infection to the kidney.",
-                      "feedback": "The second tissue field raises a fungal question, and its site is unknown. The renal field here addresses the glomerular lesion."
+                      "feedback": "The fungal field lacks a specimen label linking it to Peter’s biopsy. The renal field here addresses the glomerular lesion."
                     },
                     {
                       "id": "unsure",
@@ -1626,10 +1636,10 @@
             },
             {
               "id": "sort-second-field",
-              "text": "Now cover the renal image and look at the arrow on this slide. Peter’s CD4 count of 42 cells/µL supports advanced immunosuppression, and the yeast morphology raises concern for cryptococcal infection. The specimen label and further testing would help establish the site.",
+              "text": "Look at the arrows in the second image. PAS highlights fungal walls. Mucicarmine can highlight the capsule. Peter’s CD4 count of 42 cells/µL supports advanced immunosuppression, and the yeast morphology raises concern for cryptococcal infection. Check the specimen label and assess disease extent separately.",
               "evidence": {
                 "title": "Second tissue field",
-                "recap": "The original annotation marks a round structure. The source does not identify the tissue site.",
+                "recap": "The arrows mark round structures in a glomerular-appearing field. The slide lacks a specimen label linking this field to Peter.",
                 "specimenId": "specimen-2",
                 "testIds": [
                   "cd4-count"
@@ -1689,7 +1699,8 @@
             ],
             "preparation": "Record the renal referral, vital signs and exam, kidney chemistry, urinary protein and infection record, and both fields."
           }
-        }
+        },
+        "labNote": "The referral gives an implausible creatinine unit. This exercise uses a simulated repeat measurement in mg/dL. Verify the original laboratory report before interpreting the referral."
       }
     }
   ]

@@ -3,7 +3,7 @@
   "title": "The Darkened Waters",
   "block": "Hematology",
   "week": 1,
-  "intro": "George noticed dark urine this morning. He had belly pain last night, and his mother noticed that his eyes looked yellow. He’s ready to talk.",
+  "intro": "George came to a rural clinic in the Philippines after developing chills and dark urine this morning. His mother also noticed yellowing of his eyes.",
   "transition": "Patricia arrived with another episode of dark urine and severe fatigue. Ask what happened around each episode.",
   "transitionScene": {
     "art": "week-01-area",
@@ -132,7 +132,7 @@
               "id": "history-3",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I started malaria-prevention tablets three days ago. I’m visiting family in the Philippines this summer.",
+              "text": "I started taking tablets to prevent malaria four days ago when I came to the Philippines to work in a rural clinic.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -158,7 +158,7 @@
               "id": "history-5",
               "speaker": "George Stavos",
               "portrait": "patient-01",
-              "text": "I haven’t noticed either.",
+              "text": "I had chills this morning when I noticed the dark urine. I didn’t take my temperature.",
               "choices": [
                 {
                   "id": "return-history-5",
@@ -196,7 +196,7 @@
           {
             "id": "history-3",
             "title": "Did you start anything new?",
-            "text": "I started malaria-prevention tablets three days ago. I’m visiting family in the Philippines this summer."
+            "text": "I started taking tablets to prevent malaria four days ago when I came to the Philippines to work in a rural clinic."
           },
           {
             "id": "history-4",
@@ -206,7 +206,7 @@
           {
             "id": "history-5",
             "title": "Any recent fever or chills?",
-            "text": "I haven’t noticed either."
+            "text": "I had chills this morning when I noticed the dark urine. I didn’t take my temperature."
           },
           {
             "id": "history-yellow-eyes",
@@ -351,7 +351,8 @@
             "category": "imaging",
             "label": "Examine peripheral blood smear",
             "specimenIds": [
-              "smear"
+              "smear",
+              "bite-heinz"
             ]
           },
           {
@@ -382,7 +383,7 @@
           {
             "id": "hgb",
             "label": "Hemoglobin",
-            "value": 7.1,
+            "value": 7,
             "unit": "g/dL",
             "reference": {
               "label": "13.5–17.5"
@@ -403,7 +404,7 @@
             "id": "hct",
             "label": "Hematocrit",
             "panel": "cbc",
-            "value": 21.3,
+            "value": 21,
             "unit": "%",
             "reference": {
               "low": 40,
@@ -414,7 +415,7 @@
             "id": "rbc",
             "label": "Red blood cell count",
             "panel": "cbc",
-            "value": 2.6,
+            "value": 2.56,
             "unit": "×10⁶/µL",
             "reference": {
               "low": 4.5,
@@ -710,7 +711,7 @@
             "id": "reticulocytes-absolute",
             "label": "Absolute reticulocyte count",
             "panel": "Reticulocyte Studies",
-            "value": 125,
+            "value": 123,
             "unit": "×10³/µL",
             "reference": {
               "low": 25,
@@ -806,6 +807,19 @@
             "height": 232,
             "alt": "Most cells are round. Near the center, several red cells can be traced all the way around without touching a neighbor. A few have a smooth inward curve along one edge. Where cells touch elsewhere in the field, their outlines are harder to follow.",
             "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 1."
+          },
+          {
+            "id": "bite-heinz",
+            "title": "Bite cell and Heinz bodies",
+            "modality": "Light microscopy",
+            "assetPath": "assets/specimens/week-01-bite-heinz.jpg",
+            "width": 733,
+            "height": 520,
+            "alt": "A red cell has a deep rounded notch at its edge. In the supravital stain inset, small blue inclusions lie near the edges of several cells. These are Heinz bodies.",
+            "attribution": "MD3 Hematology Week 1, teaching slide 2. Reproduced with permission.",
+            "requires": [
+              "pass:morphology"
+            ]
           }
         ],
         "diagnosis": {
@@ -977,7 +991,7 @@
             "id": "management",
             "type": "management",
             "title": "Treatment Principle",
-            "prompt": "George’s hemoglobin is 7.1 g/dL three days after starting the reported malaria drug. You suspect ongoing oxidative hemolysis. What should happen now while the team assesses how severe it is?",
+            "prompt": "George’s hemoglobin is 7 g/dL four days after starting the reported malaria drug. You suspect ongoing oxidative hemolysis. What should happen now while the team assesses how severe it is?",
             "objectives": [
               "Treatment principle"
             ],
@@ -1007,7 +1021,7 @@
               }
             ],
             "correct": "stop",
-            "explanation": "Stop the suspected oxidant and assess urgently. Follow hemoglobin, kidney function, urine output, and clinical status. Symptoms, hemodynamics, and the trend guide decisions about fluids and transfusion.",
+            "explanation": "Stop the suspected oxidant and assess urgently. Follow hemoglobin, kidney function, urine output, and clinical status. Symptoms, hemodynamics, and the trend guide decisions about fluids and transfusion. Ask about the full travel itinerary. Chills and possible malaria exposure warrant urgent malaria testing in parallel.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1019,15 +1033,17 @@
           "overview": "X-linked erythrocyte enzyme deficiency causing susceptibility to oxidant-induced hemolysis.",
           "pathophysiology": "Reduced NADPH impairs regeneration of reduced glutathione; oxidized hemoglobin forms Heinz bodies, and splenic removal produces bite cells.",
           "presentation": "Acute anemia, dark urine, possible jaundice, elevated unconjugated bilirubin, and transient splenomegaly after oxidant exposure.",
-          "labs": "George’s hemoglobin is 7.1 g/dL, with reticulocytosis, high LDH and indirect bilirubin, and low haptoglobin. The DAT is negative. Bite cells support oxidant injury. Heinz bodies require a special stain.",
+          "labs": "George’s hemoglobin is 7 g/dL, with reticulocytosis, high LDH and indirect bilirubin, and low haptoglobin. The DAT is negative. Bite cells support oxidant injury. Heinz bodies require a supravital stain such as new methylene blue.",
           "criteria": "Quantitative G6PD activity testing; repeat after recovery if acute hemolysis yields a falsely normal result.",
-          "treatment": "Avoid triggers; assess severity and provide supportive care.",
+          "treatment": "Stop the suspected oxidant and assess for ongoing hemolysis, transfusion needs, infection and kidney injury.",
           "takeaways": "Mature erythrocytes depend on the pentose phosphate pathway for NADPH.",
           "clinicalPearls": [
-            "On nursery rotations at Kapiolani, we will typically test newborn boys of Filipino mothers due to higher incidence in this population"
+            "Confirm normal quantitative G6PD activity before prescribing primaquine prophylaxis. Testing during acute hemolysis can be falsely reassuring. Repeat after recovery if suspicion persists.",
+            "Naphthalene in some mothballs can trigger oxidative hemolysis. Check the specific drug and dose when assessing medication risk."
           ],
           "specimenIds": [
-            "smear"
+            "smear",
+            "bite-heinz"
           ],
           "references": [
             "MD3 Hematology Week 1 teaching case, teaching slides 1–2."
@@ -1142,7 +1158,7 @@
             "timeline": [
               {
                 "id": "before-symptoms",
-                "label": "Three days before the visit",
+                "label": "Four days before the visit",
                 "findingId": "history-3"
               },
               {
@@ -1246,7 +1262,7 @@
               "id": "history-1",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "Once last year. I didn’t have insurance then, so I never got it checked.",
+              "text": "Many times. I usually notice it the first time I go to the bathroom in the morning.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -1259,7 +1275,7 @@
               "id": "history-3",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "Last time I had a cold. I’ve been congested these last few days, too.",
+              "text": "Sometimes I’ve had a cold, but I haven’t noticed a pattern. This time I had just tried something for joint pain.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -1298,7 +1314,7 @@
               "id": "history-5",
               "speaker": "Patricia Night",
               "portrait": "patient-02",
-              "text": "Just cold medicine I’ve taken before. I can’t think of anything else.",
+              "text": "I took an herbal remedy for my joints before this episode. I don’t have a list of the ingredients.",
               "choices": [
                 {
                   "id": "return-history-5",
@@ -1313,12 +1329,12 @@
           {
             "id": "history-1",
             "title": "Has it happened before?",
-            "text": "Once last year. I didn’t have insurance then, so I never got it checked."
+            "text": "Many times. I usually notice it the first time I go to the bathroom in the morning."
           },
           {
             "id": "history-3",
             "title": "What was happening around each episode?",
-            "text": "Last time I had a cold. I’ve been congested these last few days, too."
+            "text": "Sometimes I’ve had a cold, but I haven’t noticed a pattern. This time I had just tried something for joint pain."
           },
           {
             "id": "history-other-symptoms",
@@ -1333,7 +1349,7 @@
           {
             "id": "history-5",
             "title": "Any new medicine or food?",
-            "text": "Just cold medicine I’ve taken before. I can’t think of anything else."
+            "text": "I took an herbal remedy for my joints before this episode. I don’t have a list of the ingredients."
           },
           {
             "id": "urine",
@@ -1500,7 +1516,9 @@
             "category": "imaging",
             "label": "Examine peripheral blood smear",
             "specimenIds": [
-              "smear"
+              "smear",
+              "tubules",
+              "iron"
             ]
           }
         ],
@@ -1919,6 +1937,32 @@
             "height": 262,
             "alt": "Most red cells are pink with pale centers. Several larger blue-gray cells near the top center and lower right have less visible central pallor.",
             "attribution": "Original microscopy image from MD3 Hematology Week 1, teaching slide 3. Reproduced with permission."
+          },
+          {
+            "id": "tubules",
+            "title": "Renal tubules in chronic hemolysis",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-01-tubules.jpg",
+            "width": 150,
+            "height": 113,
+            "alt": "In two small biopsy panels, arrows highlight granular pigment in the cells lining pink tubules. Compare the companion iron stain.",
+            "attribution": "MD3 Hematology Week 1, teaching slide 4. Reproduced with permission.",
+            "requires": [
+              "pass:aki"
+            ]
+          },
+          {
+            "id": "iron",
+            "title": "Renal iron stain",
+            "modality": "Histopathology",
+            "assetPath": "assets/specimens/week-01-iron.jpg",
+            "width": 150,
+            "height": 113,
+            "alt": "Blue granules follow the tubular epithelium. The arrows highlight iron deposits in tubules exposed to filtered hemoglobin.",
+            "attribution": "MD3 Hematology Week 1, teaching slide 4. Reproduced with permission.",
+            "requires": [
+              "pass:aki"
+            ]
           }
         ],
         "diagnosis": {
@@ -2164,7 +2208,7 @@
               }
             ],
             "correct": "pigment",
-            "explanation": "When intravascular hemolysis releases more hemoglobin than haptoglobin can bind, free hemoglobin can be filtered. The heme pigment can damage renal tubules. The clinical team still evaluates other contributors to acute kidney injury.",
+            "explanation": "When intravascular hemolysis releases more hemoglobin than haptoglobin can bind, free hemoglobin can be filtered. The heme pigment can damage renal tubules. The clinical team still evaluates other contributors to acute kidney injury. Compare the two renal teaching images in Specimens. Proximal tubules can accumulate iron over repeated episodes of hemolysis. The blue stain shows this chronic exposure and cannot date the acute injury.",
             "xp": 25,
             "requires": [
               "pass:confirm"
@@ -2254,18 +2298,22 @@
         "codex": {
           "title": "Paroxysmal nocturnal hemoglobinuria",
           "overview": "Acquired clonal hematopoietic stem-cell disorder with complement-mediated hemolysis.",
-          "pathophysiology": "Somatic PIGA mutation impairs GPI anchor synthesis, reducing CD55 and CD59 protection.",
+          "pathophysiology": "An acquired PIGA mutation in a hematopoietic stem cell impairs synthesis of the GPI lipid anchor. Deficient surface CD55 and CD59 leave red cells vulnerable to complement-mediated lysis.",
           "presentation": "Hemoglobinuria, anemia, thrombosis risk and possible marrow failure or kidney injury.",
           "labs": "Patricia’s LDH is 2,400 U/L, haptoglobin is below 10 mg/dL, and DAT is negative. Urine dipstick detects heme with 0–2 intact red cells per high-power field. Hemoglobin pigment can contribute to acute tubular injury.",
           "criteria": "High-sensitivity flow cytometry for GPI-deficient blood cells.",
           "treatment": "Specialist-directed complement inhibition and supportive care; assess thrombosis and infection risks.",
           "takeaways": "Morning urine is not required for diagnosis; morphology alone is not diagnostic.",
           "clinicalPearls": [
-            "Thrombosis is the leading cause of death for PNH. Consider pathologies like Budd-Chiari syndrome if a patient presents with abdominal pain.",
-            "With C5 inhibition, give both MenACWY and MenB vaccines with recommended boosters. Protection remains incomplete. Fever or other symptoms of meningococcal disease warrant immediate assessment, even after vaccination."
+            "Before effective complement inhibition, thrombosis was a leading cause of death. New abdominal pain can suggest hepatic vein thrombosis (Budd–Chiari syndrome).",
+            "With C5 inhibition, give both MenACWY and MenB vaccines with recommended boosters. Protection remains incomplete. Fever or other symptoms of meningococcal disease warrant immediate assessment, even after vaccination.",
+            "Ask about the herbal preparation and other exposures. Timing alone cannot prove causation. Check for associated marrow failure when several cell lines are low.",
+            "Filtered hemoglobin can load proximal tubular cells with hemosiderin during chronic intravascular hemolysis. A Prussian blue stain highlights iron in these cells."
           ],
           "specimenIds": [
-            "smear"
+            "smear",
+            "tubules",
+            "iron"
           ],
           "references": [
             "MD3 Hematology Week 1 teaching case, teaching slides 3–4.",

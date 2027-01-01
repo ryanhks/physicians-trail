@@ -22,7 +22,7 @@ test("chapter links preserve the hosting path and carry only the selected week",
 
 test("every clinical image has its own description and a source record", async () => {
   assert.deepEqual(campaign.unavailable, []);
-  assert.equal(specimens.length, 26);
+  assert.equal(specimens.length, 29);
   assert.equal(new Set(specimens.map(s => s.alt)).size, specimens.length);
   const register = await readFile(new URL("../CLINICAL_REFERENCES.md", import.meta.url), "utf8");
   for (const s of specimens) {

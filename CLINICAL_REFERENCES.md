@@ -2,6 +2,18 @@
 
 This guide accompanies the revised labs, vital signs, and physical exams for the 14 patient encounters. The numerical additions are fictional teaching measurements. The references support the clinical patterns, available tests, and representative reference intervals. The [measurement notes](#measurement-notes) identify source findings and simulated additions for each case. Reference intervals can vary with age, assay, and laboratory.
 
+## Case discussions and clinical updates
+
+These optional questions leave scoring, saved responses and release dates unchanged. In weeks 2 and 3 the Lab workspace also presents a workup question before completion of the laboratory requests. Students can expand the explanations after locking the Final Challenge or in the week comparison. The course outcomes are distinct from what a learner can establish from the simulated record. Earlier review labels describe the source cases.
+
+- **Week 1.** George developed chills and dark urine four days after starting prophylaxis. Primaquine is the reported drug in this exercise. See the [CDC malaria chapter](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/malaria.html) and [CPIC drug-specific risks](https://pmc.ncbi.nlm.nih.gov/articles/PMC10281211/). The timing of Patricia’s herbal exposure leaves causation open. See [PNH diagnosis and management](https://pmc.ncbi.nlm.nih.gov/articles/PMC8446255/).
+- **Week 2.** Alan initially had a normal temperature, no hepatosplenomegaly, normal blood counts, severe hypercalcemia and osteopenia. Treat the calcium emergency during evaluation. Amy has a single elevated pretreatment lysis panel. See [tumor lysis management](https://pmc.ncbi.nlm.nih.gov/articles/PMC7426989/) and [spontaneous tumor lysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC9531698/).
+- **Week 3.** Preserve the delayed ADAMTS13 result and the urgency of suspected TTP. See [ISTH diagnostic guidance](https://pmc.ncbi.nlm.nih.gov/articles/PMC8146131/) and [CDC malaria treatment tables](https://www.cdc.gov/malaria/hcp/clinical-guidance/malaria-treatment-tables.html).
+- **Week 4.** See [BTK locus](https://www.ncbi.nlm.nih.gov/datasets/gene/695/), [XLA prognosis](https://www.ncbi.nlm.nih.gov/books/NBK1453/?report=reader) and the [AAP history of the Tripler residency](https://publications.aap.org/pediatrics/article-split/129/Supplement_1/S11/32023/Pediatric-Medical-Education-in-the-United-States). The fungal field appears glomerular but lacks independent specimen provenance. Verify the original creatinine unit and specimen label. See [NIH cryptococcosis guidance](https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptococcosis?view=full) for CNS assessment and ART timing.
+- **Week 5.** See [rhabdomyolysis consensus](https://pmc.ncbi.nlm.nih.gov/articles/PMC8804685/), [mechanism of pigment injury](https://www.ficm.ac.uk/index.php/documents/how-does-rhabdomyolysis-cause-renal-failure) and [pyeloplasty for obstruction](https://pubmed.ncbi.nlm.nih.gov/22906345/). The radiograph marker follows the course answer and appears only after the diagnosis is correct.
+- **Week 6.** See the [corrected KDIGO exchange criteria](https://kdigo.org/wp-content/uploads/2024/01/KDIGO-2024-ANCA-Vasculitis-Guideline-Corrigendum.pdf#page=3), [AL amyloid typing and prognosis](https://pmc.ncbi.nlm.nih.gov/articles/PMC10164359/) and [IMWG diagnostic criteria](https://www.myeloma.org/international-myeloma-working-group-imwg-criteria-diagnosis-multiple-myeloma). Determine the amyloid type and assess the clonal disorder independently.
+- **Week 7.** See [CDC testing by illness phase](https://www.cdc.gov/yellow-book/hcp/travel-associated-infections-diseases/leptospirosis.html), [CDC severity-based therapy](https://www.cdc.gov/leptospirosis/hcp/clinical-overview/), [renal allograft tumors](https://pmc.ncbi.nlm.nih.gov/articles/PMC12153522/) and [sirolimus outcomes](https://pmc.ncbi.nlm.nih.gov/articles/PMC4567030/). A graft mass warrants further characterization and staging.
+
 ## General reference intervals
 
 - MedlinePlus, *Vital signs*. Resting adult temperature, blood pressure, pulse, and respiratory rate provide a baseline for the adult cases. [MedlinePlus](https://medlineplus.gov/ency/article/002341.htm)
@@ -76,7 +88,7 @@ This guide accompanies the revised labs, vital signs, and physical exams for the
 
 ### Ben Jones · Renal amyloid and monoclonal protein
 
-- KDIGO, *2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease*. Supports quantifying urine protein and albumin with creatinine ratios from a new sample. The case supplies paired simulated protein and albumin ratios of 5.2 and 3.8 g/g. The referral copies retain the two undated dipstick grades. [KDIGO CKD guideline](https://kdigo.org/guidelines/ckd-evaluation-and-management/)
+- KDIGO, *2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease*. Supports quantifying urine protein and albumin with creatinine ratios from a new sample. The case supplies paired simulated protein and albumin ratios of 5.2 and 3.8 g/g. The two undated referral copies are a teaching scenario based on conflicting grades in overlapping slide layers. [KDIGO CKD guideline](https://kdigo.org/guidelines/ckd-evaluation-and-management/)
 - Leung N et al. *The evaluation of monoclonal gammopathy of renal significance: a consensus report of the International Kidney and Monoclonal Gammopathy Research Group*. Nature Reviews Nephrology. 2019;15:45–59. Supports combining serum and urine studies with tissue characterization. Long et al. give eGFR-based light-chain intervals. Rajkumar et al. describe the independent criteria for active myeloma. [IKMG consensus](https://doi.org/10.1038/s41581-018-0077-4) · [iStopMM study](https://doi.org/10.1038/s41408-022-00732-3) · [IMWG criteria](https://pubmed.ncbi.nlm.nih.gov/25439696/)
 
 ## Week 7 · Infectious AKI and transplant follow-up
@@ -97,7 +109,7 @@ Vital signs, exam details, and reference intervals include illustrative addition
 
 | Encounter | Faculty case findings | Simulated measurements |
 | --- | --- | --- |
-| George Stavos | Hemoglobin, MCV, bilirubin, and urine dipstick results | Supplemental CBC and chemistry, hemolysis studies, and urine microscopy |
+| George Stavos | Hemoglobin of 7 g/dL | Other CBC indices, bilirubin, chemistry, hemolysis studies and urinalysis |
 | Patricia Night | Arrival creatinine and the original hemolysis and urine results | Supplemental blood counts and electrolytes, and the earlier creatinine used for comparison |
 | Alan Lau | Calcium of 15.5 mg/dL, declining blood counts, low PTH, and qualitative marrow findings | Exact initial and repeat CBC, PTH, and marrow measurements |
 | Amy Maeda | Hemoglobin of 7 g/dL, BUN of 30 mg/dL, creatinine of 3 mg/dL, and the smear and urine images | Additional CBC measurements, earlier creatinine, and pretreatment lysis studies |
@@ -108,7 +120,7 @@ Vital signs, exam details, and reference intervals include illustrative addition
 | Malia Reyes | Creatinine, BUN, glucose, and urine dipstick pattern | Urine specific gravity, CK, electrolytes, and measured urine output |
 | Fall from a horse | Selected images | Urine red cell count, creatinine, and hemoglobin |
 | Hans Schumann | BUN, creatinine, dipstick grades, red cell morphology, and serology categories | Additional chemistry and blood counts, microscopy counts, urine protein-to-creatinine ratio, and numerical complement levels |
-| Ben Jones | Creatinine, two undated dipstick grades, urine kappa finding, and tracing | Other numerical labs and paired repeat urine protein and albumin ratios. Estimated GFR comes from the chart creatinine. |
+| Ben Jones | Creatinine, conflicting dipstick layers, urine kappa finding and tracing | Two simulated referral copies, other numerical labs and paired repeat urine protein and albumin ratios. Estimated GFR comes from the chart creatinine. |
 | Jim Beam | Marked BUN and creatinine elevations, 1+ heme and protein, positive leukocyte esterase, negative nitrite, and urine white cells and casts | Numerical blood measurements and additional urinalysis details |
 | Fred Marcus | Stable graft function and microscopic hematuria without dysmorphic cells or red cell casts | Creatinine, estimated GFR, urine counts, albumin-to-creatinine ratio, and additional numerical labs |
 
@@ -147,7 +159,7 @@ The clues direct learners back to findings in the original cases. The keyed answ
 
 ## Specimen and faculty review register
 
-Technical review on 2026-12-29 covered the 26 clinical images, descriptions and source dimensions. The status and attribution columns reproduce the course metadata. A dash means the course has no recorded faculty review date. Enter a confirmed date in the weekly debrief and here when available. Keep supporting permission correspondence in the private course records.
+Technical review on 2026-12-29 covered the 26 clinical images, descriptions and source dimensions. Three additional Week 1 images bring the current total to 29. The status and attribution columns reproduce the course metadata. A dash means the course has no recorded faculty review date. Enter a confirmed date in the weekly debrief and here when available. Keep supporting permission correspondence in the private course records.
 
 | Week | Release status in content | Faculty review date |
 | --- | --- | --- |
@@ -168,7 +180,10 @@ The available MD3 teaching materials contained the same pixel dimensions for the
 | Encounter | Original | Pixels | Course attribution |
 | --- | --- | --- | --- |
 | 1A | [week-01-specimen-1.jpg](docs/assets/specimens/week-01-specimen-1.jpg) | 321 × 232 | Original microscopy image from MD3 Hematology Week 1, teaching slide 1. |
+| 1A | [week-01-bite-heinz.jpg](docs/assets/specimens/week-01-bite-heinz.jpg) | 733 × 520 | MD3 Hematology Week 1, teaching slide 2. Reproduced with permission. |
 | 1B | [week-01-specimen-2.png](docs/assets/specimens/week-01-specimen-2.png) | 410 × 262 | Original microscopy image from MD3 Hematology Week 1, teaching slide 3. Reproduced with permission. |
+| 1B | [week-01-tubules.jpg](docs/assets/specimens/week-01-tubules.jpg) | 150 × 113 | MD3 Hematology Week 1, teaching slide 4. Reproduced with permission. |
+| 1B | [week-01-iron.jpg](docs/assets/specimens/week-01-iron.jpg) | 150 × 113 | MD3 Hematology Week 1, teaching slide 4. Reproduced with permission. |
 | 2A | [week-02-a-1.jpg](docs/assets/specimens/week-02-a-1.jpg) | 227 × 140 | MD3 HEM 2 faculty teaching material · slide 1. Reproduced with permission. |
 | 2A | [week-02-a-2.jpg](docs/assets/specimens/week-02-a-2.jpg) | 212 × 173 | MD3 HEM 2 faculty teaching material · slide 2. Reproduced with permission. |
 | 2B | [week-02-b-1.jpg](docs/assets/specimens/week-02-b-1.jpg) | 188 × 170 | MD3 HEM 2 faculty teaching material · slide 3. Reproduced with permission. |

@@ -860,7 +860,7 @@
               },
               {
                 "id": "option-1",
-                "label": "Assess severity promptly, start indicated antibiotics, and address kidney complications."
+                "label": "Hospitalize Jim, start appropriate IV antibiotics promptly and manage complications of acute kidney injury."
               },
               {
                 "id": "option-2",
@@ -876,7 +876,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "Strong clinical suspicion for leptospirosis with organ dysfunction warrants prompt antibiotics and supportive care while testing proceeds. Initial management is based on clinical severity.",
+            "explanation": "Jaundice with substantial acute kidney injury suggests severe leptospirosis. Start IV penicillin G or ceftriaxone promptly while testing proceeds. Monitor respiratory status, renal function and electrolytes.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -886,12 +886,12 @@
         ],
         "codex": {
           "title": "Leptospirosis with acute kidney injury",
-          "overview": "A zoonotic infection associated with contaminated water exposure. Severe disease can affect the kidneys and liver.",
+          "overview": "Leptospira can enter through broken skin or mucosa after contact with water contaminated by animal urine. In Hawaiʻi, reservoirs include rats and feral pigs.",
           "pathophysiology": "The source connects infection to interstitial nephritis, sometimes with later immune-complex injury. Tubulointerstitial inflammation can contribute to acute kidney injury.",
           "presentation": "Fever, headache, myalgias, photophobia, dark urine, conjunctival injection, jaundice, and hepatosplenomegaly after flood cleanup.",
           "labs": "Elevated creatinine with low potassium, predominantly direct hyperbilirubinemia with modest aminotransferase elevations, and pyuria with white cell casts.",
-          "criteria": "Use exposure history and compatible illness with timing-appropriate laboratory confirmation. The source describes a fourfold rise in paired antibody titers.",
-          "treatment": "Prompt severity-based antibiotic treatment and supportive care. The source mentions doxycycline or IV penicillin without supplying a regimen.",
+          "criteria": "Blood PCR is most useful early in the first week. Urine PCR can help after the first week. Antibody sensitivity improves in the second week. A fourfold rise in paired microscopic agglutination test (MAT) titers can confirm infection.",
+          "treatment": "Treat suspected infection promptly. Severe illness warrants hospital care, IV penicillin G or ceftriaxone and organ support. Oral doxycycline is an option for mild illness when appropriate.",
           "takeaways": "Water exposure and multisystem findings unify the case better than the urine dipstick alone.",
           "clinicalPearls": [
             "A negative nitrite cannot exclude systemic infection or tubulointerstitial inflammation.",
@@ -1025,7 +1025,19 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "treatment",
+            "prompt": "Would you send Jim home on oral therapy or wait for a second antibody titer?",
+            "explanation": "Neither. Jaundice and substantial kidney dysfunction suggest severe illness. Admit him, start IV penicillin G or ceftriaxone promptly and monitor for pulmonary and renal complications. A convalescent sample can help confirm the diagnosis later."
+          },
+          {
+            "type": "prognosis",
+            "prompt": "How would you describe Jim’s likely course and the risks his team needs to watch for?",
+            "explanation": "Renal recovery is possible. Severe disease can progress to pulmonary hemorrhage, respiratory failure, worsening kidney injury or death. Escalate respiratory or renal support as needed."
+          }
+        ]
       }
     },
     {
@@ -1719,13 +1731,13 @@
           }
         ],
         "codex": {
-          "title": "Renal cell carcinoma in the transplanted kidney",
-          "overview": "A renal malignancy arising in the transplanted kidney, identified in the source after asymptomatic microscopic hematuria.",
+          "title": "Renal allograft mass concerning for malignancy",
+          "overview": "The faculty case identifies renal cell carcinoma in the transplanted kidney. The images available here establish a suspicious graft mass. Histology and stage are still unknown.",
           "pathophysiology": "The answer links chronic immunosuppression to increased malignancy risk. It discusses reduced symptoms in a denervated graft as a possible contributor.",
           "presentation": "Asymptomatic microscopic hematuria fifteen years after transplantation for IgA nephropathy. Several prior cutaneous squamous cell cancers were removed.",
           "labs": "Microscopy shows 12 red cells per high-power field with no dysmorphic red cells or red cell casts. Creatinine is 1.39 mg/dL today and 1.36 mg/dL three months earlier.",
-          "criteria": "Characterize the lesion with imaging and specialist assessment. The supplied case does not specify tumor stage, size, or subtype.",
-          "treatment": "The source proposes graft-sparing partial nephrectomy. Treatment and changes to immunosuppression require individualized transplant and oncology decisions.",
+          "criteria": "Arrange transplant and urologic assessment, characterize and stage the mass, and obtain tissue when indicated. Complete a risk-based hematuria evaluation, including assessment of other urinary tract sources.",
+          "treatment": "A suitable localized tumor may allow graft-sparing partial nephrectomy. Choose management with transplant and oncology specialists. Individualize immunosuppression changes. Switching to sirolimus does not guarantee a survival or graft benefit.",
           "takeaways": "A stable graft and absent symptoms do not rule out a structural cause of hematuria.",
           "clinicalPearls": [
             "The prior indication for transplantation does not establish the cause of new hematuria.",
@@ -1857,7 +1869,14 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "prognosis",
+            "prompt": "When could Fred keep the transplanted kidney, and what outcome can you promise?",
+            "explanation": "A localized, technically resectable tumor may allow partial nephrectomy. Tumor extent, anatomy and baseline graft function affect cancer control and future kidney function. Neither outcome is guaranteed."
+          }
+        ]
       }
     }
   ]
