@@ -1,6 +1,6 @@
 import { assessments, scoreSummary } from "./clinical-engine.js";
 import { append, button, element, heading, multilineText, scene } from "./ui.js";
-import { episodeAchievements } from "./milestone-ui.js";
+import { caseDiscussion, episodeAchievements } from "./milestone-ui.js";
 
 export function episodeReview(episode, engine, returnToMap, openCodex, account, openFinale, reviewButton, learningButton) {
   const cases = episode.encounters.map(encounter => {
@@ -59,6 +59,7 @@ export function episodeReview(episode, engine, returnToMap, openCodex, account, 
         append(card, element("h3", "", label), multilineText("p", "", task.explanation));
       }
     }
+    append(card, caseDiscussion(config));
     comparison.append(card);
   }
   const summary = scene({ ...episode.debriefScene, art: null }, episode.debrief.summary);

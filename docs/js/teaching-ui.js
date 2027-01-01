@@ -235,6 +235,11 @@ export function masteryWorkspace(ctx) {
     specimen && imageWorkstation(specimen, progress, hotspots, assessment), assessment.node);
   if (feedback?.correct) {
     const unlocked = item => item.requires?.includes("pass:" + task.id) && eligible(item, progress);
+    for (const teachingImage of availableSpecimens(config, progress).filter(unlocked)) {
+      panel.append(append(element("details", "hint released-image"),
+        element("summary", "", "Review image · " + teachingImage.title),
+        imageWorkstation(teachingImage, progress)));
+    }
     const released = config.tests.filter(unlocked);
     if (released.length) {
       const rows = labResults(config, progress).filter(row => released.some(test => test.id === row.id));

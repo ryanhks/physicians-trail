@@ -64,6 +64,18 @@
       "properties": {
         "mode": { "enum": ["training", "clinical"] },
         "labNote": { "$ref": "#/$defs/text" },
+        "caseQuestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type", "prompt", "explanation"],
+            "properties": {
+              "type": { "enum": ["workup", "treatment", "prognosis"] },
+              "prompt": { "$ref": "#/$defs/text" },
+              "explanation": { "$ref": "#/$defs/text" }
+            }
+          }
+        },
         "dialogue": {
           "type": "object",
           "required": ["start", "nodes"],
@@ -192,7 +204,7 @@
           "items": {
             "allOf": [
               { "$ref": "#/$defs/mark" },
-              { "required": ["requires"], "properties": { "requires": { "contains": { "pattern": "^(pass|attempt):" } } } }
+              { "required": ["requires"], "properties": { "ring": { "type": "boolean" }, "requires": { "contains": { "pattern": "^(pass|attempt):" } } } }
             ]
           }
         }

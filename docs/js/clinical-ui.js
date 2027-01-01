@@ -304,7 +304,13 @@ function workspace(ctx) {
         element("summary", "", "Lab requests · " + count + "/" + orders.length + " recorded"),
         investigations(ctx, item => item.category === "labs"));
       requests.open = !results.length || count < orders.length;
-      return append(panel, panelHeading("Laboratory"), requests,
+      const workup = ctx.config.caseQuestions?.find(item => item.type === "workup");
+      return append(panel, panelHeading("Laboratory"),
+        workup && count < orders.length && append(element("section", "case-discussion"),
+          element("strong", "", "Before reviewing results · Optional"),
+          multilineText("p", "", workup.prompt),
+          element("p", "muted-copy", "Discuss the answer after the Final Challenge.")),
+        requests,
         ctx.config.labNote && multilineText("p", "muted-copy", ctx.config.labNote),
         labTables(results, ctx, "workspace"));
     }

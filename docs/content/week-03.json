@@ -10,7 +10,7 @@
     "location": "Garden Lodge",
     "art": "week-03-area"
   },
-  "transition": "Nurse Hina is on the phone arranging Alan’s transfer. She sets a new chart beside you. “Grover’s back from working overseas. His fever came back, and the lab sent over his blood smear.”",
+  "transition": "The laboratory technician brings the next chart. “Grover’s back from working overseas. His fever came back, and the lab sent over his blood smear.”",
   "transitionScene": {
     "speaker": "Laboratory Technician",
     "portrait": "scientist",
@@ -28,7 +28,7 @@
       "prompt": "Suppose Alan’s PT was normal. How much would that change your differential for the fragmented cells? Which of Grover’s findings would still need an urgent response?",
       "explanation": "A normal PT would weaken one clue to consumption. The prolonged aPTT, low fibrinogen and sepsis would still matter. In Grover, the combination of fever, travel and a ring within a red cell warrants urgent evaluation for malaria while confirmation is pending."
     },
-    "summary": "Alan’s smear showed cell fragments and small inclusions. The coagulation studies helped explain the fragments, and his surgical history explained the inclusions. Grover’s smear also showed two distinct clues. The structure inside a red cell changed the urgency of his travel workup. In the original case, Alan died before his ADAMTS13 result came back. The reported activity was above 40%. Grover’s receiving laboratory confirmed P. falciparum at 1.2% parasitemia. The preliminary smear was enough to act while those details were pending.",
+    "summary": "Alan’s smear showed cell fragments and small inclusions. The coagulation studies helped explain the fragments, and his surgical history explained the inclusions. Grover’s smear also showed two distinct clues. The structure inside a red cell changed the urgency of his travel workup. In the original case, Alan died before his ADAMTS13 result came back. The reported activity was above 40%. In the simulation, Grover’s receiving laboratory confirmed P. falciparum at 1.2% parasitemia. The preliminary smear was enough to act while those details were pending.",
     "sources": [
       "MD3 HEM 3 faculty teaching material · slides 1–4."
     ],
@@ -457,7 +457,7 @@
           },
           {
             "id": "panel-3-result-4",
-            "label": "ADAMTS13 activity (later)",
+            "label": "ADAMTS13 activity (later, simulated)",
             "panel": "Microbiology and later reports",
             "value": 47,
             "unit": "%",
@@ -647,15 +647,15 @@
           {
             "id": "connect-evidence",
             "type": "single",
-            "title": "What Could Persist after Recovery?",
-            "prompt": "Suppose Alan’s infection resolves and his platelet count and clotting tests normalize. Which smear finding could still be present weeks later, and why?",
+            "title": "Which finding could predate sepsis?",
+            "prompt": "Which smear finding could have been present before Alan’s acute illness, and why?",
             "objectives": [
               "Distinguish a persistent clue to absent splenic filtration from a new change caused by mechanical injury."
             ],
             "options": [
               {
                 "id": "meaning-1",
-                "label": "Howell–Jolly bodies, because splenic filtration remains absent after the infection clears."
+                "label": "Howell–Jolly bodies, because his prior splenectomy impaired filtration of nuclear remnants."
               },
               {
                 "id": "meaning-2",
@@ -677,7 +677,7 @@
               }
             ],
             "correct": "meaning-1",
-            "explanation": "An absent spleen can leave nuclear remnants in otherwise intact red cells even after the infection and coagulopathy resolve. Schistocytes instead reflect mechanical damage during the acute illness.",
+            "explanation": "Loss of splenic filtration after splenectomy allows nuclear remnants to persist in red cells. Schistocytes suggest mechanical injury during the acute illness.",
             "xp": 50,
             "requires": [
               "pass:diagnosis"
@@ -757,7 +757,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "Alan needs urgent sepsis treatment and supportive care. Hematology can evaluate possible thrombotic microangiopathy in parallel. A later ADAMTS13 result can clarify the diagnosis but should not delay urgent care.",
+            "explanation": "Start antibiotics and supportive care for sepsis promptly while evaluating thrombotic microangiopathy. In the original case Alan died before ADAMTS13 returned. The reported activity was above 40%. The game uses 47% to illustrate that later result.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -771,7 +771,7 @@
           "pathophysiology": "Coagulation activation consumes platelets and factors, promotes fibrin formation and breakdown, and can fragment red cells.",
           "presentation": "Rapid progression from cough to fever, dyspnea, bruising, fatigue, diarrhea, and confusion. Remote splenectomy adds context to pneumococcal infection.",
           "labs": "Platelets 10 ×10³/µL, schistocytes, low haptoglobin, prolonged PT and aPTT, elevated D-dimer, low fibrinogen, and a pneumococcal blood culture.",
-          "criteria": "Interpret platelets, PT, fibrinogen, and D-dimer together with infection severity and trends. The later ADAMTS13 activity of 47% is reduced but above the severe deficiency range associated with TTP.",
+          "criteria": "No single test establishes DIC. Integrate the clinical setting, serial platelet counts, PT, fibrinogen and D-dimer. Cultures help identify the trigger. ADAMTS13 activity below 10% supports TTP.",
           "treatment": "Treat the trigger urgently and provide supportive care. Parallel evaluation for competing emergencies remains important.",
           "takeaways": "Schistocytes point to a mechanism rather than a single diagnosis.",
           "clinicalPearls": [
@@ -915,7 +915,14 @@
             ],
             "preparation": "Finish the collateral history and exam, then check the blood counts, coagulation tests, cultures, and both smear fields."
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "workup",
+            "prompt": "A patient with sepsis, fragmented red cells and thrombocytopenia is deteriorating. What else must you consider and which tests would you send immediately?",
+            "explanation": "Consider DIC, TTP, Shiga toxin–associated HUS and complement-mediated HUS. Send coagulation and hemolysis studies, cultures and targeted testing including ADAMTS13. Obtain the ADAMTS13 sample before plasma therapy if possible. Treat sepsis immediately. If TTP is strongly suspected, involve hematology and begin urgent TTP therapy without waiting for results."
+          }
+        ]
       }
     },
     {
@@ -1762,7 +1769,7 @@
               }
             ],
             "correct": "option-1",
-            "explanation": "A concerning preliminary smear is enough to start treatment promptly. Assess severity and obtain expert microscopy in parallel. The receiving laboratory subsequently reports P. falciparum at 1.2% parasitemia.",
+            "explanation": "A concerning preliminary smear is enough to start treatment promptly. Assess severity and obtain expert microscopy in parallel. In this simulation, the receiving laboratory subsequently reports P. falciparum at 1.2% parasitemia.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1781,7 +1788,8 @@
           "takeaways": "An intraerythrocytic ring and a crescent-shaped erythrocyte support two distinct findings.",
           "clinicalPearls": [
             "Sickle cell trait does not rule out malaria.",
-            "A heme-positive dipstick with few intact red cells suggests pigment in the urine. Grover’s blood tests support hemolysis as the pigment source."
+            "A heme-positive dipstick with few intact red cells suggests pigment in the urine. Grover’s blood tests support hemolysis as the pigment source.",
+            "Blackwater fever describes severe intravascular hemolysis with hemoglobinuria in malaria. Consider cefotetan-associated immune hemolysis as a competing explanation for the dark urine."
           ],
           "specimenIds": [
             "specimen-1"
@@ -1922,7 +1930,14 @@
             ],
             "preparation": "Finish the travel and medication history, examination, and review of the available blood and urine reports. Open the blood smear before starting."
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "treatment",
+            "prompt": "In a US hospital, how would you choose initial therapy while species confirmation is pending?",
+            "explanation": "Start treatment covering falciparum promptly. Quantify parasitemia and look for severe features, including organ dysfunction. Severe malaria requires IV artesunate followed by a full oral regimen when appropriate. For uncomplicated infection from a chloroquine-resistant area, oral artemether–lumefantrine is a preferred option. Check prior prophylaxis and contraindications."
+          }
+        ]
       }
     }
   ]

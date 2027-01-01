@@ -158,14 +158,16 @@ function createViewport(specimen, progress, hotspots, assessment, highlight, ful
     controls.append(append(element("label", "annotation-control"), toggle, document.createTextNode("Show site markers")));
   }
   const annotations = (specimen.annotations ?? []).filter((mark) => eligible(mark, progress));
-  for (const mark of annotations) {
-    marks.append(position(element("span", "image-annotation", mark.label), mark));
-  }
-  if (highlight) {
-    const ring = position(element("span", "image-teaching-ring"), highlight);
+  function addRing(point) {
+    const ring = position(element("span", "image-teaching-ring"), point);
     ring.setAttribute("aria-hidden", "true");
-    marks.append(append(ring, element("span", "image-annotation", highlight.label)));
+    marks.append(append(ring, element("span", "image-annotation", point.label)));
   }
+  for (const mark of annotations) {
+    if (mark.ring) addRing(mark);
+    else marks.append(position(element("span", "image-annotation", mark.label), mark));
+  }
+  if (highlight) addRing(highlight);
   if (annotations.length || highlight) {
     const toggle = element("input");
     toggle.type = "checkbox";

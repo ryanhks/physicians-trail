@@ -111,6 +111,21 @@ export function singleChoiceForm(choices, prompt, label, onSubmit, disabled = fa
   return append(form, group, commit);
 }
 
+// Discussion is optional. Keep it outside the graded task list and saved answers.
+export function caseDiscussion(config) {
+  if (!config.caseQuestions?.length) return null;
+  const titles = { workup: "Workup", treatment: "Treatment", prognosis: "Prognosis" };
+  const section = element("section", "case-discussion");
+  for (const item of config.caseQuestions) {
+    append(section,
+      element("h3", "", titles[item.type] + " · Optional discussion"),
+      multilineText("p", "", item.prompt),
+      append(element("details"), element("summary", "", "Discuss the answer"),
+        multilineText("p", "", item.explanation)));
+  }
+  return section;
+}
+
 export function practiceChallenge(config, progress, name, action) {
   const challenge = config.finalChallenge;
   const result = progress.finalChallenge;
@@ -127,6 +142,7 @@ export function practiceChallenge(config, progress, name, action) {
       element("p", "", "Locked answer: " + selected.label),
       feedback,
       distractorDetails(challenge.choices, challenge.correct),
+      caseDiscussion(config),
       button("Continue to the trail", () => action("continue"), {
         className: "game-button amber-button", primary: true, shortcut: 1,
       }));

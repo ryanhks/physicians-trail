@@ -961,7 +961,14 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "treatment",
+            "prompt": "Hans has hemoptysis and a creatinine of 2.5 mg/dL. Which induction options would you discuss, and should plasma exchange be routine?",
+            "explanation": "For organ-threatening GPA, arrange urgent induction with glucocorticoids plus rituximab or cyclophosphamide. Hemoptysis alone is insufficient to decide on exchange. Consider exchange for creatinine above 3.4 mg/dL, rapidly rising creatinine, dialysis dependence or diffuse alveolar hemorrhage with hypoxemia. Check for anti-GBM overlap, which also warrants exchange."
+          }
+        ]
       }
     },
     {
@@ -1707,7 +1714,7 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Is the Proteinuria Changing?",
-            "prompt": "Two undated referral copies show 4+ and 2+ dipstick protein. A repeat spot sample gives a protein-to-creatinine ratio of 5.2 g/g. Can you tell Ben whether his proteinuria is improving?",
+            "prompt": "Two simulated, undated referral copies show 4+ and 2+ dipstick protein. A repeat spot sample gives a protein-to-creatinine ratio of 5.2 g/g. Can you tell Ben whether his proteinuria is improving?",
             "objectives": [
               "Recognize how a discrepancy between records limits conclusions about proteinuria over time."
             ],
@@ -1785,13 +1792,13 @@
           }
         ],
         "codex": {
-          "title": "Multiple myeloma with renal AL amyloidosis",
-          "overview": "The source identifies renal AL amyloidosis in the setting of multiple myeloma.",
+          "title": "Renal amyloid with monoclonal gammopathy",
+          "overview": "The faculty case concludes that Ben has multiple myeloma with renal AL amyloidosis. The available findings establish renal amyloid and support a monoclonal process. Amyloid type and the underlying clonal disorder still require confirmation.",
           "pathophysiology": "Monoclonal light chains can form extracellular amyloid fibrils. Glomerular deposition can cause proteinuria and reduced filtration.",
           "presentation": "Unintended weight loss, frothy urine, and mild ankle edema in a man with longstanding type 2 diabetes.",
           "labs": "Creatinine 4 mg/dL, repeat urine protein-to-creatinine ratio 5.2 g/g, urine albumin-to-creatinine ratio 3.8 g/g, and low serum albumin. Serum studies and urine immunofixation support a kappa monoclonal process.",
-          "criteria": "Confirm tissue amyloid and identify its precursor protein. Characterize the monoclonal gammopathy and establish myeloma criteria independently.",
-          "treatment": "Treat the underlying clone with specialists and support kidney function. The faculty answer mentions dialysis when required.",
+          "criteria": "Type the deposits, preferably by mass spectrometry. An M spike cannot establish AL. Active myeloma requires ≥10% clonal marrow plasma cells or a biopsy-proven plasmacytoma plus a myeloma-defining event. Organ injury must be attributable to the plasma cell disorder if used as that event.",
+          "treatment": "For confirmed AL, assess cardiac involvement and other organ dysfunction, involve hematology for clone-directed therapy and support kidney function. Dialysis may be necessary.",
           "takeaways": "Diabetic nodules can visually resemble other deposits. Combine the tracing, tissue staining, and monoclonal studies.",
           "clinicalPearls": [
             "A urine dipstick primarily reflects albumin and does not characterize light chains.",
@@ -1808,7 +1815,7 @@
             "International Myeloma Working Group. Diagnostic criteria for multiple myeloma and systemic AL amyloidosis."
           ]
         },
-        "labNote": "The referral dipsticks are undated. Interpret the serum free light-chain ratio using the kidney-adjusted reference interval.",
+        "labNote": "The two undated referral copies are simulated to illustrate conflicting dipstick grades. Compare quantitative measurements over time. Use the assay’s kidney-adjusted free light-chain ratio interval.",
         "teachingSequence": {
           "handoffPrompt": "How specific can you be about Ben’s diagnosis today?",
           "id": "ben-protein-evidence",
@@ -1890,7 +1897,7 @@
                   "urine-albumin-creatinine-ratio"
                 ]
               },
-              "text": "One referral copy says 4+ and the other says 2+, with no collection date to put them in order. Today’s sample has 5.2 g/g total protein, including 3.8 g/g albumin. That gives us a measured starting point. We’d need comparable results over time to judge a change."
+              "text": "One simulated referral copy says 4+ and the other says 2+, with no collection date to put them in order. Today’s sample has 5.2 g/g total protein, including 3.8 g/g albumin. That gives us a measured starting point. We’d need comparable results over time to judge a change."
             }
           ],
           "synthesis": {
@@ -1915,7 +1922,14 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "prognosis",
+            "prompt": "If AL amyloidosis is confirmed, what most affects counseling about survival and renal recovery?",
+            "explanation": "Cardiac involvement is a major determinant of survival. Assess organ stage and the depth of the response to clone-directed therapy. Renal improvement can lag behind the hematologic response, and some patients need dialysis."
+          }
+        ]
       }
     }
   ]

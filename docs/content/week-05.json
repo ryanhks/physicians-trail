@@ -867,15 +867,16 @@
         "codex": {
           "title": "Exertional rhabdomyolysis with pigment-associated acute tubular injury",
           "overview": "Exertional skeletal muscle breakdown can release pigment and cause acute tubular injury.",
-          "pathophysiology": "Filtered myoglobin can contribute to tubular toxicity, pigment casts, and vasoconstriction. Hypovolemia can increase risk.",
+          "pathophysiology": "Filtered myoglobin can directly injure proximal tubular cells. In the distal nephron, myoglobin can bind uromodulin and form obstructing casts. Vasoconstriction and hypovolemia may compound injury.",
           "presentation": "First long-distance race followed by syncope, dark urine, and later oliguria.",
           "labs": "CK rose from 7,400 to 21,400 U/L and creatinine from 0.9 to 2.8 mg/dL. Urine was heme positive with 0 red cells per high-power field. The next-morning sediment includes a tubular epithelial cast.",
           "criteria": "Marked CK elevation in the setting of exertion supports rhabdomyolysis. Use the creatinine trend, urine output, and sediment to assess the kidney injury.",
-          "treatment": "Assess volume and provide appropriate fluids with serial renal and electrolyte monitoring. Manage complications and use renal replacement when clinically indicated.",
+          "treatment": "Give isotonic fluids guided by volume status and response. Persistent oliguria warrants reassessment for fluid overload before giving more fluid. Follow potassium, creatinine and urine output. Treat standard indications for dialysis.",
           "takeaways": "Dipstick heme detects pigment even when there are no intact RBCs in sediment.",
           "clinicalPearls": [
             "The source uses acute tubular necrosis. Acute tubular injury describes the practical teaching distinction from pure hypoperfusion.",
-            "Hydration at presentation does not exclude evolving kidney injury."
+            "Hydration at presentation does not exclude evolving kidney injury.",
+            "A low fractional excretion of sodium can occur in pigment-associated tubular injury. Interpret it alongside the sediment, volume assessment and clinical course."
           ],
           "specimenIds": [
             "specimen-1",
@@ -996,7 +997,15 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "labNote": "Specific gravity (1.032), CK, electrolyte values and measured urine volume are simulated. The original specific gravity of 1.050 would warrant verification of the measurement method and any interfering solutes.",
+        "caseQuestions": [
+          {
+            "type": "prognosis",
+            "prompt": "Does lighter urine the next morning predict renal recovery?",
+            "explanation": "No. Malia’s creatinine has risen and urine output has fallen. Follow output, electrolytes and renal function. Kidney function can recover with supportive care, but severe injury may require temporary dialysis. Reassess kidney function after discharge."
+          }
+        ]
       }
     },
     {
@@ -1338,7 +1347,19 @@
             "width": 164,
             "height": 200,
             "alt": "On this frontal abdominal view, the lumbar spine lies between the pelvic bones. The soft tissue outlines on either side of the spine are indistinct.",
-            "attribution": "MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission."
+            "attribution": "MD3 REN 1 faculty teaching material · slide 3. Reproduced with permission.",
+            "annotations": [
+              {
+                "id": "calculus",
+                "label": "Stone",
+                "x": 0.7,
+                "y": 0.29,
+                "requires": [
+                  "pass:diagnosis"
+                ],
+                "ring": true
+              }
+            ]
           },
           {
             "id": "specimen-2",
@@ -1397,7 +1418,7 @@
             }
           ],
           "correct": "option-1",
-          "explanation": "The study describes both a calculus and a horseshoe kidney. The fusion is congenital. Either the stone or trauma could be relevant to symptoms, and the selected images do not establish the source of bleeding.",
+          "explanation": "The study describes both a calculus and a horseshoe kidney. The fusion is congenital. Either the stone or trauma could be relevant to symptoms, and the selected images do not establish the source of bleeding. Reopen the abdominal radiograph to see the small opacity on the viewer’s right, just lateral to the lumbar spine.",
           "xp": 100,
           "requires": [
             "investigation:record-history-1",
@@ -1619,7 +1640,7 @@
           "presentation": "The anatomy may be incidental. In this case, lower back and vague abdominal pain follow trauma.",
           "labs": "Urine microscopy shows 35 red cells per high-power field, and serum creatinine is 0.96 mg/dL. Radiograph and CT show fused kidneys and a calculus.",
           "criteria": "Identify the fusion and calculus on imaging, then evaluate independently for injury and obstruction.",
-          "treatment": "The source recommends no procedure in this vignette. Treatment targets complications when present.",
+          "treatment": "Assess trauma and stone complications first. Fusion alone rarely requires surgery. Pyeloplasty treats clinically significant ureteropelvic junction obstruction. Evaluate vesicoureteral reflux separately.",
           "takeaways": "An incidental anatomic diagnosis does not prove the reason for hematuria after trauma.",
           "clinicalPearls": [
             "Gross anatomy is a teaching specimen rather than tissue from the person in this vignette.",
@@ -1716,7 +1737,14 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "prognosis",
+            "prompt": "If imaging excludes acute injury and obstruction, what can Eli expect?",
+            "explanation": "A horseshoe kidney is often incidental and usually needs no separation. Altered drainage can predispose to stones, infection, reflux and obstruction. The low position may increase vulnerability to abdominal trauma. Reassess fever, pain or recurrent bleeding promptly."
+          }
+        ]
       }
     }
   ]

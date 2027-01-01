@@ -59,7 +59,7 @@
             {
               "id": "intake",
               "speaker": "Christina Lau",
-              "text": "He won’t walk much now. He’s also been getting tired so easily. He fell asleep at his cousin’s birthday party, and that’s not like him.",
+              "text": "His back hurts and he won’t walk. We were here a few days ago and he’s still getting worse.",
               "portrait": "alan-mom",
               "choices": [
                 {
@@ -72,7 +72,7 @@
                 },
                 {
                   "id": "ask-history-2",
-                  "label": "What did the spots look like?",
+                  "label": "Where does Alan hurt and how is he getting around?",
                   "to": "history-2",
                   "recordInvestigationIds": [
                     "record-history-2"
@@ -80,7 +80,7 @@
                 },
                 {
                   "id": "ask-history-3",
-                  "label": "Any unusual bleeding?",
+                  "label": "Any fever, bruising or bleeding?",
                   "to": "history-3",
                   "recordInvestigationIds": [
                     "record-history-3"
@@ -96,7 +96,7 @@
                 },
                 {
                   "id": "ask-history-pain-pattern",
-                  "label": "Where does Alan hurt? Did anything happen just before the pain started?",
+                  "label": "What did you learn at the first visit?",
                   "to": "history-pain-pattern",
                   "recordInvestigationIds": [
                     "record-history-pain-pattern"
@@ -108,7 +108,7 @@
               "id": "history-1",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "Three or four weeks ago. He kept catching colds, and he’s been worn out. Now he’s limping and wants me to carry him.",
+              "text": "He slipped on a step a week ago. His back and bottom started hurting after that.",
               "choices": [
                 {
                   "id": "return-history-1",
@@ -121,7 +121,7 @@
               "id": "history-2",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "Little red dots on his legs. He’s been getting bruises I can’t explain.",
+              "text": "He points to his lower back and his bottom. He wants me to carry him now.",
               "choices": [
                 {
                   "id": "return-history-2",
@@ -134,7 +134,7 @@
               "id": "history-3",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "His gums bled when we brushed his teeth last night.",
+              "text": "No fever. I haven’t seen any new bruises or bleeding.",
               "choices": [
                 {
                   "id": "return-history-3",
@@ -160,7 +160,7 @@
               "id": "history-pain-pattern",
               "speaker": "Christina Lau",
               "portrait": "alan-mom",
-              "text": "He points to his lower back and both legs. He’s complained even when he’s lying down. I can’t think of a fall or injury that started it.",
+              "text": "They said his blood counts looked normal, but his calcium was high. They took an X-ray of his spine.",
               "choices": [
                 {
                   "id": "return-history-pain-pattern",
@@ -175,17 +175,17 @@
           {
             "id": "history-1",
             "title": "When did you first notice a change?",
-            "text": "Three or four weeks ago. He kept catching colds, and he’s been worn out. Now he’s limping and wants me to carry him."
+            "text": "He slipped on a step a week ago. His back and bottom started hurting after that."
           },
           {
             "id": "history-2",
-            "title": "What did the spots look like?",
-            "text": "Little red dots on his legs. He’s been getting bruises I can’t explain."
+            "title": "Where does Alan hurt and how is he getting around?",
+            "text": "He points to his lower back and his bottom. He wants me to carry him now."
           },
           {
             "id": "history-3",
-            "title": "Any unusual bleeding?",
-            "text": "His gums bled when we brushed his teeth last night."
+            "title": "Any fever, bruising or bleeding?",
+            "text": "No fever. I haven’t seen any new bruises or bleeding."
           },
           {
             "id": "history-4",
@@ -194,18 +194,18 @@
           },
           {
             "id": "history-pain-pattern",
-            "title": "Atraumatic back and leg pain",
-            "text": "Lower-back and bilateral leg pain can occur at rest. No preceding injury recalled."
+            "title": "What did you learn at the first visit?",
+            "text": "They said his blood counts looked normal, but his calcium was high. They took an X-ray of his spine."
           },
           {
             "id": "vitals",
             "title": "Vital signs",
-            "text": "Vitals: T 38.4 °C, BP 98/58 mmHg, HR 132 beats/min, RR 24 breaths/min, SpO₂ 99% on room air, weight 15.8 kg."
+            "text": "First visit • T 37.0 °C, BP 98/58 mmHg, HR 108 beats/min, RR 24 breaths/min, SpO₂ 99% on room air, weight 15.8 kg."
           },
           {
             "id": "exam-1",
             "title": "Focused physical examination",
-            "text": "General: Pale and tired. Leans against his mother but answers simple questions.\nHEENT: Conjunctival pallor and palatal petechiae. Mild gumline oozing. No scleral icterus.\nNeck: Supple. Mobile bilateral cervical nodes, 1.5–2 cm, and a 1.5 cm left axillary node. No supraclavicular nodes.\nCardiovascular: Regular rhythm with a soft grade 2/6 systolic murmur along the left sternal border. Symmetric pulses and 2-second capillary refill.\nPulmonary: Clear breath sounds and comfortable breathing on room air.\nAbdomen: Soft and mildly distended without tenderness. Liver edge 3 cm below the right costal margin and spleen tip 4 cm below the left.\nGenitourinary: Testes descended without enlargement or a palpable mass.\nMusculoskeletal: Tender over the distal femurs and proximal tibias bilaterally. Full passive hip and knee motion without joint swelling. Takes a few antalgic steps before asking to be carried.\nSkin: Scattered nonblanching petechiae on both legs and ecchymoses on the shins and lower back.\nNeurologic: Alert with symmetric strength and reflexes. No focal deficits."
+            "text": "First visit • Alert and uncomfortable. No palpable lymphadenopathy or hepatosplenomegaly. Lower back and buttock pain with refusal to walk. No petechiae or active bleeding."
           }
         ],
         "investigations": [
@@ -220,7 +220,7 @@
           },
           {
             "id": "record-history-2",
-            "label": "What did the spots look like?",
+            "label": "Where does Alan hurt and how is he getting around?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -229,7 +229,7 @@
           },
           {
             "id": "record-history-3",
-            "label": "Any unusual bleeding?",
+            "label": "Any fever, bruising or bleeding?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -247,7 +247,7 @@
           },
           {
             "id": "record-history-pain-pattern",
-            "label": "Where does Alan hurt? Did anything happen just before the pain started?",
+            "label": "What did you learn at the first visit?",
             "category": "present",
             "dialogueOnly": true,
             "findingIds": [
@@ -459,7 +459,7 @@
           },
           {
             "id": "panel-2-result-1",
-            "label": "Total calcium",
+            "label": "Total calcium (first visit)",
             "panel": "Calcium and endocrine studies",
             "value": 15.5,
             "unit": "mg/dL",
@@ -470,7 +470,7 @@
           },
           {
             "id": "panel-2-result-2",
-            "label": "Intact parathyroid hormone (PTH)",
+            "label": "Intact parathyroid hormone (follow-up)",
             "panel": "Calcium and endocrine studies",
             "value": 5,
             "unit": "pg/mL",
@@ -536,7 +536,7 @@
           },
           {
             "id": "panel-3-result-3",
-            "label": "Spine radiograph",
+            "label": "Spine radiograph (first visit)",
             "panel": "Repeat CBC and radiology report",
             "value": "Diffuse osteopenia",
             "unit": null,
@@ -594,7 +594,7 @@
           "id": "diagnosis",
           "type": "single",
           "title": "Commit to a Diagnosis",
-          "prompt": "Alan’s hemoglobin fell from 12.1 to 8.6 g/dL and his white count and platelets also fell. Calcium is 15.5 mg/dL, intact PTH is 5 pg/mL, and the marrow is expanded by immature lymphoid cells. Which diagnosis best explains the full picture?",
+          "prompt": "Alan’s hemoglobin fell from 12.1 to 8.6 g/dL and his white count and platelets also fell. Initial calcium was 15.5 mg/dL, intact PTH is 5 pg/mL, and the marrow is expanded by immature lymphoid cells. Which diagnosis best explains the full picture?",
           "objectives": [
             "Integrate the changing blood counts with the marrow findings"
           ],
@@ -762,7 +762,7 @@
             "id": "interpret-results",
             "type": "laboratory",
             "title": "Interpret the Laboratory Pattern",
-            "prompt": "Alan’s calcium is 15.5 mg/dL. A teammate suggests primary hyperparathyroidism. Which part of the chart most directly argues against that explanation?",
+            "prompt": "Alan’s initial calcium was 15.5 mg/dL. A teammate suggests primary hyperparathyroidism. Which part of the chart most directly argues against that explanation?",
             "objectives": [
               "Interpret PTH in the setting of severe hypercalcemia"
             ],
@@ -802,14 +802,14 @@
             "id": "care-principle",
             "type": "management",
             "title": "Choose the Next Care Principle",
-            "prompt": "The lab calls with Alan’s calcium of 15.5 mg/dL while the team is reviewing the abnormal marrow. What should you prioritize in the handoff?",
+            "prompt": "Alan’s initial calcium was 15.5 mg/dL. The team is reviewing his abnormal marrow, and treatment of the hypercalcemia has yet to be confirmed. What should you prioritize?",
             "objectives": [
               "Recognize severe hypercalcemia and suspected leukemia as parallel priorities"
             ],
             "options": [
               {
                 "id": "option-1",
-                "label": "Escalate the calcium abnormality now and contact pediatric hematology about the marrow."
+                "label": "Urgently reassess and manage the calcium abnormality while contacting pediatric hematology about the marrow."
               },
               {
                 "id": "option-2",
@@ -843,7 +843,7 @@
           "title": "Acute lymphoblastic leukemia",
           "overview": "A malignancy of immature lymphoid cells, illustrated here by a child evaluated for pain and hypercalcemia.",
           "pathophysiology": "Clonal lymphoblast expansion replaces or suppresses normal marrow production. The case’s hypercalcemia is PTH independent, with no further mechanism specified.",
-          "presentation": "Progressive fatigue, bruising, and back or leg pain can accompany childhood ALL. In this encounter, Alan has fever and palpable liver and spleen edges.",
+          "presentation": "Back and buttock pain followed a slip. Alan initially had a normal temperature, no hepatosplenomegaly and normal blood counts. Severe hypercalcemia and osteopenia warranted urgent evaluation even then.",
           "labs": "Hemoglobin fell from 12.1 to 8.6 g/dL and WBC from 8.2 to 3.1 ×10³/µL. Repeat platelets were 42 ×10³/µL. Calcium was 15.5 mg/dL with intact PTH 5 pg/mL. The marrow aspirate showed 82% blasts.",
           "criteria": "Marrow examination and lineage confirmation establish the diagnosis. No immunophenotype is supplied in the deck.",
           "treatment": "Prompt pediatric hematology assessment and treatment of important metabolic complications. Regimens are beyond this case.",
@@ -860,7 +860,7 @@
             "MD3 HEM 2 faculty teaching material · slides 1–2."
           ]
         },
-        "labNote": "The initial CBC is from the earlier visit. The repeat CBC and calcium panel are from today. A repeat differential is unavailable.",
+        "labNote": "The first visit included the initial CBC, calcium and spine film. Severe hypercalcemia requires immediate treatment. The repeat CBC came several days later. Exact counts, PTH and marrow percentages are simulated. No repeat differential is available.",
         "teachingSequence": {
           "handoffPrompt": "What changed between Alan’s visits? Include one finding that needs attention while you investigate the cause.",
           "id": "alan-cbc-walkthrough",
@@ -915,7 +915,7 @@
               "questions": [
                 {
                   "id": "check-differential",
-                  "prompt": "Alan has a fever and his repeat WBC is 3.1 ×10³/µL. A teammate says that proves he’s neutropenic. Which information would let you test that claim?",
+                  "prompt": "Alan’s repeat WBC is 3.1 ×10³/µL. A teammate says that proves he’s neutropenic. Which information would let you test that claim?",
                   "hint": "The total white count combines several types of cells. The first differential describes the first blood draw.",
                   "correct": "cbc-diff",
                   "choices": [
@@ -985,7 +985,14 @@
               "care-principle"
             ]
           }
-        }
+        },
+        "caseQuestions": [
+          {
+            "type": "workup",
+            "prompt": "A child has bone pain, diffuse osteopenia and calcium of 15.5 mg/dL despite a normal initial CBC. Which diagnoses and next steps would you consider before PTH or marrow results?",
+            "explanation": "Escalate and treat severe hypercalcemia immediately while confirming the result. Check PTH, ask about thiazide exposure and consider primary hyperparathyroidism and malignancy. Repeat the CBC with differential, review a smear and involve pediatric hematology for marrow evaluation."
+          }
+        ]
       }
     },
     {
@@ -1680,16 +1687,16 @@
               {
                 "id": "option-3",
                 "label": "Prioritize the symptomatic anemia and repeat kidney testing after it has been corrected.",
-                "feedback": "Anemia could explain the dyspnea. Can it also account for the urine crystals and rising potassium?",
+                "feedback": "Anemia could explain the dyspnea. Can it also account for the urine crystals and elevated potassium?",
                 "distractorExplanation": "The anemia explains some symptoms, but it does not explain the pretreatment urine crystals and may be only one part of the presentation."
               },
               {
                 "id": "option-1",
-                "label": "Escalate to hematology and nephrology now, obtain an ECG, and start urgent assessment and monitoring of hyperkalemia and tumor lysis."
+                "label": "Start urgent hyperkalemia treatment and cardiac monitoring, obtain an ECG and involve hematology and nephrology now."
               }
             ],
             "correct": "option-1",
-            "explanation": "Potassium of 6.1 mmol/L with acute kidney injury warrants urgent ECG and electrolyte assessment while the hematology and renal teams address tumor lysis.",
+            "explanation": "Potassium of 6.1 mmol/L with acute kidney injury and ongoing cell lysis warrants urgent treatment, ECG, cardiac monitoring and serial chemistries. Manage tumor lysis while confirming the leukemia lineage.",
             "xp": 25,
             "requires": [
               "pass:diagnosis"
@@ -1700,11 +1707,11 @@
         "codex": {
           "title": "Acute myeloid leukemia with spontaneous tumor lysis syndrome",
           "overview": "A myeloid blast malignancy presenting with anemia and spontaneous tumor lysis in the faculty case.",
-          "pathophysiology": "Tumor-cell breakdown releases purines. Uric acid can precipitate and contribute to acute kidney injury.",
+          "pathophysiology": "Tumor-cell breakdown releases purines. Uric acid can precipitate and contribute to acute kidney injury. High phosphate can lower serum calcium and precipitate with calcium in renal tubules. Hyperphosphatemia can occur even before chemotherapy.",
           "presentation": "One month of fatigue and dyspnea. Kidney impairment was present before disease-directed treatment.",
           "labs": "Hemoglobin 7 g/dL, circulating blasts with an Auer rod, and uric acid crystals in the urine. Creatinine rose from 0.88 to 3 mg/dL. Pretreatment uric acid, potassium, and phosphate were elevated.",
           "criteria": "Use morphology and formal lineage testing for AML. Simultaneous elevations in urate, potassium, and phosphate support laboratory tumor lysis. The accompanying acute creatinine rise supports clinical tumor lysis.",
-          "treatment": "Coordinate urgent hematology and renal management and identify complications. Prevention and urate-directed interventions depend on risk and clinical context.",
+          "treatment": "Treat dangerous electrolyte abnormalities promptly and monitor cardiac rhythm, urine output and volume status. Allopurinol prevents new uric acid formation. Rasburicase lowers existing uric acid rapidly and is contraindicated in G6PD deficiency. Refractory electrolyte disturbances or fluid overload may require dialysis.",
           "takeaways": "An Auer rod supports myeloid lineage. Timing differentiates spontaneous lysis from treatment-associated lysis.",
           "clinicalPearls": [
             "Unexpected kidney dysfunction may be part of the initial presentation of a hematologic malignancy.",
@@ -1826,7 +1833,7 @@
             }
           ],
           "synthesis": {
-            "text": "Amy has a new diagnosis of AML. The urate, potassium, and phosphate rose before she began treatment, and her creatinine rose at the same time. Taken together, that timeline and those findings support spontaneous tumor lysis with acute kidney injury."
+            "text": "Urate, potassium and phosphate were elevated on the same pretreatment draw. Amy’s creatinine rose from 0.88 to 3 mg/dL. Together these findings support spontaneous tumor lysis with acute kidney injury."
           },
           "mastery": {
             "order": [

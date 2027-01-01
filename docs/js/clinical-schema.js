@@ -309,6 +309,7 @@ export function validateClinical(config, path, assert) {
         }
         conditions(marker.requires, markerPath + ".requires");
         if (role === "annotations") {
+          check(marker.ring === undefined || typeof marker.ring === "boolean", markerPath + ".ring", "must be a boolean");
           check(marker.requires?.some((condition) => /^(pass|attempt):/.test(condition)), markerPath + ".requires", "annotations need a post-answer condition");
         }
       }
@@ -367,6 +368,20 @@ export function validateClinical(config, path, assert) {
     } else {
       check(options.has(task.correct), field + ".correct", "must reference an option");
     }
+  }
+
+  if (config.caseQuestions !== undefined) {
+    list(config.caseQuestions, "caseQuestions");
+    const types = new Set();
+    config.caseQuestions.forEach((item, i) => {
+      const field = "caseQuestions[" + i + "]";
+      object(item, field);
+      check(["workup", "treatment", "prognosis"].includes(item.type), field + ".type", "unknown case question type");
+      check(!types.has(item.type), field + ".type", "duplicate case question type");
+      types.add(item.type);
+      text(item.prompt, field + ".prompt");
+      text(item.explanation, field + ".explanation");
+    });
   }
 
   if (config.codex !== null) {
